@@ -178,8 +178,7 @@ The packages do not do the same job:
 | parsedatetime `nlp` | a sentence | every match, as a moment | yes |
 | dateutil `parse(fuzzy=True)` | a sentence | one moment | no |
 
-dateutil reads only English month and weekday names, so it read no sentence of the 12
-languages. The test gives each package the whole sentence and checks its first date:
+dateutil reads only English month and weekday names, so the test did not run it. The test gives each package the whole sentence and checks its first date:
 
 <picture>
   <source srcset="/blog/chronologia/thirdparty-sentence-dark.svg" media="(prefers-color-scheme: dark)">
@@ -201,7 +200,7 @@ usually not a day.
   <img src="/blog/chronologia/thirdparty-false-light.svg" alt="Bar chart of the share of sentences with no date where a package gives a date, lower is better. chronologia: pt-PT 0.24, pt-BR 0.23, es-CO 0.48, fr 0.35, it 0.20, de 0.23, nl 0.29, da 0.17, hi 0.04, bn 0.00, kab 0.06. dateparser: pt-PT 0.16, pt-BR 0.08, es-CO 0.56, fr 0.60, it 0.00, de 0.67, nl 0.15, da 0.51, hi 0.33, bn 0.20. parsedatetime: pt-PT 0.09, pt-BR 0.02, es-CO 0.25, fr 0.31, de 0.38, nl 0.29." width="900" loading="lazy">
 </picture>
 
-Here chronologia is not the best. It gives more false dates than dateparser in
+Here chronologia is not the best. It reads "verão" in "eles verão o filme" as summer. It gives more false dates than dateparser in
 Portuguese, Italian and Dutch, and more than parsedatetime in Portuguese, Spanish and
 French. Most of these sentences are traps that we wrote on purpose, but each one is a
 real defect.
