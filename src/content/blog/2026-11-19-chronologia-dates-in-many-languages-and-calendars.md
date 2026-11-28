@@ -162,7 +162,7 @@ voice reads a Portuguese date.
 We compared chronologia 0.48.6a1 with three Python packages that read dates:
 [dateparser](https://pypi.org/project/dateparser/) 1.5.1,
 [parsedatetime](https://pypi.org/project/parsedatetime/) 2.6 and
-[dateutil](https://pypi.org/project/python-dateutil/) 4.0.0. The test set has 17,470
+[dateutil](https://pypi.org/project/python-dateutil/) 4.0.0. The test set has 15,145
 sentences in 12 languages. They cover weekdays, day parts, clock times, holidays,
 two-part dates, inflected forms, and common words that only look like dates. A model
 wrote each sentence and a second model checked it. Python computed each correct date
@@ -182,11 +182,11 @@ dateutil reads only English month and weekday names, so the test did not run it.
 
 <picture>
   <source srcset="/blog/chronologia/thirdparty-sentence-dark.svg" media="(prefers-color-scheme: dark)">
-  <img src="/blog/chronologia/thirdparty-sentence-light.svg" alt="Bar chart of the share of sentences with the date read correctly. chronologia: pt-PT 0.96, pt-BR 0.95, es-CO 0.83, fr 0.99, it 0.93, de 0.93, nl 0.97, da 0.85, hi 0.79, bn 0.73, kab 0.52. dateparser: 0.17 to 0.38, no kab. parsedatetime: 0.10 to 0.47 in pt-PT, pt-BR, es-CO, fr, de and nl." width="900" loading="lazy">
+  <img src="/blog/chronologia/thirdparty-sentence-light.svg" alt="Bar chart of the share of sentences with the date read correctly. chronologia: pt-PT 0.97, pt-BR 0.96, es-CO 0.84, fr 0.99, it 0.92, de 0.92, nl 0.97, da 0.84, hi 0.80, bn 0.72, kab 0.51. dateparser: 0.18 to 0.36, no kab. parsedatetime: 0.11 to 0.45 in pt-PT, pt-BR, es-CO, fr, de and nl." width="900" loading="lazy">
 </picture>
 
-In the eight European languages, chronologia reads 83 to 99 % of the dates, dateparser
-26 to 38 %, and parsedatetime 10 to 47 %. In Hindi and Bengali, chronologia reads
+In the eight European languages, chronologia reads 84 to 99 % of the dates, dateparser
+24 to 36 %, and parsedatetime 11 to 45 %. In Hindi and Bengali, chronologia reads
 about three quarters, and dateparser about a fifth. For Kabyle, chronologia is the
 only package, and it reads half. The test also has Marwari, and there chronologia
 reads nothing: it has no Marwari data.
@@ -197,7 +197,7 @@ usually not a day.
 
 <picture>
   <source srcset="/blog/chronologia/thirdparty-false-dark.svg" media="(prefers-color-scheme: dark)">
-  <img src="/blog/chronologia/thirdparty-false-light.svg" alt="Bar chart of the share of sentences with no date where a package gives a date, lower is better. chronologia: pt-PT 0.24, pt-BR 0.23, es-CO 0.48, fr 0.35, it 0.20, de 0.23, nl 0.29, da 0.17, hi 0.04, bn 0.00, kab 0.06. dateparser: pt-PT 0.16, pt-BR 0.08, es-CO 0.56, fr 0.60, it 0.00, de 0.67, nl 0.15, da 0.51, hi 0.33, bn 0.20. parsedatetime: pt-PT 0.09, pt-BR 0.02, es-CO 0.25, fr 0.31, de 0.38, nl 0.29." width="900" loading="lazy">
+  <img src="/blog/chronologia/thirdparty-false-light.svg" alt="Bar chart of the share of sentences with no date where a package gives a date, lower is better. chronologia: pt-PT 0.20, pt-BR 0.21, es-CO 0.48, fr 0.34, it 0.12, de 0.22, nl 0.23, da 0.18, hi 0.05, bn 0.01, kab 0.06. dateparser: pt-PT 0.14, pt-BR 0.08, es-CO 0.56, fr 0.60, it 0.00, de 0.69, nl 0.16, da 0.47, hi 0.39, bn 0.24. parsedatetime: pt-PT 0.08, pt-BR 0.03, es-CO 0.26, fr 0.29, de 0.42, nl 0.28." width="900" loading="lazy">
 </picture>
 
 Here chronologia is not the best. It reads "verão" in "eles verão o filme" as summer. It gives more false dates than dateparser in
