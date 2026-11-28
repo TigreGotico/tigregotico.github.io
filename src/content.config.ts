@@ -11,7 +11,7 @@ const blog = defineCollection({
       description: z.string().max(500),
       date: z.coerce.date(),
       updated: z.coerce.date().optional(),
-      author: z.string().default('Casimiro Ferreira'),
+      authors: z.array(z.string()).default(['Casimiro Ferreira', 'Claude']),
       tags: z.array(z.string()).default([]),
       cover: image().optional(),
       coverExternal: z.url().optional(),
@@ -86,6 +86,8 @@ const projects = defineCollection({
     description: z.string(),
     // Optional: "coming soon" entries have no public repo yet.
     url: z.url().optional(),
+    // Live demo, for example a Hugging Face Space.
+    demo: z.url().optional(),
     category: z.union([z.string(), z.array(z.string())]),
     tags: z.array(z.string()).default([]),
     // External logo URL (stable hosts only).
