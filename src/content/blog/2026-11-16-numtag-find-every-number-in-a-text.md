@@ -190,7 +190,7 @@ reads both, writes "mya", and lists "meyya" as a variant.
 
 How does numtag compare with the number packages that people already use? We tested it
 against [text2num](https://pypi.org/project/text2num/) 3.1.0 and
-[number-parser](https://pypi.org/project/number-parser/) 0.3.2 on 3,555 sentences in
+[number-parser](https://pypi.org/project/number-parser/) 0.3.2 on 3,510 sentences in
 12 languages, about 300 per language. A model wrote each sentence around one number
 (cardinals, ordinals, decimals and fractions), and a second model checked it. It is a
 regression set, not held-out data.
@@ -208,14 +208,14 @@ The test gives each package the whole sentence and checks the value it finds:
 
 <picture>
   <source srcset="/blog/numtag/thirdparty-sentence-dark.svg" media="(prefers-color-scheme: dark)">
-  <img src="/blog/numtag/thirdparty-sentence-light.svg" alt="Bar chart of the share of sentences read correctly per language. numtag: pt-PT 0.96, pt-BR 0.98, es-CO 0.95, fr 0.94, it 0.93, de 0.98, nl 0.89, da 1.00, hi 0.86, kab 0.60, bn 0.46, mwr 0.73. text2num: 0.75 to 0.84 in the eight European languages, no support for hi, kab, bn and mwr. number-parser: es-CO 0.34, hi 0.36." width="900" loading="lazy">
+  <img src="/blog/numtag/thirdparty-sentence-light.svg" alt="Bar chart of the share of sentences read correctly per language. numtag: pt-PT 0.97, pt-BR 0.98, es-CO 0.95, fr 0.94, it 0.93, de 0.98, nl 0.89, da 1.00, hi 0.86, kab 0.60, bn 0.47, mwr 0.73. text2num: 0.76 to 0.85 in the eight European languages, no support for hi, kab, bn and mwr. number-parser: es-CO 0.34, hi 0.37." width="900" loading="lazy">
 </picture>
 
 numtag reads 93 to 100 % of the sentences in seven European languages, and 89 % in
-Dutch. text2num reads 75 to 84 % in the same languages. number-parser supports two of
+Dutch. text2num reads 76 to 85 % in the same languages. number-parser supports two of
 the twelve languages, and reads about a third of them. For Kabyle, Bengali and
 Marwari, numtag is the only package that reads them at all. Its weakest languages are
-Bengali (0.46) and Kabyle (0.60).
+Bengali (0.47) and Kabyle (0.60).
 
 Only numtag gives the position of each number. The other packages rewrite the
 sentence with digits, so the caller must find the number again.
