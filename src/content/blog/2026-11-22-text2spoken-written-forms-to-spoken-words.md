@@ -125,6 +125,49 @@ The big normalisers for speech are FST grammars.
 Pynini, and they run in C++ through Sparrowhawk. That is a heavy build. A language file in plain Python data
 is easier to extend, and the library installs with `uv pip` and nothing else.
 
+## Against the NeMo test cases
+
+How does text2spoken do on someone else's tests? NVIDIA's
+[NeMo text processing](https://github.com/NVIDIA/NeMo-text-processing) ships test
+cases for its normaliser: written forms with the spoken form that NeMo expects. We took
+1,483 of them in 7 languages, from 8 classes: cardinals, ordinals, decimals, fractions,
+dates, times, money and measures. The Portuguese cases are Brazilian.
+
+The usual small tool is [num2words](https://pypi.org/project/num2words/), with a
+regular expression that finds the digits. It writes a bare number in words and does
+nothing else. We gave each test input to both and compared the output with NeMo's
+expected text:
+
+<picture>
+  <source srcset="/blog/text2spoken/nemo-cases-dark.svg" media="(prefers-color-scheme: dark)">
+  <img src="/blog/text2spoken/nemo-cases-light.svg" alt="Bar chart of the share of NeMo test cases where the output equals NeMo's expected text. text2spoken 0.0.2a187: pt-BR 0.77, fr 0.77, es 0.57, ru 0.48, de 0.43, it 0.34, en 0.33. num2words with a digit regex: pt-BR 0.38, fr 0.30, es 0.14, ru 0.17, de 0.14, it 0.23, en 0.09." width="850" loading="lazy">
+</picture>
+
+text2spoken gets more cases right than num2words in every language: two to four times
+as many in six languages, and 1.5 times as many in Italian.
+It also takes longer: about 1.2 ms per case against 0.1 ms.
+
+The scores look low, so read the misses. Many are a different convention, where both
+forms are correct:
+
+| Input | NeMo expects | text2spoken writes |
+| :--- | :--- | :--- |
+| `14h30` | catorze horas e trinta | quatorze horas e trinta minutos |
+| `0,15` | zero vírgula um cinco | zero vírgula quinze |
+| `$1,50` | un dólar cincuenta centavos | un dólar con cincuenta centavos |
+
+In English, hyphens, commas and "and" cause most of the differences. If the test
+ignores them, the English score goes from 0.33 to 0.60.
+
+Other misses come from a rule of text2spoken: it reads a form only when the context
+makes the reading clear. A German `2.` at the end of a sentence is a number and a full
+stop, not "zweiter". A German `100.` is an ordinal only after a word such as *zum*,
+because a list number and the club name "1. FC Köln" look the same. A bare `14:30` can
+be a score or a time, so it stays as written; `Às 14:30` reads "Às quatorze e trinta".
+
+The NeMo normaliser itself is not in the chart: its install did not complete in our
+test environment.
+
 ## Keep the cache honest
 
 A voice system caches audio. If the sentence "3,50 €" was synthesised yesterday,

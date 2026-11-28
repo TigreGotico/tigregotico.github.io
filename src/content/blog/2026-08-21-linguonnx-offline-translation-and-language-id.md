@@ -179,6 +179,51 @@ fails on empty output, whitespace-only output, or output identical to the input.
 The sample sentences are per source language and hand-checked; a language with no
 sample is skipped rather than tested with text from another language.
 
+## Against other packages
+
+We compared linguonnx 0.26.5a2 with the usual Python packages on NTREX-128: 1,997 news
+sentences, translated by humans into 128 languages.
+
+**Language identification.** 300 sentences in each of 39 languages:
+
+| Package | 39 languages | 30 languages that all packages cover | Model size |
+| :--- | ---: | ---: | ---: |
+| linguonnx, GlotLID (default) | 0.958 | 0.994 | 405 MB |
+| linguonnx, OpenLID-v2 | 0.951 | 0.987 | 292 MB |
+| linguonnx, lid.176 | 0.906 | 0.979 | 32 MB |
+| [lingua-py](https://pypi.org/project/lingua-language-detector/) 2.2.0 | 0.862 | 0.974 | 292 MB |
+| [langdetect](https://pypi.org/project/langdetect/) 1.0.9 | 0.784 | 0.986 | 2.5 MB |
+
+On the common languages, all packages are good. The difference is the long tail:
+langdetect never gives the right answer for Basque, Galician, Icelandic, Faroese or
+Malay, and lingua-py never for Faroese, Galician, Nepali or Serbian. GlotLID reads
+Galician, Faroese, Icelandic and Basque at 0.98 to 1.00. Every package is weak on
+Bosnian, Croatian and Serbian in Latin script, and on Malay against Indonesian.
+
+**Translation.** 100 sentences in each direction between English and 9 languages,
+scored with chrF against the human translation, against
+[argos-translate](https://pypi.org/project/argostranslate/) 1.11.0:
+
+| Language | linguonnx en→x | argos en→x | linguonnx x→en | argos x→en |
+| :--- | ---: | ---: | ---: | ---: |
+| Portuguese | 58.6 | 57.7 | 63.6 | 63.6 |
+| Spanish | 62.5 | 58.5 | 64.5 | 60.9 |
+| French | 49.8 | 49.9 | 52.2 | 51.7 |
+| Italian | 59.0 | 58.1 | 64.4 | 63.0 |
+| German | 55.6 | 57.3 | 61.4 | 61.8 |
+| Dutch | 53.9 | 53.6 | 58.3 | 58.3 |
+| Danish | 62.5 | 61.5 | 66.0 | 65.1 |
+| Hindi | 28.0 | 39.6 | 39.8 | 49.3 |
+| Bengali | 31.0 | 31.6 | 44.2 | 0.0 |
+
+On the European languages the two are within 2 points, except Spanish, where linguonnx
+leads by 4. On Hindi, argos-translate is clearly better, by 10 to 12 points. argos
+Bengali to English fails on every sentence, because its sentence splitter fails on Bengali.
+
+argos-translate is also 5 to 10 times faster. linguonnx needs about 75 MB of runtime
+(onnxruntime) and no torch. argos-translate needs CTranslate2, stanza and torch, about
+1.3 GB.
+
 ## What you can do with it
 
 - **Translate offline.** Install the library, pick a size budget, and translate on a
