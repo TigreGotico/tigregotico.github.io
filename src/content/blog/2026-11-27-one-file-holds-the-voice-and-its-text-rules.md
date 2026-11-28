@@ -95,21 +95,39 @@ shows speech recognition and small voices that run faster than real time on a
 Raspberry Pi Zero W.
 
 A loom file already contains a Lua runtime. o2i already has a Lua interpreter and an
-IR. Thus the phonemizer can travel inside the voice file:
+IR. Thus the phonemizer can travel inside the voice file.
+
+The first test was simple. A merge script put the o2i interpreter in front of the
+voice driver, in one GGUF. It proved the idea, and Flávio's review of it showed what a
+clean design needs:
+
+- The host programs choose their text path from the key `loom.text.frontend`. The
+  merged file changed that key, so the normal text-to-speech call of each host
+  refused the file.
+- The voice already maps IPA to its symbol ids in the engine. The merged driver held
+  a second copy of that table.
+- The interpreter shared its Lua state with the voice driver.
+
+The design that follows his review, loom ADR-145, keeps the engine generic and puts
+only the language in the file:
 
 1. o2i compiles the spec of a language to its IR.
-2. `orthography2ipa.export_to_loom` writes the Lua interpreter, with the IR of each
-   language, as a loom driver script.
-3. loom-exporter exports the VITS voice. A merge script puts the o2i driver in front
-   of the voice driver, in one GGUF.
+2. The exporter writes three kinds of keys into the voice GGUF:
+   `loom.phonemizer.script` (the o2i Lua interpreter),
+   `loom.phonemizer.data.<code>` (the IR of each language) and
+   `loom.phonemizer.ruleset` (the revision of the rules).
+3. The engine has one phonemizer interface, `RuleBasedPhonemizer`. It runs the
+   script in its own Lua state, without file or system access, through a small
+   contract: `phonemize(text, lang)` returns IPA. `loom.text.frontend` stays
+   `"phonemes"`, and the voice maps the IPA to ids as before.
 
-`infer({text})` then runs the phonemizer, maps the IPA to the voice's symbol ids, and
-runs the voice.
+Every host then makes one call, and the engine has no code for any language or any
+model.
 
 ## Try it: a Kabyle voice in one file
 
-Kabyle is a good first case. Its spelling is regular, and its text needs no number or
-date expansion, so o2i is its whole text front end.
+Kabyle is a good first case. Its spelling is regular, so for text without digits, o2i is
+its whole text front end.
 
 ```bash
 pip install loom-py-rt==1.0.0 huggingface_hub numpy
@@ -129,7 +147,8 @@ audio = np.asarray(model.call("infer", {"text": [ord(c) for c in text], "seed": 
 # 22,050 Hz mono samples
 ```
 
-No Python phonemizer runs. No engine change was necessary. The file is 62.9 MB, and
+This file is the first test, made with the merge script, and it runs on loom-py-rt
+1.0.0 through `model.call`. No Python phonemizer runs. The file is 62.9 MB, and
 its text front end takes 0.2 MB of that: 129 KB for the interpreter and 76 KB for the
 Kabyle IR.
 
@@ -145,9 +164,13 @@ A port is only useful if it gives the same output. We measured:
 | Kabyle file: audio against the phoonnx voice, same seed | 50 of 50 sample-identical |
 | Kabyle file: ASR word error rate (50 sentences) | 0.360 (phoonnx ONNX voice: 0.372) |
 | Kabyle file: real-time factor, laptop CPU | 0.039 |
+| Kabyle file on the browser build of Lua (PUC Lua 5.1.5), Common Voice sentences | 2,000 of 2,000 identical |
 
 The audio is identical to the phoonnx voice sample for sample, and a real-time factor
 of 0.039 means about 25 times faster than real time.
+
+On the Kabyle file, `phonemize` takes a median of 112 µs per sentence with LuaJIT and
+475 µs with PUC Lua, the Lua of loom's browser build.
 
 The interpreter is also fast enough. For 5,000 pt-PT words on one laptop CPU core,
 Python runs 7,535 words per second, plain LuaJIT 5,414, and loom 4,718, with the same
@@ -166,13 +189,15 @@ output on all 5,000 words.
 
 ## What is not done
 
-- **This is a proposal for loom, not a loom feature.** The text front end in the
-  voice file is proposed in loom ADR-145, and that decision is Flávio's. The current
-  loom design (ADR-012) keeps text rules in the engine, as one shared copy. The
-  one-file approach is a second option. The merge is a script in the model repo, not
-  an exporter option.
-- **Only Kabyle is a full voice.** Other voices are not exported yet. A language that
-  needs number or date expansion still needs that step before the file.
+- **ADR-145 is not accepted yet.** The decision is Flávio's. The engine part, the
+  `RuleBasedPhonemizer` interface, is in review. The exporter option and the support
+  in loom-py and the web build come after it. Until then, the published Kabyle file
+  is the merge-script version.
+- **Only Kabyle is a full voice.** Other voices are not exported yet.
+- **No number or date expansion.** o2i reads letters only. On the Kabyle file,
+  "Azul 2024!" gives `æzul`: the digits are dropped. A text normaliser must expand
+  numbers and dates before the phonemizer, and ADR-145 makes the engine report the
+  symbols that it drops.
 - **No measurement on a small board.** The numbers above are from a laptop and a
   server.
 - **Most language specs are stubs.** o2i has 7,678 spec files. Eight are production
@@ -183,5 +208,6 @@ output on all 5,000 words.
 ## Credits
 
 The loom engine, loom-exporter and loom-py-rt are the work of Flávio Eler De Melo
-and the loom-ai-org project. The IR, the interpreters and the Kabyle voice are
+and the loom-ai-org project. The design in ADR-145 comes from his review of the first
+test. The IR, the interpreters and the Kabyle voice are
 TigreGotico work.
