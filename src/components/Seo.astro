@@ -1,6 +1,7 @@
 ---
+import { postLocales } from '../lib/postLocales';
 import { site } from '../data/site';
-import { ui, localePath, translatedPaths, locales, blogLocales, type Locale } from '../i18n';
+import { ui, localePath, translatedPaths, locales, type Locale } from '../i18n';
 
 interface Props {
   title?: string;
@@ -43,11 +44,11 @@ const sitePath =
 const enPath = sitePath.replace(/^\/(pt|es|de|nl|fr|it|ru|ar|fa|hi|zh|ko|ja)(?=\/|$)/, '') || '/';
 const withSlash = (p: string) => (p.endsWith('/') ? p : p + '/');
 const abs = (path: string) => new URL(baseNoSlash + withSlash(path), Astro.site ?? site.url).href;
-// Blog posts exist only in en + pt; other pages exist in every locale.
+// A blog post has alternates only in the locales that publish it.
 const isBlogPost = /^\/blog\/.+/.test(enPath);
-const altLocales: Locale[] = isBlogPost ? blogLocales : locales;
+const altLocales: Locale[] = isBlogPost ? await postLocales(enPath.slice('/blog/'.length)) : locales;
 const alternates =
-  translatedPaths.includes(enPath) || isBlogPost
+  translatedPaths.includes(enPath) || (isBlogPost && altLocales.length > 1)
     ? [
         ...altLocales.map((l) => ({ hreflang: ui[l].lang, href: abs(localePath(l, enPath)) })),
         { hreflang: 'x-default', href: abs(enPath) },
