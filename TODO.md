@@ -19,4 +19,4 @@
 
 ## Deployment
 
-- Weekly scheduled rebuild (for date-scheduled blog posts) is configured but no posts use `date` in the future yet
+- Daily scheduled rebuild (for date-scheduled blog posts) is configured but no posts use `date` in the future yet

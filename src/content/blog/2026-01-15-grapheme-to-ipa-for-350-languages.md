@@ -73,7 +73,7 @@ for path in tok.ipa_beam("through", beam_width=8):
 The lattice is the contract the whole downstream family builds on. A language-specific engine consumes the shared lattice and adds only the phonology a static table cannot express, keeping every consumer on the same grounded core:
 
 - **[arbtok](https://github.com/TigreGotico/arbtok)** builds Arabic TTS phonology on the lattice, adding sun-letter assimilation, hamzat al-waṣl elision, gemination and ligature handling, plus a novel **rawi-lattice fusion** that restores the missing short vowels of undiacritized dialectal text. It does this by scoring an ensemble's per-character distribution *under the requested lect's licensing*, rather than trusting a free generator.
-- **[TugaPhone](https://github.com/TigreGotico/tugaphone)**, **mwl_phonemizer** (Mirandese), and **[g2p_barranquenho](https://github.com/TigreGotico/g2p_barranquenho)** all consume the same lattice-core for their Lusophone varieties.
+- **[TugaPhone](https://github.com/TigreGotico/tugaphone)**, **mwl_phonemizer** (Mirandese, archived), and **g2p_barranquenho** (archived) all consume the same lattice-core for their Lusophone varieties.
 
 ## Measuring distance between languages
 
