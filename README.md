@@ -34,7 +34,7 @@ deployment base path prefixed at build time.
 ## Deploy
 
 GitHub Actions (`.github/workflows/deploy.yml`) builds the site and deploys
-it to GitHub Pages on push to `dev`. A weekly rebuild also runs
+it to GitHub Pages on push to `dev`. A daily rebuild also runs
 so date-scheduled blog posts publish on time. The site is served at the
 domain root (`https://tigregotico.pt/`). The `BASE` constant in
 `astro.config.mjs` is `'/'` accordingly.

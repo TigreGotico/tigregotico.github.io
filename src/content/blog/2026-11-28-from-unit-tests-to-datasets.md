@@ -45,7 +45,7 @@ The pinned hash makes the test repeatable. A change to the dataset cannot make a
 
 | Dataset | Rows | Language tags | What one row is |
 | :--- | ---: | ---: | :--- |
-| [numtag-benchmark](https://huggingface.co/datasets/TigreGotico/numtag-benchmark) | 3,510 | 12 | a sentence with one number in words, its value, kind and position |
+| [numtag-benchmark](https://huggingface.co/datasets/TigreGotico/numtag-benchmark) | 3,510 at revision `b8295e5` | 12 | a sentence with one number in words, its value, kind and position |
 | [chronologia-benchmark](https://huggingface.co/datasets/TigreGotico/chronologia-benchmark) | 96,457 | 55 | a sentence, a reference instant and the date it gives, or no date |
 | [o2i-words-benchmark](https://huggingface.co/datasets/TigreGotico/o2i-words-benchmark) | 10,134,169 | 380 | a word and its pronunciation in IPA |
 | [o2i-sentences-benchmark](https://huggingface.co/datasets/TigreGotico/o2i-sentences-benchmark) | 5,060 | 176 | a sentence and its pronunciation, with the rules that work across word boundaries |
