@@ -17,7 +17,7 @@ draft: false
 
 ### Qué hace al barranqueño fonológicamente interesante
 
-El barranqueño no es un dialecto del portugués ni del español. Es un sistema lingüístico distinto. El Ayuntamiento de Barrancos publicó recientemente tres documentos fundacionales: un diccionario, una convención ortográfica y una gramática básica. Estos nos dieron las reglas que necesitábamos. Lea el anuncio: ["Un Enormi Passu para u Barranquenhu i para a Cultura Barranquenha!"](https://cm-barrancos.pt/21976/un-enormi-passu-para-u-barranquenhu-i-para-a-cultura-barranquenha).
+El barranqueño no es un dialecto del portugués ni del español. Es un sistema lingüístico distinto. El Ayuntamiento de Barrancos publicó recientemente tres documentos fundacionales: un diccionario, una convención ortográfica y una gramática básica. Estos nos dieron las reglas que necesitábamos. Lea el anuncio: "Un Enormi Passu para u Barranquenhu i para a Cultura Barranquenha!".
 
 Derivamos el conjunto de reglas a partir de esa convención ortográfica. En lugar de programar a mano una pasada específica sobre el texto, las reglas viven como una especificación de idioma, `ext-PT-x-barrancos`, dentro del motor compartido **[orthography2ipa](https://github.com/TigreGotico/orthography2ipa)**. La tabla de grafemas, las reglas de alófonos, el modelo de acentuación y el sandhi entre palabras de esa especificación describen todas las realizaciones del barranqueño. Los grafemas de varias letras colapsan tal y como documenta la convención: `tch` → /tʃ/, `ch` → /ʃ/, `nh` → /ɲ/, `lh` → /ʎ/. Los diptongos nasales aparecen ante `m`/`n`. `v` siempre se mapea a /b/, y `h` se manifiesta como una /h/ pronunciada, a diferencia de las lenguas de origen.
 

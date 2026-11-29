@@ -201,7 +201,7 @@ ISO-15924, преобразования IPA в ARPABET и обратно, X-SAMP
   основе правил (показано выше).
 - **[euskaphone](https://github.com/TigreGotico/euskaphone)** — баскский, с учётом
   диалектов, построенный на той же решётке (показано выше).
-- **[mwl_phonemizer](https://github.com/TigreGotico/mwl_phonemizer)** — мирандский,
+- **mwl_phonemizer** — мирандский,
   астурлеонский язык Terra de Miranda, Португалия, с межсловным сандхи,
   аллофонией и ударением:
 

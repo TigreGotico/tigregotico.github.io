@@ -17,7 +17,7 @@ draft: false
 
 ### Wat het Barranquenho fonologisch interessant maakt
 
-Het Barranquenho is geen dialect van het Portugees of het Spaans. Het is een apart taalsysteem. De gemeenteraad van Barrancos heeft onlangs drie fundamentele documenten gepubliceerd: een woordenboek, een spellingsconventie en een basisgrammatica. Deze leverden de regels die wij nodig hadden. Lees de aankondiging: ["Un Enormi Passu para u Barranquenhu i para a Cultura Barranquenha!"](https://cm-barrancos.pt/21976/un-enormi-passu-para-u-barranquenhu-i-para-a-cultura-barranquenha).
+Het Barranquenho is geen dialect van het Portugees of het Spaans. Het is een apart taalsysteem. De gemeenteraad van Barrancos heeft onlangs drie fundamentele documenten gepubliceerd: een woordenboek, een spellingsconventie en een basisgrammatica. Deze leverden de regels die wij nodig hadden. Lees de aankondiging: "Un Enormi Passu para u Barranquenhu i para a Cultura Barranquenha!".
 
 Wij hebben de regelset uit die spellingsconventie afgeleid. In plaats van zelf een op maat gemaakte doorloop over de tekst te bouwen, leven de regels als een taalspecificatie, `ext-PT-x-barrancos`, in de gedeelde **[orthography2ipa](https://github.com/TigreGotico/orthography2ipa)**-engine. De grafeemtabel, allofoonregels, klemtoonmodel en woordoverschrijdende sandhi van die spec beschrijven elke Barranquenho-realisatie. Grafemen van meerdere letters vloeien samen zoals de conventie het documenteert: `tch` → /tʃ/, `ch` → /ʃ/, `nh` → /ɲ/, `lh` → /ʎ/. Nasale tweeklanken verschijnen vóór `m`/`n`. `v` mapt altijd naar /b/, en `h` verschijnt als een uitgesproken /h/, anders dan in beide oudertalen.
 

@@ -17,7 +17,7 @@ draft: false
 
 ### 바랑케뉴어가 음운론적으로 흥미로운 이유
 
-바랑케뉴어는 포르투갈어나 스페인어의 방언이 아니라, 진정으로 독립적인 체계입니다. 바랑코스 시의회는 최근 사전, 정서법 규약, 기초 문법이라는 세 가지 기초 문헌을 발표했으며, 이 문헌들이 우리에게 필요한 규칙을 제공했습니다. 발표 내용은 다음과 같습니다: ["Un Enormi Passu para u Barranquenhu i para a Cultura Barranquenha!"](https://cm-barrancos.pt/21976/un-enormi-passu-para-u-barranquenhu-i-para-a-cultura-barranquenha).
+바랑케뉴어는 포르투갈어나 스페인어의 방언이 아니라, 진정으로 독립적인 체계입니다. 바랑코스 시의회는 최근 사전, 정서법 규약, 기초 문법이라는 세 가지 기초 문헌을 발표했으며, 이 문헌들이 우리에게 필요한 규칙을 제공했습니다. 발표 내용은 다음과 같습니다: "Un Enormi Passu para u Barranquenhu i para a Cultura Barranquenha!".
 
 그 정서법 규약으로부터 규칙 집합을 도출했습니다 — 하지만 텍스트에 대해 직접 짠 전용 패스를 만드는 대신, 공유 **[orthography2ipa](https://github.com/TigreGotico/orthography2ipa)** 엔진 안의 언어 스펙 `ext-PT-x-barrancos`로 존재합니다. 이 스펙의 자소 표, 이음 규칙, 강세 모델, 단어 경계 연성(sandhi)은 바랑케뉴어의 모든 실현형을 기술합니다: 여러 글자로 이루어진 자소는 규약이 문서화한 대로 축약되며(`tch` → /tʃ/, `ch` → /ʃ/, `nh` → /ɲ/, `lh` → /ʎ/), 비모음 이중모음은 `m`/`n` 앞에서 나타나고, `v`는 항상 /b/로 매핑되며, `h`는 두 모어 언어와 달리 발음되는 /h/로 나타납니다.
 

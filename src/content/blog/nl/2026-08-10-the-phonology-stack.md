@@ -124,7 +124,7 @@ Boven de gedeelde engine zitten frontends die toevoegen wat een algemene specifi
 
 - **[tugaphone](https://github.com/TigreGotico/tugaphone)**: Portugees, over pt-PT, pt-BR, pt-AO, pt-MZ en pt-TL, dat een gecureerd lexicon combineert met een op regels gebaseerde terugval (hierboven getoond).
 - **[euskaphone](https://github.com/TigreGotico/euskaphone)**: Baskisch, dialectbewust, gebouwd op dezelfde lattice (hierboven getoond).
-- **[mwl_phonemizer](https://github.com/TigreGotico/mwl_phonemizer)**: Mirandees, de Asturisch-Leonese taal van Terra de Miranda, Portugal, met woordoverschrijdende sandhi, allofonie en klemtoon:
+- **mwl_phonemizer**: Mirandees, de Asturisch-Leonese taal van Terra de Miranda, Portugal, met woordoverschrijdende sandhi, allofonie en klemtoon:
 
   ```python
   >>> from mwl_phonemizer import phonemize

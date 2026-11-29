@@ -74,7 +74,7 @@ for path in tok.ipa_beam("through", beam_width=8):
 이 격자는 하위 계열 전체가 그 위에 구축되는 계약입니다. 언어별 엔진은 공유 격자를 소비하고 정적 테이블이 표현할 수 없는 음운론만을 추가하여, 모든 소비자를 동일한 근거 있는 코어 위에 유지합니다.
 
 - **[arbtok](https://github.com/TigreGotico/arbtok)**는 이 격자 위에 아랍어 TTS 음운론을 구축하며, 태양 문자 동화, 하므자트 알와슬 탈락, 중복자음화, 합자 처리를 추가합니다 — 그리고 자유 생성기를 신뢰하는 대신 앙상블의 문자별 분포를 *요청된 방언형의 허용 규칙 아래에서* 채점하여 비분음 방언 텍스트의 사라진 단모음을 복원하는 새로운 **rawi-lattice fusion**을 추가합니다.
-- **[TugaPhone](https://github.com/TigreGotico/tugaphone)**, **[mwl_phonemizer](https://github.com/TigreGotico/mwl_phonemizer)**(미란다어), **[g2p_barranquenho](https://github.com/TigreGotico/g2p_barranquenho)**는 모두 자신들의 루소폰 변이형을 위해 동일한 lattice-core를 소비합니다.
+- **[TugaPhone](https://github.com/TigreGotico/tugaphone)**, **mwl_phonemizer**(미란다어), **[g2p_barranquenho](https://github.com/TigreGotico/g2p_barranquenho)**는 모두 자신들의 루소폰 변이형을 위해 동일한 lattice-core를 소비합니다.
 
 ## 언어 간 거리 측정
 
@@ -121,4 +121,4 @@ orthography2ipa distance es-ES it-IT --json
 
 전체 사양 집합은 스키마 검증을 거칩니다 — 무결성 테스트 스위트로 점검되는 고정된 pydantic 스타일 데이터클래스, 그 형태를 문서화하는 `SCHEMA.md`가 있습니다. 정적 테이블이 규칙을 진정으로 표현할 수 없는 곳에서는 언어별 로직이 데이터 주변에 플러그인됩니다. 음절 분석기는 엔트리 포인트 그룹을 통해 등록되고, 더 무거운 엔진들은 하위에서 공유 격자 위에 구축됩니다.
 
-사용자의 언어가 어떻게 들리는지 결정하는 불투명한 모델은 없습니다. 매핑은 감사 가능하고, 출처는 페이지 단위로 인용되며, 언어를 추가하는 것은 검증된 JSON 파일 하나를 작성하는 일입니다 — [`docs/adding_a_language.md`](https://github.com/TigreGotico/orthography2ipa/blob/dev/docs/adding_a_language.md)와 [시작 안내서](https://github.com/TigreGotico/orthography2ipa/blob/dev/docs/getting_started.md)에서 출발하십시오. 자신의 음운론을 블랙박스에 아웃소싱하기를 거부하고 — 그리고 자신의 하드웨어에서 그것을 실행하고자 하는 — TTS, ASR, 음성 NLP를 구축하는 모든 사람에게, 그것이 바로 요점입니다. Apache 2.0 라이선스이며, 검토하고 확장하고 자체 호스팅할 수 있는 여러분의 것입니다.
+사용자의 언어가 어떻게 들리는지 결정하는 불투명한 모델은 없습니다. 매핑은 감사 가능하고, 출처는 페이지 단위로 인용되며, 언어를 추가하는 것은 검증된 JSON 파일 하나를 작성하는 일입니다 — [`docs/adding_a_language.md`](https://github.com/TigreGotico/orthography2ipa/blob/dev/docs/contributing/spec_authoring.md)와 [시작 안내서](https://github.com/TigreGotico/orthography2ipa/blob/dev/docs/guide/getting_started.md)에서 출발하십시오. 자신의 음운론을 블랙박스에 아웃소싱하기를 거부하고 — 그리고 자신의 하드웨어에서 그것을 실행하고자 하는 — TTS, ASR, 음성 NLP를 구축하는 모든 사람에게, 그것이 바로 요점입니다. Apache 2.0 라이선스이며, 검토하고 확장하고 자체 호스팅할 수 있는 여러분의 것입니다.

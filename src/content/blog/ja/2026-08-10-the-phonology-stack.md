@@ -124,7 +124,7 @@ draft: false
 
 - **[tugaphone](https://github.com/TigreGotico/tugaphone)** — ポルトガル語、pt-PT・pt-BR・pt-AO・pt-MZ・pt-TL にわたり、キュレーションされた辞書とルールベースのフォールバックを組み合わせます(上記参照)。
 - **[euskaphone](https://github.com/TigreGotico/euskaphone)** — バスク語、方言を考慮し、同じラティスの上に構築されています(上記参照)。
-- **[mwl_phonemizer](https://github.com/TigreGotico/mwl_phonemizer)** — ポルトガルのミランダ地方のアストゥルレオン語であるミランダ語で、語をまたぐサンディ、異音、アクセントを含みます。
+- **mwl_phonemizer** — ポルトガルのミランダ地方のアストゥルレオン語であるミランダ語で、語をまたぐサンディ、異音、アクセントを含みます。
 
   ```python
   >>> from mwl_phonemizer import phonemize

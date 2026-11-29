@@ -124,7 +124,7 @@ draft: false
 
 - **[tugaphone](https://github.com/TigreGotico/tugaphone)** — پرتغالی، در سراسر pt-PT، pt-BR، pt-AO، pt-MZ و pt-TL، ترکیب یک واژگان گلچین‌شده با بازگشتِ مبتنی بر قاعده (نشان‌داده‌شده در بالا).
 - **[euskaphone](https://github.com/TigreGotico/euskaphone)** — باسکی، آگاه به گویش، ساخته‌شده روی همان شبکه (نشان‌داده‌شده در بالا).
-- **[mwl_phonemizer](https://github.com/TigreGotico/mwl_phonemizer)** — میراندایی، زبان آستورلئونیِ Terra de Miranda در پرتغال، با سندیِ بین‌واژه‌ای، واج‌گونگی و تکیه:
+- **mwl_phonemizer** — میراندایی، زبان آستورلئونیِ Terra de Miranda در پرتغال، با سندیِ بین‌واژه‌ای، واج‌گونگی و تکیه:
 
   ```python
   >>> from mwl_phonemizer import phonemize

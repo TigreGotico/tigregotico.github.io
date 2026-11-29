@@ -124,7 +124,7 @@ Au-dessus du moteur partagé se trouvent des frontends qui ajoutent ce qu'une sp
 
 - **[tugaphone](https://github.com/TigreGotico/tugaphone)** : portugais, à travers pt-PT, pt-BR, pt-AO, pt-MZ et pt-TL, combinant un lexique curé avec un repli fondé sur des règles (montré ci-dessus).
 - **[euskaphone](https://github.com/TigreGotico/euskaphone)** : basque, sensible au dialecte, construit sur le même treillis (montré ci-dessus).
-- **[mwl_phonemizer](https://github.com/TigreGotico/mwl_phonemizer)** : mirandais, la langue asturléonaise de la Terra de Miranda, au Portugal, avec sandhi inter-mots, allophonie et accentuation :
+- **mwl_phonemizer** : mirandais, la langue asturléonaise de la Terra de Miranda, au Portugal, avec sandhi inter-mots, allophonie et accentuation :
 
   ```python
   >>> from mwl_phonemizer import phonemize

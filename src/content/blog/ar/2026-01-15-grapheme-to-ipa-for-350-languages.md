@@ -74,7 +74,7 @@ for path in tok.ipa_beam("through", beam_width=8):
 الشبكة هي العقد الذي تبني عليه العائلة اللاحقة بأكملها. يستهلك محرّك خاص بلغةٍ ما الشبكةَ المشتركة ويضيف فقط الفونولوجيا التي يعجز جدول ساكن عن التعبير عنها، مبقيًا كل مستهلك على النواة المؤسَّسة نفسها:
 
 - يبني **[arbtok](https://github.com/TigreGotico/arbtok)** فونولوجيا TTS العربية على الشبكة، مضيفًا إدغام الحروف الشمسية، وحذف همزة الوصل، والتضعيف والتعامل مع الليغاتورات (ligatures) — و**اندماجًا جديدًا بين الرواة والشبكة (rawi-lattice fusion)** يستعيد الصوائت القصيرة المفقودة من النص اللهجي غير المشكول عبر تسجيل توزيع مجموعة نماذج (ensemble) لكل محرف *في إطار ترخيص اللهجة المطلوبة*، بدلًا من الوثوق بمولّد حر.
-- يستهلك كل من **[TugaPhone](https://github.com/TigreGotico/tugaphone)**، و**[mwl_phonemizer](https://github.com/TigreGotico/mwl_phonemizer)** (الميرانديزية)، و**[g2p_barranquenho](https://github.com/TigreGotico/g2p_barranquenho)** نفس النواة القائمة على الشبكة (lattice-core) لتنويعاتها اللوسوفونية.
+- يستهلك كل من **[TugaPhone](https://github.com/TigreGotico/tugaphone)**، و**mwl_phonemizer** (الميرانديزية)، و**[g2p_barranquenho](https://github.com/TigreGotico/g2p_barranquenho)** نفس النواة القائمة على الشبكة (lattice-core) لتنويعاتها اللوسوفونية.
 
 ## قياس المسافة بين اللغات
 
@@ -121,4 +121,4 @@ orthography2ipa distance es-ES it-IT --json
 
 مجموعة المواصفات بأكملها مُتحقَّق منها بمخطط — dataclasses مجمّدة على غرار pydantic، تمسحها مجموعة اختبارات تكامل، مع `SCHEMA.md` الذي يوثّق البنية. وحيث يعجز جدول ساكن حقًا عن التعبير عن القواعد، يندرج منطق خاص باللغة حول البيانات: إذ تُسجَّل مُقطِّعات المقاطع عبر مجموعة entry-point، وتبني المحرّكات الأثقل على الشبكة المشتركة في المراحل اللاحقة.
 
-ليس ثمة نموذج غامض يقرّر كيف تبدو أصوات لغات مستخدميك. فالتطابقات قابلة للتدقيق، والمصادر مُستشهَد بها إلى الصفحة، وإضافة لغة هي كتابة ملف JSON واحد مُتحقَّق منه — ابدأ من [`docs/adding_a_language.md`](https://github.com/TigreGotico/orthography2ipa/blob/dev/docs/adding_a_language.md) و[دليل البدء](https://github.com/TigreGotico/orthography2ipa/blob/dev/docs/getting_started.md). وبالنسبة إلى كل من يبني TTS أو ASR أو NLP فونيتيًا ويرفض إسناد فونولوجيته إلى صندوق أسود — ويريدها تعمل على عتاده الخاص — فهذا هو المقصد. إنه بترخيص Apache 2.0، وهو ملكك لتفحصه وتوسّعه وتستضيفه ذاتيًا.
+ليس ثمة نموذج غامض يقرّر كيف تبدو أصوات لغات مستخدميك. فالتطابقات قابلة للتدقيق، والمصادر مُستشهَد بها إلى الصفحة، وإضافة لغة هي كتابة ملف JSON واحد مُتحقَّق منه — ابدأ من [`docs/adding_a_language.md`](https://github.com/TigreGotico/orthography2ipa/blob/dev/docs/contributing/spec_authoring.md) و[دليل البدء](https://github.com/TigreGotico/orthography2ipa/blob/dev/docs/guide/getting_started.md). وبالنسبة إلى كل من يبني TTS أو ASR أو NLP فونيتيًا ويرفض إسناد فونولوجيته إلى صندوق أسود — ويريدها تعمل على عتاده الخاص — فهذا هو المقصد. إنه بترخيص Apache 2.0، وهو ملكك لتفحصه وتوسّعه وتستضيفه ذاتيًا.

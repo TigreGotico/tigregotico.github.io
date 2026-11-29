@@ -221,7 +221,7 @@ Lexikon, Sandhi (Lautveränderungen an Wortgrenzen) und dialektspezifische
   Lexikon mit regelbasiertem Rückgriff kombiniert (oben gezeigt).
 - **[euskaphone](https://github.com/TigreGotico/euskaphone)**: Baskisch,
   dialektbewusst, auf demselben Gitter aufgebaut (oben gezeigt).
-- **[mwl_phonemizer](https://github.com/TigreGotico/mwl_phonemizer)**:
+- **mwl_phonemizer**:
   Mirandesisch, die asturleonesische Sprache der Terra de Miranda, Portugal,
   mit wortübergreifender Sandhi, Allophonie und Betonung:
 

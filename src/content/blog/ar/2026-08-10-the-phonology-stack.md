@@ -124,7 +124,7 @@ draft: false
 
 - **[tugaphone](https://github.com/TigreGotico/tugaphone)** — البرتغالية، عبر pt-PT وpt-BR وpt-AO وpt-MZ وpt-TL، تجمع بين معجم منتقى ولجوء قائم على القواعد (مبيَّن أعلاه).
 - **[euskaphone](https://github.com/TigreGotico/euskaphone)** — الباسكية، واعية باللهجة، مبنية على الشبكة نفسها (مبيَّن أعلاه).
-- **[mwl_phonemizer](https://github.com/TigreGotico/mwl_phonemizer)** — الميرانديزية، لغة أستورليونية من تيرّا دي ميراندا، البرتغال، بسندهي بين الكلمات وألوفونات ونبر:
+- **mwl_phonemizer** — الميرانديزية، لغة أستورليونية من تيرّا دي ميراندا، البرتغال، بسندهي بين الكلمات وألوفونات ونبر:
 
   ```python
   >>> from mwl_phonemizer import phonemize

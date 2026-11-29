@@ -124,7 +124,7 @@ Above the shared engine sit frontends that add what a general spec cannot: irreg
 
 - **[tugaphone](https://github.com/TigreGotico/tugaphone)**: Portuguese, across pt-PT, pt-BR, pt-AO, pt-MZ and pt-TL, combining a curated lexicon with rule-based fallback (shown above).
 - **[euskaphone](https://github.com/TigreGotico/euskaphone)**: Basque, dialect-aware, built on the same lattice (shown above).
-- **[mwl_phonemizer](https://github.com/TigreGotico/mwl_phonemizer)**: Mirandese, the Asturleonese language of Terra de Miranda, Portugal, with cross-word sandhi, allophony and stress:
+- **mwl_phonemizer**: Mirandese, the Asturleonese language of Terra de Miranda, Portugal, with cross-word sandhi, allophony and stress:
 
   ```python
   >>> from mwl_phonemizer import phonemize
