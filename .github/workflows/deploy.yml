@@ -4,9 +4,10 @@ on:
   push:
     # The repo has one Pages site, so only dev deploys to it.
     branches: [dev]
-  # Weekly rebuild so date-scheduled blog posts auto-publish once their date passes.
+  # Daily rebuild: date-scheduled blog posts publish once their date passes, and the
+  # project cards show the newest PyPI release.
   schedule:
-    - cron: '0 6 * * 1'
+    - cron: '0 6 * * *'
   workflow_dispatch:
 
 permissions:
