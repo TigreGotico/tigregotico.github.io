@@ -3649,7 +3649,7 @@
   {
     "id": "desacordo_ortografico",
     "name": "desacordo_ortografico",
-    "description": "Detects and converts Portuguese text between seven spelling norms, from 1911 to the 1990 agreement.",
+    "description": "Detects and converts Portuguese text between eight spelling norms, from the pre-1911 etymological spelling to the 1990 agreement.",
     "url": "https://github.com/TigreGotico/desacordo_ortografico",
     "category": "Phonetics & G2P",
     "tags": [
