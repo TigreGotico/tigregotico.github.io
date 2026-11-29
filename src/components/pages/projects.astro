@@ -352,7 +352,6 @@ const S = {
 }[locale];
 
 const projects = (await getCollection('projects')).map((p) => p.data).filter((p) => !p.hidden);
-const featured = projects.filter((p) => p.featured);
 
 // Single-axis taxonomy (by capability). Display order for the filter row.
 const categoryOrder = [
@@ -523,7 +522,6 @@ const collaborations = (await getCollection('collaborations')).map((c) => c.data
     var chips = bar.querySelectorAll('[data-filter]');
     var items = grid.querySelectorAll('.project-item');
     var statusEl = document.getElementById('project-status');
-    var filterActive = false;
     function announce() {
       if (!statusEl) return;
       var n = 0;
@@ -532,7 +530,6 @@ const collaborations = (await getCollection('collaborations')).map((c) => c.data
     }
 
     function set(val) {
-      filterActive = true;
       for (var i = 0; i < chips.length; i++) {
         chips[i].setAttribute(
           'aria-pressed',
@@ -554,7 +551,6 @@ const collaborations = (await getCollection('collaborations')).map((c) => c.data
     }
 
     function showFeatured() {
-      filterActive = false;
       for (var i = 0; i < chips.length; i++) {
         chips[i].setAttribute('aria-pressed', 'false');
       }
