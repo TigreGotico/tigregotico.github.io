@@ -17,7 +17,7 @@ draft: false
 
 ### バランケーニョ語が音韻論的に興味深い理由
 
-バランケーニョ語はポルトガル語の方言でもスペイン語の方言でもなく、真に独自の体系です。バランコス市議会は最近、辞書、正書法規約、基礎文法という3つの基盤的文書を公開し、これらが我々に必要な規則を提供してくれました。その発表がこちらです。["Un Enormi Passu para u Barranquenhu i para a Cultura Barranquenha!"](https://cm-barrancos.pt/21976/un-enormi-passu-para-u-barranquenhu-i-para-a-cultura-barranquenha)。
+バランケーニョ語はポルトガル語の方言でもスペイン語の方言でもなく、真に独自の体系です。バランコス市議会は最近、辞書、正書法規約、基礎文法という3つの基盤的文書を公開し、これらが我々に必要な規則を提供してくれました。その発表がこちらです。"Un Enormi Passu para u Barranquenhu i para a Cultura Barranquenha!"。
 
 その正書法規約から規則セットを導出しました — ただし、テキストに対して専用のパスを手作業で組む代わりに、共有エンジンである **[orthography2ipa](https://github.com/TigreGotico/orthography2ipa)** の中の言語仕様 `ext-PT-x-barrancos` として存在しています。この仕様の書記素表、異音規則、アクセントモデル、語をまたぐサンディ（連音）が、バランケーニョ語のあらゆる実現形を記述します。複数文字からなる書記素は規約が文書化しているとおりにまとめられ（`tch` → /tʃ/、`ch` → /ʃ/、`nh` → /ɲ/、`lh` → /ʎ/）、鼻母音二重母音は `m`/`n` の前に現れ、`v` は常に /b/ にマッピングされ、`h` はいずれの親言語とも異なり発音される /h/ として現れます。
 

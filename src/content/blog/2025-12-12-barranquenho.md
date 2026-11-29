@@ -16,7 +16,7 @@ draft: false
 
 ### What makes Barranquenho phonologically interesting
 
-Barranquenho isn't a dialect of Portuguese or Spanish. It's a distinct linguistic system. The Barrancos Municipal Council recently published three foundational documents: a dictionary, an orthographic convention, and a basic grammar. These gave us the rules we needed. Read the announcement: ["Un Enormi Passu para u Barranquenhu i para a Cultura Barranquenha!"](https://cm-barrancos.pt/21976/un-enormi-passu-para-u-barranquenhu-i-para-a-cultura-barranquenha).
+Barranquenho isn't a dialect of Portuguese or Spanish. It's a distinct linguistic system. The Barrancos Municipal Council recently published three foundational documents: a dictionary, an orthographic convention, and a basic grammar. These gave us the rules we needed. Read the announcement: "Un Enormi Passu para u Barranquenhu i para a Cultura Barranquenha!".
 
 We derived the rule set from that orthographic convention. Rather than hand-rolling a bespoke pass over the text, the rules live as a language spec, `ext-PT-x-barrancos`, in the shared **[orthography2ipa](https://github.com/TigreGotico/orthography2ipa)** engine. That spec's grapheme table, allophone rules, stress model, and cross-word sandhi describe every Barranquenho realisation. Multi-letter graphemes collapse the way the convention documents: `tch` → /tʃ/, `ch` → /ʃ/, `nh` → /ɲ/, `lh` → /ʎ/. Nasal diphthongs appear before `m`/`n`. `v` always maps to /b/, and `h` surfaces as a pronounced /h/, unlike in either parent language.
 

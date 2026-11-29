@@ -17,7 +17,7 @@ draft: false
 
 ### 巴兰克诺语在音系上的有趣之处
 
-巴兰克诺语既不是葡萄牙语的方言，也不是西班牙语的方言；它是一个真正独立的系统。巴兰科斯市议会最近发布了三份奠基性文献——一部词典、一份正字法约定和一部基础语法——为我们提供了所需的规则。相关公告：["Un Enormi Passu para u Barranquenhu i para a Cultura Barranquenha!"](https://cm-barrancos.pt/21976/un-enormi-passu-para-u-barranquenhu-i-para-a-cultura-barranquenha)。
+巴兰克诺语既不是葡萄牙语的方言，也不是西班牙语的方言；它是一个真正独立的系统。巴兰科斯市议会最近发布了三份奠基性文献——一部词典、一份正字法约定和一部基础语法——为我们提供了所需的规则。相关公告："Un Enormi Passu para u Barranquenhu i para a Cultura Barranquenha!"。
 
 我们从那份正字法约定中推导出了规则集——但我们并未手写一套针对文本的专用处理流程，而是将其作为一个语言规格 `ext-PT-x-barrancos`，纳入共享的 **[orthography2ipa](https://github.com/TigreGotico/orthography2ipa)** 引擎。该规格的字素表、异音规则、重音模型和跨词连读规则描述了巴兰克诺语的每一种实际发音：多字母字素按约定文档所述合并（`tch` → /tʃ/、`ch` → /ʃ/、`nh` → /ɲ/、`lh` → /ʎ/），鼻化双元音出现在 `m`/`n` 之前，`v` 一律映射为 /b/，`h` 则表现为实际发音的 /h/——这与任何一种母语都不同。
 

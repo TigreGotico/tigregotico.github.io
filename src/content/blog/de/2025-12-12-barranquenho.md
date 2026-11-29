@@ -17,7 +17,7 @@ draft: false
 
 ### Was Barranquenho phonologisch interessant macht
 
-Barranquenho ist kein Dialekt des Portugiesischen oder Spanischen. Es ist ein eigenständiges System. Der Gemeinderat von Barrancos hat kürzlich drei grundlegende Dokumente veröffentlicht: ein Wörterbuch, eine orthografische Konvention und eine Grundgrammatik. Diese lieferten uns die benötigten Regeln. Lesen Sie die Ankündigung: ["Un Enormi Passu para u Barranquenhu i para a Cultura Barranquenha!"](https://cm-barrancos.pt/21976/un-enormi-passu-para-u-barranquenhu-i-para-a-cultura-barranquenha).
+Barranquenho ist kein Dialekt des Portugiesischen oder Spanischen. Es ist ein eigenständiges System. Der Gemeinderat von Barrancos hat kürzlich drei grundlegende Dokumente veröffentlicht: ein Wörterbuch, eine orthografische Konvention und eine Grundgrammatik. Diese lieferten uns die benötigten Regeln. Lesen Sie die Ankündigung: "Un Enormi Passu para u Barranquenhu i para a Cultura Barranquenha!".
 
 Wir haben das Regelwerk aus dieser orthografischen Konvention abgeleitet. Statt eines handgestrickten eigenen Durchgangs über den Text leben die Regeln als Sprachspezifikation, `ext-PT-x-barrancos`, in der gemeinsam genutzten **[orthography2ipa](https://github.com/TigreGotico/orthography2ipa)**-Engine. Die Graphemtabelle, Allophon-Regeln, das Betonungsmodell und die wortübergreifende Sandhi dieser Spezifikation beschreiben jede Realisierung des Barranquenho. Mehrbuchstabige Grapheme fassen sich so zusammen, wie es die Konvention dokumentiert: `tch` → /tʃ/, `ch` → /ʃ/, `nh` → /ɲ/, `lh` → /ʎ/. Nasale Diphthonge treten vor `m`/`n` auf. `v` wird immer auf /b/ abgebildet, und `h` erscheint als ausgesprochenes /h/, anders als in beiden Ausgangssprachen.
 

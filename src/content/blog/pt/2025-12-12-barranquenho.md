@@ -17,7 +17,7 @@ O [g2p_barranquenho](https://github.com/TigreGotico/g2p_barranquenho) é o prime
 
 ### O que torna o barranquenho fonologicamente interessante
 
-O barranquenho não é um dialeto do português nem do espanhol. É um sistema distinto. A Câmara Municipal de Barrancos publicou recentemente três documentos fundacionais: um dicionário, uma convenção ortográfica e uma gramática básica. Estes deram-nos as regras de que precisávamos. Lê o anúncio: ["Un Enormi Passu para u Barranquenhu i para a Cultura Barranquenha!"](https://cm-barrancos.pt/21976/un-enormi-passu-para-u-barranquenhu-i-para-a-cultura-barranquenha).
+O barranquenho não é um dialeto do português nem do espanhol. É um sistema distinto. A Câmara Municipal de Barrancos publicou recentemente três documentos fundacionais: um dicionário, uma convenção ortográfica e uma gramática básica. Estes deram-nos as regras de que precisávamos. Lê o anúncio: "Un Enormi Passu para u Barranquenhu i para a Cultura Barranquenha!".
 
 Derivámos o conjunto de regras a partir dessa convenção ortográfica. Em vez de construirmos manualmente uma passagem específica sobre o texto, as regras vivem como uma spec de língua, `ext-PT-x-barrancos`, no motor partilhado **[orthography2ipa](https://github.com/TigreGotico/orthography2ipa)**. A tabela de grafemas, as regras de alofonia, o modelo de acento tónico e o sandhi entre palavras dessa spec descrevem todas as realizações do barranquenho. Os grafemas de várias letras colapsam da forma documentada pela convenção: `tch` → /tʃ/, `ch` → /ʃ/, `nh` → /ɲ/, `lh` → /ʎ/. Os ditongos nasais surgem antes de `m`/`n`. `v` mapeia sempre para /b/, e `h` surge como um /h/ pronunciado, ao contrário de qualquer das línguas-mãe.
 

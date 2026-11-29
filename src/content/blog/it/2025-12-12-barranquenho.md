@@ -17,7 +17,7 @@ draft: false
 
 ### Cosa rende il barranquenho fonologicamente interessante
 
-Il barranquenho non è un dialetto né del portoghese né dello spagnolo; è un sistema autenticamente distinto. Il Consiglio Comunale di Barrancos ha recentemente pubblicato tre documenti fondativi — un dizionario, una convenzione ortografica e una grammatica di base — che hanno fornito le regole di cui avevamo bisogno. L'annuncio: ["Un Enormi Passu para u Barranquenhu i para a Cultura Barranquenha!"](https://cm-barrancos.pt/21976/un-enormi-passu-para-u-barranquenhu-i-para-a-cultura-barranquenha).
+Il barranquenho non è un dialetto né del portoghese né dello spagnolo; è un sistema autenticamente distinto. Il Consiglio Comunale di Barrancos ha recentemente pubblicato tre documenti fondativi — un dizionario, una convenzione ortografica e una grammatica di base — che hanno fornito le regole di cui avevamo bisogno. L'annuncio: "Un Enormi Passu para u Barranquenhu i para a Cultura Barranquenha!".
 
 Da quella convenzione ortografica abbiamo derivato l'insieme di regole — ma anziché costruire a mano un passaggio su misura sul testo, esso vive come specifica linguistica, `ext-PT-x-barrancos`, nel motore condiviso **[orthography2ipa](https://github.com/TigreGotico/orthography2ipa)**. La tabella dei grafemi, le regole allofoniche, il modello dell'accento e il sandhi tra parole di quella specifica descrivono ogni realizzazione del barranquenho: i grafemi multi-lettera collassano come documentato dalla convenzione (`tch` → /tʃ/, `ch` → /ʃ/, `nh` → /ɲ/, `lh` → /ʎ/), i dittonghi nasali compaiono prima di `m`/`n`, `v` mappa sempre a /b/, e `h` emerge come /h/ pronunciata — a differenza di entrambe le lingue madri.
 
