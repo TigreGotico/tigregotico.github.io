@@ -121,4 +121,4 @@ orthography2ipa distance es-ES it-IT --json
 
 整套规范集都经过模式校验——冻结的 pydantic 风格数据类、由一套完整性测试套件扫查，并由 `SCHEMA.md` 记录其结构。在静态表格确实无法表达规则之处，语言专属逻辑会围绕数据插入：音节切分器通过一个入口点（entry-point）组注册，而更重的引擎则在下游基于这套共享词格构建。
 
-没有一个不透明的模型在决定你用户的语言听起来如何。映射是可审计的，来源被引用至页码，而添加一种语言就是编写一个经校验的 JSON 文件——从 [`docs/adding_a_language.md`](https://github.com/TigreGotico/orthography2ipa/blob/dev/docs/contributing/spec_authoring.md) 和 [快速上手指南](https://github.com/TigreGotico/orthography2ipa/blob/dev/docs/guide/getting_started.md) 开始。对于任何构建 TTS、ASR 或语音 NLP，并拒绝将自己的音系外包给黑箱的人——以及希望它运行在自己硬件上的人——这正是关键所在。它采用 Apache 2.0 许可，可供你检查、扩展和自托管。
+没有一个不透明的模型在决定你用户的语言听起来如何。映射是可审计的，来源被引用至页码，而添加一种语言就是编写一个经校验的 JSON 文件——从 [`docs/contributing/spec_authoring.md`](https://github.com/TigreGotico/orthography2ipa/blob/dev/docs/contributing/spec_authoring.md) 和 [快速上手指南](https://github.com/TigreGotico/orthography2ipa/blob/dev/docs/guide/getting_started.md) 开始。对于任何构建 TTS、ASR 或语音 NLP，并拒绝将自己的音系外包给黑箱的人——以及希望它运行在自己硬件上的人——这正是关键所在。它采用 Apache 2.0 许可，可供你检查、扩展和自托管。
