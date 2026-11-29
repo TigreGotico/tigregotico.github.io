@@ -88,6 +88,8 @@ const projects = defineCollection({
     url: z.url().optional(),
     // Live demo, for example a Hugging Face Space.
     demo: z.url().optional(),
+    // PyPI package name: the card shows its newest release, alphas included.
+    pypi: z.string().optional(),
     category: z.union([z.string(), z.array(z.string())]),
     tags: z.array(z.string()).default([]),
     // External logo URL (stable hosts only).

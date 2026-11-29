@@ -26,7 +26,8 @@
       "zh": "使用 ONNX 模型进行多语言音素化和文本转语音（TTS）的 Python 库。",
       "ko": "ONNX 모델을 사용한 다국어 음소화 및 음성 합성(TTS)을 위한 Python 라이브러리.",
       "ja": "ONNXモデルを用いた多言語の音素化と音声合成（TTS）のためのPythonライブラリ。"
-    }
+    },
+    "pypi": "phoonnx"
   },
   {
     "id": "phoonnx-js",
@@ -118,7 +119,8 @@
       "ko": "20개 이상 어족에 걸친 350개 이상 언어의 자소-IPA 및 이음 매핑 — 최대 일치 IPA 토크나이저, 음운 및 문자 거리 지표, 방언 변환, 플러그형 G2P 백엔드 제공.",
       "ja": "20以上の語族にわたる350以上の言語に対応した書記素からIPAへの変換と異音マッピング。最長一致IPAトークナイザー、音韻・文字距離指標、方言変換、プラガブルなG2Pバックエンドを備える。"
     },
-    "demo": "https://huggingface.co/spaces/TigreGotico/orthography2ipa"
+    "demo": "https://huggingface.co/spaces/TigreGotico/orthography2ipa",
+    "pypi": "orthography2ipa"
   },
   {
     "id": "phonematcher",
@@ -146,7 +148,8 @@
       "zh": "语音模糊搜索与音段间距离计算。",
       "ko": "음성학적 퍼지 검색 및 세그먼트 간 거리 계산.",
       "ja": "音声的あいまい検索とセグメント間距離の算出。"
-    }
+    },
+    "pypi": "phonematcher"
   },
   {
     "id": "hivemind",
@@ -233,7 +236,8 @@
       "zh": "面向 OpenVoiceOS 技能与插件的 GitHub 原生本地化平台——完全通过 Git 管理翻译，无需运行任何外部服务。",
       "ko": "OpenVoiceOS 스킬과 플러그인을 위한 GitHub 네이티브 지역화 플랫폼 — 외부 서비스를 운영할 필요 없이 Git만으로 번역을 관리합니다.",
       "ja": "OpenVoiceOSのスキルとプラグインのためのGitHubネイティブなローカライズプラットフォーム。外部サービスを運用することなく、Gitだけで翻訳を管理できる。"
-    }
+    },
+    "pypi": "ovos-localize"
   },
   {
     "id": "ovoscope",
@@ -262,7 +266,8 @@
       "zh": "面向 OVOS 技能的端到端测试框架，配备轻量级进程内运行时。",
       "ko": "경량 인프로세스 런타임을 갖춘 OVOS 스킬용 종단 간 테스트 프레임워크.",
       "ja": "軽量なインプロセスランタイムを備えたOVOSスキル向けのエンドツーエンドテストフレームワーク。"
-    }
+    },
+    "pypi": "ovoscope"
   },
   {
     "id": "ovos-dialog-normalizer-plugin",
@@ -290,7 +295,8 @@
       "zh": "在 TTS 合成前对对话文本进行规范化的 OVOS 插件（数字展开、缩写处理）。",
       "ko": "TTS 합성 전에 대화 텍스트를 정규화하는 OVOS 플러그인(숫자 확장, 약어 처리).",
       "ja": "TTS合成の前にダイアログテキストを正規化するOVOSプラグイン（数値展開、略語処理）。"
-    }
+    },
+    "pypi": "ovos-dialog-normalizer-plugin"
   },
   {
     "id": "ovos-m2v-pipeline",
@@ -320,7 +326,8 @@
       "zh": "面向 OpenVoiceOS 意图处理的 Model2Vec 意图流水线。",
       "ko": "OpenVoiceOS 인텐트 처리를 위한 Model2Vec 인텐트 파이프라인.",
       "ja": "OpenVoiceOSのインテント処理のためのModel2Vecインテントパイプライン。"
-    }
+    },
+    "pypi": "ovos-m2v-pipeline"
   },
   {
     "id": "align",
@@ -378,7 +385,8 @@
       "zh": "一个共享的媒体元数据词汇表与规范化层，统一了标题、艺术家和标识符在各媒体客户端及 Music Assistant 集成之间的映射方式。",
       "ko": "제목, 아티스트, 식별자가 미디어 클라이언트와 Music Assistant 통합 간에 매핑되는 방식을 통일하는 공유 미디어 메타데이터 어휘 및 정규화 계층.",
       "ja": "タイトル、アーティスト、識別子が各種メディアクライアントやMusic Assistant連携間でどうマッピングされるかを統一する、共有メディアメタデータ語彙と正規化レイヤー。"
-    }
+    },
+    "pypi": "mediavocab"
   },
   {
     "id": "wakeforge",
@@ -408,7 +416,8 @@
       "ko": "OpenVoiceOS를 위해 NLnet 보조금으로 개발된 웨이크워드 모델 트레이너 — 자신의 샘플로 맞춤형 온디바이스 웨이크워드를 구축합니다.",
       "ja": "OpenVoiceOSのためにNLnet助成のもとで開発されたウェイクワードモデル学習ツール。自分のサンプルからカスタムのオンデバイスウェイクワードを構築できる。"
     },
-    "demo": "https://huggingface.co/spaces/TigreGotico/wakephonehubert-space"
+    "demo": "https://huggingface.co/spaces/TigreGotico/wakephonehubert-space",
+    "pypi": "wakeforge"
   },
   {
     "id": "chatterbox-onnx",
@@ -436,7 +445,8 @@
       "zh": "面向对话式 AI 的基于 ONNX 的推理引擎。",
       "ko": "대화형 AI를 위한 ONNX 기반 추론 엔진.",
       "ja": "会話型AIのためのONNXベース推論エンジン。"
-    }
+    },
+    "pypi": "chatterbox-onnx"
   },
   {
     "id": "tugaphone",
@@ -466,7 +476,8 @@
       "ko": "포르투갈어 자소-음소 변환 도구.",
       "ja": "ポルトガル語の書記素から音素への変換ツール。"
     },
-    "demo": "https://huggingface.co/spaces/TigreGotico/tugaphone"
+    "demo": "https://huggingface.co/spaces/TigreGotico/tugaphone",
+    "pypi": "tugaphone"
   },
   {
     "id": "rake-keywords",
@@ -494,7 +505,8 @@
       "zh": "快速自动关键词抽取（RAKE）的实现。",
       "ko": "Rapid Automatic Keyword Extraction 구현.",
       "ja": "Rapid Automatic Keyword Extractionの実装。"
-    }
+    },
+    "pypi": "RAKEkeywords"
   },
   {
     "id": "ahocorasick-ner",
@@ -522,7 +534,8 @@
       "zh": "使用 Aho-Corasick 算法的命名实体识别。",
       "ko": "Aho-Corasick 알고리즘을 사용한 개체명 인식.",
       "ja": "Aho-Corasickアルゴリズムを用いた固有表現抽出。"
-    }
+    },
+    "pypi": "ahocorasick-ner"
   },
   {
     "id": "kw-template-matcher",
@@ -578,7 +591,8 @@
       "zh": "从 JSON 数据生成马尔可夫链文本。",
       "ko": "JSON 데이터로부터의 마르코프 체인 텍스트 생성.",
       "ja": "JSONデータからのマルコフ連鎖によるテキスト生成。"
-    }
+    },
+    "pypi": "markovjson"
   },
   {
     "id": "silabificador",
@@ -607,7 +621,8 @@
       "ko": "포르투갈어 텍스트 음절 분리 도구.",
       "ja": "ポルトガル語テキストの音節分割ツール。"
     },
-    "demo": "https://huggingface.co/spaces/TigreGotico/silabificador"
+    "demo": "https://huggingface.co/spaces/TigreGotico/silabificador",
+    "pypi": "silabificador"
   },
   {
     "id": "pyfrotz",
@@ -637,7 +652,8 @@
       "zh": "交互式小说引擎的 Python 封装。",
       "ko": "인터랙티브 픽션 엔진을 위한 Python 래퍼.",
       "ja": "インタラクティブフィクションエンジンのPythonラッパー。"
-    }
+    },
+    "pypi": "pyFrotz"
   },
   {
     "id": "ovos-flashrank-reranker-plugin",
@@ -666,7 +682,8 @@
       "zh": "面向 OVOS 查询结果的快速语义重排序插件。",
       "ko": "OVOS 쿼리 결과를 위한 빠른 시맨틱 재순위 플러그인.",
       "ja": "OVOSクエリ結果のための高速な意味的リランキングプラグイン。"
-    }
+    },
+    "pypi": "ovos-flashrank-reranker-plugin"
   },
   {
     "id": "ovos-gguf-solver-plugin",
@@ -694,7 +711,8 @@
       "zh": "在 OpenVoiceOS 中使用 GGUF 模型的本地 LLM 求解器。",
       "ko": "OpenVoiceOS에서 GGUF 모델을 사용하는 로컬 LLM 솔버.",
       "ja": "OpenVoiceOSでGGUFモデルを用いるローカルLLMソルバー。"
-    }
+    },
+    "pypi": "ovos-solver-gguf-plugin"
   },
   {
     "id": "ovos-chromadb-embeddings-plugin",
@@ -723,7 +741,8 @@
       "zh": "面向 OpenVoiceOS 的 ChromaDB 向量嵌入插件。",
       "ko": "OpenVoiceOS를 위한 ChromaDB 벡터 임베딩 플러그인.",
       "ja": "OpenVoiceOSのためのChromaDBベクトル埋め込みプラグイン。"
-    }
+    },
+    "pypi": "ovos-chromadb-embeddings-plugin"
   },
   {
     "id": "ovos-gguf-embeddings-plugin",
@@ -752,7 +771,8 @@
       "zh": "面向 OpenVoiceOS 的本地 GGUF 嵌入插件。",
       "ko": "OpenVoiceOS를 위한 로컬 GGUF 임베딩 플러그인.",
       "ja": "OpenVoiceOSのためのローカルGGUF埋め込みプラグイン。"
-    }
+    },
+    "pypi": "ovos-gguf-embeddings-plugin"
   },
   {
     "id": "ovos-qdrant-embeddings-plugin",
@@ -780,7 +800,8 @@
       "zh": "面向 OpenVoiceOS 的 Qdrant 向量数据库嵌入插件。",
       "ko": "OpenVoiceOS를 위한 Qdrant 벡터 데이터베이스 임베딩 플러그인.",
       "ja": "OpenVoiceOSのためのQdrantベクトルデータベース埋め込みプラグイン。"
-    }
+    },
+    "pypi": "ovos-qdrant-embeddings-plugin"
   },
   {
     "id": "ovos-wyoming-docker",
@@ -839,7 +860,8 @@
       "zh": "用于 AhoTTS 文本转语音合成的 Python 库。",
       "ko": "AhoTTS 음성 합성을 위한 Python 라이브러리.",
       "ja": "AhoTTS音声合成のためのPythonライブラリ。"
-    }
+    },
+    "pypi": "pyahotts"
   },
   {
     "id": "shazam2mqtt",
@@ -869,7 +891,8 @@
       "zh": "容器化桥接程序，用 Shazam 对房间音频进行指纹识别，并将曲目元数据（标题、艺术家、封面、歌词、Apple Music / Spotify / Deezer 链接）发布到 MQTT，支持 Home Assistant 自动发现。",
       "ko": "Shazam으로 실내 오디오를 지문 인식하고 트랙 메타데이터(제목, 아티스트, 아트워크, 가사, Apple Music / Spotify / Deezer 링크)를 Home Assistant 자동 검색과 함께 MQTT로 게시하는 Docker화된 브리지.",
       "ja": "室内音声をShazamでフィンガープリントし、トラックのメタデータ（タイトル、アーティスト、アートワーク、歌詞、Apple Music／Spotify／Deezerのリンク）をHome Assistant自動検出付きでMQTTに配信するDocker化ブリッジ。"
-    }
+    },
+    "pypi": "shazam2mqtt"
   },
   {
     "id": "vad2mqtt",
@@ -900,7 +923,8 @@
       "zh": "使用 ovos-plugin-manager 的实时语音活动检测桥接程序。将语音概率（0–100%）、噪声电平（dB）以及经过去抖的语音检测二值传感器发布到 MQTT——支持 Home Assistant 自动发现。",
       "ko": "ovos-plugin-manager를 사용하는 실시간 음성 활동 감지 브리지. 발화 확률(0–100 %), 소음 수준(dB), 디바운스된 발화 감지 이진 센서를 Home Assistant 자동 검색과 함께 MQTT로 게시합니다.",
       "ja": "ovos-plugin-managerを用いたリアルタイム音声区間検出（VAD）ブリッジ。発話確率（0〜100％）、ノイズレベル（dB）、およびデバウンス処理された発話検出バイナリセンサーを、Home Assistant自動検出付きでMQTTに配信する。"
-    }
+    },
+    "pypi": "vad2mqtt"
   },
   {
     "id": "sshfs-keeper",
@@ -958,7 +982,8 @@
       "zh": "轻量级 YouTube 抓取器，产出带类型的媒体元数据发布项。",
       "ko": "타입이 지정된 미디어 메타데이터 릴리스를 생성하는 경량 YouTube 스크레이퍼.",
       "ja": "型付きのメディアメタデータリリースを出力する軽量なYouTubeスクレイパー。"
-    }
+    },
+    "pypi": "tutubo"
   },
   {
     "id": "pyfanedit",
@@ -986,7 +1011,8 @@
       "zh": "面向 fanedit.org / IFDB 的抓取客户端。",
       "ko": "fanedit.org / IFDB용 스크래핑 클라이언트.",
       "ja": "fanedit.org／IFDB向けのスクレイピングクライアント。"
-    }
+    },
+    "pypi": "pyfanedit"
   },
   {
     "id": "audiobooker",
@@ -1014,7 +1040,8 @@
       "zh": "从 LibriVox 及类似来源搜索并流式播放公有领域有声书。",
       "ko": "LibriVox 및 유사 출처에서 퍼블릭 도메인 오디오북을 검색하고 스트리밍합니다.",
       "ja": "LibriVoxなどのソースからパブリックドメインのオーディオブックを検索・ストリーミングする。"
-    }
+    },
+    "pypi": "audiobooker"
   },
   {
     "id": "nuvem_de_som",
@@ -1042,7 +1069,8 @@
       "zh": "SoundCloud 客户端，产出带类型的媒体元数据发布项。",
       "ko": "타입이 지정된 미디어 메타데이터 릴리스를 생성하는 SoundCloud 클라이언트.",
       "ja": "型付きのメディアメタデータリリースを出力するSoundCloudクライアント。"
-    }
+    },
+    "pypi": "nuvem-de-som"
   },
   {
     "id": "py_bandcamp",
@@ -1070,7 +1098,8 @@
       "zh": "Bandcamp 抓取器，产出带类型的媒体元数据发布项。",
       "ko": "타입이 지정된 미디어 메타데이터 릴리스를 생성하는 Bandcamp 스크레이퍼.",
       "ja": "型付きのメディアメタデータリリースを出力するBandcampスクレイパー。"
-    }
+    },
+    "pypi": "py-bandcamp"
   },
   {
     "id": "pyclassicalarchives",
@@ -1098,7 +1127,8 @@
       "zh": "面向 Classical Archives 的带类型 Python 客户端。",
       "ko": "Classical Archives를 위한 타입이 지정된 Python 클라이언트.",
       "ja": "Classical Archives向けの型付きPythonクライアント。"
-    }
+    },
+    "pypi": "pyclassicalarchives"
   },
   {
     "id": "pyheartradio",
@@ -1126,7 +1156,8 @@
       "zh": "iHeartRadio API 客户端。",
       "ko": "iHeartRadio API 클라이언트.",
       "ja": "iHeartRadio APIクライアント。"
-    }
+    },
+    "pypi": "pyheartradio"
   },
   {
     "id": "pyjazzmusicarchives",
@@ -1210,7 +1241,8 @@
       "zh": "Encyclopaedia Metallum（Metal Archives）API 客户端。",
       "ko": "Encyclopaedia Metallum(Metal Archives) API 클라이언트.",
       "ja": "Encyclopaedia Metallum（Metal Archives）APIクライアント。"
-    }
+    },
+    "pypi": "pymetal"
   },
   {
     "id": "pyprogarchives",
@@ -1266,7 +1298,8 @@
       "zh": "TuneIn 广播抓取器，产出带类型的媒体元数据发布项。",
       "ko": "타입이 지정된 미디어 메타데이터 릴리스를 생성하는 TuneIn 라디오 스크레이퍼.",
       "ja": "型付きのメディアメタデータリリースを出力するTuneInラジオスクレイパー。"
-    }
+    },
+    "pypi": "tunein"
   },
   {
     "id": "radiosoma",
@@ -1294,7 +1327,8 @@
       "zh": "SomaFM 客户端，产出带类型的媒体元数据发布项。",
       "ko": "타입이 지정된 미디어 메타데이터 릴리스를 생성하는 SomaFM 클라이언트.",
       "ja": "型付きのメディアメタデータリリースを出力するSomaFMクライアント。"
-    }
+    },
+    "pypi": "radiosoma"
   },
   {
     "id": "unblock_requests",
@@ -1350,7 +1384,8 @@
       "zh": "带 IP 轮换的匿名 HTTP；与 unblock_requests 组合，实现轮换加反爬墙绕过。",
       "ko": "IP 순환을 지원하는 익명 HTTP; unblock_requests와 결합하여 순환과 봇 차단 우회를 동시에 제공.",
       "ja": "IPローテーションを備えた匿名HTTP。unblock_requestsと組み合わせることで、ローテーションとボット壁の回避を両立する。"
-    }
+    },
+    "pypi": "anon-requests"
   },
   {
     "id": "json_database",
@@ -1378,7 +1413,8 @@
       "zh": "一个简单的 Python JSON 文件数据库。",
       "ko": "Python을 위한 간단한 JSON 파일 데이터베이스.",
       "ja": "Python向けのシンプルなJSONファイルデータベース。"
-    }
+    },
+    "pypi": "json-database"
   },
   {
     "id": "metadatarr",
@@ -1406,7 +1442,8 @@
       "zh": "基于 Pydantic 的媒体元数据客户端，以及一个无需密钥的跨来源实体解析器。",
       "ko": "Pydantic 기반 미디어 메타데이터 클라이언트와 키가 필요 없는 교차 출처 개체 리졸버.",
       "ja": "Pydantic駆動のメディアメタデータクライアントと、キー不要のクロスソース・エンティティリゾルバー。"
-    }
+    },
+    "pypi": "metadatarr"
   },
   {
     "id": "media-archivist",
@@ -1435,7 +1472,8 @@
       "zh": "对来自 YouTube 及其他来源的媒体目录进行索引、规范化、去重并提供服务。",
       "ko": "YouTube 및 기타 출처의 미디어 카탈로그를 인덱싱, 정규화, 중복 제거하고 제공합니다.",
       "ja": "YouTubeなどのソースからメディアカタログをインデックス化・正規化・重複排除し、配信する。"
-    }
+    },
+    "pypi": "media-archivist"
   },
   {
     "id": "pywikihow",
@@ -1463,7 +1501,8 @@
       "zh": "面向 WikiHow 的 Python 客户端。",
       "ko": "WikiHow를 위한 Python 클라이언트.",
       "ja": "WikiHow向けのPythonクライアント。"
-    }
+    },
+    "pypi": "pywikihow"
   },
   {
     "id": "tugalex",
@@ -1491,7 +1530,8 @@
       "zh": "面向葡萄牙语方言的词典处理器与语言学工具。",
       "ko": "포르투갈어 방언을 위한 어휘 핸들러 및 언어 유틸리티.",
       "ja": "ポルトガル語方言のためのレキシコンハンドラおよび言語ユーティリティ。"
-    }
+    },
+    "pypi": "tugalex"
   },
   {
     "id": "tugamorph",
@@ -1519,7 +1559,8 @@
       "zh": "面向葡萄牙语的基于规则的形态分析器——将词切分为语素。",
       "ko": "포르투갈어를 위한 규칙 기반 형태소 분석기 — 단어를 형태소로 분절합니다.",
       "ja": "ポルトガル語のルールベース形態素解析器。単語を形態素に分割する。"
-    }
+    },
+    "pypi": "tugamorph"
   },
   {
     "id": "tugatagger",
@@ -1547,7 +1588,8 @@
       "zh": "轻量级葡萄牙语词性（POS）标注器。",
       "ko": "경량 포르투갈어 품사(POS) 태거.",
       "ja": "軽量なポルトガル語の品詞（POS）タガー。"
-    }
+    },
+    "pypi": "tugatagger"
   },
   {
     "id": "mwl_phonemizer",
@@ -1604,7 +1646,8 @@
       "zh": "面向 Barranquenho 的字素到音素转换。",
       "ko": "바랑케뉴어를 위한 자소-음소 변환.",
       "ja": "バランケーニョ語向けの書記素から音素への変換。"
-    }
+    },
+    "pypi": "g2p-barranquenho"
   },
   {
     "id": "sotaque_forcado",
@@ -1660,7 +1703,8 @@
       "zh": "简单的基于规则的命名实体识别。",
       "ko": "간단한 규칙 기반 개체명 인식.",
       "ja": "シンプルなルールベースの固有表現抽出。"
-    }
+    },
+    "pypi": "simple-NER"
   },
   {
     "id": "little_questions",
@@ -1688,7 +1732,8 @@
       "zh": "解析并分类问题。",
       "ko": "질문을 파싱하고 분류합니다.",
       "ja": "質問の解析と分類。"
-    }
+    },
+    "pypi": "little-questions"
   },
   {
     "id": "pronomial",
@@ -1715,7 +1760,8 @@
       "zh": "通过代词词性和词汇性别启发式进行共指消解。",
       "ko": "대명사 품사와 단어 성별 휴리스틱을 통한 상호참조 해결.",
       "ja": "代名詞の品詞と語の性のヒューリスティックによる共参照解決。"
-    }
+    },
+    "pypi": "pronomial"
   },
   {
     "id": "jurebes",
@@ -1743,7 +1789,8 @@
       "zh": "一个轻量级意图引擎。",
       "ko": "경량 인텐트 엔진.",
       "ja": "軽量なインテントエンジン。"
-    }
+    },
+    "pypi": "jurebes"
   },
   {
     "id": "difficult_dialogs",
@@ -1771,7 +1818,8 @@
       "zh": "引导对话朝既定目标推进的工具。",
       "ko": "대화를 목표를 향해 유도하는 도구.",
       "ja": "会話を目的へと導くためのツール群。"
-    }
+    },
+    "pypi": "difficult-dialogs"
   },
   {
     "id": "lingua-podre",
@@ -1798,7 +1846,8 @@
       "zh": "极简的基于词表的纯 Python 语种检测器。",
       "ko": "단어 목록 기반의 극히 단순한 순수 Python 언어 감지기.",
       "ja": "単語リストに基づく、きわめてシンプルな純Python製の言語検出器。"
-    }
+    },
+    "pypi": "lingua-podre"
   },
   {
     "id": "emotion-algebra",
@@ -1826,7 +1875,8 @@
       "zh": "用于处理人类情绪的结构化数据与运算。",
       "ko": "인간의 감정을 다루기 위한 구조화된 데이터와 연산.",
       "ja": "人間の感情を扱うための構造化データと演算。"
-    }
+    },
+    "pypi": "emotion-algebra"
   },
   {
     "id": "deepmoji-onnx",
@@ -1911,7 +1961,8 @@
       "zh": "面向 OpenVoiceOS 的本地 LLM（GGUF）插件。",
       "ko": "OpenVoiceOS를 위한 로컬 LLM(GGUF) 플러그인.",
       "ja": "OpenVoiceOSのためのローカルLLM（GGUF）プラグイン。"
-    }
+    },
+    "pypi": "ovos-gguf-plugin"
   },
   {
     "id": "ovos-document-chunkers",
@@ -1940,7 +1991,8 @@
       "zh": "面向 OpenVoiceOS 检索/RAG 的文档分块。",
       "ko": "OpenVoiceOS에서 검색/RAG를 위한 문서 청킹.",
       "ja": "OpenVoiceOSにおける検索／RAG向けのドキュメントチャンク分割。"
-    }
+    },
+    "pypi": "ovos-document-chunkers"
   },
   {
     "id": "usenet",
@@ -1969,7 +2021,8 @@
       "zh": "面向替代协议研究与归档的实时 USENET 阅读器与文章抓取器。",
       "ko": "대체 프로토콜 연구 및 아카이빙을 위한 실시간 USENET 리더 및 기사 스크레이퍼.",
       "ja": "代替プロトコルの研究とアーカイブのためのライブUSENETリーダー兼記事スクレイパー。"
-    }
+    },
+    "pypi": "usenet"
   },
   {
     "id": "remailers",
@@ -1998,7 +2051,8 @@
       "zh": "匿名电子邮件转发客户端，支持 Cypherpunk 和 Mixmaster 协议。",
       "ko": "Cypherpunk 및 Mixmaster 프로토콜을 지원하는 익명 이메일 리메일러 클라이언트.",
       "ja": "CypherpunkおよびMixmasterプロトコルに対応した匿名メールリメーラークライアント。"
-    }
+    },
+    "pypi": "remailers"
   },
   {
     "id": "wyoming-ovos-stt",
@@ -2028,7 +2082,8 @@
       "zh": "面向 Wyoming 协议的 OpenVoiceOS ASR 服务——轻量级语音识别。",
       "ko": "Wyoming 프로토콜을 위한 OpenVoiceOS ASR 서비스 — 경량 음성 인식.",
       "ja": "Wyomingプロトコル向けのOpenVoiceOS ASRサービス。軽量な音声認識。"
-    }
+    },
+    "pypi": "wyoming-ovos-stt"
   },
   {
     "id": "wyoming-ovos-tts",
@@ -2058,7 +2113,8 @@
       "zh": "面向 Wyoming 协议的 OpenVoiceOS TTS 服务——轻量级文本转语音。",
       "ko": "Wyoming 프로토콜을 위한 OpenVoiceOS TTS 서비스 — 경량 음성 합성.",
       "ja": "Wyomingプロトコル向けのOpenVoiceOS TTSサービス。軽量な音声合成。"
-    }
+    },
+    "pypi": "wyoming-ovos-tts"
   },
   {
     "id": "wyoming-ovos-wakeword",
@@ -2088,7 +2144,8 @@
       "zh": "面向 Wyoming 协议的 OpenVoiceOS 唤醒词检测服务。",
       "ko": "Wyoming 프로토콜을 위한 OpenVoiceOS 웨이크워드 감지 서비스.",
       "ja": "Wyomingプロトコル向けのOpenVoiceOSウェイクワード検出サービス。"
-    }
+    },
+    "pypi": "wyoming-ovos-wakeword"
   },
   {
     "id": "ovos-agentic-loop",
@@ -2117,7 +2174,8 @@
       "zh": "面向 OpenVoiceOS 的智能体集成框架——实现语音驱动的智能体工作流。",
       "ko": "OpenVoiceOS를 위한 에이전트 통합 프레임워크 — 음성 주도 에이전트 워크플로를 지원합니다.",
       "ja": "OpenVoiceOSのためのエージェント統合フレームワーク。音声駆動のエージェント的ワークフローを実現する。"
-    }
+    },
+    "pypi": "ovos-agentic-loop"
   },
   {
     "id": "baresipy",
@@ -2146,7 +2204,8 @@
       "zh": "极简的 Python HTTP 客户端库——requests 的轻量替代方案。",
       "ko": "Python을 위한 최소한의 HTTP 클라이언트 라이브러리 — requests의 경량 대안.",
       "ja": "Python向けの最小限のHTTPクライアントライブラリ。requestsの軽量な代替。"
-    }
+    },
+    "pypi": "baresipy"
   },
   {
     "id": "virtual-habitat",
@@ -2265,7 +2324,8 @@
       "zh": "面向 Matxa 多说话人加泰罗尼亚语合成的 OVOS TTS 插件。",
       "ko": "Matxa 멀티스피커 카탈루냐어 합성을 위한 OVOS TTS 플러그인.",
       "ja": "Matxaマルチスピーカーによるカタルーニャ語合成のためのOVOS TTSプラグイン。"
-    }
+    },
+    "pypi": "ovos-tts-plugin-matxa-multispeaker-cat"
   },
   {
     "id": "ovos-tts-plugin-nos",
@@ -2293,7 +2353,8 @@
       "zh": "面向 NOS 加利西亚语语音合成的 OVOS TTS 插件。",
       "ko": "NOS 갈리시아어 음성 합성을 위한 OVOS TTS 플러그인.",
       "ja": "NOSガリシア語音声合成のためのOVOS TTSプラグイン。"
-    }
+    },
+    "pypi": "ovos-tts-plugin-nos"
   },
   {
     "id": "ovos-tts-plugin-ahotts",
@@ -2321,7 +2382,8 @@
       "zh": "面向 AhoTTS 的 OVOS TTS 插件，AhoTTS 是在 ILENIA 下开发的巴斯克语语音合成系统。",
       "ko": "ILENIA 하에 개발된 바스크어 음성 합성 시스템 AhoTTS를 위한 OVOS TTS 플러그인.",
       "ja": "ILENIAのもとで開発されたバスク語音声合成システムAhoTTS向けのOVOS TTSプラグイン。"
-    }
+    },
+    "pypi": "ovos-tts-plugin-ahotts"
   },
   {
     "id": "ovos-stt-plugin-nos",
@@ -2349,7 +2411,8 @@
       "zh": "面向 NOS 加利西亚语语音识别的 OVOS ASR 插件。",
       "ko": "NOS 갈리시아어 음성 인식을 위한 OVOS ASR 플러그인.",
       "ja": "NOSガリシア語音声認識のためのOVOS ASRプラグイン。"
-    }
+    },
+    "pypi": "ovos-stt-plugin-nos"
   },
   {
     "id": "ovos-stt-plugin-hitz",
@@ -2377,7 +2440,8 @@
       "zh": "面向 HiTZ 巴斯克语语音识别的 OVOS ASR 插件。",
       "ko": "HiTZ 바스크어 음성 인식을 위한 OVOS ASR 플러그인.",
       "ja": "HiTZバスク語音声認識のためのOVOS ASRプラグイン。"
-    }
+    },
+    "pypi": "ovos-stt-plugin-HiTZ"
   },
   {
     "id": "ovos-stt-plugin-whisper-lm",
@@ -2405,7 +2469,8 @@
       "zh": "将 Whisper 与语言模型相结合以提升准确率的 OVOS ASR 插件。",
       "ko": "정확도 향상을 위해 Whisper와 언어 모델을 결합한 OVOS ASR 플러그인.",
       "ja": "精度向上のためWhisperと言語モデルを組み合わせたOVOS ASRプラグイン。"
-    }
+    },
+    "pypi": "ovos-stt-plugin-whisper-lm"
   },
   {
     "id": "ovos-tts-plugin-cotovia-remote",
@@ -2433,7 +2498,8 @@
       "zh": "面向 Cotovia 的 OVOS TTS 插件，Cotovia 是一款加利西亚语文本转语音引擎。",
       "ko": "갈리시아어 음성 합성 엔진 Cotovia를 위한 OVOS TTS 플러그인.",
       "ja": "ガリシア語音声合成エンジンCotovia向けのOVOS TTSプラグイン。"
-    }
+    },
+    "pypi": "ovos-tts-plugin-cotovia-remote"
   },
   {
     "id": "ovos-stt-plugin-fasterwhisper-zuazo",
@@ -2461,7 +2527,8 @@
       "zh": "使用 Zuazo 微调的 Faster-Whisper 巴斯克语模型的 OVOS ASR 插件。",
       "ko": "바스크어를 위한 Zuazo 파인튜닝 Faster-Whisper 모델을 사용하는 OVOS ASR 플러그인.",
       "ja": "バスク語向けにZuazoがファインチューニングしたFaster-Whisperモデルを用いるOVOS ASRプラグイン。"
-    }
+    },
+    "pypi": "ovos-stt-plugin-fasterwhisper-zuazo"
   },
   {
     "id": "ovos-stt-plugin-wav2vec2",
@@ -2517,7 +2584,8 @@
       "zh": "使用 NVIDIA NeMo ASR 模型的 OVOS ASR 插件。",
       "ko": "NVIDIA NeMo ASR 모델을 사용하는 OVOS ASR 플러그인.",
       "ja": "NVIDIA NeMo ASRモデルを用いるOVOS ASRプラグイン。"
-    }
+    },
+    "pypi": "ovos-stt-plugin-nemo"
   },
   {
     "id": "ovos-stt-plugin-citrinet",
@@ -2545,7 +2613,8 @@
       "zh": "使用 Citrinet 声学模型的 OVOS ASR 插件，模型基于 ILENIA 语音数据训练。",
       "ko": "ILENIA 음성 데이터로 학습된 Citrinet 음향 모델을 사용하는 OVOS ASR 플러그인.",
       "ja": "ILENIA音声データで学習されたCitrinet音響モデルを用いるOVOS ASRプラグイン。"
-    }
+    },
+    "pypi": "ovos-stt-plugin-citrinet"
   },
   {
     "id": "ovos-tts-plugin-coqui",
@@ -2573,7 +2642,8 @@
       "zh": "封装 Coqui TTS 的 OVOS TTS 插件，用于西班牙语语音。",
       "ko": "스페인어 음성을 위해 Coqui TTS를 래핑한 OVOS TTS 플러그인.",
       "ja": "スペイン語音声向けにCoqui TTSをラップするOVOS TTSプラグイン。"
-    }
+    },
+    "pypi": "ovos-tts-plugin-coqui"
   },
   {
     "id": "ovos-stt-plugin-mms",
@@ -2601,7 +2671,8 @@
       "zh": "使用 Meta MMS 大规模多语言语音识别的 OVOS ASR 插件。",
       "ko": "Meta MMS 대규모 다국어 음성 인식을 사용하는 OVOS ASR 플러그인.",
       "ja": "Meta MMSの大規模多言語音声認識を用いるOVOS ASRプラグイン。"
-    }
+    },
+    "pypi": "ovos-stt-plugin-mms"
   },
   {
     "id": "classical-archives",
@@ -3091,7 +3162,8 @@
       "zh": "统一的多提供方天气抽象 Python 库。通过一致的单一 API 查询 OpenWeatherMap、Open-Meteo、MetNo、IPMA、NWS 等。",
       "ko": "Python을 위한 통합 다중 제공자 날씨 추상화 라이브러리. OpenWeatherMap, Open-Meteo, MetNo, IPMA, NWS 등을 하나의 일관된 API로 조회합니다.",
       "ja": "Python向けの複数プロバイダー統合天気抽象化ライブラリ。OpenWeatherMap、Open-Meteo、MetNo、IPMA、NWSなどを一貫した単一APIで照会できる。"
-    }
+    },
+    "pypi": "temporalis"
   },
   {
     "id": "powerguess",
@@ -3122,7 +3194,8 @@
       "zh": "估算或测量 Linux 设备的功耗——一个依赖极少的 Python 库，每次读数都带来源溯源（INA219、RAPL、Raspberry Pi PMIC、电池，或经校准的有界估算）。",
       "ko": "Linux 장치의 전력 소비를 추정하거나 측정합니다 — 모든 측정값에 출처를 남기는 의존성이 적은 Python 라이브러리(INA219, RAPL, Raspberry Pi PMIC, 배터리 또는 보정된 범위 추정).",
       "ja": "Linuxデバイスの消費電力を推定または測定する、依存関係の少ないPythonライブラリ。各測定値に来歴（INA219、RAPL、Raspberry Pi PMIC、バッテリー、または校正済みの有界推定）を付与する。"
-    }
+    },
+    "pypi": "powerguess"
   },
   {
     "id": "linux2mqtt",
@@ -3187,7 +3260,8 @@
       "ko": "TTS를 위한 유럽 포르투갈어 이음 동철이의어 중의성 해소 — 철자는 같지만 의미에 따라 다르게 읽히는 단어의 올바른 발음을 선택합니다(sede = 갈증 vs 본부, forma = 틀 vs 형태). 순수 Python 규칙과 학습 모델, 오픈 데이터셋 포함.",
       "ja": "TTS向けのヨーロッパポルトガル語における異音同綴語の曖昧性解消。綴りは同じでも意味によって読み方が異なる語（sede＝渇き対本部、forma＝型対形）の正しい発音を選択する。純Python製のルールと学習モデルを備え、オープンデータセットを伴う。"
     },
-    "demo": "https://huggingface.co/spaces/TigreGotico/bifonia"
+    "demo": "https://huggingface.co/spaces/TigreGotico/bifonia",
+    "pypi": "bifonia"
   },
   {
     "id": "voiceclonnx",
@@ -3216,7 +3290,8 @@
       "zh": "纯 ONNX、多引擎的语音转换——将任意语音重塑为参考说话人的音色，推理时零 PyTorch。14 种引擎（kNN-VC、FreeVC、OpenVoice、RVC、CosyVoice……）统一于一个 VoiceCloner API 之后，并附 CLI 与 INT8 构建。",
       "ko": "순수 ONNX 기반 다중 엔진 음성 변환 — 추론 시 PyTorch 없이 어떤 음성이든 참조 화자의 목소리로 재구성합니다. 하나의 VoiceCloner API 뒤에 14개 엔진(kNN-VC, FreeVC, OpenVoice, RVC, CosyVoice…)과 CLI, INT8 빌드 제공.",
       "ja": "純ONNX・マルチエンジンの音声変換。推論時にPyTorchを一切使わず、あらゆる音声を参照話者の声に変換する。単一のVoiceCloner APIの背後に14のエンジン（kNN-VC、FreeVC、OpenVoice、RVC、CosyVoiceなど）を備え、CLIとINT8ビルドも提供する。"
-    }
+    },
+    "pypi": "voiceclonnx"
   },
   {
     "id": "vadonnx",
@@ -3245,7 +3320,8 @@
       "zh": "以 ONNX 方式实现的语音活动检测——在单一流式 API 之后加载任意 VAD 模型，运行时极小（numpy + onnxruntime）。它是 phoonnx 的 VAD 对应版本；多数后端是数据而非代码。",
       "ko": "ONNX 방식의 음성 활동 감지 — 작은 런타임(numpy + onnxruntime)으로 어떤 VAD 모델이든 하나의 스트리밍 API 뒤에서 로드합니다. phoonnx의 VAD 대응물이며 대부분의 백엔드는 코드가 아닌 데이터입니다.",
       "ja": "ONNX流の音声区間検出。小さなランタイム（numpy＋onnxruntime）を備えた単一のストリーミングAPIの背後に、あらゆるVADモデルを読み込む。phoonnxのVAD版であり、ほとんどのバックエンドはコードではなくデータである。"
-    }
+    },
+    "pypi": "vadonnx"
   },
   {
     "id": "pycotovia",
@@ -3274,7 +3350,8 @@
       "zh": "Cotovia G2P 前端面向加利西亚语和西班牙语的纯 Python 移植版。无需子进程即可复现编译版 C 二进制的音节切分、重音和转写流水线。",
       "ko": "갈리시아어와 스페인어를 위한 Cotovia G2P 프런트엔드의 순수 Python 포팅. 컴파일된 C 바이너리의 음절 분리, 강세, 전사 파이프라인을 서브프로세스 없이 재현합니다.",
       "ja": "ガリシア語およびスペイン語向けのCotovia G2Pフロントエンドの純Python移植版。サブプロセスを用いず、コンパイル済みCバイナリの音節分割、強勢、転写のパイプラインを再現する。"
-    }
+    },
+    "pypi": "pycotovia"
   },
   {
     "id": "opentone",
@@ -3303,7 +3380,8 @@
       "zh": "纯 Python 的声波数据传输工具包——使用共享的 WAV/正弦波/Goertzel 原语通过音频通道传递文本和数据（DTMF 及更多）。核心方案无依赖。",
       "ko": "순수 Python 데이터 오버 사운드 툴킷 — 공유 WAV/사인/Goertzel 프리미티브를 사용해 오디오 채널로 텍스트와 데이터를 전송합니다(DTMF 등). 핵심 스킴은 의존성이 없습니다.",
       "ja": "純Pythonのデータ・オーバー・サウンドツールキット。共有のWAV／サイン波／Goertzelプリミティブを用いて、音声チャネルを介してテキストやデータ（DTMFほか）を伝送する。コアの方式は依存関係なしで動作する。"
-    }
+    },
+    "pypi": "opentone"
   },
   {
     "id": "phoonnx-addonnvda",
@@ -3417,7 +3495,8 @@
       "zh": "多语言 CRF 关键词/搜索词抽取器——使用基于词性和正字法特征的 CRF 从自然语言问句中提取查询，并附带各语言的预训练模型。",
       "ko": "다국어 CRF 키워드/검색어 추출기 — POS와 철자 특징에 대한 CRF를 사용해 자연어 질문에서 쿼리를 뽑아내며, 언어별 사전 학습 모델을 제공합니다.",
       "ja": "多言語対応のCRFキーワード／検索語抽出器。品詞と正書法的特徴に対するCRFを用いて自然言語の質問からクエリを抽出し、言語ごとの事前学習済みモデルを備える。"
-    }
+    },
+    "pypi": "crf-query-xtract"
   },
   {
     "id": "agentpipe",
@@ -3502,7 +3581,8 @@
       "zh": "模块化的异步 Python Shazam API 客户端——通过 shazamio-core 进行音频指纹识别，配备带类型的 Track/Artist 模型和目录抓取器。",
       "ko": "모듈식 비동기 Python Shazam API 클라이언트 — shazamio-core를 통한 오디오 지문 인식과 타입이 지정된 Track/Artist 모델, 카탈로그 스크레이퍼 제공.",
       "ja": "モジュール型で非同期のShazam API Pythonクライアント。shazamio-coreによる音声フィンガープリンティングと、型付きのTrack／Artistモデル、およびカタログスクレイパーを備える。"
-    }
+    },
+    "pypi": "xazam"
   },
   {
     "id": "pyeye",
@@ -3562,7 +3642,8 @@
       "ko": "orthography2ipa 기반의 tashkeel 발음 부호를 포함한 규칙 기반 아랍어(MSA) 텍스트-IPA 변환 — 문맥 민감 토큰 트리가 태양 문자 동화, hamzat al-waṣl, tanwīn, tāʾ marbūṭa를 처리하며, 번들된 ONNX 모델로 무부호 텍스트를 먼저 발음 부호화합니다.",
       "ja": "orthography2ipa上に構築された、タシュキール（母音記号付与）を伴うルールベースのアラビア語（MSA）テキストからIPAへの変換。文脈依存のトークンツリーが太陽文字の同化、ハムザ・アルワスル、タンウィーン、ター・マルブータを処理し、まず付属のONNXモデルで無記号テキストに母音記号を付与する。"
     },
-    "demo": "https://huggingface.co/spaces/TigreGotico/arbtok"
+    "demo": "https://huggingface.co/spaces/TigreGotico/arbtok",
+    "pypi": "arbtok"
   },
   {
     "id": "pyahotts-iparrahotsa",
@@ -3591,7 +3672,8 @@
       "zh": "AhoTTS Iparrahotsa 的 Python 移植版，一款面向北部（大陆）巴斯克语的文本转语音引擎——是 pyAhoTTS 的 Iparralde 方言对应版本，配备 hts_engine 和 AhoCoder 声码器。与 Aholab（UPV/EHU）共同开发。",
       "ko": "북부(대륙) 바스크어를 위한 음성 합성 엔진 AhoTTS Iparrahotsa의 Python 포팅 — hts_engine과 AhoCoder 보코더를 갖춘 Iparralde 방언용 pyAhoTTS 대응물. Aholab(UPV/EHU)와 함께 개발되었습니다.",
       "ja": "北部（大陸）バスク語向け音声合成エンジンAhoTTS Iparrahotsaの Python移植版。pyAhoTTSのイパラルデ方言版で、hts_engineとAhoCoderボコーダーを備える。Aholab（UPV/EHU）と共同開発。"
-    }
+    },
+    "pypi": "pyahotts-iparrahotsa"
   },
   {
     "id": "espyak",
@@ -3621,7 +3703,8 @@
       "zh": "espeak-ng 字素到音素前端的纯 Python、无依赖重实现——仅将文本转为音素，无 C 扩展。在 86 种语言的词头扫描和 31 种语言的句子语料上逐字节复现 espeak-ng 二进制的输出；内置 117 种语言。",
       "ko": "espeak-ng의 자소-음소 프런트엔드를 순수 Python으로 의존성 없이 재구현 — C 확장 없이 텍스트를 음소로만 변환합니다. 86개 언어 표제어 스윕과 31개 언어 문장 코퍼스에서 espeak-ng 바이너리를 바이트 단위로 재현하며 117개 언어를 번들합니다.",
       "ja": "espeak-ngの書記素から音素へのフロントエンドを、依存関係なしで純Pythonに再実装したもの。C拡張なしでテキストを音素へ変換するのみ。86言語の見出し語スイープと31言語の文コーパスにわたりespeak-ngバイナリをバイト単位で再現し、117言語を同梱する。"
-    }
+    },
+    "pypi": "espyak"
   },
   {
     "id": "speakeronnx",
@@ -3649,7 +3732,8 @@
       "zh": "纯 onnxruntime 的说话人嵌入库——从 ONNX 模型中提取说话人嵌入、计算余弦相似度并验证说话人身份，运行时无 PyTorch。",
       "ko": "순수 onnxruntime 화자 임베딩 라이브러리 — 런타임에 PyTorch 없이 ONNX 모델에서 화자 임베딩을 추출하고 코사인 유사도를 계산하며 화자 신원을 검증합니다.",
       "ja": "純onnxruntime製の話者埋め込みライブラリ。ONNXモデルから話者埋め込みを抽出し、コサイン類似度を計算し、話者の同一性を検証する。実行時にPyTorchを使わない。"
-    }
+    },
+    "pypi": "speakeronnx"
   },
   {
     "id": "text2tashkeel",
@@ -3678,7 +3762,8 @@
       "zh": "轻量级阿拉伯语加符（tashkeel）——在可互换 ONNX 模型之上的单一小巧 API，用于恢复缺失的元音标记，无 PyTorch 且默认离线。为 arbtok 的加符步骤提供支持。",
       "ko": "경량 아랍어 발음 부호화(tashkeel) — 누락된 모음 부호를 복원하는 교체 가능한 ONNX 모델 위의 단일 소형 API로, PyTorch가 없으며 기본적으로 오프라인입니다. arbtok의 발음 부호화 단계를 구동합니다.",
       "ja": "軽量なアラビア語の母音記号付与（タシュキール）。欠落した母音記号を復元する交換可能なONNXモデル群を、単一の小さなAPIで扱う。PyTorch不要で、既定でオフライン動作。arbtokの母音記号付与ステップを支える。"
-    }
+    },
+    "pypi": "text2tashkeel"
   },
   {
     "id": "desacordo_ortografico",
@@ -3708,7 +3793,8 @@
       "ko": "일곱 가지 포르투갈어 정서법 규범 간의 감지 및 변환 — 1911년 이전 어원적 표기, 1911/1943/1945/1971/1973년 개혁, 그리고 유럽 및 브라질 하위 변형을 포함한 1990년 Acordo Ortográfico.",
       "ja": "7つのポルトガル語正書法規範の検出と相互変換。1911年以前の語源的表記、1911／1943／1945／1971／1973年の改革、およびそのヨーロッパ・ブラジル両下位変種を伴う1990年正書法協定（Acordo Ortográfico de 1990）に対応する。"
     },
-    "demo": "https://huggingface.co/spaces/TigreGotico/desacordo_ortografico"
+    "demo": "https://huggingface.co/spaces/TigreGotico/desacordo_ortografico",
+    "pypi": "desacordo-ortografico"
   },
   {
     "id": "ahotts-g2p",
@@ -3737,7 +3823,8 @@
       "zh": "纯 Python、零依赖、版本感知的巴斯克语和西班牙语字素到音素转换——忠实复现 AhoTTS 前端，并输出用于训练 StyleTTS2/VITS 语音的单字符 IPA 字符串。",
       "ko": "바스크어와 스페인어를 위한 순수 Python, 무의존성, 버전 인식 자소-음소 변환 — AhoTTS 프런트엔드를 충실히 재현하며 StyleTTS2/VITS 음성 학습에 사용되는 단일 문자 IPA 문자열을 출력합니다.",
       "ja": "バスク語およびスペイン語向けの、純Python・依存関係ゼロ・バージョン対応の書記素から音素への変換。AhoTTSフロントエンドを忠実に再現し、StyleTTS2／VITS音声の学習に使う単一文字のIPA文字列を出力する。"
-    }
+    },
+    "pypi": "ahotts-g2p"
   },
   {
     "id": "pyinfopedia",
@@ -3766,7 +3853,8 @@
       "zh": "面向 Infopédia（Porto Editora 的欧洲葡萄牙语词典）的带类型 Python 客户端——将每个词条解析为 IPA 发音、音节切分、词源和义项，并正确区分异读同形词，服务于 G2P 和消歧工作。",
       "ko": "Porto Editora의 유럽 포르투갈어 사전 Infopédia를 위한 타입이 지정된 Python 클라이언트 — 각 항목을 IPA 발음, 음절 분리, 어원, 의미로 파싱하며, G2P 및 중의성 해소 작업을 위해 이음 동철이의어를 올바르게 분리합니다.",
       "ja": "Porto Editoraのヨーロッパポルトガル語辞書Infopédia向けの型付きPythonクライアント。各項目をIPA発音、音節分割、語源、語義に解析し、G2Pと曖昧性解消の作業のために異音同綴語を正しく分離する。"
-    }
+    },
+    "pypi": "pyinfopedia"
   },
   {
     "id": "pyliveatc",
@@ -3879,7 +3967,8 @@
       "zh": "基于 Selenium 和 Selenium Wire 构建的自动化浏览器控制器——涵盖会话、事件处理、元素交互和扩展管理，适用于必须使用完整浏览器的抓取和测试场景。",
       "ko": "Selenium과 Selenium Wire 기반의 자동화 브라우저 컨트롤러 — 전체 브라우저가 불가피한 스크래핑 및 테스트를 위한 세션, 이벤트 처리, 요소 상호작용, 확장 프로그램 관리.",
       "ja": "SeleniumおよびSelenium Wire上に構築された自動ブラウザ制御ツール。セッション、イベント処理、要素操作、拡張機能の管理に対応し、フルブラウザが避けられないスクレイピングやテストに用いる。"
-    }
+    },
+    "pypi": "pombo-correio"
   },
   {
     "id": "py-music-assistant",
@@ -3907,7 +3996,8 @@
       "zh": "面向 Music Assistant 服务器的 Python HTTP 客户端与 mediavocab 桥接层——是 OVOS Music Assistant 集成背后共享的传输与转换层。",
       "ko": "Music Assistant 서버를 위한 Python HTTP 클라이언트 및 mediavocab 브리지 — OVOS Music Assistant 통합을 뒷받침하는 공유 전송 및 변환 계층.",
       "ja": "Music Assistantサーバー向けのPython HTTPクライアント兼mediavocabブリッジ。OVOS Music Assistant連携の背後にある共有トランスポートおよび変換レイヤー。"
-    }
+    },
+    "pypi": "py-music-assistant"
   },
   {
     "id": "stressonnx",
@@ -3935,7 +4025,8 @@
       "zh": "面向 TTS 前端的多语言词重音标注，仅依赖 onnxruntime 和 numpy 运行。",
       "ko": "TTS 프런트엔드를 위한 다국어 단어 강세 배치, onnxruntime과 numpy만으로 동작합니다.",
       "ja": "TTSフロントエンド向けの多言語語アクセント配置。onnxruntimeとnumpyのみで動作します。"
-    }
+    },
+    "pypi": "stressonnx"
   },
   {
     "id": "audiosronnx",
@@ -3963,7 +4054,8 @@
       "zh": "纯 ONNX 实现的语音修复、降噪与带宽扩展——运行时无需 torch，将窄带语音提升至 48 kHz。",
       "ko": "순수 ONNX로 구현한 음성 복원·잡음 제거·대역폭 확장 — 런타임에 torch 없이 협대역 음성을 48 kHz로 업스케일합니다.",
       "ja": "純ONNXによる音声修復・ノイズ除去・帯域拡張。実行時にtorch不要で、狭帯域音声を48 kHzへアップスケールします。"
-    }
+    },
+    "pypi": "audiosronnx"
   },
   {
     "id": "speechonnxmetrics",
@@ -3995,7 +4087,8 @@
       "zh": "统一的语音评测指标——神经 MOS（UTMOS、NISQA、SIGMOS、DNSMOS）、侵入式指标（STOI、SI-SDR、MCD）与 ASR（WER/CER）——仅依赖 numpy 和 onnxruntime。",
       "ko": "통합 음성 평가 지표 — 신경망 MOS(UTMOS, NISQA, SIGMOS, DNSMOS), 침습형(STOI, SI-SDR, MCD), ASR(WER/CER) — numpy와 onnxruntime만으로 동작합니다.",
       "ja": "統一された音声評価メトリクス — ニューラルMOS（UTMOS・NISQA・SIGMOS・DNSMOS）、侵入型（STOI・SI-SDR・MCD）、ASR（WER/CER）— numpyとonnxruntimeのみで動作。"
-    }
+    },
+    "pypi": "speechonnxmetrics"
   },
   {
     "id": "scriptconv",
@@ -4024,7 +4117,8 @@
       "zh": "零依赖的文字与音素记号核心库——ISO-15924 检测、IPA ↔ ARPABET/X-SAMPA/Kirshenbaum/Cotovía、Buckwalter ↔ 阿拉伯文、谚文 → 字母、假名。",
       "ko": "의존성 없는 문자·음소 표기 핵심 라이브러리 — ISO-15924 감지, IPA ↔ ARPABET/X-SAMPA/Kirshenbaum/Cotovía, 버크월터 ↔ 아랍 문자, 한글 → 자모, 가나 지원.",
       "ja": "依存関係ゼロの文字体系・音素表記コア — ISO-15924判定、IPA ↔ ARPABET/X-SAMPA/Kirshenbaum/Cotovía、Buckwalter ↔ アラビア文字、ハングル → 字母、かな。"
-    }
+    },
+    "pypi": "scriptconv"
   },
   {
     "id": "euskaphone",
@@ -4053,7 +4147,8 @@
       "zh": "基于共享 orthography2ipa 发音网格构建的方言感知巴斯克语文本转 IPA 音素器——开放、可审查、注明来源。",
       "ko": "공유 orthography2ipa 발음 격자 위에 구축된 방언 인식 바스크어 텍스트-IPA 음소 변환기 — 개방적이고 검증 가능하며 출처를 명시합니다.",
       "ja": "共有のorthography2ipa発音ラティス上に構築された方言対応バスク語テキスト→IPA音素化ツール。オープンで検証可能、出典明記。"
-    }
+    },
+    "pypi": "euskaphone"
   },
   {
     "id": "nupyml",
@@ -4109,7 +4204,8 @@
       "zh": "hivemind-core 的 A2A 代理协议插件——通过 JSON-RPC 2.0 将 hive 桥接到外部 Agent-to-Agent（A2A）服务器，并将响应流式返回给卫星节点。",
       "ko": "hivemind-core용 A2A 에이전트 프로토콜 플러그인 — JSON-RPC 2.0으로 하이브를 외부 Agent-to-Agent(A2A) 서버에 연결하고 응답을 위성으로 스트리밍합니다.",
       "ja": "hivemind-core向けA2Aエージェントプロトコルプラグイン。JSON-RPC 2.0で外部のAgent-to-Agent（A2A）サーバーにハイブを橋渡しし、応答をサテライトへストリーミングします。"
-    }
+    },
+    "pypi": "hivemind-a2a-agent-plugin"
   },
   {
     "id": "z85base91",
@@ -4136,7 +4232,8 @@
       "zh": "紧凑的二进制转文本编码库（Base91、Z85B、Z85P）——快速 C 实现并带纯 Python 后备，全部比 base64 更紧凑。",
       "ko": "컴팩트한 바이너리-텍스트 인코딩 라이브러리(Base91, Z85B, Z85P) — 빠른 C 구현과 순수 Python 폴백을 제공하며 모두 base64보다 컴팩트합니다.",
       "ja": "コンパクトなバイナリ→テキストエンコーディングライブラリ（Base91・Z85B・Z85P）。高速なC実装と純Pythonフォールバックを備え、いずれもbase64より高効率です。"
-    }
+    },
+    "pypi": "z85base91"
   },
   {
     "id": "ovos-stt-plugin-onnx-asr",
@@ -4164,7 +4261,8 @@
       "zh": "基于 onnx-asr 的 OVOS 语音转文本插件——用 ONNX 模型实现轻量 ASR，无需 torch。",
       "ko": "onnx-asr을 감싼 OVOS 음성 인식 플러그인 — torch 없이 ONNX 모델로 가벼운 ASR을 제공합니다.",
       "ja": "onnx-asrをラップしたOVOS音声認識プラグイン。torch不要でONNXモデルによる軽量ASRを実現します。"
-    }
+    },
+    "pypi": "ovos-stt-plugin-onnx-asr"
   },
   {
     "id": "ovos-tts-transformer-flashsr",
@@ -4276,7 +4374,8 @@
       "zh": "OpenVoiceOS 的消息总线监视器——实时查看总线流量，调试技能、意图与服务。",
       "ko": "OpenVoiceOS용 메시지버스 모니터 — 버스 트래픽을 실시간으로 관찰하며 스킬, 인텐트, 서비스를 디버깅합니다.",
       "ja": "OpenVoiceOS向けメッセージバスモニター。バスのトラフィックをライブで観察し、スキル・インテント・サービスをデバッグできます。"
-    }
+    },
+    "pypi": "ovos-busmon"
   },
   {
     "id": "ovos-messagebus-chat-plugin",
@@ -4304,7 +4403,8 @@
       "zh": "通过 OVOS 消息总线转发对话回合的 OVOS ChatEngine 插件——将聊天界面直接接入正在运行的助手。",
       "ko": "대화 턴을 OVOS 메시지버스로 프록시하는 OVOS ChatEngine 플러그인 — 채팅 인터페이스를 실행 중인 어시스턴트에 바로 연결합니다.",
       "ja": "会話ターンをOVOSメッセージバス経由で中継するOVOS ChatEngineプラグイン。チャットインターフェースを稼働中のアシスタントへ直結できます。"
-    }
+    },
+    "pypi": "ovos-messagebus-chat-plugin"
   },
   {
     "id": "ovos-opendata-server",
@@ -4388,7 +4488,8 @@
       "zh": "将任意 OpenVoiceOS TTS 插件托管为服务——一个简单的 flask 服务器，把任何 TTS 插件变成自托管语音合成 API。",
       "ko": "어떤 OpenVoiceOS TTS 플러그인이든 서비스로 호스팅 — 간단한 flask 서버로 TTS 플러그인을 셀프호스팅 음성 합성 API로 만듭니다.",
       "ja": "任意のOpenVoiceOS TTSプラグインをサービスとしてホスト。シンプルなflaskサーバーで、あらゆるTTSプラグインをセルフホスト型音声合成APIに変えます。"
-    }
+    },
+    "pypi": "ovos-tts-server"
   },
   {
     "id": "raspovos-audio-setup",
@@ -4446,7 +4547,8 @@
       "zh": "极简的关键词意图解析器——Adapt 的直接替代品，将语句与必需/可选关键词槽位匹配；诞生于 TigreGótico，捐赠给 OpenVoiceOS。",
       "ko": "아주 단순한 키워드 기반 인텐트 파서 — 필수/선택 키워드 슬롯으로 발화를 매칭하는 Adapt 대체재입니다. TigreGótico에서 태어나 OpenVoiceOS에 기증되었습니다.",
       "ja": "きわめてシンプルなキーワードベースのインテントパーサー。必須／任意キーワードスロットで発話をマッチングするAdaptの代替品。TigreGóticoで生まれ、OpenVoiceOSに寄贈されました。"
-    }
+    },
+    "pypi": "palavreado"
   },
   {
     "id": "chronologia",
@@ -4460,7 +4562,8 @@
       "NLP"
     ],
     "featured": false,
-    "demo": "https://huggingface.co/spaces/TigreGotico/chronologia"
+    "demo": "https://huggingface.co/spaces/TigreGotico/chronologia",
+    "pypi": "chronologia"
   },
   {
     "id": "numtag",
@@ -4474,7 +4577,8 @@
       "TTS"
     ],
     "featured": false,
-    "demo": "https://huggingface.co/spaces/TigreGotico/numtag"
+    "demo": "https://huggingface.co/spaces/TigreGotico/numtag",
+    "pypi": "numtag"
   },
   {
     "id": "text2spoken",
@@ -4486,7 +4590,9 @@
       "TTS",
       "text normalisation"
     ],
-    "featured": false
+    "featured": false,
+    "pypi": "text2spoken",
+    "demo": "https://huggingface.co/spaces/TigreGotico/text2spoken"
   },
   {
     "id": "linguatag",
@@ -4498,7 +4604,9 @@
       "BCP 47",
       "languages"
     ],
-    "featured": false
+    "featured": false,
+    "pypi": "linguatag",
+    "demo": "https://huggingface.co/spaces/TigreGotico/linguatag"
   },
   {
     "id": "linguonnx",
@@ -4511,7 +4619,8 @@
       "language identification",
       "ONNX"
     ],
-    "featured": false
+    "featured": false,
+    "pypi": "linguonnx"
   },
   {
     "id": "pt2barranquenho",
@@ -4525,7 +4634,8 @@
       "translation"
     ],
     "featured": false,
-    "demo": "https://huggingface.co/spaces/TigreGotico/pt2barranquenho"
+    "demo": "https://huggingface.co/spaces/TigreGotico/pt2barranquenho",
+    "pypi": "pt2barranquenho"
   },
   {
     "id": "pt2mirandese",
@@ -4539,6 +4649,7 @@
       "translation"
     ],
     "featured": false,
-    "demo": "https://huggingface.co/spaces/TigreGotico/pt2mirandese"
+    "demo": "https://huggingface.co/spaces/TigreGotico/pt2mirandese",
+    "pypi": "pt2mirandese"
   }
 ]
