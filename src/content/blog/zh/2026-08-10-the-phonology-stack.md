@@ -124,7 +124,7 @@ draft: false
 
 - **[tugaphone](https://github.com/TigreGotico/tugaphone)** —— 葡萄牙语，覆盖 pt-PT、pt-BR、pt-AO、pt-MZ 和 pt-TL，把经过整理的词典与基于规则的回退相结合（如上文所示）。
 - **[euskaphone](https://github.com/TigreGotico/euskaphone)** —— 巴斯克语，支持方言，构建在同一个词格之上（如上文所示）。
-- **[mwl_phonemizer](https://github.com/TigreGotico/mwl_phonemizer)** —— 米兰达语，葡萄牙米兰达地区（Terra de Miranda）的阿斯图里亚斯-莱昂语，具备跨词连音、音位变体和重音处理：
+- **mwl_phonemizer** —— 米兰达语，葡萄牙米兰达地区（Terra de Miranda）的阿斯图里亚斯-莱昂语，具备跨词连音、音位变体和重音处理：
 
   ```python
   >>> from mwl_phonemizer import phonemize

@@ -74,7 +74,7 @@ for path in tok.ipa_beam("through", beam_width=8):
 这个词格是整个下游家族赖以构建的契约。一个语言专属的引擎消费这套共享词格，只添加静态表格无法表达的音系，从而让每个消费者都停留在同一套有根基的核心之上：
 
 - **[arbtok](https://github.com/TigreGotico/arbtok)** 在这套词格之上构建阿拉伯语 TTS 音系，添加太阳字母同化、hamzat al-waṣl 的省略、gemination（重叠辅音）与连字处理——以及一种新颖的 **rawi-词格融合（rawi-lattice fusion）**，它通过 *在所请求方言的许可（licensing）下* 对一个集成模型的逐字符分布进行评分，来还原未标注元音符号的方言文本中缺失的短元音，而不是信任一个自由生成器。
-- **[TugaPhone](https://github.com/TigreGotico/tugaphone)**、**[mwl_phonemizer](https://github.com/TigreGotico/mwl_phonemizer)**（米兰达语）和 **[g2p_barranquenho](https://github.com/TigreGotico/g2p_barranquenho)** 都为其卢西塔诺变体消费同一套 lattice-core。
+- **[TugaPhone](https://github.com/TigreGotico/tugaphone)**、**mwl_phonemizer**（米兰达语）和 **[g2p_barranquenho](https://github.com/TigreGotico/g2p_barranquenho)** 都为其卢西塔诺变体消费同一套 lattice-core。
 
 ## 度量语言之间的距离
 
@@ -121,4 +121,4 @@ orthography2ipa distance es-ES it-IT --json
 
 整套规范集都经过模式校验——冻结的 pydantic 风格数据类、由一套完整性测试套件扫查，并由 `SCHEMA.md` 记录其结构。在静态表格确实无法表达规则之处，语言专属逻辑会围绕数据插入：音节切分器通过一个入口点（entry-point）组注册，而更重的引擎则在下游基于这套共享词格构建。
 
-没有一个不透明的模型在决定你用户的语言听起来如何。映射是可审计的，来源被引用至页码，而添加一种语言就是编写一个经校验的 JSON 文件——从 [`docs/adding_a_language.md`](https://github.com/TigreGotico/orthography2ipa/blob/dev/docs/adding_a_language.md) 和 [快速上手指南](https://github.com/TigreGotico/orthography2ipa/blob/dev/docs/getting_started.md) 开始。对于任何构建 TTS、ASR 或语音 NLP，并拒绝将自己的音系外包给黑箱的人——以及希望它运行在自己硬件上的人——这正是关键所在。它采用 Apache 2.0 许可，可供你检查、扩展和自托管。
+没有一个不透明的模型在决定你用户的语言听起来如何。映射是可审计的，来源被引用至页码，而添加一种语言就是编写一个经校验的 JSON 文件——从 [`docs/adding_a_language.md`](https://github.com/TigreGotico/orthography2ipa/blob/dev/docs/contributing/spec_authoring.md) 和 [快速上手指南](https://github.com/TigreGotico/orthography2ipa/blob/dev/docs/guide/getting_started.md) 开始。对于任何构建 TTS、ASR 或语音 NLP，并拒绝将自己的音系外包给黑箱的人——以及希望它运行在自己硬件上的人——这正是关键所在。它采用 Apache 2.0 许可，可供你检查、扩展和自托管。

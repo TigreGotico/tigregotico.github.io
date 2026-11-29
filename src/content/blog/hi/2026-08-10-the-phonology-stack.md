@@ -124,7 +124,7 @@ draft: false
 
 - **[tugaphone](https://github.com/TigreGotico/tugaphone)** — पुर्तगाली, pt-PT, pt-BR, pt-AO, pt-MZ और pt-TL में, एक क्यूरेटेड शब्दकोश को नियम-आधारित फ़ॉलबैक के साथ जोड़ते हुए (ऊपर दिखाया गया)।
 - **[euskaphone](https://github.com/TigreGotico/euskaphone)** — बास्क, बोली-जागरूक, उसी लैटिस पर बना (ऊपर दिखाया गया)।
-- **[mwl_phonemizer](https://github.com/TigreGotico/mwl_phonemizer)** — मिरांडीज़, पुर्तगाल के Terra de Miranda की Asturleonese भाषा, क्रॉस-वर्ड sandhi, allophony और बल के साथ:
+- **mwl_phonemizer** — मिरांडीज़, पुर्तगाल के Terra de Miranda की Asturleonese भाषा, क्रॉस-वर्ड sandhi, allophony और बल के साथ:
 
   ```python
   >>> from mwl_phonemizer import phonemize

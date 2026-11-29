@@ -124,7 +124,7 @@ draft: false
 
 - **[tugaphone](https://github.com/TigreGotico/tugaphone)** — 포르투갈어, pt-PT·pt-BR·pt-AO·pt-MZ·pt-TL 전반에 걸쳐, 정선된 사전과 규칙 기반 대체를 결합합니다(위에서 확인).
 - **[euskaphone](https://github.com/TigreGotico/euskaphone)** — 바스크어, 방언을 인식하며, 같은 격자 위에 구축됩니다(위에서 확인).
-- **[mwl_phonemizer](https://github.com/TigreGotico/mwl_phonemizer)** — 포르투갈 미란다 지방의 아스투르레온어인 미란다어, 단어 경계 연성, 이음, 강세를 포함합니다:
+- **mwl_phonemizer** — 포르투갈 미란다 지방의 아스투르레온어인 미란다어, 단어 경계 연성, 이음, 강세를 포함합니다:
 
   ```python
   >>> from mwl_phonemizer import phonemize
