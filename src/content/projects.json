@@ -2,7 +2,7 @@
   {
     "id": "phoonnx",
     "name": "phoonnx",
-    "description": "A Python library for multilingual phonemization and Text-to-Speech (TTS) using ONNX models.",
+    "description": "Run text-to-speech voices from over 30 architectures offline in Python, with ONNX Runtime and no PyTorch.",
     "url": "https://github.com/TigreGotico/phoonnx",
     "category": "Speech Synthesis",
     "tags": [
@@ -12,27 +12,12 @@
     ],
     "imageLocal": "phoonnx.png",
     "featured": true,
-    "descriptions": {
-      "pt": "Uma biblioteca Python para fonemização multilingue e síntese de fala (TTS) com modelos ONNX.",
-      "es": "Biblioteca de Python para fonemización multilingüe y síntesis de voz (TTS) mediante modelos ONNX.",
-      "de": "Eine Python-Bibliothek für mehrsprachige Phonemisierung und Text-to-Speech (TTS) mithilfe von ONNX-Modellen.",
-      "nl": "Een Python-bibliotheek voor meertalige fonemisering en Text-to-Speech (TTS) met ONNX-modellen.",
-      "fr": "Une bibliothèque Python pour la phonémisation multilingue et la synthèse vocale (TTS) à l'aide de modèles ONNX.",
-      "it": "Una libreria Python per la fonemizzazione multilingue e la sintesi vocale (TTS) tramite modelli ONNX.",
-      "ru": "Библиотека Python для многоязычной фонемизации и синтеза речи (TTS) с использованием моделей ONNX.",
-      "ar": "مكتبة Python للفوننة متعددة اللغات وتحويل النص إلى كلام (TTS) باستخدام نماذج ONNX.",
-      "fa": "یک کتابخانه پایتون برای واج‌نگاری چندزبانه و تبدیل متن به گفتار (TTS) با استفاده از مدل‌های ONNX.",
-      "hi": "ONNX मॉडल का उपयोग करके बहुभाषी फ़ोनमीकरण और Text-to-Speech (TTS) के लिए एक Python लाइब्रेरी।",
-      "zh": "使用 ONNX 模型进行多语言音素化和文本转语音（TTS）的 Python 库。",
-      "ko": "ONNX 모델을 사용한 다국어 음소화 및 음성 합성(TTS)을 위한 Python 라이브러리.",
-      "ja": "ONNXモデルを用いた多言語の音素化と音声合成（TTS）のためのPythonライブラリ。"
-    },
     "pypi": "phoonnx"
   },
   {
     "id": "phoonnx-js",
     "name": "phoonnx.js",
-    "description": "In-browser VITS TTS inference with onnxruntime-web. Unicode and espeak-ng paths. No server, no API.",
+    "description": "Run phoonnx voices in the browser with onnxruntime-web: no server, no API, no data leaves the device.",
     "url": "https://github.com/TigreGotico/phoonnx.js",
     "category": "Speech Synthesis",
     "tags": [
@@ -44,21 +29,7 @@
     ],
     "featured": false,
     "selfHosted": true,
-    "descriptions": {
-      "pt": "Inferência de TTS VITS no navegador com onnxruntime-web. Vias Unicode e espeak-ng. Sem servidor, sem API.",
-      "es": "Inferencia TTS con VITS en el navegador usando onnxruntime-web. Rutas Unicode y espeak-ng. Sin servidor, sin API.",
-      "de": "VITS-TTS-Inferenz im Browser mit onnxruntime-web. Unicode- und espeak-ng-Pfade. Kein Server, keine API.",
-      "nl": "VITS TTS-inferentie in de browser met onnxruntime-web. Unicode- en espeak-ng-paden. Geen server, geen API.",
-      "fr": "Inférence TTS VITS dans le navigateur avec onnxruntime-web. Chemins Unicode et espeak-ng. Sans serveur, sans API.",
-      "it": "Inferenza TTS VITS nel browser con onnxruntime-web. Percorsi Unicode ed espeak-ng. Nessun server, nessuna API.",
-      "ru": "Инференс VITS TTS прямо в браузере с onnxruntime-web. Пути Unicode и espeak-ng. Без сервера, без API.",
-      "ar": "استدلال VITS TTS داخل المتصفح باستخدام onnxruntime-web. مساران عبر Unicode وespeak-ng. دون خادم ودون API.",
-      "fa": "استنتاج VITS TTS درون‌مرورگری با onnxruntime-web. مسیرهای Unicode و espeak-ng. بدون سرور، بدون API.",
-      "hi": "onnxruntime-web के साथ ब्राउज़र में VITS TTS अनुमान। Unicode और espeak-ng पथ। कोई सर्वर नहीं, कोई API नहीं।",
-      "zh": "使用 onnxruntime-web 在浏览器中进行 VITS TTS 推理。支持 Unicode 和 espeak-ng 路径。无需服务器，无需 API。",
-      "ko": "onnxruntime-web를 이용한 브라우저 내 VITS TTS 추론. Unicode 및 espeak-ng 경로 지원. 서버 없음, API 없음.",
-      "ja": "onnxruntime-webによるブラウザ内VITS TTS推論。Unicodeおよびespeak-ngの経路に対応。サーバー不要、API不要。"
-    }
+    "demo": "https://tigregotico.pt/demo/"
   },
   {
     "id": "precise-onnx-js",
@@ -94,7 +65,7 @@
   {
     "id": "orthography2ipa",
     "name": "orthography2ipa",
-    "description": "Grapheme-to-IPA and allophone mappings for 350+ languages across 20+ families — a maximal-munch IPA tokenizer, phonological and script distance metrics, dialect transforms, and a pluggable G2P backend.",
+    "description": "Rule-based grapheme-to-IPA for hundreds of languages and dialects, with cited rules and Python and Lua interpreters.",
     "url": "https://github.com/TigreGotico/orthography2ipa",
     "category": "Phonetics & G2P",
     "tags": [
@@ -104,21 +75,6 @@
       "phonemization"
     ],
     "featured": true,
-    "descriptions": {
-      "pt": "Mapeamentos de grafema para IPA e de alofones para mais de 350 línguas em mais de 20 famílias — um tokenizador IPA de correspondência máxima, métricas de distância fonológica e de escrita, transformações dialetais e um backend G2P extensível.",
-      "es": "Correspondencias de grafema a IPA y de alófonos para más de 350 lenguas de más de 20 familias: tokenizador de IPA por máxima coincidencia, métricas de distancia fonológica y de escritura, transformaciones dialectales y un backend de G2P conectable.",
-      "de": "Graphem-zu-IPA- und Allophon-Zuordnungen für über 350 Sprachen aus mehr als 20 Familien — ein Maximal-Munch-IPA-Tokenizer, phonologische und Schrift-Distanzmetriken, Dialekttransformationen und ein modulares G2P-Backend.",
-      "nl": "Grafeem-naar-IPA- en allofoonafbeeldingen voor meer dan 350 talen in ruim 20 taalfamilies — een maximal-munch IPA-tokenizer, fonologische en schriftafstandsmetrieken, dialecttransformaties en een pluggbare G2P-backend.",
-      "fr": "Correspondances graphème-vers-IPA et allophones pour plus de 350 langues réparties sur plus de 20 familles — un tokeniseur IPA à correspondance maximale, des métriques de distance phonologique et scripturale, des transformations dialectales et un moteur G2P enfichable.",
-      "it": "Mappature grafema-IPA e allofoniche per oltre 350 lingue di più di 20 famiglie — un tokenizzatore IPA a maximal munch, metriche di distanza fonologica e tra sistemi di scrittura, trasformazioni dialettali e un backend G2P a plugin.",
-      "ru": "Сопоставления графема-в-IPA и аллофонов для более чем 350 языков из более чем 20 семей — токенизатор IPA по принципу максимального захвата, метрики фонологического и графического расстояния, диалектные преобразования и подключаемый бэкенд G2P.",
-      "ar": "تحويل الحروف إلى IPA وتعيينات الأصوات البديلة لأكثر من 350 لغة عبر أكثر من 20 عائلة — مُقسِّم رموز IPA بأقصى مطابقة، ومقاييس للمسافة الصوتية والكتابية، وتحويلات لهجية، وخلفية G2P قابلة للتوصيل.",
-      "fa": "نگاشت گرافم به IPA و آلوفون برای بیش از ۳۵۰ زبان از بیش از ۲۰ خانواده زبانی — یک توکنایزر IPA با بیشینه‌گیری، معیارهای فاصله واج‌شناختی و خطی، دگرگونی‌های گویشی و یک بک‌اند G2P افزونه‌پذیر.",
-      "hi": "20+ परिवारों की 350+ भाषाओं के लिए Grapheme-to-IPA और एलोफ़ोन मैपिंग — एक maximal-munch IPA टोकनाइज़र, ध्वनिवैज्ञानिक और लिपि दूरी मीट्रिक, बोली रूपांतरण, और एक प्लगेबल G2P बैकएंड।",
-      "zh": "涵盖 20 多个语系、350 多种语言的字素到 IPA 及音位变体映射——一个最大匹配 IPA 分词器、音系与文字距离度量、方言变换，以及可插拔的 G2P 后端。",
-      "ko": "20개 이상 어족에 걸친 350개 이상 언어의 자소-IPA 및 이음 매핑 — 최대 일치 IPA 토크나이저, 음운 및 문자 거리 지표, 방언 변환, 플러그형 G2P 백엔드 제공.",
-      "ja": "20以上の語族にわたる350以上の言語に対応した書記素からIPAへの変換と異音マッピング。最長一致IPAトークナイザー、音韻・文字距離指標、方言変換、プラガブルなG2Pバックエンドを備える。"
-    },
     "demo": "https://huggingface.co/spaces/TigreGotico/orthography2ipa",
     "pypi": "orthography2ipa"
   },
@@ -451,7 +407,7 @@
   {
     "id": "tugaphone",
     "name": "TugaPhone",
-    "description": "Portuguese grapheme-to-phoneme tools.",
+    "description": "Portuguese text to IPA for TTS, in 40 varieties of Portuguese around the world.",
     "url": "https://github.com/TigreGotico/tugaphone",
     "category": "Phonetics & G2P",
     "tags": [
@@ -461,21 +417,6 @@
       "Portuguese"
     ],
     "featured": false,
-    "descriptions": {
-      "pt": "Ferramentas de grafema para fonema para português.",
-      "es": "Herramientas de grafema a fonema para portugués.",
-      "de": "Portugiesische Graphem-zu-Phonem-Werkzeuge.",
-      "nl": "Portugese grafeem-naar-foneem-hulpmiddelen.",
-      "fr": "Outils graphème-vers-phonème pour le portugais.",
-      "it": "Strumenti grafema-fonema per il portoghese.",
-      "ru": "Инструменты преобразования графем в фонемы для португальского языка.",
-      "ar": "أدوات تحويل الحروف إلى صوتيات للغة البرتغالية.",
-      "fa": "ابزارهای گرافم به واج برای زبان پرتغالی.",
-      "hi": "पुर्तगाली grapheme-to-phoneme उपकरण।",
-      "zh": "葡萄牙语字素到音素工具。",
-      "ko": "포르투갈어 자소-음소 변환 도구.",
-      "ja": "ポルトガル語の書記素から音素への変換ツール。"
-    },
     "demo": "https://huggingface.co/spaces/TigreGotico/tugaphone",
     "pypi": "tugaphone"
   },
@@ -597,7 +538,7 @@
   {
     "id": "silabificador",
     "name": "Silabificador",
-    "description": "Portuguese text syllabification tool.",
+    "description": "Splits Portuguese words into syllables and finds the stressed one, following the 1990 spelling agreement.",
     "url": "https://github.com/TigreGotico/silabificador",
     "category": "Phonetics & G2P",
     "tags": [
@@ -606,21 +547,6 @@
       "Portuguese"
     ],
     "featured": false,
-    "descriptions": {
-      "pt": "Ferramenta de silabificação de texto em português.",
-      "es": "Herramienta de silabificación de texto en portugués.",
-      "de": "Werkzeug zur Silbentrennung für portugiesischen Text.",
-      "nl": "Portugees hulpmiddel voor lettergreepverdeling.",
-      "fr": "Outil de syllabification de texte portugais.",
-      "it": "Strumento di sillabazione del testo portoghese.",
-      "ru": "Инструмент слогоделения для португальского текста.",
-      "ar": "أداة تقطيع مقطعي للنصوص البرتغالية.",
-      "fa": "ابزار هجابندی متن پرتغالی.",
-      "hi": "पुर्तगाली टेक्स्ट शब्दांश-विभाजन उपकरण।",
-      "zh": "葡萄牙语文本音节切分工具。",
-      "ko": "포르투갈어 텍스트 음절 분리 도구.",
-      "ja": "ポルトガル語テキストの音節分割ツール。"
-    },
     "demo": "https://huggingface.co/spaces/TigreGotico/silabificador",
     "pypi": "silabificador"
   },
@@ -1507,7 +1433,7 @@
   {
     "id": "tugalex",
     "name": "tugalex",
-    "description": "A lexicon handler and linguistic utility for Portuguese dialects.",
+    "description": "Portuguese lexicon data: regional words, noun genders, given names, archaisms and spelling-agreement pairs.",
     "url": "https://github.com/TigreGotico/tugalex",
     "category": "NLP & Language",
     "tags": [
@@ -1516,21 +1442,6 @@
       "lexicon"
     ],
     "featured": false,
-    "descriptions": {
-      "pt": "Um gestor de léxico e utilitário linguístico para dialetos do português.",
-      "es": "Gestor de léxico y utilidad lingüística para los dialectos del portugués.",
-      "de": "Ein Lexikon-Handler und linguistisches Hilfswerkzeug für portugiesische Dialekte.",
-      "nl": "Een lexiconhandler en linguïstisch hulpmiddel voor Portugese dialecten.",
-      "fr": "Un gestionnaire de lexique et un utilitaire linguistique pour les dialectes portugais.",
-      "it": "Un gestore di lessico e utilità linguistica per i dialetti portoghesi.",
-      "ru": "Обработчик лексикона и лингвистическая утилита для португальских диалектов.",
-      "ar": "معالج معجمي وأداة لغوية للهجات البرتغالية.",
-      "fa": "یک مدیر واژگان و ابزار زبانی برای گویش‌های پرتغالی.",
-      "hi": "पुर्तगाली बोलियों के लिए एक लेक्सिकॉन हैंडलर और भाषाई उपयोगिता।",
-      "zh": "面向葡萄牙语方言的词典处理器与语言学工具。",
-      "ko": "포르투갈어 방언을 위한 어휘 핸들러 및 언어 유틸리티.",
-      "ja": "ポルトガル語方言のためのレキシコンハンドラおよび言語ユーティリティ。"
-    },
     "pypi": "tugalex"
   },
   {
@@ -3233,7 +3144,7 @@
   {
     "id": "bifonia",
     "name": "bifonia",
-    "description": "European-Portuguese heterophonic homograph disambiguation for TTS — picks the right pronunciation of words spelled alike but read differently by meaning (sede = thirst vs headquarters, forma = mould vs shape). Pure-Python rules plus learned models, with open datasets.",
+    "description": "Picks the right reading of Portuguese words spelled alike but said differently (sede, colher) for TTS.",
     "url": "https://github.com/TigreGotico/bifonia",
     "category": "Phonetics & G2P",
     "tags": [
@@ -3245,21 +3156,6 @@
       "Portuguese"
     ],
     "featured": false,
-    "descriptions": {
-      "pt": "Desambiguação de homógrafos heterófonos do português europeu para TTS — escolhe a pronúncia correta de palavras escritas de igual forma mas lidas de modo diferente consoante o significado (sede = de água vs central, forma = molde vs figura). Regras em Python puro mais modelos aprendidos, com datasets abertos.",
-      "es": "Desambiguación de homógrafos heterófonos para TTS en portugués europeo: elige la pronunciación correcta de palabras que se escriben igual pero se leen distinto según el significado (sede = sed frente a sede central, forma = molde frente a forma). Reglas en Python puro más modelos aprendidos, con conjuntos de datos abiertos.",
-      "de": "Disambiguierung heterophoner Homographen im europäischen Portugiesisch für TTS — wählt die korrekte Aussprache gleich geschriebener, aber je nach Bedeutung unterschiedlich gelesener Wörter (sede = Durst vs. Sitz, forma = Form vs. Gestalt). Reine Python-Regeln plus gelernte Modelle, mit offenen Datensätzen.",
-      "nl": "Heterofone homograafdisambiguatie voor het Europees Portugees ten behoeve van TTS — kiest de juiste uitspraak van woorden die hetzelfde geschreven worden maar naar betekenis anders klinken (sede = dorst vs hoofdkantoor, forma = mal vs vorm). Pure-Python-regels plus geleerde modellen, met open datasets.",
-      "fr": "Désambiguïsation des homographes hétérophones du portugais européen pour la TTS — choisit la bonne prononciation des mots écrits à l'identique mais lus différemment selon le sens (sede = soif ou siège, forma = moule ou forme). Règles en Python pur plus modèles appris, avec des jeux de données ouverts.",
-      "it": "Disambiguazione degli omografi eterofonici per il portoghese europeo nel TTS — sceglie la pronuncia corretta di parole scritte allo stesso modo ma lette diversamente a seconda del significato (sede = sete vs sede aziendale, forma = stampo vs forma). Regole in puro Python più modelli addestrati, con dataset aperti.",
-      "ru": "Разрешение гетерофонных омографов европейского португальского для TTS — выбирает правильное произношение слов, пишущихся одинаково, но читающихся по-разному в зависимости от значения (sede = жажда или штаб-квартира, forma = форма для литья или форма). Правила на чистом Python плюс обученные модели, с открытыми датасетами.",
-      "ar": "إزالة لبس المتجانسات الخطّية المتغايرة النطق في البرتغالية الأوروبية لأجل TTS — يختار النطق الصحيح للكلمات المكتوبة بالطريقة نفسها لكنها تُقرأ بشكل مختلف حسب المعنى (sede = العطش مقابل المقر، forma = القالب مقابل الشكل). قواعد بلغة Python خالصة إضافة إلى نماذج مُتعلّمة، مع مجموعات بيانات مفتوحة.",
-      "fa": "ابهام‌زدایی هم‌نگاره‌های ناهمگویه در پرتغالی اروپایی برای TTS — تلفظ درست واژه‌هایی را که یکسان نوشته می‌شوند اما بر پایه معنا متفاوت خوانده می‌شوند برمی‌گزیند (sede = تشنگی در برابر مقر، forma = قالب در برابر شکل). قواعد کاملاً پایتونی به‌همراه مدل‌های یادگرفته و دیتاست‌های باز.",
-      "hi": "TTS के लिए यूरोपीय-पुर्तगाली विषमस्वनिक समरूप-शब्द असंदिग्धीकरण — एक जैसे लिखे पर अर्थ के अनुसार भिन्न पढ़े जाने वाले शब्दों का सही उच्चारण चुनता है (sede = प्यास बनाम मुख्यालय, forma = साँचा बनाम आकार)। शुद्ध-Python नियम और प्रशिक्षित मॉडल, खुले डेटासेट के साथ।",
-      "zh": "面向 TTS 的欧洲葡萄牙语异读同形词消歧——为拼写相同但因词义不同而读法不同的词选择正确发音（sede = 口渴 vs 总部，forma = 模具 vs 形状）。纯 Python 规则加学习模型，并附开放数据集。",
-      "ko": "TTS를 위한 유럽 포르투갈어 이음 동철이의어 중의성 해소 — 철자는 같지만 의미에 따라 다르게 읽히는 단어의 올바른 발음을 선택합니다(sede = 갈증 vs 본부, forma = 틀 vs 형태). 순수 Python 규칙과 학습 모델, 오픈 데이터셋 포함.",
-      "ja": "TTS向けのヨーロッパポルトガル語における異音同綴語の曖昧性解消。綴りは同じでも意味によって読み方が異なる語（sede＝渇き対本部、forma＝型対形）の正しい発音を選択する。純Python製のルールと学習モデルを備え、オープンデータセットを伴う。"
-    },
     "demo": "https://huggingface.co/spaces/TigreGotico/bifonia",
     "pypi": "bifonia"
   },
@@ -3617,7 +3513,7 @@
   {
     "id": "arbtok",
     "name": "arbtok",
-    "description": "Rule-based Arabic (MSA) text-to-IPA with tashkeel diacritization, built on orthography2ipa — a context-sensitive token tree handles sun-letter assimilation, hamzat al-waṣl, tanwīn and tāʾ marbūṭa, diacritizing bare text first via bundled ONNX models.",
+    "description": "Arabic text to IPA for MSA and the spoken dialects, with diacritization, built on orthography2ipa.",
     "url": "https://github.com/TigreGotico/arbtok",
     "category": "Phonetics & G2P",
     "tags": [
@@ -3627,21 +3523,6 @@
       "diacritization"
     ],
     "featured": false,
-    "descriptions": {
-      "pt": "Conversão de texto árabe (MSA) para IPA baseada em regras, com diacritização tashkeel, assente no orthography2ipa — uma árvore de tokens sensível ao contexto trata a assimilação das letras solares, a hamzat al-waṣl, o tanwīn e o tāʾ marbūṭa, diacritizando primeiro o texto sem vogais através de modelos ONNX incluídos.",
-      "es": "Conversión de texto árabe (MSA) a IPA basada en reglas con diacritización tashkeel, construida sobre orthography2ipa: un árbol de tokens sensible al contexto gestiona la asimilación de las letras solares, la hamzat al-waṣl, el tanwīn y la tāʾ marbūṭa, diacritizando primero el texto sin vocalizar mediante modelos ONNX incluidos.",
-      "de": "Regelbasierte Arabisch-(MSA)-Text-zu-IPA-Umwandlung mit Tashkeel-Diakritisierung, aufgebaut auf orthography2ipa — ein kontextsensitiver Token-Baum behandelt Sonnenbuchstaben-Assimilation, Hamzat al-waṣl, Tanwīn und Tāʾ marbūṭa und diakritisiert bloßen Text zuvor über mitgelieferte ONNX-Modelle.",
-      "nl": "Op regels gebaseerde Arabische (MSA) tekst-naar-IPA met tashkeel-diacritisering, gebouwd op orthography2ipa — een contextgevoelige tokenboom verwerkt zonneletter-assimilatie, hamzat al-waṣl, tanwīn en tāʾ marbūṭa, en diacritiseert kale tekst eerst via meegeleverde ONNX-modellen.",
-      "fr": "Conversion arabe (MSA) texte-vers-IPA à base de règles avec diacritisation tashkeel, construite sur orthography2ipa — un arbre de tokens sensible au contexte gère l'assimilation des lettres solaires, la hamzat al-waṣl, le tanwīn et le tāʾ marbūṭa, en diacritisant d'abord le texte nu via des modèles ONNX intégrés.",
-      "it": "Conversione testo-IPA per l'arabo (MSA) basata su regole con diacritizzazione tashkeel, costruita su orthography2ipa — un albero di token sensibile al contesto gestisce l'assimilazione delle lettere solari, la hamzat al-waṣl, il tanwīn e la tāʾ marbūṭa, diacritizzando prima il testo nudo tramite modelli ONNX inclusi.",
-      "ru": "Преобразование арабского (MSA) текста в IPA на правилах с огласовкой ташкиль, построенное на orthography2ipa — контекстно-зависимое дерево токенов обрабатывает ассимиляцию солнечных букв, хамзат аль-васль, танвин и та-марбуту, предварительно огласовывая голый текст с помощью встроенных моделей ONNX.",
-      "ar": "تحويل نص عربي (فصحى) إلى IPA قائم على القواعد مع التشكيل، مبني على orthography2ipa — شجرة رموز حساسة للسياق تعالج إدغام الحروف الشمسية، وهمزة الوصل، والتنوين، والتاء المربوطة، مع تشكيل النص المجرّد أولًا عبر نماذج ONNX مُرفقة.",
-      "fa": "تبدیل متن عربی (MSA) به IPA مبتنی بر قاعده با اعراب‌گذاری تشکیل، ساخته‌شده بر پایه orthography2ipa — یک درخت توکن حساس به بافت، هم‌گونی حروف شمسی، همزهٔ وصل، تنوین و تاء مربوطه را مدیریت می‌کند و ابتدا متن بدون اعراب را از طریق مدل‌های همراه ONNX اعراب‌گذاری می‌کند.",
-      "hi": "orthography2ipa पर निर्मित tashkeel विशेषकीकरण के साथ नियम-आधारित अरबी (MSA) text-to-IPA — एक संदर्भ-संवेदनशील टोकन वृक्ष sun-letter समीकरण, hamzat al-waṣl, tanwīn और tāʾ marbūṭa को संभालता है, बंडल किए गए ONNX मॉडल के माध्यम से पहले बेयर टेक्स्ट को विशेषकित करता है।",
-      "zh": "基于 orthography2ipa、带 tashkeel 加符的规则式阿拉伯语（MSA）文本转 IPA——上下文敏感的标记树处理太阳字母同化、hamzat al-waṣl、tanwīn 和 tāʾ marbūṭa，并先通过内置 ONNX 模型对无标记文本加符。",
-      "ko": "orthography2ipa 기반의 tashkeel 발음 부호를 포함한 규칙 기반 아랍어(MSA) 텍스트-IPA 변환 — 문맥 민감 토큰 트리가 태양 문자 동화, hamzat al-waṣl, tanwīn, tāʾ marbūṭa를 처리하며, 번들된 ONNX 모델로 무부호 텍스트를 먼저 발음 부호화합니다.",
-      "ja": "orthography2ipa上に構築された、タシュキール（母音記号付与）を伴うルールベースのアラビア語（MSA）テキストからIPAへの変換。文脈依存のトークンツリーが太陽文字の同化、ハムザ・アルワスル、タンウィーン、ター・マルブータを処理し、まず付属のONNXモデルで無記号テキストに母音記号を付与する。"
-    },
     "demo": "https://huggingface.co/spaces/TigreGotico/arbtok",
     "pypi": "arbtok"
   },
@@ -3768,7 +3649,7 @@
   {
     "id": "desacordo_ortografico",
     "name": "desacordo_ortografico",
-    "description": "Detect and convert between seven Portuguese orthographic norms — the pre-1911 etymological writing, the 1911/1943/1945/1971/1973 reforms, and the Acordo Ortográfico de 1990 with its European and Brazilian sub-variants.",
+    "description": "Detects and converts Portuguese text between seven spelling norms, from 1911 to the 1990 agreement.",
     "url": "https://github.com/TigreGotico/desacordo_ortografico",
     "category": "Phonetics & G2P",
     "tags": [
@@ -3778,21 +3659,6 @@
       "text conversion"
     ],
     "featured": false,
-    "descriptions": {
-      "pt": "Deteta e converte entre sete normas ortográficas do português — a escrita etimológica anterior a 1911, as reformas de 1911/1943/1945/1971/1973 e o Acordo Ortográfico de 1990 com as suas subvariantes europeia e brasileira.",
-      "es": "Detecta y convierte entre siete normas ortográficas del portugués: la escritura etimológica anterior a 1911, las reformas de 1911/1943/1945/1971/1973 y el Acordo Ortográfico de 1990 con sus subvariantes europea y brasileña.",
-      "de": "Erkennen und Konvertieren zwischen sieben portugiesischen Rechtschreibnormen — der etymologischen Schreibweise vor 1911, den Reformen von 1911/1943/1945/1971/1973 und dem Acordo Ortográfico von 1990 mit seinen europäischen und brasilianischen Untervarianten.",
-      "nl": "Detecteer en converteer tussen zeven Portugese orthografische normen — de pre-1911 etymologische schrijfwijze, de hervormingen van 1911/1943/1945/1971/1973, en het Acordo Ortográfico de 1990 met zijn Europese en Braziliaanse subvarianten.",
-      "fr": "Détecter et convertir entre sept normes orthographiques portugaises — l'écriture étymologique d'avant 1911, les réformes de 1911/1943/1945/1971/1973, et l'Acordo Ortográfico de 1990 avec ses sous-variantes européenne et brésilienne.",
-      "it": "Rileva e converte tra sette norme ortografiche portoghesi — la scrittura etimologica pre-1911, le riforme del 1911/1943/1945/1971/1973 e l'Acordo Ortográfico del 1990 con le sue sotto-varianti europea e brasiliana.",
-      "ru": "Обнаружение и преобразование между семью нормами португальской орфографии — дореформенное этимологическое письмо до 1911 года, реформы 1911/1943/1945/1971/1973 годов и Орфографическое соглашение 1990 года с его европейским и бразильским подвариантами.",
-      "ar": "اكتشف وحوّل بين سبع قواعد إملائية برتغالية — الكتابة الاشتقاقية لما قبل 1911، وإصلاحات 1911/1943/1945/1971/1973، واتفاق الإملاء لعام 1990 بمتغيريه الأوروبي والبرازيلي.",
-      "fa": "تشخیص و تبدیل میان هفت هنجار املایی پرتغالی — نگارش ریشه‌شناختی پیش از ۱۹۱۱، اصلاحات ۱۹۱۱/۱۹۴۳/۱۹۴۵/۱۹۷۱/۱۹۷۳ و Acordo Ortográfico سال ۱۹۹۰ با زیرگونه‌های اروپایی و برزیلی آن.",
-      "hi": "सात पुर्तगाली वर्तनी मानदंडों के बीच पता लगाएं और परिवर्तित करें — 1911-पूर्व व्युत्पत्तिपरक लेखन, 1911/1943/1945/1971/1973 सुधार, और Acordo Ortográfico de 1990 अपने यूरोपीय और ब्राज़ीलियाई उप-प्रकारों के साथ।",
-      "zh": "检测并在七种葡萄牙语正字法规范之间转换——1911 年以前的词源写法，1911/1943/1945/1971/1973 年的改革，以及 1990 年正字法协定及其欧洲和巴西子变体。",
-      "ko": "일곱 가지 포르투갈어 정서법 규범 간의 감지 및 변환 — 1911년 이전 어원적 표기, 1911/1943/1945/1971/1973년 개혁, 그리고 유럽 및 브라질 하위 변형을 포함한 1990년 Acordo Ortográfico.",
-      "ja": "7つのポルトガル語正書法規範の検出と相互変換。1911年以前の語源的表記、1911／1943／1945／1971／1973年の改革、およびそのヨーロッパ・ブラジル両下位変種を伴う1990年正書法協定（Acordo Ortográfico de 1990）に対応する。"
-    },
     "demo": "https://huggingface.co/spaces/TigreGotico/desacordo_ortografico",
     "pypi": "desacordo-ortografico"
   },
@@ -4093,7 +3959,7 @@
   {
     "id": "scriptconv",
     "name": "scriptconv",
-    "description": "Zero-dependency script and phoneme-notation core — ISO-15924 detection, IPA ↔ ARPABET/X-SAMPA/Kirshenbaum/Cotovía, Buckwalter ↔ Arabic, Hangul → jamo, kana.",
+    "description": "Zero-dependency script and phonetic-notation toolkit: script detection, IPA ↔ ARPABET/X-SAMPA, romanizations, and one registry for many phonemizers.",
     "url": "https://github.com/TigreGotico/scriptconv",
     "category": "Phonetics & G2P",
     "tags": [
@@ -4103,22 +3969,21 @@
       "zero dependencies"
     ],
     "featured": false,
-    "descriptions": {
-      "pt": "Núcleo de escrita e notação fonémica sem dependências — deteção ISO-15924, IPA ↔ ARPABET/X-SAMPA/Kirshenbaum/Cotovía, Buckwalter ↔ árabe, Hangul → jamo, kana.",
-      "es": "Núcleo de escrituras y notación fonémica sin dependencias — detección ISO-15924, IPA ↔ ARPABET/X-SAMPA/Kirshenbaum/Cotovía, Buckwalter ↔ árabe, Hangul → jamo, kana.",
-      "de": "Abhängigkeitsfreier Kern für Schriften und Phonemnotationen — ISO-15924-Erkennung, IPA ↔ ARPABET/X-SAMPA/Kirshenbaum/Cotovía, Buckwalter ↔ Arabisch, Hangul → Jamo, Kana.",
-      "nl": "Afhankelijkheidsvrije kern voor schriften en foneemnotaties — ISO-15924-detectie, IPA ↔ ARPABET/X-SAMPA/Kirshenbaum/Cotovía, Buckwalter ↔ Arabisch, Hangul → jamo, kana.",
-      "fr": "Noyau sans dépendances pour écritures et notations phonémiques — détection ISO-15924, IPA ↔ ARPABET/X-SAMPA/Kirshenbaum/Cotovía, Buckwalter ↔ arabe, Hangul → jamo, kana.",
-      "it": "Nucleo senza dipendenze per scritture e notazioni fonemiche — rilevamento ISO-15924, IPA ↔ ARPABET/X-SAMPA/Kirshenbaum/Cotovía, Buckwalter ↔ arabo, Hangul → jamo, kana.",
-      "ru": "Ядро для письменностей и фонемных нотаций без зависимостей — определение ISO-15924, IPA ↔ ARPABET/X-SAMPA/Kirshenbaum/Cotovía, Бакуолтер ↔ арабский, хангыль → чамо, кана.",
-      "ar": "نواة خالية من التبعيات للنصوص وترميزات الفونيمات — كشف ISO-15924، وتحويل IPA ↔ ARPABET/X-SAMPA/Kirshenbaum/Cotovía، وBuckwalter ↔ العربية، وهانغل ← جامو، وكانا.",
-      "fa": "هستهٔ بدون وابستگی برای خط‌ها و نشانه‌گذاری واجی — تشخیص ISO-15924، تبدیل IPA ↔ ARPABET/X-SAMPA/Kirshenbaum/Cotovía، بوکوالتر ↔ عربی، هانگول ← جامو، کانا.",
-      "hi": "शून्य-निर्भरता लिपि और स्वनिम-नोटेशन कोर — ISO-15924 पहचान, IPA ↔ ARPABET/X-SAMPA/Kirshenbaum/Cotovía, Buckwalter ↔ अरबी, हांगुल → जामो, काना।",
-      "zh": "零依赖的文字与音素记号核心库——ISO-15924 检测、IPA ↔ ARPABET/X-SAMPA/Kirshenbaum/Cotovía、Buckwalter ↔ 阿拉伯文、谚文 → 字母、假名。",
-      "ko": "의존성 없는 문자·음소 표기 핵심 라이브러리 — ISO-15924 감지, IPA ↔ ARPABET/X-SAMPA/Kirshenbaum/Cotovía, 버크월터 ↔ 아랍 문자, 한글 → 자모, 가나 지원.",
-      "ja": "依存関係ゼロの文字体系・音素表記コア — ISO-15924判定、IPA ↔ ARPABET/X-SAMPA/Kirshenbaum/Cotovía、Buckwalter ↔ アラビア文字、ハングル → 字母、かな。"
-    },
     "pypi": "scriptconv"
+  },
+  {
+    "id": "ovos-scriptconv-g2p-plugin",
+    "name": "ovos-scriptconv-g2p-plugin",
+    "description": "OVOS G2P plugin: any scriptconv phonemizer as IPA, configured by name.",
+    "url": "https://github.com/TigreGotico/ovos-scriptconv-g2p-plugin",
+    "category": "Phonetics & G2P",
+    "tags": [
+      "OVOS",
+      "G2P",
+      "IPA"
+    ],
+    "featured": false,
+    "pypi": "ovos-scriptconv-g2p-plugin"
   },
   {
     "id": "euskaphone",
@@ -4553,7 +4418,7 @@
   {
     "id": "chronologia",
     "name": "chronologia",
-    "description": "Reads dates and times in many languages, converts between 18 calendars and the Gregorian, and speaks Portuguese dates.",
+    "description": "Reads dates and times in 65 languages, converts between 18 calendars and the Gregorian, and speaks Portuguese dates.",
     "url": "https://github.com/TigreGotico/chronologia",
     "category": "NLP & Language",
     "tags": [
@@ -4597,7 +4462,7 @@
   {
     "id": "linguatag",
     "name": "linguatag",
-    "description": "Reads, standardizes and matches BCP 47 language tags, with regional varieties and a cited family tree of languages.",
+    "description": "Reads, standardizes and matches BCP 47 language tags, with cited regional varieties, places and a family tree of languages.",
     "url": "https://github.com/TigreGotico/linguatag",
     "category": "NLP & Language",
     "tags": [
@@ -4625,7 +4490,7 @@
   {
     "id": "pt2barranquenho",
     "name": "pt2barranquenho",
-    "description": "Rule-based translator from European Portuguese to Barranquenho.",
+    "description": "Rule-based translator from European Portuguese to Barranquenho, the border variety of Barrancos, scored against a gold set.",
     "url": "https://github.com/TigreGotico/pt2barranquenho",
     "category": "NLP & Language",
     "tags": [
@@ -4640,7 +4505,7 @@
   {
     "id": "pt2mirandese",
     "name": "pt2mirandese",
-    "description": "Rule-based translator from European Portuguese to Mirandese.",
+    "description": "Rule-based translator from European Portuguese to Mirandese, with Mirandese articles, gender and elision, scored against a Mirandese gold set.",
     "url": "https://github.com/TigreGotico/pt2mirandese",
     "category": "NLP & Language",
     "tags": [
