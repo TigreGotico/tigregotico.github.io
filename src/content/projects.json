@@ -12,7 +12,8 @@
     ],
     "imageLocal": "phoonnx.png",
     "featured": true,
-    "pypi": "phoonnx"
+    "pypi": "phoonnx",
+    "demo": "https://tigregotico.pt/demo/"
   },
   {
     "id": "phoonnx-js",
@@ -119,7 +120,7 @@
       "protocol"
     ],
     "image": "https://github.com/JarbasHiveMind/HiveMind-assets/raw/master/logo/hivemind-512.png",
-    "featured": true,
+    "featured": false,
     "descriptions": {
       "pt": "Um protocolo para construir redes hierárquicas de agentes — dispositivos satélite leves ligam-se por uma malha cifrada a qualquer agente conversacional, do OpenVoiceOS a personas LLM e agentes A2A arbitrários. O ecossistema abrange protocolos de transporte, satélites de voz, pontes de chat, criptografia e descoberta sem configuração.",
       "es": "Un protocolo para construir redes jerárquicas de agentes: dispositivos satélite ligeros se conectan por una malla cifrada a cualquier agente conversacional, desde OpenVoiceOS hasta personas LLM y agentes A2A arbitrarios. El ecosistema abarca protocolos de transporte, satélites de voz, puentes de chat, criptografía y descubrimiento sin configuración.",
@@ -148,7 +149,7 @@
       "voice platform"
     ],
     "image": "https://www.openvoiceos.org/images/logo.png",
-    "featured": true,
+    "featured": false,
     "descriptions": {
       "pt": "Plataforma de assistente de voz open-source, comunitária e centrada na privacidade. A TigreGótico é contribuidora central de todo o ecossistema — mantendo plugins de fala, serviços STT/TTS, ferramentas de desenvolvimento e trabalho formal de especificação em dezenas de repositórios.",
       "es": "Plataforma de asistente de voz de código abierto, comunitaria y centrada en la privacidad. TigreGótico es contribuidor central de todo el ecosistema: mantiene plugins de voz, servicios STT/TTS, herramientas de desarrollo y trabajo formal de especificación en decenas de repositorios.",
@@ -325,7 +326,7 @@
       "normalization",
       "vocabulary"
     ],
-    "featured": true,
+    "featured": false,
     "url": "https://github.com/TigreGotico/mediavocab",
     "descriptions": {
       "pt": "Um vocabulário partilhado de metadados de media e uma camada de normalização que unifica a forma como títulos, artistas e identificadores são mapeados entre clientes de media e integrações do Music Assistant.",
@@ -355,7 +356,7 @@
       "training",
       "wake word"
     ],
-    "featured": false,
+    "featured": true,
     "url": "https://github.com/TigreGotico/wakeforge",
     "descriptions": {
       "pt": "Um treinador de modelos de palavra de ativação desenvolvido ao abrigo de uma bolsa NLnet para o OpenVoiceOS — cria palavras de ativação personalizadas, no dispositivo, a partir das tuas próprias amostras.",
@@ -417,7 +418,7 @@
       "phonetics",
       "Portuguese"
     ],
-    "featured": false,
+    "featured": true,
     "demo": "https://huggingface.co/spaces/TigreGotico/tugaphone",
     "pypi": "tugaphone"
   },
@@ -1270,7 +1271,7 @@
       "anti-bot",
       "scraping"
     ],
-    "featured": true,
+    "featured": false,
     "descriptions": {
       "pt": "Uma subclasse de requests.Session que contorna a Cloudflare (impersonação curl_cffi, FlareSolverr, recurso ao Wayback) — o transporte anti-bot por detrás dos nossos scrapers.",
       "es": "Una subclase de requests.Session que sortea Cloudflare (impersonación con curl_cffi, FlareSolverr, respaldo con Wayback): el transporte antibots que hay detrás de nuestros scrapers.",
@@ -1633,7 +1634,7 @@
       "classification",
       "questions"
     ],
-    "featured": true,
+    "featured": false,
     "descriptions": {
       "pt": "Analisa e classifica perguntas.",
       "es": "Analiza y clasifica preguntas.",
@@ -3168,7 +3169,7 @@
       "IPA",
       "Portuguese"
     ],
-    "featured": false,
+    "featured": true,
     "demo": "https://huggingface.co/spaces/TigreGotico/bifonia",
     "pypi": "bifonia"
   },
@@ -4439,7 +4440,7 @@
       "calendars",
       "NLP"
     ],
-    "featured": false,
+    "featured": true,
     "demo": "https://huggingface.co/spaces/TigreGotico/chronologia",
     "pypi": "chronologia"
   },
@@ -4454,7 +4455,7 @@
       "NLP",
       "TTS"
     ],
-    "featured": false,
+    "featured": true,
     "demo": "https://huggingface.co/spaces/TigreGotico/numtag",
     "pypi": "numtag"
   },
@@ -4468,7 +4469,7 @@
       "TTS",
       "text normalisation"
     ],
-    "featured": false,
+    "featured": true,
     "pypi": "text2spoken",
     "demo": "https://huggingface.co/spaces/TigreGotico/text2spoken"
   },
