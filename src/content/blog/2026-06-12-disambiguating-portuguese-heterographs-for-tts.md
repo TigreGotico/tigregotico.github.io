@@ -37,7 +37,7 @@ A part-of-speech tagger separates `colher` the noun from `colher` the verb. But 
 
 ### What bifonia does
 
-[bifonia](https://github.com/TigreGotico/bifonia) is a small Python library. Its only dependency is [linguatag](https://github.com/TigreGotico/linguatag), for language tags. It reads the sentence, selects the meaning of each homograph with rules and small statistical models, and writes the accent mark that the meaning needs:
+[bifonia](https://github.com/TigreGotico/bifonia) is a small Python library. It reads the sentence, selects the meaning of each homograph with rules and small statistical models, and writes the accent mark that the meaning needs:
 
 ```python
 from bifonia import add_extra_diacritics
