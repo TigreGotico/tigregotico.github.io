@@ -89,3 +89,5 @@ Some uses:
 - **Find our errors.** A row where the library fails shows a defect. A row that is itself wrong shows a defect in the data. Both are useful reports.
 
 numtag-benchmark and chronologia-benchmark are under Apache-2.0. The o2i sets give the licence per row, in the `licence` column. A few rows of the word set carry a non-commercial licence: filter on that column when you need commercial rights.
+
+Try it in your browser: [numtag](https://huggingface.co/spaces/TigreGotico/numtag), [chronologia](https://huggingface.co/spaces/TigreGotico/chronologia), [orthography2ipa](https://huggingface.co/spaces/TigreGotico/orthography2ipa).

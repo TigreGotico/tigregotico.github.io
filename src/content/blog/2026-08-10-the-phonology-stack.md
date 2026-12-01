@@ -181,3 +181,5 @@ A few components are explicitly not finished, native-reviewed references: arbtok
 ## Why this matters if your language has no speech tooling
 
 Most of the world's languages have no commercial TTS voice, no commercial STT model, and no professionally maintained pronunciation dictionary. The layered design above means that gap doesn't require building a phonology engine from scratch: it requires writing a spec for the target language's sound system and, where possible, a lexicon of its irregular words. The lattice engine, the notation conversions, and the search tooling are already there. If your language, dialect, or product needs pronunciation support that doesn't exist yet, that's the kind of work we take on. See **[our services](/services)** or **[get in touch](/contact)**.
+
+Try it in your browser: [orthography2ipa](https://huggingface.co/spaces/TigreGotico/orthography2ipa), [tugaphone](https://huggingface.co/spaces/TigreGotico/tugaphone), [silabificador](https://huggingface.co/spaces/TigreGotico/silabificador), [bifonia](https://huggingface.co/spaces/TigreGotico/bifonia), [arbtok](https://huggingface.co/spaces/TigreGotico/arbtok).

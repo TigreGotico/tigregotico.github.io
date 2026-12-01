@@ -181,3 +181,5 @@ draft: false
 ## لماذا يهم هذا إن كانت لغتك بلا أدوات صوتية
 
 لا تملك معظم لغات العالم صوت TTS تجاريًا، ولا نموذج STT تجاريًا، ولا معجم نطقي مُصان احترافيًا. التصميم الطبقي أعلاه يعني أن تلك الفجوة لا تحتاج بناء محرك صوتيات من الصفر: تحتاج كتابة مواصفة لنظام صوت اللغة المستهدفة، وحيث أمكن، معجمًا لكلماتها الشاذة. محرك الشبكة، وتحويلات الترميز، وأدوات البحث موجودة أصلًا. إن كانت لغتك، أو لهجتك، أو منتجك يحتاج دعم نطق غير موجود بعد، فهذا هو نوع العمل الذي نتولاه — انظر **[خدماتنا](/ar/services)** أو [تواصل معنا](/ar/contact).
+
+جرّبه في المتصفح: [orthography2ipa](https://huggingface.co/spaces/TigreGotico/orthography2ipa), [tugaphone](https://huggingface.co/spaces/TigreGotico/tugaphone), [silabificador](https://huggingface.co/spaces/TigreGotico/silabificador), [bifonia](https://huggingface.co/spaces/TigreGotico/bifonia), [arbtok](https://huggingface.co/spaces/TigreGotico/arbtok).

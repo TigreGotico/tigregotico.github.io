@@ -82,3 +82,5 @@ pip install git+https://github.com/TigreGotico/silabificador
 더 넓은 다국어 매핑에 대해서는 [orthography2ipa](https://github.com/TigreGotico/orthography2ipa)를 참조하십시오. 결정론적이고 빠르며 오프라인이고, 포르투갈어권 세계 전체의 폭을 위해 구축되었습니다.
 
 이 포르투갈어 음성학 스택은 우리의 **[820개 언어를 위한 자소-IPA 작업](/ko/blog/2026-01-15-grapheme-to-ipa-for-350-languages)** 위에 세워졌으며, **[감자에서도 돌아가는 TTS](/ko/blog/2026-05-10-tts-that-runs-on-a-potato)**와 **[Miro & Dii 다국어 음성](/ko/blog/2026-06-15-two-voices-every-language-miro-and-dii)**의 음성적 근간을 이룹니다.
+
+브라우저에서 사용해 보세요: [tugaphone](https://huggingface.co/spaces/TigreGotico/tugaphone), [silabificador](https://huggingface.co/spaces/TigreGotico/silabificador), [bifonia](https://huggingface.co/spaces/TigreGotico/bifonia), [orthography2ipa](https://huggingface.co/spaces/TigreGotico/orthography2ipa).

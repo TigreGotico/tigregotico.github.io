@@ -181,3 +181,5 @@ silabificador와 tugaphone이 매일 어떻게 함께 작동하는지에 대해�
 ## 여러분의 언어에 음성 도구가 없다면 이것이 중요한 이유
 
 세계 대부분의 언어에는 상업적 TTS 음성도, 상업적 STT 모델도, 전문적으로 유지 관리되는 발음 사전도 없습니다. 위의 계층화된 설계는 그 공백을 메우기 위해 음운론 엔진을 처음부터 만들 필요가 없다는 것을 의미합니다: 대상 언어의 소리 체계에 대한 사양과, 가능하다면 그 불규칙 단어들의 사전을 작성하기만 하면 됩니다. 격자 엔진, 표기법 변환, 검색 도구는 이미 거기에 있습니다. 여러분의 언어, 방언, 또는 제품에 아직 존재하지 않는 발음 지원이 필요하다면, 그것이 바로 저희가 맡는 종류의 작업입니다 — **[저희 서비스](/ko/services)**를 확인하시거나 **[문의해 주세요](/ko/contact)**.
+
+브라우저에서 사용해 보세요: [orthography2ipa](https://huggingface.co/spaces/TigreGotico/orthography2ipa), [tugaphone](https://huggingface.co/spaces/TigreGotico/tugaphone), [silabificador](https://huggingface.co/spaces/TigreGotico/silabificador), [bifonia](https://huggingface.co/spaces/TigreGotico/bifonia), [arbtok](https://huggingface.co/spaces/TigreGotico/arbtok).

@@ -124,3 +124,5 @@ orthography2ipa distance es-ES it-IT --json
 यह तय करने वाला कोई अपारदर्शी मॉडल नहीं है कि आपके उपयोगकर्ताओं की भाषाएँ कैसी सुनाई देती हैं। मैपिंग ऑडिट योग्य हैं, स्रोत पृष्ठ तक उद्धृत हैं, और एक भाषा जोड़ना एक प्रमाणित JSON फ़ाइल लिखना है — [`docs/contributing/spec_authoring.md`](https://github.com/TigreGotico/orthography2ipa/blob/dev/docs/contributing/spec_authoring.md) और [गेटिंग-स्टार्टेड गाइड](https://github.com/TigreGotico/orthography2ipa/blob/dev/docs/guide/getting_started.md) से शुरू करें। TTS, ASR, या ध्वन्यात्मक NLP बनाने वाले किसी भी व्यक्ति के लिए जो अपनी ध्वनिविज्ञान को एक ब्लैक बॉक्स को आउटसोर्स करने से इनकार करता है — और जो इसे अपने हार्डवेयर पर चलाना चाहता है — यही मुद्दा है। यह Apache 2.0 है, और यह आपका है निरीक्षण, विस्तार, और स्व-होस्ट करने के लिए।
 </content>
 </invoke>
+
+ब्राउज़र में आज़माएँ: [orthography2ipa](https://huggingface.co/spaces/TigreGotico/orthography2ipa), [arbtok](https://huggingface.co/spaces/TigreGotico/arbtok), [tugaphone](https://huggingface.co/spaces/TigreGotico/tugaphone).

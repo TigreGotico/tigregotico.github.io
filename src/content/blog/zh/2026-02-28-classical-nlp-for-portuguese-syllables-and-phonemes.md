@@ -82,3 +82,5 @@ pip install git+https://github.com/TigreGotico/silabificador
 若想了解更广泛的多语言映射，请参阅 [orthography2ipa](https://github.com/TigreGotico/orthography2ipa)。确定性、快速、离线，并为整个葡语世界的广度而打造。
 
 这套葡萄牙语语音学技术栈建立在我们的 **[面向 820 种语言的字素到 IPA 工作](/zh/blog/2026-01-15-grapheme-to-ipa-for-350-languages)** 之上，为 **[能在土豆上运行的 TTS](/zh/blog/2026-05-10-tts-that-runs-on-a-potato)** 和 **[Miro 与 Dii 多语言语音](/zh/blog/2026-06-15-two-voices-every-language-miro-and-dii)** 构成了语音学的骨干。
+
+在浏览器中试用：[tugaphone](https://huggingface.co/spaces/TigreGotico/tugaphone), [silabificador](https://huggingface.co/spaces/TigreGotico/silabificador), [bifonia](https://huggingface.co/spaces/TigreGotico/bifonia), [orthography2ipa](https://huggingface.co/spaces/TigreGotico/orthography2ipa)。

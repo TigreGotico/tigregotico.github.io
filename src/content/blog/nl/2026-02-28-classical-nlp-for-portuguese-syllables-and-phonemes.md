@@ -84,3 +84,5 @@ pip install git+https://github.com/TigreGotico/silabificador
 Voor de bredere meertalige afbeeldingen, zie [orthography2ipa](https://github.com/TigreGotico/orthography2ipa). Deterministisch, snel, offline en gebouwd voor de volle breedte van de Portugeessprekende wereld.
 
 Deze Portugese fonetiekstack bouwt voort op ons **[grafeem-naar-IPA-werk voor 820 talen](/nl/blog/2026-01-15-grapheme-to-ipa-for-350-languages)**, en vormt de fonetische ruggengraat voor **[TTS die op een aardappel draait](/nl/blog/2026-05-10-tts-that-runs-on-a-potato)** en de **[meertalige stemmen Miro & Dii](/nl/blog/2026-06-15-two-voices-every-language-miro-and-dii)**.
+
+Probeer het in de browser: [tugaphone](https://huggingface.co/spaces/TigreGotico/tugaphone), [silabificador](https://huggingface.co/spaces/TigreGotico/silabificador), [bifonia](https://huggingface.co/spaces/TigreGotico/bifonia), [orthography2ipa](https://huggingface.co/spaces/TigreGotico/orthography2ipa).

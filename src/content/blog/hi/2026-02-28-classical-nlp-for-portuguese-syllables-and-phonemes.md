@@ -82,3 +82,5 @@ pip install git+https://github.com/TigreGotico/silabificador
 व्यापक बहुभाषी मैपिंग के लिए, [orthography2ipa](https://github.com/TigreGotico/orthography2ipa) देखें। नियतात्मक, तेज़, ऑफ़लाइन, और पुर्तगाली-भाषी दुनिया की पूरी व्यापकता के लिए निर्मित।
 
 यह पुर्तगाली ध्वन्यात्मकता स्टैक हमारे **[820 भाषाओं के लिए ग्रैफ़ीम-टू-IPA कार्य](/hi/blog/2026-01-15-grapheme-to-ipa-for-350-languages)** पर बनता है, जो **[TTS जो आलू पर चलता है](/hi/blog/2026-05-10-tts-that-runs-on-a-potato)** और **[Miro और Dii बहुभाषी आवाज़ें](/hi/blog/2026-06-15-two-voices-every-language-miro-and-dii)** के लिए ध्वन्यात्मक रीढ़ बनाता है।
+
+ब्राउज़र में आज़माएँ: [tugaphone](https://huggingface.co/spaces/TigreGotico/tugaphone), [silabificador](https://huggingface.co/spaces/TigreGotico/silabificador), [bifonia](https://huggingface.co/spaces/TigreGotico/bifonia), [orthography2ipa](https://huggingface.co/spaces/TigreGotico/orthography2ipa).

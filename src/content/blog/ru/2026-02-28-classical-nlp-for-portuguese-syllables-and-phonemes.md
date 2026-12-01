@@ -82,3 +82,5 @@ pip install git+https://github.com/TigreGotico/silabificador
 Что касается более широких многоязычных отображений, см. [orthography2ipa](https://github.com/TigreGotico/orthography2ipa). Детерминированный, быстрый, офлайновый и созданный для всей широты португалоязычного мира.
 
 Этот стек португальской фонетики опирается на нашу **[работу по преобразованию графемы в IPA для 820 языков](/ru/blog/2026-01-15-grapheme-to-ipa-for-350-languages)**, образуя фонетический костяк для **[TTS, который работает на картошке](/ru/blog/2026-05-10-tts-that-runs-on-a-potato)** и **[многоязычных голосов Miro и Dii](/ru/blog/2026-06-15-two-voices-every-language-miro-and-dii)**.
+
+Попробуйте в браузере: [tugaphone](https://huggingface.co/spaces/TigreGotico/tugaphone), [silabificador](https://huggingface.co/spaces/TigreGotico/silabificador), [bifonia](https://huggingface.co/spaces/TigreGotico/bifonia), [orthography2ipa](https://huggingface.co/spaces/TigreGotico/orthography2ipa).

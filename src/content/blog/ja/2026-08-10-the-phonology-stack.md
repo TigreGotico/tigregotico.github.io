@@ -181,3 +181,5 @@ silabificador と tugaphone が日々どう連携しているかについては�
 ## あなたの言語に音声ツールが何もない場合、これが重要な理由
 
 世界の言語のほとんどには、商用の TTS 音声も、商用の STT モデルも、専門的に保守された発音辞書もありません。上記の層化された設計は、そのギャップを埋めるために音韻論エンジンをゼロから作る必要はないことを意味します。対象言語の音体系の仕様と、可能であればその不規則な単語の辞書を書くだけでよいのです。ラティスエンジン、表記法の変換、検索ツールはすでにそこにあります。あなたの言語、方言、あるいは製品にまだ存在しない発音サポートが必要であれば、それが私たちが引き受ける種類の仕事です — **[私たちのサービス](/ja/services)** をご覧いただくか、**[お問い合わせください](/ja/contact)**。
+
+ブラウザで試せます：[orthography2ipa](https://huggingface.co/spaces/TigreGotico/orthography2ipa), [tugaphone](https://huggingface.co/spaces/TigreGotico/tugaphone), [silabificador](https://huggingface.co/spaces/TigreGotico/silabificador), [bifonia](https://huggingface.co/spaces/TigreGotico/bifonia), [arbtok](https://huggingface.co/spaces/TigreGotico/arbtok)。

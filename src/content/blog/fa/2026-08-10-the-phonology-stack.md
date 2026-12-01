@@ -181,3 +181,5 @@ draft: false
 ## چرا این اهمیت دارد اگر زبان شما هیچ ابزار گفتاری ندارد
 
 بیشتر زبان‌های جهان هیچ صدای TTS تجاری، هیچ مدل STT تجاری، و هیچ فرهنگ تلفظِ حرفه‌ای نگهداری‌شده‌ای ندارند. طراحیِ لایه‌ای بالا یعنی این شکاف نیازی به ساختن یک موتور واج‌شناسی از صفر ندارد: نیاز به نوشتنِ یک اسپک برای نظام صوتیِ زبان هدف دارد و، در جای ممکن، یک واژگان از واژه‌های بی‌قاعده‌اش. موتور شبکه، تبدیل‌های نشانه‌گذاری، و ابزارهای جست‌وجو از پیش آنجایند. اگر زبان، گویش یا محصول شما به پشتیبانی تلفظی نیاز دارد که هنوز وجود ندارد، این همان نوع کاری است که ما انجام می‌دهیم — به **[خدمات ما](/fa/services)** نگاه کنید یا **[با ما تماس بگیرید](/fa/contact)**.
+
+در مرورگر امتحان کنید: [orthography2ipa](https://huggingface.co/spaces/TigreGotico/orthography2ipa), [tugaphone](https://huggingface.co/spaces/TigreGotico/tugaphone), [silabificador](https://huggingface.co/spaces/TigreGotico/silabificador), [bifonia](https://huggingface.co/spaces/TigreGotico/bifonia), [arbtok](https://huggingface.co/spaces/TigreGotico/arbtok).

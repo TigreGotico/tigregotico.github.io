@@ -326,3 +326,5 @@ ISO-15924, преобразования IPA в ARPABET и обратно, X-SAMP
 поиска уже существуют. Если вашему языку, диалекту или продукту нужна поддержка
 произношения, которой ещё не существует, — это тот вид работы, за который мы
 беремся — см. **[наши услуги](/ru/services)** или **[свяжитесь с нами](/ru/contact)**.
+
+Попробуйте в браузере: [orthography2ipa](https://huggingface.co/spaces/TigreGotico/orthography2ipa), [tugaphone](https://huggingface.co/spaces/TigreGotico/tugaphone), [silabificador](https://huggingface.co/spaces/TigreGotico/silabificador), [bifonia](https://huggingface.co/spaces/TigreGotico/bifonia), [arbtok](https://huggingface.co/spaces/TigreGotico/arbtok).

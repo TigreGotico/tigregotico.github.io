@@ -99,3 +99,5 @@ A simple policy: act on a reading at or above `high`, confirm a reading between 
 - **The confidence is not a probability.** It ranks readings. 0.78 does not mean "78% likely right".
 
 The measurements use chronologia 0.55.6a1 for "before" and the fix branch for "after". The fix is in chronologia 0.55.7a1, which gives the outputs shown above.
+
+Try it in your browser: [chronologia](https://huggingface.co/spaces/TigreGotico/chronologia).

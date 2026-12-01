@@ -82,3 +82,5 @@ pip install git+https://github.com/TigreGotico/silabificador
 より広範な多言語マッピングについては、[orthography2ipa](https://github.com/TigreGotico/orthography2ipa) をご覧ください。決定論的で、高速で、オフラインで、ポルトガル語圏の全幅にわたって構築されています。
 
 このポルトガル語音声学スタックは、当社の **[820の言語のための書記素からIPAへの取り組み](/ja/blog/2026-01-15-grapheme-to-ipa-for-350-languages)** の上に築かれており、**[じゃがいもでも動くTTS](/ja/blog/2026-05-10-tts-that-runs-on-a-potato)** と **[Miro & Dii の多言語ボイス](/ja/blog/2026-06-15-two-voices-every-language-miro-and-dii)** の音声学的な背骨を形成しています。
+
+ブラウザで試せます：[tugaphone](https://huggingface.co/spaces/TigreGotico/tugaphone), [silabificador](https://huggingface.co/spaces/TigreGotico/silabificador), [bifonia](https://huggingface.co/spaces/TigreGotico/bifonia), [orthography2ipa](https://huggingface.co/spaces/TigreGotico/orthography2ipa)。
