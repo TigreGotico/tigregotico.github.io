@@ -1,6 +1,6 @@
 ---
 title: "Saying It Right: Disambiguating Portuguese Heterophones for TTS"
-description: "Many European Portuguese words have one spelling and two pronunciations, and the meaning selects the vowel. A wrong vowel makes a TTS voice say a different word. bifonia selects the meaning and writes an accent mark that tells any phonemizer which vowel to read. With the marks, three phonemizers read the stressed vowel correctly in 92 to 96% of the test sentences."
+description: "Many Portuguese words, in Portugal and in Brazil, have one spelling and two pronunciations, and the meaning selects the vowel. A wrong vowel makes a TTS voice say a different word. bifonia selects the meaning and writes an accent mark that tells any phonemizer which vowel to read. With the marks, three phonemizers read the stressed vowel correctly in 92 to 96% of the test sentences."
 date: 2026-06-12
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
@@ -22,7 +22,7 @@ This is a front-end problem. The grapheme-to-phoneme stage decides which sounds 
 
 ### Heterophonic homographs: one spelling, two sounds, two meanings
 
-European Portuguese has many words with one spelling and two pronunciations. The difference is an *open* vowel or a *closed* vowel, and the **meaning** selects it, not only the grammar. Some examples:
+Portuguese, in Portugal and in Brazil, has many words with one spelling and two pronunciations. The difference is an *open* vowel or a *closed* vowel, and the **meaning** selects it, not only the grammar. Some examples:
 
 - **`sede`**: *thirst* (closed e, `ˈsedɨ`) or *headquarters* (open e, `ˈsɛdɨ`). Both are nouns.
 - **`forma`**: *mould, baking tin* (closed o, `ˈfoɾmɐ`, also written *fôrma*) or *shape, way* (open o, `ˈfɔɾmɐ`).
@@ -48,9 +48,18 @@ add_extra_diacritics("Depois da corrida tinha tanta sede.", "pt-PT")
 
 The mark is the output. *sêde* has only one pronunciation, so a phonemizer that reads standard Portuguese accents now reads the correct vowel. bifonia does not replace the phonemizer. It goes in front of any phonemizer.
 
+bifonia also works for Brazilian Portuguese. For most of its 132 words, Brazil keeps the same contrast on the same vowel. Where Brazil differs, `lang="pt-BR"` applies the Brazilian marks. For example, Brazilian Portuguese has a closed vowel in *soma* for both meanings:
+
+```python
+add_extra_diacritics("Ele soma os números.", "pt-PT")
+# 'Ele sóma os números.'
+add_extra_diacritics("Ele soma os números.", "pt-BR")
+# 'Ele sôma os números.'
+```
+
 ### The data
 
-Two datasets on Hugging Face test bifonia. Each row labels the word, its meaning and the pronunciation of that meaning:
+Two datasets on Hugging Face test bifonia. Each row labels the word, its meaning and the pronunciation of that meaning. Language-model agents wrote the labels, and no person labelled them by hand:
 
 - [`bifonia-pt-homographs-gold`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-gold): 2,233 sentences for 40 words. Each meaning of a word has a similar number of sentences.
 - [`bifonia-pt-homographs-wild`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-wild): 6,640 real sentences for 110 words.
@@ -61,7 +70,7 @@ These are **regression sets**. bifonia uses rules, and no trained model makes it
 
 ### What the marks change
 
-The benchmark gives each sentence to three phonemizers twice: once as written, and once with the bifonia marks. For each sentence, it checks the stressed vowel of the homograph against the pronunciation of the labelled meaning. The versions are bifonia 0.8.3a1, orthography2ipa 7.140.4a2, espeak-ng 1.52.0 and epitran 1.35.3.
+The benchmark gives each sentence to three phonemizers twice: once as written, and once with the bifonia marks. For each sentence, it checks the stressed vowel of the homograph against the pronunciation of the labelled meaning. The sentences and the pronunciations are European Portuguese. The versions are bifonia 0.8.3a1, orthography2ipa 7.140.4a2, espeak-ng 1.52.0 and epitran 1.35.3.
 
 <picture>
   <source srcset="/blog/bifonia/accuracy-dark.svg" media="(prefers-color-scheme: dark)">
