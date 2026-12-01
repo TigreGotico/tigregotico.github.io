@@ -110,7 +110,7 @@ The language tag standard, BCP 47, stops at the country. For everything below it
 gives the private-use subtag `-x-`: anything after `x` is yours to define. Most
 libraries ignore it.
 
-linguatag gives these subtags a meaning. It carries a tree of 187 dialects (lects),
+linguatag gives these subtags a meaning. It carries a tree of 189 dialects (lects),
 from the language specs of our phonemizer
 [orthography2ipa](https://github.com/TigreGotico/orthography2ipa). Each lect has a
 parent:
