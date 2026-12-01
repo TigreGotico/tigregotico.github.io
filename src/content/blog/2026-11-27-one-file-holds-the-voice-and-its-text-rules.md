@@ -189,10 +189,10 @@ output on all 5,000 words.
 
 ## What is not done
 
-- **ADR-145 is not accepted yet.** The decision is Flávio's. The engine part, the
-  `RuleBasedPhonemizer` interface, is in review. The exporter option and the support
-  in loom-py and the web build come after it. Until then, the published Kabyle file
-  is the merge-script version.
+- **The ADR-145 path is not released yet.** `RuleBasedPhonemizer` is merged in the
+  loom engine, in loom-py and in the web build, but no loom-py-rt release carries it
+  yet. The published Kabyle file is still the merge-script version, so the snippet
+  above uses loom-py-rt 1.0.0. The ADR-145 status is still "proposed".
 - **Only Kabyle is a full voice.** Other voices are not exported yet.
 - **No number or date expansion.** o2i reads letters only. On the Kabyle file,
   "Azul 2024!" gives `æzul`: the digits are dropped. A text normaliser must expand
