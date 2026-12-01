@@ -2097,7 +2097,7 @@
   {
     "id": "baresipy",
     "name": "baresipy",
-    "description": "Minimal HTTP client library for Python — lightweight alternative to requests.",
+    "description": "Python wrapper around the baresip SIP user agent: place and answer VoIP calls, stream TTS or audio into a call, and send and receive DTMF.",
     "url": "https://github.com/TigreGotico/baresipy",
     "category": "Developer Tools",
     "tags": [
@@ -2107,21 +2107,6 @@
       "lightweight"
     ],
     "featured": false,
-    "descriptions": {
-      "pt": "Biblioteca de cliente HTTP mínima para Python — alternativa leve ao requests.",
-      "es": "Biblioteca cliente HTTP mínima para Python: alternativa ligera a requests.",
-      "de": "Minimale HTTP-Client-Bibliothek für Python — leichtgewichtige Alternative zu requests.",
-      "nl": "Minimale HTTP-clientbibliotheek voor Python — lichtgewicht alternatief voor requests.",
-      "fr": "Bibliothèque cliente HTTP minimale pour Python — alternative légère à requests.",
-      "it": "Libreria client HTTP minimale per Python — alternativa leggera a requests.",
-      "ru": "Минимальная клиентская HTTP-библиотека для Python — лёгкая альтернатива requests.",
-      "ar": "مكتبة عميل HTTP بسيطة لـ Python — بديل خفيف لـ requests.",
-      "fa": "کتابخانه کلاینت HTTP کمینه برای پایتون — جایگزینی سبک برای requests.",
-      "hi": "Python के लिए न्यूनतम HTTP क्लाइंट लाइब्रेरी — requests का हल्का विकल्प।",
-      "zh": "极简的 Python HTTP 客户端库——requests 的轻量替代方案。",
-      "ko": "Python을 위한 최소한의 HTTP 클라이언트 라이브러리 — requests의 경량 대안.",
-      "ja": "Python向けの最小限のHTTPクライアントライブラリ。requestsの軽量な代替。"
-    },
     "pypi": "baresipy"
   },
   {
@@ -3176,7 +3161,7 @@
   {
     "id": "voiceclonnx",
     "name": "voiceclonnx",
-    "description": "Pure-ONNX, multi-engine voice conversion — recast any speech to a reference speaker's voice with zero PyTorch at inference. 14 engines (kNN-VC, FreeVC, OpenVoice, RVC, CosyVoice…) behind one VoiceCloner API, plus a CLI and INT8 builds.",
+    "description": "Pure-ONNX, multi-engine voice conversion — recast any speech to a reference speaker's voice with zero PyTorch at inference. 10 engines (kNN-VC, OpenVoice, RVC, CosyVoice…) behind one VoiceCloner API, plus a CLI and INT8 builds.",
     "url": "https://github.com/TigreGotico/voiceclonnx",
     "category": "Speech Synthesis",
     "tags": [
@@ -3186,21 +3171,6 @@
       "multilingual"
     ],
     "featured": false,
-    "descriptions": {
-      "pt": "Conversão de voz multi-motor, em ONNX puro — recria qualquer fala com a voz de um locutor de referência sem qualquer PyTorch na inferência. 14 motores (kNN-VC, FreeVC, OpenVoice, RVC, CosyVoice…) por detrás de uma única API VoiceCloner, mais uma CLI e versões INT8.",
-      "es": "Conversión de voz multimotor en ONNX puro: transforma cualquier habla a la voz de un locutor de referencia sin PyTorch en la inferencia. 14 motores (kNN-VC, FreeVC, OpenVoice, RVC, CosyVoice…) tras una única API VoiceCloner, más una CLI y compilaciones INT8.",
-      "de": "Reine ONNX-, Multi-Engine-Stimmkonvertierung — wandeln Sie beliebige Sprache in die Stimme eines Referenzsprechers um, ohne PyTorch zur Inferenzzeit. 14 Engines (kNN-VC, FreeVC, OpenVoice, RVC, CosyVoice…) hinter einer einzigen VoiceCloner-API, plus einer CLI und INT8-Builds.",
-      "nl": "Pure-ONNX, multi-engine stemconversie — herschep elke spraak naar de stem van een referentiespreker zonder enige PyTorch bij inferentie. 14 engines (kNN-VC, FreeVC, OpenVoice, RVC, CosyVoice…) achter één VoiceCloner-API, plus een CLI en INT8-builds.",
-      "fr": "Conversion de voix multi-moteurs en ONNX pur — transformez n'importe quelle parole vers la voix d'un locuteur de référence sans PyTorch à l'inférence. 14 moteurs (kNN-VC, FreeVC, OpenVoice, RVC, CosyVoice…) derrière une seule API VoiceCloner, plus une CLI et des builds INT8.",
-      "it": "Conversione vocale multi-motore in puro ONNX — trasforma qualsiasi voce in quella di un parlante di riferimento senza alcun PyTorch in inferenza. 14 motori (kNN-VC, FreeVC, OpenVoice, RVC, CosyVoice…) dietro un'unica API VoiceCloner, più una CLI e build INT8.",
-      "ru": "Многодвижковое преобразование голоса на чистом ONNX — переозвучивает любую речь голосом эталонного диктора без PyTorch при инференсе. 14 движков (kNN-VC, FreeVC, OpenVoice, RVC, CosyVoice…) за единым API VoiceCloner, плюс CLI и сборки INT8.",
-      "ar": "تحويل صوت متعدد المحركات بـ ONNX خالص — أعِد تشكيل أي كلام إلى صوت متحدث مرجعي دون أي PyTorch عند الاستدلال. 14 محركًا (kNN-VC، FreeVC، OpenVoice، RVC، CosyVoice…) خلف واجهة VoiceCloner واحدة، إضافة إلى CLI وبنى INT8.",
-      "fa": "تبدیل صدای کاملاً ONNX و چندموتوره — هر گفتاری را به صدای یک گوینده مرجع بازآفرینی کنید، با هیچ PyTorch در زمان استنتاج. ۱۴ موتور (kNN-VC، FreeVC، OpenVoice، RVC، CosyVoice…) پشت یک API واحد VoiceCloner، به‌همراه یک CLI و بیلدهای INT8.",
-      "hi": "शुद्ध-ONNX, बहु-इंजन आवाज़ रूपांतरण — अनुमान के समय शून्य PyTorch के साथ किसी भी भाषण को एक संदर्भ वक्ता की आवाज़ में पुनर्गठित करें। एक VoiceCloner API के पीछे 14 इंजन (kNN-VC, FreeVC, OpenVoice, RVC, CosyVoice…), साथ ही एक CLI और INT8 बिल्ड।",
-      "zh": "纯 ONNX、多引擎的语音转换——将任意语音重塑为参考说话人的音色，推理时零 PyTorch。14 种引擎（kNN-VC、FreeVC、OpenVoice、RVC、CosyVoice……）统一于一个 VoiceCloner API 之后，并附 CLI 与 INT8 构建。",
-      "ko": "순수 ONNX 기반 다중 엔진 음성 변환 — 추론 시 PyTorch 없이 어떤 음성이든 참조 화자의 목소리로 재구성합니다. 하나의 VoiceCloner API 뒤에 14개 엔진(kNN-VC, FreeVC, OpenVoice, RVC, CosyVoice…)과 CLI, INT8 빌드 제공.",
-      "ja": "純ONNX・マルチエンジンの音声変換。推論時にPyTorchを一切使わず、あらゆる音声を参照話者の声に変換する。単一のVoiceCloner APIの背後に14のエンジン（kNN-VC、FreeVC、OpenVoice、RVC、CosyVoiceなど）を備え、CLIとINT8ビルドも提供する。"
-    },
     "pypi": "voiceclonnx"
   },
   {
@@ -3573,7 +3543,7 @@
   {
     "id": "espyak",
     "name": "espyak",
-    "description": "Pure-Python, dependency-free reimplementation of espeak-ng's grapheme-to-phoneme front-end — text to phonemes only, no C extension. Reproduces the espeak-ng binary byte-for-byte across an 86-language headword sweep and a 31-language sentence corpus; 117 languages bundled.",
+    "description": "Pure-Python, dependency-free reimplementation of espeak-ng's grapheme-to-phoneme front-end — text to phonemes only, no C extension. Matches the espeak-ng binary on 99.71% of headwords across 105 languages (59 at 100%); 117 languages bundled.",
     "url": "https://github.com/TigreGotico/espyak",
     "category": "Phonetics & G2P",
     "tags": [
@@ -3584,21 +3554,6 @@
       "117 languages"
     ],
     "featured": false,
-    "descriptions": {
-      "pt": "Reimplementação em Python puro, sem dependências, do front-end de grafema para fonema do espeak-ng — apenas texto para fonemas, sem extensão C. Reproduz o binário espeak-ng byte a byte num varrimento de cabeçalhos em 86 línguas e num corpus de frases em 31 línguas; 117 línguas incluídas.",
-      "es": "Reimplementación en Python puro y sin dependencias del front-end de grafema a fonema de espeak-ng: solo de texto a fonemas, sin extensión en C. Reproduce el binario de espeak-ng byte a byte en un barrido de palabras de entrada en 86 lenguas y un corpus de oraciones en 31 lenguas; 117 lenguas incluidas.",
-      "de": "Reine Python-, abhängigkeitsfreie Neuimplementierung des Graphem-zu-Phonem-Frontends von espeak-ng — nur Text zu Phonemen, ohne C-Erweiterung. Reproduziert das espeak-ng-Binär Byte für Byte über einen 86-sprachigen Stichwort-Durchlauf und einen 31-sprachigen Satzkorpus; 117 Sprachen mitgeliefert.",
-      "nl": "Pure-Python, afhankelijkheidsvrije herimplementatie van de grafeem-naar-foneem-frontend van espeak-ng — tekst uitsluitend naar fonemen, zonder C-extensie. Reproduceert het espeak-ng-binary byte voor byte over een steekproef van trefwoorden in 86 talen en een zinscorpus in 31 talen; 117 talen meegeleverd.",
-      "fr": "Réimplémentation en Python pur, sans dépendances, du front-end graphème-vers-phonème d'espeak-ng — texte vers phonèmes uniquement, sans extension C. Reproduit le binaire espeak-ng octet pour octet sur un balayage de 86 langues au niveau des lemmes et un corpus de phrases en 31 langues ; 117 langues intégrées.",
-      "it": "Reimplementazione in puro Python e priva di dipendenze del front-end grafema-fonema di espeak-ng — solo da testo a fonemi, senza estensione C. Riproduce il binario di espeak-ng byte per byte su una sweep di headword in 86 lingue e un corpus di frasi in 31 lingue; 117 lingue incluse.",
-      "ru": "Реализация на чистом Python без зависимостей фронтенда преобразования графем в фонемы espeak-ng — только текст в фонемы, без C-расширения. Воспроизводит бинарник espeak-ng байт-в-байт на выборке заголовочных слов из 86 языков и корпусе предложений из 31 языка; включает 117 языков.",
-      "ar": "إعادة تنفيذ بلغة Python خالصة وخالية من التبعيات لواجهة espeak-ng الأمامية لتحويل الحروف إلى صوتيات — من نص إلى صوتيات فقط، دون امتداد C. يعيد إنتاج ملف espeak-ng الثنائي بايتًا ببايت عبر مسح لـ 86 لغة على مستوى المداخل ومدونة جمل بـ 31 لغة؛ 117 لغة مُرفقة.",
-      "fa": "بازپیاده‌سازی کاملاً پایتونی و بدون وابستگی از فرانت‌اند گرافم به واج espeak-ng — تنها متن به واج، بدون افزونه C. باینری espeak-ng را بایت‌به‌بایت در یک پیمایش سرواژهٔ ۸۶ زبانی و یک پیکرهٔ جمله‌ای ۳۱ زبانی بازتولید می‌کند؛ ۱۱۷ زبان همراه.",
-      "hi": "espeak-ng के grapheme-to-phoneme फ्रंट-एंड का शुद्ध-Python, निर्भरता-मुक्त पुनःकार्यान्वयन — केवल टेक्स्ट से फ़ोनीम, कोई C एक्सटेंशन नहीं। 86-भाषा headword स्वीप और 31-भाषा वाक्य कॉर्पस में espeak-ng बाइनरी को byte-for-byte पुनर्निर्मित करता है; 117 भाषाएं बंडल।",
-      "zh": "espeak-ng 字素到音素前端的纯 Python、无依赖重实现——仅将文本转为音素，无 C 扩展。在 86 种语言的词头扫描和 31 种语言的句子语料上逐字节复现 espeak-ng 二进制的输出；内置 117 种语言。",
-      "ko": "espeak-ng의 자소-음소 프런트엔드를 순수 Python으로 의존성 없이 재구현 — C 확장 없이 텍스트를 음소로만 변환합니다. 86개 언어 표제어 스윕과 31개 언어 문장 코퍼스에서 espeak-ng 바이너리를 바이트 단위로 재현하며 117개 언어를 번들합니다.",
-      "ja": "espeak-ngの書記素から音素へのフロントエンドを、依存関係なしで純Pythonに再実装したもの。C拡張なしでテキストを音素へ変換するのみ。86言語の見出し語スイープと31言語の文コーパスにわたりespeak-ngバイナリをバイト単位で再現し、117言語を同梱する。"
-    },
     "pypi": "espyak"
   },
   {
