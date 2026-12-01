@@ -57,7 +57,7 @@ Two datasets on Hugging Face test bifonia. Each row labels the word, its meaning
 
 A third set, [`bifonia-pt-homographs`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs), holds 155,427 labelled sentences for 132 words, for those who want to train their own model.
 
-These are **regression sets**. bifonia uses rules, and it is not trained on data. But its rules helped to label these sets, and we corrected the rules and the labels together while we built them. So the sets are mostly circular: a high score shows that bifonia agrees with labels that its own rules helped to make. The sets show how a change to the rules affects the results. They do not measure how well bifonia reads other text.
+These are **regression sets**. bifonia uses rules, and no trained model makes its choices. But we tuned the rules on these sentences while we built the sets. So the sets are mostly circular: a high score shows that the rules fit these sentences. The sets show how a change to the rules affects the results. They do not measure how well bifonia reads other text.
 
 ### What the marks change
 
