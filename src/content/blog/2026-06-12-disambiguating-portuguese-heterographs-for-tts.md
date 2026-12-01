@@ -70,7 +70,7 @@ These are **regression sets**. bifonia uses rules, and no trained model makes it
 
 ### What the marks change
 
-The benchmark gives each sentence to three phonemizers twice: once as written, and once with the bifonia marks. For each sentence, it checks the stressed vowel of the homograph against the pronunciation of the labelled meaning. The sentences and the pronunciations are European Portuguese. The versions are bifonia 0.8.3a1, orthography2ipa 7.140.4a2, espeak-ng 1.52.0 and epitran 1.35.3.
+The benchmark gives each sentence to three phonemizers twice: once as written, and once with the bifonia marks. For each sentence, it checks the stressed vowel of the homograph against the pronunciation of the labelled meaning. The benchmark reads the sentences as European Portuguese. The versions are bifonia 0.8.3a1, orthography2ipa 7.140.4a2, espeak-ng 1.52.0 and epitran 1.35.3.
 
 <picture>
   <source srcset="/blog/bifonia/accuracy-dark.svg" media="(prefers-color-scheme: dark)">
