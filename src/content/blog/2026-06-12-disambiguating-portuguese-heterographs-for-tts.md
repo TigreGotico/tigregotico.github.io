@@ -1,6 +1,6 @@
 ---
 title: "Saying It Right: Disambiguating Portuguese Heterophones for TTS"
-description: "Many European Portuguese words have one spelling and two pronunciations, and the meaning selects the vowel. A wrong vowel makes a TTS voice say a different word. bifonia selects the meaning and writes an accent mark that tells any phonemizer which vowel to read. With the marks, three phonemizers read the stressed vowel correctly in 92 to 96% of the test sentences."
+description: "Many Portuguese words, in Portugal and in Brazil, have one spelling and two pronunciations, and the meaning selects the vowel. A wrong vowel makes a TTS voice say a different word. bifonia selects the meaning and writes an accent mark that tells any phonemizer which vowel to read. With the marks, three phonemizers read the stressed vowel correctly in 92 to 96% of the test sentences."
 date: 2026-06-12
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
@@ -22,7 +22,7 @@ This is a front-end problem. The grapheme-to-phoneme stage decides which sounds 
 
 ### Heterophonic homographs: one spelling, two sounds, two meanings
 
-European Portuguese has many words with one spelling and two pronunciations. The difference is an *open* vowel or a *closed* vowel, and the **meaning** selects it, not only the grammar. Some examples:
+Portuguese, in Portugal and in Brazil, has many words with one spelling and two pronunciations. The difference is an *open* vowel or a *closed* vowel, and the **meaning** selects it, not only the grammar. Some examples:
 
 - **`sede`**: *thirst* (closed e, `ˈsedɨ`) or *headquarters* (open e, `ˈsɛdɨ`). Both are nouns.
 - **`forma`**: *mould, baking tin* (closed o, `ˈfoɾmɐ`, also written *fôrma*) or *shape, way* (open o, `ˈfɔɾmɐ`).
@@ -37,7 +37,7 @@ A part-of-speech tagger separates `colher` the noun from `colher` the verb. But 
 
 ### What bifonia does
 
-[bifonia](https://github.com/TigreGotico/bifonia) is a small Python library. It reads the sentence, selects the meaning of each homograph with rules and small statistical models, and writes the accent mark that the meaning needs:
+[bifonia](https://github.com/TigreGotico/bifonia) is a small Python library. It reads the sentence, selects the meaning of each homograph with rules, and writes the accent mark that the meaning needs:
 
 ```python
 from bifonia import add_extra_diacritics
@@ -48,20 +48,29 @@ add_extra_diacritics("Depois da corrida tinha tanta sede.", "pt-PT")
 
 The mark is the output. *sêde* has only one pronunciation, so a phonemizer that reads standard Portuguese accents now reads the correct vowel. bifonia does not replace the phonemizer. It goes in front of any phonemizer.
 
+bifonia also works for Brazilian Portuguese. For most of its 132 words, Brazil keeps the same contrast on the same vowel. Where Brazil differs, `lang="pt-BR"` applies the Brazilian marks. For example, Brazilian Portuguese has a closed vowel in *soma* for both meanings:
+
+```python
+add_extra_diacritics("Ele soma os números.", "pt-PT")
+# 'Ele sóma os números.'
+add_extra_diacritics("Ele soma os números.", "pt-BR")
+# 'Ele sôma os números.'
+```
+
 ### The data
 
-Two datasets on Hugging Face test bifonia. Each row labels the word, its meaning and the pronunciation of that meaning:
+Two datasets on Hugging Face test bifonia. Each row labels the word, its meaning and the pronunciation of that meaning. Language-model agents wrote the labels, and no person labelled them by hand:
 
 - [`bifonia-pt-homographs-gold`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-gold): 2,233 sentences for 40 words. Each meaning of a word has a similar number of sentences.
 - [`bifonia-pt-homographs-wild`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-wild): 6,640 real sentences for 110 words.
 
 A third set, [`bifonia-pt-homographs`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs), holds 155,427 labelled sentences for 132 words, for those who want to train their own model.
 
-These are **regression sets**. bifonia was tuned on them, so its scores show how well it fits these sentences, and how a change affects them. They are not a measure of accuracy on text that bifonia never saw.
+These are **regression sets**. bifonia uses rules, and no trained model makes its choices. But we tuned the rules on these sentences while we built the sets. So the sets are mostly circular: a high score shows that the rules fit these sentences. The sets show how a change to the rules affects the results. They do not measure how well bifonia reads other text.
 
 ### What the marks change
 
-The benchmark gives each sentence to three phonemizers twice: once as written, and once with the bifonia marks. For each sentence, it checks the stressed vowel of the homograph against the pronunciation of the labelled meaning. The versions are bifonia 0.8.3a1, orthography2ipa 7.140.4a2, espeak-ng 1.52.0 and epitran 1.35.3.
+The benchmark gives each sentence to three phonemizers twice: once as written, and once with the bifonia marks. For each sentence, it checks the stressed vowel of the homograph against the pronunciation of the labelled meaning. The benchmark reads the sentences as European Portuguese. The versions are bifonia 0.8.3a1, orthography2ipa 7.140.4a2, espeak-ng 1.52.0 and epitran 1.35.3.
 
 <picture>
   <source srcset="/blog/bifonia/accuracy-dark.svg" media="(prefers-color-scheme: dark)">
@@ -78,6 +87,8 @@ The benchmark gives each sentence to three phonemizers twice: once as written, a
 | wild | epitran | 60.5% | **92.3%** |
 
 Without the marks, each phonemizer reads one vowel for each spelling, so it is wrong for one of the meanings. With the marks, orthography2ipa and espeak-ng read the accented vowels correctly. epitran reads ó and ô correctly, but it reads é as a closed vowel, so some of its errors on `sede` and `colher` come from epitran and not from the marks. The remaining errors come from wrong marks and from words that a phonemizer reads wrong even with the mark.
+
+These are in-sample numbers: the rules were tuned on the same sentences. The gain from "without" to "with" shows that the marks help each phonemizer. It does not measure how well bifonia reads text that it was not tuned on.
 
 On the wild set, the meaning that bifonia selects is correct in 91.9% of the sentences. If you always select the most frequent meaning of each word, you get 52.7%. Both numbers come from the `scripts/benchmark_ood.py` script in the bifonia repository.
 
