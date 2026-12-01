@@ -43,7 +43,7 @@ The parse itself did not change: each build gives the same reading on all 16,198
 
 ## The result
 
-On the test split, the AUROC goes from **0.508 to 0.789**. It goes up in all 12 languages, and each change is significant (Holm-corrected p ≤ 0.0012):
+On the test split, the AUROC goes from **0.508 to 0.789**. It goes up in all 12 languages. The rise is significant in 11 of them (Holm-corrected p ≤ 0.0012). In Bengali the score already ranked well before the fix, and the rise of 0.06 is not significant (p = 0.055):
 
 <picture>
   <source srcset="/blog/chronologia-confidence/auroc-dark.svg" media="(prefers-color-scheme: dark)">
