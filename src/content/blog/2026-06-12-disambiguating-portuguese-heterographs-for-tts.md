@@ -1,6 +1,6 @@
 ---
 title: "Saying It Right: Disambiguating Portuguese Heterophones for TTS"
-description: "Many European Portuguese words are spelled the same but pronounced differently depending on meaning, and getting the vowel wrong makes a TTS voice say the wrong word. We built bifonia-pt-homographs, an open meaning-labelled dataset of 56,891 sentences over 27 words, and a tiny zero-dependency resolver that hits ≈94% where heavyweight POS taggers plateau at ≈75%."
+description: "Many European Portuguese words have one spelling and two pronunciations, and the meaning selects the vowel. A wrong vowel makes a TTS voice say a different word. bifonia selects the meaning and writes an accent mark that tells any phonemizer which vowel to read. With the marks, three phonemizers read the stressed vowel correctly in 92 to 96% of the test sentences."
 date: 2026-06-12
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
@@ -16,66 +16,77 @@ draft: false
 
 ## Saying It Right: Disambiguating Portuguese Heterophones for TTS
 
-When a text-to-speech voice reads "Tenho sede", a Portuguese listener expects to hear *thirst*. But the very same spelling, `sede`, can also mean *headquarters*, and the two are pronounced with different vowels. Say it with the wrong vowel and the voice doesn't just sound off. It says a different word out loud. For someone relying on TTS to read the screen for them, that is the line between intelligible and confusing.
+When a text-to-speech voice reads "Tenho sede", a Portuguese listener expects to hear *thirst*. But the same spelling, `sede`, can also mean *headquarters*, and the two words have different vowels. With the wrong vowel, the voice does not only sound strange. It says a different word. For a person who uses TTS to read the screen, that is the difference between clear speech and confusion.
 
-This is a front-end problem: the grapheme-to-phoneme stage that decides *which sounds* a word maps to, long before any neural vocoder turns those sounds into audio. No amount of vocoder quality fixes it. If the front-end picks the wrong pronunciation, the voice articulates the wrong word, crisply.
+This is a front-end problem. The grapheme-to-phoneme stage decides which sounds a word gets, before a neural vocoder makes audio from them. A better vocoder cannot fix it. If the front end selects the wrong pronunciation, the voice says the wrong word clearly.
 
-### Heterophonic homographs: same spelling, different sound, different meaning
+### Heterophonic homographs: one spelling, two sounds, two meanings
 
-European Portuguese is full of words spelled identically but pronounced with a different vowel quality, an *open* vowel versus a *closed* one, where the correct choice depends on **meaning**, not just grammar. A few:
+European Portuguese has many words with one spelling and two pronunciations. The difference is an *open* vowel or a *closed* vowel, and the **meaning** selects it, not only the grammar. Some examples:
 
-- **`sede`**: *thirst* (closed e, `ˈsedɨ`) vs *headquarters/seat* (open e, `ˈsɛdɨ`). Both are nouns.
-- **`forma`**: *mould / baking tin* (closed o, `ˈfoɾmɐ`, written *fôrma*) vs *shape / way* (open o, `ˈfɔɾmɐ`).
-- **`molho`**: *sauce* (closed o) vs *bundle* (open o).
-- **`corte`**: *royal court* (closed o) vs *a cut* (open o).
+- **`sede`**: *thirst* (closed e, `ˈsedɨ`) or *headquarters* (open e, `ˈsɛdɨ`). Both are nouns.
+- **`forma`**: *mould, baking tin* (closed o, `ˈfoɾmɐ`, also written *fôrma*) or *shape, way* (open o, `ˈfɔɾmɐ`).
+- **`molho`**: *sauce* (closed o) or *bundle* (open o).
+- **`colher`**: *spoon* (open e, a noun) or *to pick* (closed e, a verb).
 
-A naive TTS system commits to one pronunciation per spelling. So it reads *thirst* with the *headquarters* vowel every time, and the listener hears the wrong word.
+A simple TTS front end gives each spelling one pronunciation. It reads *thirst* with the vowel of *headquarters* every time, and the listener hears the wrong word.
 
-### Why "just tag the part of speech" doesn't work
+### Why the part of speech is not sufficient
 
-The obvious fix is to run a part-of-speech (POS) tagger over the sentence and pick the pronunciation by POS. That helps for some pairs, but it fails *by construction* whenever two meanings share a part of speech.
+A part-of-speech tagger separates `colher` the noun from `colher` the verb. But it cannot separate two meanings that have the same part of speech. *Thirst* and *headquarters* are both nouns, so a tagger gives the same label to both. The same problem occurs with `forma` and `molho`. The pronunciation follows the meaning, so the front end must select the meaning.
 
-Take `sede` again. *Thirst* and *headquarters* are **both nouns**. A POS tagger labels them identically, since there is no grammatical signal to tell them apart, so it can only ever guess the more common reading. We measured exactly this: on our test set, both spaCy and Stanza score **0%** on the *thirst* sense of `sede`. They always pick *headquarters*. The same structural ceiling shows up on `corte` (cut vs court), `forma` (mould vs shape), and `molho` (sauce vs bundle): when meaning splits within a single part of speech, grammar can't see it.
+### What bifonia does
 
-### The dataset: labelling meaning, not grammar
+[bifonia](https://github.com/TigreGotico/bifonia) is a small Python library. Its only dependency is [linguatag](https://github.com/TigreGotico/linguatag), for language tags. It reads the sentence, selects the meaning of each homograph with rules and small statistical models, and writes the accent mark that the meaning needs:
 
-So we built an open dataset that labels the thing that actually matters: meaning. **`bifonia-pt-homographs`** is **56,891 European Portuguese sentences** covering **27 heterophonic homographs**. Every sentence is labelled with the word, its **meaning** (sense), its part of speech, its IPA pronunciation, and a diacritic-restored form (for example *sêde* vs *séde*) that makes the intended reading unambiguous on the page.
+```python
+from bifonia import add_extra_diacritics
 
-The bucket key is meaning. That is the whole point. A single record looks like this:
-
-```json
-{
-  "word": "sede",
-  "sense": "thirst",
-  "pos": "NOUN",
-  "ipa": "ˈsedɨ",
-  "sentence": "Depois da corrida tinha tanta sede que bebi um litro de água."
-}
+add_extra_diacritics("Depois da corrida tinha tanta sede.", "pt-PT")
+# 'Depois da corrida tinha tanta sêde.'
 ```
 
-Pronunciations were verified against the [infopédia](https://www.infopedia.pt) dictionary (Porto Editora) rather than guessed, and the train/test splits are stratified per `(word, meaning)`, so a downstream model, a BiLSTM for example, sees every sense in both halves. It's published on Hugging Face as [`TigreGotico/bifonia-pt-homographs`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs).
+The mark is the output. *sêde* has only one pronunciation, so a phonemizer that reads standard Portuguese accents now reads the correct vowel. bifonia does not replace the phonemizer. It goes in front of any phonemizer.
 
-### How well can it be solved?
+### The data
 
-With meaning-labelled data, we could measure how different approaches do at picking the correct meaning, and therefore the correct pronunciation:
+Two datasets on Hugging Face test bifonia. Each row labels the word, its meaning and the pronunciation of that meaning:
 
-| Approach | Accuracy |
-| --- | --- |
-| Always guess the most common sense | ≈53% |
-| spaCy POS → meaning | ≈66% |
-| Stanza POS → meaning | ≈75% |
-| `bifonia` rule + meaning resolver | **≈94%** |
+- [`bifonia-pt-homographs-gold`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-gold): 2,233 sentences for 40 words. Each meaning of a word has a similar number of sentences.
+- [`bifonia-pt-homographs-wild`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-wild): 6,640 real sentences for 110 words.
 
-The POS-based approaches plateau exactly where you'd expect: they can route by grammar but never by meaning, so the within-noun splits are out of reach. Our resolver, the [`bifonia`](https://github.com/TigreGotico/bifonia) library, is lightweight and **fully dependency-free**. It reaches **≈94%**, and hits **100%** on the `sede`/*thirst* case the POS taggers get **0%** on.
+A third set, [`bifonia-pt-homographs`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs), holds 155,427 labelled sentences for 132 words, for those who want to train their own model.
 
-The number matters less than the reason behind it: a small, fast, fully open component beats heavyweight neural POS taggers on this task because it resolves *meaning*, not just grammar. No GPU, no model download, no network call.
+These are **regression sets**. bifonia was tuned on them, so its scores show how well it fits these sentences, and how a change affects them. They are not a measure of accuracy on text that bifonia never saw.
+
+### What the marks change
+
+The benchmark gives each sentence to three phonemizers twice: once as written, and once with the bifonia marks. For each sentence, it checks the stressed vowel of the homograph against the pronunciation of the labelled meaning. The versions are bifonia 0.8.3a1, orthography2ipa 7.140.4a2, espeak-ng 1.52.0 and epitran 1.35.3.
+
+<picture>
+  <source srcset="/blog/bifonia/accuracy-dark.svg" media="(prefers-color-scheme: dark)">
+  <img src="/blog/bifonia/accuracy-light.svg" alt="Bar chart of the share of sentences where the phonemizer reads the stressed vowel of the homograph correctly, without and with bifonia marks. Gold set: orthography2ipa 0.50 to 0.96, espeak-ng 0.77 to 0.96, epitran 0.62 to 0.94. Wild set: orthography2ipa 0.38 to 0.95, espeak-ng 0.65 to 0.94, epitran 0.61 to 0.92." width="900" loading="lazy">
+</picture>
+
+| Set | Phonemizer | Without bifonia | With bifonia |
+| :--- | :--- | ---: | ---: |
+| gold | orthography2ipa | 49.7% | **96.4%** |
+| gold | espeak-ng | 77.1% | **96.4%** |
+| gold | epitran | 61.8% | **93.6%** |
+| wild | orthography2ipa | 38.3% | **95.4%** |
+| wild | espeak-ng | 64.5% | **93.6%** |
+| wild | epitran | 60.5% | **92.3%** |
+
+Without the marks, each phonemizer reads one vowel for each spelling, so it is wrong for one of the meanings. With the marks, all three phonemizers read the accented vowels correctly. Almost all of the remaining errors are wrong marks from bifonia, mostly for `colher` and `sede`.
+
+On the wild set, the meaning that bifonia selects is correct in 91.9% of the sentences. If you always select the most frequent meaning of each word, you get 52.7%. Both numbers come from the `scripts/benchmark_ood.py` script in the bifonia repository.
 
 ### Why it matters
 
-Correct pronunciation is foundational, not cosmetic. Screen readers and voice assistants are how blind and voice-only users read the world, and a front-end that mispronounces common words quietly degrades every sentence it touches. Fixing heterophone disambiguation at the source means the voice says what the text means.
+Correct pronunciation is a base requirement. Screen readers and voice assistants are how blind users and voice-only users read text. A front end that says common words wrong makes every sentence less clear. When the front end selects the correct meaning, the voice says what the text means.
 
-Because the dataset is open and the resolver is tiny and forkable, anyone building a Portuguese TTS front-end can get this right without a giant model. The same approach ports cleanly to a related language like Galician, where the open/closed vowel distinction creates the same trap. The labelled data also does double duty: it's exactly what you need to train compact statistical models, like a per-word classifier, for teams that have the corpus and want a learned resolver alongside the rule-based one.
+bifonia is small, fast and open. It needs no GPU, no model download and no network call, and it works in front of any Portuguese phonemizer.
 
 ### Try it
 
-The dataset is on Hugging Face at [`TigreGotico/bifonia-pt-homographs`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs), and the resolver lives at [`bifonia`](https://github.com/TigreGotico/bifonia). It slots into the broader Portuguese phonetics work behind **[Classical NLP for Portuguese](/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)** and the **[grapheme-to-IPA stack for 350+ languages](/blog/2026-01-15-grapheme-to-ipa-for-350-languages)**: small, deterministic pieces that make a voice pronounce a language the way its speakers actually do.
+Install the library with `pip install bifonia`, or use the [bifonia demo](https://huggingface.co/spaces/TigreGotico/bifonia) in your browser. The source is on [GitHub](https://github.com/TigreGotico/bifonia). bifonia is one part of the Portuguese phonetics work in **[Classical NLP for Portuguese](/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)** and the **[grapheme-to-IPA stack for 350+ languages](/blog/2026-01-15-grapheme-to-ipa-for-350-languages)**.
