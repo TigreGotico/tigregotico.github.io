@@ -12,7 +12,8 @@
     ],
     "imageLocal": "phoonnx.png",
     "featured": true,
-    "pypi": "phoonnx"
+    "pypi": "phoonnx",
+    "demo": "https://tigregotico.pt/demo/"
   },
   {
     "id": "phoonnx-js",
