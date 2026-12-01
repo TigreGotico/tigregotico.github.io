@@ -88,6 +88,8 @@ The benchmark gives each sentence to three phonemizers twice: once as written, a
 
 Without the marks, each phonemizer reads one vowel for each spelling, so it is wrong for one of the meanings. With the marks, orthography2ipa and espeak-ng read the accented vowels correctly. epitran reads ó and ô correctly, but it reads é as a closed vowel, so some of its errors on `sede` and `colher` come from epitran and not from the marks. The remaining errors come from wrong marks and from words that a phonemizer reads wrong even with the mark.
 
+These are in-sample numbers: the rules were tuned on the same sentences. The gain from "without" to "with" shows that the marks help each phonemizer. It does not measure how well bifonia reads text that it was not tuned on.
+
 On the wild set, the meaning that bifonia selects is correct in 91.9% of the sentences. If you always select the most frequent meaning of each word, you get 52.7%. Both numbers come from the `scripts/benchmark_ood.py` script in the bifonia repository.
 
 ### Why it matters
