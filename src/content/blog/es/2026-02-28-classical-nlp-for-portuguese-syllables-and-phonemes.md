@@ -84,3 +84,5 @@ pip install git+https://github.com/TigreGotico/silabificador
 Para los mapeos multilingües más amplios, véase [orthography2ipa](https://github.com/TigreGotico/orthography2ipa). Determinista, rápido, sin conexión, y construido para toda la amplitud del mundo de habla portuguesa.
 
 Esta pila de fonética del portugués se construye sobre nuestro **[trabajo de grafema a IPA para 820 lenguas](/es/blog/2026-01-15-grapheme-to-ipa-for-350-languages)**, y forma la columna vertebral fonética de **[TTS que funciona en una patata](/es/blog/2026-05-10-tts-that-runs-on-a-potato)** y de las **[voces multilingües Miro y Dii](/es/blog/2026-06-15-two-voices-every-language-miro-and-dii)**.
+
+Pruébelo en el navegador: [tugaphone](https://huggingface.co/spaces/TigreGotico/tugaphone), [silabificador](https://huggingface.co/spaces/TigreGotico/silabificador), [bifonia](https://huggingface.co/spaces/TigreGotico/bifonia), [orthography2ipa](https://huggingface.co/spaces/TigreGotico/orthography2ipa).

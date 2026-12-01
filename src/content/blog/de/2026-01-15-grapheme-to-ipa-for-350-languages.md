@@ -124,3 +124,5 @@ Der gesamte Spezifikationssatz ist schemavalidiert: eingefrorene Dataclasses im 
 Es gibt kein undurchsichtiges Modell, das entscheidet, wie die Sprachen Ihrer Nutzer klingen. Die Abbildungen sind überprüfbar, die Quellen sind seitengenau zitiert, und eine Sprache hinzuzufügen bedeutet, eine validierte JSON-Datei zu schreiben. Beginnen Sie mit [`docs/contributing/spec_authoring.md`](https://github.com/TigreGotico/orthography2ipa/blob/dev/docs/contributing/spec_authoring.md) und dem [Einstiegsleitfaden](https://github.com/TigreGotico/orthography2ipa/blob/dev/docs/guide/getting_started.md). Für alle, die TTS, ASR oder phonetisches NLP entwickeln und sich weigern, ihre Phonologie an eine Blackbox auszulagern, und die sie auf ihrer eigenen Hardware laufen lassen möchten, ist das der Sinn der Sache. Es steht unter Apache 2.0, und es gehört Ihnen, es zu inspizieren, zu erweitern und selbst zu hosten.
 </content>
 </invoke>
+
+Im Browser ausprobieren: [orthography2ipa](https://huggingface.co/spaces/TigreGotico/orthography2ipa), [arbtok](https://huggingface.co/spaces/TigreGotico/arbtok), [tugaphone](https://huggingface.co/spaces/TigreGotico/tugaphone).

@@ -82,3 +82,5 @@ pip install git+https://github.com/TigreGotico/silabificador
 برای نگاشت‌های چندزبانه‌ی گسترده‌تر، به [orthography2ipa](https://github.com/TigreGotico/orthography2ipa) نگاه کنید. قطعی، سریع، آفلاین، و ساخته‌شده برای تمام گستره‌ی جهان پرتغالی‌زبان.
 
 این پشته‌ی واج‌شناسی پرتغالی بر **[کار گرافم به IPA ما برای ۸۰۷ زبان](/fa/blog/2026-01-15-grapheme-to-ipa-for-350-languages)** بنا می‌شود و ستون فقرات واجی را برای **[TTS که روی یک سیب‌زمینی اجرا می‌شود](/fa/blog/2026-05-10-tts-that-runs-on-a-potato)** و **[صداهای چندزبانه‌ی Miro و Dii](/fa/blog/2026-06-15-two-voices-every-language-miro-and-dii)** می‌سازد.
+
+در مرورگر امتحان کنید: [tugaphone](https://huggingface.co/spaces/TigreGotico/tugaphone), [silabificador](https://huggingface.co/spaces/TigreGotico/silabificador), [bifonia](https://huggingface.co/spaces/TigreGotico/bifonia), [orthography2ipa](https://huggingface.co/spaces/TigreGotico/orthography2ipa).

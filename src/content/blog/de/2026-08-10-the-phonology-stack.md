@@ -360,3 +360,5 @@ Produkt Ausspracheunterstützung braucht, die es noch nicht gibt, ist das die
 Art von Arbeit, die wir übernehmen. Siehe
 **[unsere Leistungen](/de/services)** oder
 **[nehmen Sie Kontakt auf](/de/contact)**.
+
+Im Browser ausprobieren: [orthography2ipa](https://huggingface.co/spaces/TigreGotico/orthography2ipa), [tugaphone](https://huggingface.co/spaces/TigreGotico/tugaphone), [silabificador](https://huggingface.co/spaces/TigreGotico/silabificador), [bifonia](https://huggingface.co/spaces/TigreGotico/bifonia), [arbtok](https://huggingface.co/spaces/TigreGotico/arbtok).

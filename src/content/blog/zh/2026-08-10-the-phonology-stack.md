@@ -181,3 +181,5 @@ draft: false
 ## 如果你的语言还没有语音工具，这为什么重要
 
 世界上大多数语言都没有商用 TTS 语音、没有商用 STT 模型，也没有专业维护的发音词典。上述分层设计意味着，弥补这一空白并不需要从零构建一个音系引擎：它需要的是为目标语言的音系系统编写一份规格，并在可能的情况下，为其不规则词汇编写一份词典。词格引擎、记音转换和检索工具都已经就绪。如果你的语言、方言或产品需要目前还不存在的发音支持，这正是我们承接的那类工作——参见 **[我们的服务](/zh/services)** 或 **[联系我们](/zh/contact)**。
+
+在浏览器中试用：[orthography2ipa](https://huggingface.co/spaces/TigreGotico/orthography2ipa), [tugaphone](https://huggingface.co/spaces/TigreGotico/tugaphone), [silabificador](https://huggingface.co/spaces/TigreGotico/silabificador), [bifonia](https://huggingface.co/spaces/TigreGotico/bifonia), [arbtok](https://huggingface.co/spaces/TigreGotico/arbtok)。

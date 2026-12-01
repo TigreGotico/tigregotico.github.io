@@ -218,3 +218,5 @@ normalize("Comprei 2 maçãs e 1 laranja.", "pt-PT")
 text2spoken has 19 language files. The rules for each language, the sources and
 the known gaps are in the
 [documentation](https://github.com/TigreGotico/text2spoken/tree/dev/docs).
+
+Try it in your browser: [text2spoken](https://huggingface.co/spaces/TigreGotico/text2spoken), [numtag](https://huggingface.co/spaces/TigreGotico/numtag), [chronologia](https://huggingface.co/spaces/TigreGotico/chronologia).

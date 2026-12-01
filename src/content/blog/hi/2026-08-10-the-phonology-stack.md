@@ -181,3 +181,5 @@ silabificador और tugaphone रोज़ाना कैसे साथ क�
 ## अगर आपकी भाषा के पास कोई स्पीच टूलिंग नहीं है तो यह क्यों मायने रखता है
 
 दुनिया की अधिकांश भाषाओं के पास कोई व्यावसायिक TTS आवाज़ नहीं है, कोई व्यावसायिक STT मॉडल नहीं है, और कोई पेशेवर रूप से बनाए रखा गया उच्चारण शब्दकोश नहीं है। ऊपर वाला परतबद्ध डिज़ाइन इसका मतलब यह है कि उस खाई को शुरू से एक ध्वनिविज्ञान इंजन बनाने की ज़रूरत नहीं है: इसे लक्ष्य भाषा की ध्वनि प्रणाली के लिए एक स्पेक लिखने की ज़रूरत है और, जहाँ संभव हो, उसके अनियमित शब्दों का एक शब्दकोश। लैटिस इंजन, नोटेशन रूपांतरण, और खोज टूलिंग पहले से मौजूद हैं। अगर आपकी भाषा, बोली, या उत्पाद को ऐसे उच्चारण समर्थन की ज़रूरत है जो अभी मौजूद नहीं है, तो यह वही तरह का काम है जो हम लेते हैं — देखें **[हमारी सेवाएँ](/hi/services)** या **[संपर्क करें](/hi/contact)**।
+
+ब्राउज़र में आज़माएँ: [orthography2ipa](https://huggingface.co/spaces/TigreGotico/orthography2ipa), [tugaphone](https://huggingface.co/spaces/TigreGotico/tugaphone), [silabificador](https://huggingface.co/spaces/TigreGotico/silabificador), [bifonia](https://huggingface.co/spaces/TigreGotico/bifonia), [arbtok](https://huggingface.co/spaces/TigreGotico/arbtok).

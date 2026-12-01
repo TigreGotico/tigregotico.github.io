@@ -122,3 +122,5 @@ orthography2ipa distance es-ES it-IT --json
 전체 사양 집합은 스키마 검증을 거칩니다 — 무결성 테스트 스위트로 점검되는 고정된 pydantic 스타일 데이터클래스, 그 형태를 문서화하는 `SCHEMA.md`가 있습니다. 정적 테이블이 규칙을 진정으로 표현할 수 없는 곳에서는 언어별 로직이 데이터 주변에 플러그인됩니다. 음절 분석기는 엔트리 포인트 그룹을 통해 등록되고, 더 무거운 엔진들은 하위에서 공유 격자 위에 구축됩니다.
 
 사용자의 언어가 어떻게 들리는지 결정하는 불투명한 모델은 없습니다. 매핑은 감사 가능하고, 출처는 페이지 단위로 인용되며, 언어를 추가하는 것은 검증된 JSON 파일 하나를 작성하는 일입니다 — [`docs/contributing/spec_authoring.md`](https://github.com/TigreGotico/orthography2ipa/blob/dev/docs/contributing/spec_authoring.md)와 [시작 안내서](https://github.com/TigreGotico/orthography2ipa/blob/dev/docs/guide/getting_started.md)에서 출발하십시오. 자신의 음운론을 블랙박스에 아웃소싱하기를 거부하고 — 그리고 자신의 하드웨어에서 그것을 실행하고자 하는 — TTS, ASR, 음성 NLP를 구축하는 모든 사람에게, 그것이 바로 요점입니다. Apache 2.0 라이선스이며, 검토하고 확장하고 자체 호스팅할 수 있는 여러분의 것입니다.
+
+브라우저에서 사용해 보세요: [orthography2ipa](https://huggingface.co/spaces/TigreGotico/orthography2ipa), [arbtok](https://huggingface.co/spaces/TigreGotico/arbtok), [tugaphone](https://huggingface.co/spaces/TigreGotico/tugaphone).
