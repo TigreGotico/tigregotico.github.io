@@ -1,8 +1,9 @@
 ---
-title: "Le dire correctement : désambiguïser les hétérophones portugais pour la TTS"
-description: "De nombreux mots du portugais européen s'écrivent de la même façon mais se prononcent différemment selon le sens, et se tromper de voyelle fait dire le mauvais mot à une voix de TTS. Nous avons construit bifonia-pt-homographs, un jeu de données ouvert étiqueté par sens de 56 891 phrases sur 27 mots, et un résolveur minuscule et sans aucune dépendance qui atteint ≈94 % là où les étiqueteurs morphosyntaxiques lourds plafonnent à ≈75 %."
+title: "Bien le dire : lever l'ambiguïté des hétérophones portugais pour la synthèse vocale"
+description: "Beaucoup de mots portugais, au Portugal et au Brésil, ont une seule graphie et deux prononciations, et le sens choisit la voyelle. Une mauvaise voyelle fait dire un autre mot à une voix TTS. bifonia choisit le sens et écrit un accent qui indique à tout phonémiseur quelle voyelle lire. Avec les accents, trois phonémiseurs lisent correctement la voyelle tonique dans 92 à 96 % des phrases de test."
 date: 2026-06-12
 lang: fr
+updated: 2026-12-01
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
   - "Datasets"
@@ -15,121 +16,104 @@ tags:
 draft: false
 ---
 
-## Le dire correctement : désambiguïser les hétérophones portugais pour la TTS
+## Bien le dire : lever l'ambiguïté des hétérophones portugais pour la synthèse vocale
 
-Quand une voix de synthèse lit « Tenho sede », un auditeur portugais s'attend à
-entendre *soif*. Mais la même orthographe exactement, `sede`, peut aussi signifier
-*siège social*, et les deux se prononcent avec des voyelles différentes. Dites-le
-avec la mauvaise voyelle et la voix ne sonne pas seulement bizarrement. Elle prononce
-un mot différent à voix haute. Pour quelqu'un qui dépend de la TTS pour lui lire
-l'écran, c'est la frontière entre l'intelligible et le déroutant.
+Quand une voix de synthèse lit « Tenho sede », un auditeur portugais s'attend à entendre *soif*. Mais la même graphie, `sede`, peut aussi signifier *siège (d'une entreprise)*, et les deux mots ont des voyelles différentes. Avec la mauvaise voyelle, la voix ne sonne pas seulement bizarre. Elle dit un autre mot. Pour une personne qui utilise la synthèse vocale pour lire l'écran, c'est la différence entre une parole claire et la confusion.
 
-C'est un problème de front-end : l'étape graphème vers phonème qui décide *quels sons*
-un mot représente, bien avant qu'un vocodeur neuronal ne transforme ces sons en audio.
-Aucune quantité de qualité de vocodeur n'y remédie. Si le front-end choisit la mauvaise
-prononciation, la voix articule le mauvais mot, nettement.
+C'est un problème de front-end. L'étape graphème-phonème décide quels sons reçoit un mot, avant qu'un vocodeur neuronal en fasse de l'audio. Un meilleur vocodeur ne peut pas le corriger. Si le front-end choisit la mauvaise prononciation, la voix dit clairement le mauvais mot.
 
-### Homographes hétérophones : même orthographe, son différent, sens différent
+### Homographes hétérophones : une graphie, deux sons, deux sens
 
-Le portugais européen regorge de mots orthographiés à l'identique mais prononcés avec
-une qualité de voyelle différente, une voyelle *ouverte* contre une voyelle *fermée*,
-où le bon choix dépend du **sens**, pas seulement de la grammaire. Quelques
-exemples :
+Le portugais, au Portugal et au Brésil, a beaucoup de mots avec une seule graphie et deux prononciations. La différence est une voyelle *ouverte* ou une voyelle *fermée*, et c'est le **sens** qui la choisit, pas seulement la grammaire. Quelques exemples :
 
-- **`sede`** : *soif* (e fermé, `ˈsedɨ`) contre *siège social / siège* (e ouvert, `ˈsɛdɨ`). Les deux sont des noms.
-- **`forma`** : *moule / plat de cuisson* (o fermé, `ˈfoɾmɐ`, écrit *fôrma*) contre *forme / façon* (o ouvert, `ˈfɔɾmɐ`).
-- **`molho`** : *sauce* (o fermé) contre *botte / fagot* (o ouvert).
-- **`corte`** : *cour royale* (o fermé) contre *une coupe* (o ouvert).
+| Mot | Sens | Forme marquée | Voyelle |
+| :--- | :--- | :--- | :--- |
+| `sede` | *soif* | **sêde** | e fermé, `ˈsedɨ` |
+| `sede` | *siège social* | **séde** | e ouvert, `ˈsɛdɨ` |
+| `forma` | *moule, moule à gâteau* | **fôrma** | o fermé, `ˈfoɾmɐ` |
+| `forma` | *forme, manière* | **fórma** | o ouvert, `ˈfɔɾmɐ` |
+| `molho` | *sauce* | **môlho** | o fermé, `ˈmoʎu` |
+| `molho` | *botte, bouquet* | **mólho** | o ouvert, `ˈmɔʎu` |
+| `colher` | *cueillir* (un verbe) | **colhêr** | e fermé, `kuˈʎeɾ` |
+| `colher` | *cuillère* (un nom) | **colhér** | e ouvert, `kuˈʎɛɾ` |
 
-Un système de TTS naïf s'engage sur une seule prononciation par orthographe. Il lit
-donc *soif* avec la voyelle de *siège social* à chaque fois, et l'auditeur entend le
-mauvais mot.
+L'accent circonflexe (ê, ô) marque une voyelle fermée, et l'accent aigu (é, ó) marque une voyelle ouverte. Les deux sens de `sede`, `forma` et `molho` sont des noms.
 
-### Pourquoi « il suffit d'étiqueter la catégorie grammaticale » ne fonctionne pas
+Un front-end TTS simple donne une seule prononciation à chaque graphie. Il lit *soif* avec la voyelle de *siège social* à chaque fois, et l'auditeur entend le mauvais mot.
 
-La solution évidente est de faire tourner un étiqueteur morphosyntaxique (POS) sur la
-phrase et de choisir la prononciation selon la catégorie grammaticale. Cela aide pour
-certaines paires, mais cela échoue *par construction* dès que deux sens partagent la
-même catégorie grammaticale.
+### Pourquoi la catégorie grammaticale ne suffit pas
 
-Reprenons `sede`. *Soif* et *siège social* sont **tous deux des noms**. Un étiqueteur
-POS les étiquette de manière identique, puisqu'il n'y a aucun signal grammatical pour les
-distinguer, de sorte qu'il ne peut jamais que deviner la lecture la plus fréquente.
-Nous avons mesuré exactement cela : sur notre ensemble de test, spaCy comme Stanza
-obtiennent **0 %** sur le sens *soif* de `sede`. Ils choisissent toujours *siège
-social*. Le même plafond structurel apparaît sur `corte` (coupe contre cour), `forma`
-(moule contre forme) et `molho` (sauce contre botte) : quand le sens se scinde à
-l'intérieur d'une même catégorie grammaticale, la grammaire ne peut pas le voir.
+Un étiqueteur morphosyntaxique sépare `colher` le nom de `colher` le verbe. Mais il ne peut pas séparer deux sens qui ont la même catégorie. *Soif* et *siège social* sont tous deux des noms, donc l'étiqueteur leur donne la même étiquette. Le même problème se pose avec `forma` et `molho`. La prononciation suit le sens, donc le front-end doit choisir le sens.
 
-### Le jeu de données : étiqueter le sens, pas la grammaire
+### Ce que fait bifonia
 
-Nous avons donc construit un jeu de données ouvert qui étiquette la chose qui compte
-vraiment : le sens. **`bifonia-pt-homographs`** compte **56 891 phrases en portugais
-européen** couvrant **27 homographes hétérophones**. Chaque phrase est étiquetée avec
-le mot, son **sens**, sa catégorie grammaticale, sa prononciation IPA, et une forme à
-diacritiques restaurés (par exemple *sêde* contre *séde*) qui rend la lecture voulue
-non ambiguë sur la page.
+[bifonia](https://github.com/TigreGotico/bifonia) est une petite bibliothèque Python. Elle lit la phrase, choisit le sens de chaque homographe avec des règles, et écrit l'accent dont ce sens a besoin :
 
-La clé de regroupement est le sens. C'est tout l'intérêt. Un enregistrement unique
-ressemble à ceci :
+```python
+from bifonia import add_extra_diacritics
 
-```json
-{
-  "word": "sede",
-  "sense": "thirst",
-  "pos": "NOUN",
-  "ipa": "ˈsedɨ",
-  "sentence": "Depois da corrida tinha tanta sede que bebi um litro de água."
-}
+add_extra_diacritics("Depois da corrida tinha tanta sede.", "pt-PT")
+# 'Depois da corrida tinha tanta sêde.'
+add_extra_diacritics("A sede da empresa fica em Lisboa.", "pt-PT")
+# 'A séde da empresa fica em Lisboa.'
+add_extra_diacritics("O molho de tomate.", "pt-PT")
+# 'O môlho de tomate.'
+add_extra_diacritics("Dá-me uma colher.", "pt-PT")
+# 'Dá-me uma colhér.'
 ```
 
-Les prononciations ont été vérifiées par rapport au dictionnaire
-[infopédia](https://www.infopedia.pt) (Porto Editora) plutôt que devinées, et les
-partitions train/test sont stratifiées par `(word, meaning)` de sorte qu'un modèle en
-aval, un BiLSTM par exemple, voie chaque sens dans les deux moitiés. Il est publié sur
-Hugging Face sous [`TigreGotico/bifonia-pt-homographs`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs).
+L'accent est la sortie. *sêde* et *séde* n'ont chacun qu'une seule prononciation, donc un phonémiseur qui lit les accents standard du portugais lit alors la bonne voyelle. bifonia ne remplace pas le phonémiseur. Elle se place devant n'importe quel phonémiseur.
 
-### Jusqu'à quel point peut-on le résoudre ?
+bifonia fonctionne aussi pour le portugais du Brésil. Pour la plupart de ses 132 mots, le Brésil garde le même contraste sur la même voyelle. Là où le Brésil diffère, `lang="pt-BR"` applique les accents brésiliens. Par exemple, le portugais du Brésil a une voyelle fermée dans *soma* pour les deux sens :
 
-Avec des données étiquetées par sens, nous avons pu mesurer comment différentes
-approches s'en tirent pour choisir le bon sens, et donc la bonne prononciation :
+```python
+add_extra_diacritics("Ele soma os números.", "pt-PT")
+# 'Ele sóma os números.'
+add_extra_diacritics("Ele soma os números.", "pt-BR")
+# 'Ele sôma os números.'
+```
 
-| Approche | Justesse |
-| --- | --- |
-| Toujours deviner le sens le plus fréquent | ≈53 % |
-| POS spaCy → sens | ≈66 % |
-| POS Stanza → sens | ≈75 % |
-| Résolveur de règles + sens de `bifonia` | **≈94 %** |
+### Les données
 
-Les approches fondées sur le POS plafonnent exactement où l'on s'y attend : elles
-peuvent aiguiller par la grammaire mais jamais par le sens, si bien que les scissions à
-l'intérieur d'une catégorie de noms restent hors de portée. Notre résolveur, la
-bibliothèque [`bifonia`](https://github.com/TigreGotico/bifonia), est léger et
-**entièrement sans dépendances**. Il atteint **≈94 %**, et atteint **100 %** sur
-le cas `sede`/*soif* sur lequel les étiqueteurs POS obtiennent **0 %**.
+Deux jeux de données sur Hugging Face testent bifonia. Chaque ligne indique le mot, son sens et la prononciation de ce sens. Des agents à base de modèles de langage ont écrit les étiquettes, et aucune personne ne les a étiquetées à la main :
 
-Le chiffre compte moins que la raison derrière lui : un composant petit, rapide
-et entièrement ouvert bat des étiqueteurs POS neuronaux lourds sur cette tâche parce
-qu'il résout le *sens*, pas seulement la grammaire. Pas de GPU, pas de téléchargement
-de modèle, pas d'appel réseau.
+- [`bifonia-pt-homographs-gold`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-gold) : 2 233 phrases pour 40 mots. Chaque sens d'un mot a un nombre de phrases similaire.
+- [`bifonia-pt-homographs-wild`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-wild) : 6 640 phrases réelles pour 110 mots.
+
+Un troisième jeu, [`bifonia-pt-homographs`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs), contient 155 427 phrases étiquetées pour 132 mots, pour ceux qui veulent entraîner leur propre modèle.
+
+Ce sont des **jeux de régression**. bifonia utilise des règles, et aucun modèle entraîné ne fait ses choix. Mais nous avons ajusté les règles sur ces phrases pendant la construction des jeux. Les jeux sont donc en grande partie circulaires : un score élevé montre que les règles conviennent à ces phrases. Les jeux montrent comment un changement des règles modifie les résultats. Ils ne mesurent pas comment bifonia lit d'autres textes.
+
+### Ce que changent les accents
+
+Le banc d'essai donne chaque phrase deux fois à trois phonémiseurs : une fois telle qu'elle est écrite, et une fois avec les accents de bifonia. Pour chaque phrase, il compare la voyelle tonique de l'homographe à la prononciation du sens étiqueté. Le banc d'essai lit les phrases comme du portugais européen. Les versions sont bifonia 0.8.3a1, orthography2ipa 7.140.4a2, espeak-ng 1.52.0 et epitran 1.35.3.
+
+<picture>
+  <source srcset="/blog/bifonia/accuracy-dark.svg" media="(prefers-color-scheme: dark)">
+  <img src="/blog/bifonia/accuracy-light.svg" alt="Diagramme en barres de la part des phrases où le phonémiseur lit correctement la voyelle tonique de l'homographe, sans et avec les accents de bifonia. Jeu gold : orthography2ipa de 0,50 à 0,96, espeak-ng de 0,77 à 0,96, epitran de 0,62 à 0,94. Jeu wild : orthography2ipa de 0,38 à 0,95, espeak-ng de 0,64 à 0,94, epitran de 0,61 à 0,92." width="900" loading="lazy">
+</picture>
+
+| Jeu | Phonémiseur | Sans bifonia | Avec bifonia |
+| :--- | :--- | ---: | ---: |
+| gold | orthography2ipa | 49,7 % | **96,4 %** |
+| gold | espeak-ng | 77,1 % | **96,4 %** |
+| gold | epitran | 61,8 % | **93,6 %** |
+| wild | orthography2ipa | 38,3 % | **95,4 %** |
+| wild | espeak-ng | 64,5 % | **93,6 %** |
+| wild | epitran | 60,5 % | **92,3 %** |
+
+Sans les accents, chaque phonémiseur lit une seule voyelle pour chaque graphie, donc il se trompe pour l'un des sens. Avec les accents, orthography2ipa et espeak-ng lisent correctement les voyelles accentuées. epitran lit correctement ó et ô, mais il lit é comme une voyelle fermée, donc une partie de ses erreurs sur `sede` et `colher` vient d'epitran et non des accents. Les erreurs restantes viennent d'accents incorrects et de mots qu'un phonémiseur lit mal même avec l'accent.
+
+Ce sont des chiffres internes à l'échantillon : les règles ont été ajustées sur les mêmes phrases. Le gain de « sans » à « avec » montre que les accents aident chaque phonémiseur. Il ne mesure pas comment bifonia lit un texte sur lequel elle n'a pas été ajustée.
+
+Sur le jeu wild, le sens que choisit bifonia est correct dans 91,9 % des phrases. Si l'on choisit toujours le sens le plus fréquent de chaque mot, on obtient 52,7 %. Les deux chiffres viennent du script `scripts/benchmark_ood.py` du dépôt bifonia.
 
 ### Pourquoi c'est important
 
-Une prononciation correcte est fondamentale, pas cosmétique. Les lecteurs d'écran et
-les assistants vocaux sont la manière dont les personnes aveugles et les utilisateurs
-en tout-vocal lisent le monde, et un front-end qui prononce mal des mots courants
-dégrade silencieusement chaque phrase qu'il touche. Corriger la désambiguïsation des
-hétérophones à la source signifie que la voix dit ce que le texte veut dire.
+Une prononciation correcte est une exigence de base. Les lecteurs d'écran et les assistants vocaux sont le moyen par lequel les utilisateurs aveugles et les utilisateurs qui n'utilisent que la voix lisent du texte. Un front-end qui prononce mal des mots courants rend chaque phrase moins claire. Quand le front-end choisit le bon sens, la voix dit ce que le texte veut dire.
 
-Parce que le jeu de données est ouvert et que le résolveur est minuscule et
-forkable, quiconque construit un front-end de TTS portugais peut réussir cela sans un
-modèle géant. La même approche se transpose proprement à une langue apparentée
-comme le galicien, où la distinction voyelle ouverte/fermée crée le même piège. Les
-données étiquetées font aussi double emploi : c'est exactement ce dont on a besoin pour
-entraîner des modèles statistiques compacts, comme un classifieur par mot, pour les
-équipes qui disposent du corpus et veulent un résolveur appris aux côtés du résolveur
-fondé sur des règles.
+bifonia est petite, rapide et ouverte. Elle n'a besoin ni de GPU, ni de télécharger un modèle, ni d'accès réseau, et elle fonctionne devant n'importe quel phonémiseur portugais.
 
-### Essayez-le
+### Essayez-la
 
-Le jeu de données est sur Hugging Face à [`TigreGotico/bifonia-pt-homographs`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs), et le résolveur vit à [`bifonia`](https://github.com/TigreGotico/bifonia). Il s'insère dans le travail plus large sur la phonétique portugaise derrière **[le NLP classique pour le portugais](/fr/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)** et **[la pile graphème vers IPA pour plus de 350 langues](/fr/blog/2026-01-15-grapheme-to-ipa-for-350-languages)** : des pièces petites et déterministes qui font prononcer une langue à une voix comme ses locuteurs le font réellement.
+Installez la bibliothèque avec `pip install bifonia`, ou utilisez la [démo de bifonia](https://huggingface.co/spaces/TigreGotico/bifonia) dans votre navigateur. Le code source est sur [GitHub](https://github.com/TigreGotico/bifonia). bifonia est une partie du travail de phonétique portugaise de **[TAL classique pour le portugais](/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)** et de la **[pile graphème-API pour plus de 350 langues](/blog/2026-01-15-grapheme-to-ipa-for-350-languages)**.

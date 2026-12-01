@@ -2,6 +2,7 @@
 title: "Saying It Right: Disambiguating Portuguese Heterophones for TTS"
 description: "Many Portuguese words, in Portugal and in Brazil, have one spelling and two pronunciations, and the meaning selects the vowel. A wrong vowel makes a TTS voice say a different word. bifonia selects the meaning and writes an accent mark that tells any phonemizer which vowel to read. With the marks, three phonemizers read the stressed vowel correctly in 92 to 96% of the test sentences."
 date: 2026-06-12
+updated: 2026-12-01
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
   - "Datasets"

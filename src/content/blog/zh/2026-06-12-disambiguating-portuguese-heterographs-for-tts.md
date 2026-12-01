@@ -1,8 +1,9 @@
 ---
-title: "说对读音：为 TTS 消歧葡萄牙语异音同形词"
-description: "许多欧洲葡萄牙语单词拼写相同，但发音随含义而异——把元音读错，TTS 声音就会说出另一个词。我们构建了 bifonia-pt-homographs，一个开放的、按含义标注的数据集，涵盖 27 个单词共 56,891 个句子，还构建了一个微小、零依赖的消解器，准确率达约 94%，而重量级的 POS 标注器在约 75% 处便停滞不前。"
+title: "读对每个词：为 TTS 消除葡萄牙语异音同形词的歧义"
+description: "在葡萄牙和巴西，许多葡萄牙语词拼写相同，却有两种读音，由词义决定读哪个元音。元音读错，TTS 语音就会说成另一个词。bifonia 选出词义，并写上一个重音符号，告诉任何音素转换器该读哪个元音。加上这些符号后，三个音素转换器在 92% 到 96% 的测试句子中读对了重读元音。"
 date: 2026-06-12
 lang: zh
+updated: 2026-12-01
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
   - "Datasets"
@@ -15,68 +16,104 @@ tags:
 draft: false
 ---
 
-## 说对读音：为 TTS 消歧葡萄牙语异音同形词
+## 读对每个词：为 TTS 消除葡萄牙语异音同形词的歧义
 
-当一个文本转语音的声音读出 "Tenho sede" 时，葡萄牙语听众期待听到的是 *口渴*。但完全相同的拼写 `sede`，也可以表示 *总部*——而两者用不同的元音发音。用错元音读出来，声音不仅仅是听着别扭；它会大声说出一个不同的词。对于依赖 TTS 来为自己读屏的人来说，这就是可理解与令人困惑之间的分界线。
+当文本转语音（TTS）声音读出 "Tenho sede" 时，葡萄牙语听者期望听到的是*口渴*。但同一个拼写 `sede` 也可以表示*总部*，而这两个词的元音不同。元音读错，声音不只是听起来奇怪，而是说成了另一个词。对于用 TTS 读屏幕的人来说，这就是清楚的语音与困惑之间的差别。
 
-这是一个前端问题——是字素转音素这一阶段决定了某个单词映射到 *哪些声音*，远在任何神经声码器把这些声音变成音频之前。再高的声码器质量也无法修复它。如果前端挑错了发音，声音就会清清楚楚地念出错误的词。
+这是前端的问题。字素到音素（grapheme-to-phoneme）阶段决定一个词得到哪些音，然后神经声码器才用这些音生成音频。更好的声码器无法修正它。如果前端选错了读音，声音就会清楚地说出错误的词。
 
-### 异音同形词：拼写相同，声音不同，含义不同
+### 异音同形词：一个拼写，两种读音，两个意思
 
-欧洲葡萄牙语中满是拼写完全相同、却用不同元音音质发音的单词——一个 *开* 元音对一个 *闭* 元音——其中正确的选择取决于 **含义**，而不仅仅是语法。举几个：
+在葡萄牙和巴西的葡萄牙语中，许多词拼写相同，却有两种读音。区别在于*开*元音还是*闭*元音，而决定它的是**词义**，不只是语法。一些例子：
 
-- **`sede`** —— *口渴*（闭 e，`ˈsedɨ`）对 *总部/所在地*（开 e，`ˈsɛdɨ`）。两者都是名词。
-- **`forma`** —— *模具 / 烤盘*（闭 o，`ˈfoɾmɐ`，写作 *fôrma*）对 *形状 / 方式*（开 o，`ˈfɔɾmɐ`）。
-- **`molho`** —— *酱汁*（闭 o）对 *一捆*（开 o）。
-- **`corte`** —— *宫廷*（闭 o）对 *一道切口*（开 o）。
+| 词 | 意思 | 标记形式 | 元音 |
+| :--- | :--- | :--- | :--- |
+| `sede` | *口渴* | **sêde** | 闭 e，`ˈsedɨ` |
+| `sede` | *总部* | **séde** | 开 e，`ˈsɛdɨ` |
+| `forma` | *模具、烤盘* | **fôrma** | 闭 o，`ˈfoɾmɐ` |
+| `forma` | *形状、方式* | **fórma** | 开 o，`ˈfɔɾmɐ` |
+| `molho` | *酱汁* | **môlho** | 闭 o，`ˈmoʎu` |
+| `molho` | *一捆* | **mólho** | 开 o，`ˈmɔʎu` |
+| `colher` | *采摘*（动词） | **colhêr** | 闭 e，`kuˈʎeɾ` |
+| `colher` | *勺子*（名词） | **colhér** | 开 e，`kuˈʎɛɾ` |
 
-一个朴素的 TTS 系统会为每个拼写锁定一种发音。于是它会用 *总部* 的元音去读 *口渴*——每一次都如此——而听众听到的是错误的词。
+扬抑符（ê、ô）标记闭元音，锐音符（é、ó）标记开元音。`sede`、`forma` 和 `molho` 的两个意思都是名词。
 
-### 为什么"只要标注词性"行不通
+简单的 TTS 前端给每个拼写只分配一种读音。它每次都用*总部*的元音读*口渴*，听者听到的是错误的词。
 
-显而易见的修复办法，是对句子跑一个词性（POS）标注器，然后按词性来挑选发音。这对某些词对有帮助，但只要两种含义共享同一个词性，它就 *从构造上* 注定失败。
+### 为什么词性不够
 
-再拿 `sede` 来说。*口渴* 和 *总部* **都是名词**。POS 标注器把它们标成一样的——没有任何语法信号能把它们区分开——所以它永远只能去猜那个更常见的读法。我们精确地测量了这一点：在我们的测试集上，spaCy 和 Stanza 在 `sede` 的 *口渴* 义项上都得 **0%**。它们总是挑 *总部*。同样的结构性天花板也出现在 `corte`（切口 vs 宫廷）、`forma`（模具 vs 形状）和 `molho`（酱汁 vs 一捆）上：当含义在单一词性内部分裂时，语法看不见它。
+词性标注器能区分名词 `colher` 和动词 `colher`。但它无法区分词性相同的两个意思。*口渴*和*总部*都是名词，所以标注器给两者相同的标签。`forma` 和 `molho` 也有同样的问题。读音跟随词义，所以前端必须选出词义。
 
-### 数据集：标注含义，而非语法
+### bifonia 做什么
 
-于是我们构建了一个开放数据集，标注那个真正重要的东西——含义。**`bifonia-pt-homographs`** 是 **56,891 个欧洲葡萄牙语句子**，覆盖 **27 个异音同形词**。每个句子都被标注了该单词、它的 **含义**（义项）、它的词性、它的 IPA 发音，以及一个恢复了变音符号的形式（例如 *sêde* 对 *séde*），使得意图中的读法在纸面上毫不含糊。
+[bifonia](https://github.com/TigreGotico/bifonia) 是一个小型 Python 库。它读取句子，用规则为每个同形词选出词义，并写上该词义需要的重音符号：
 
-分桶的键是含义——这正是整件事的关键。一条记录长这样：
+```python
+from bifonia import add_extra_diacritics
 
-```json
-{
-  "word": "sede",
-  "sense": "thirst",
-  "pos": "NOUN",
-  "ipa": "ˈsedɨ",
-  "sentence": "Depois da corrida tinha tanta sede que bebi um litro de água."
-}
+add_extra_diacritics("Depois da corrida tinha tanta sede.", "pt-PT")
+# 'Depois da corrida tinha tanta sêde.'
+add_extra_diacritics("A sede da empresa fica em Lisboa.", "pt-PT")
+# 'A séde da empresa fica em Lisboa.'
+add_extra_diacritics("O molho de tomate.", "pt-PT")
+# 'O môlho de tomate.'
+add_extra_diacritics("Dá-me uma colher.", "pt-PT")
+# 'Dá-me uma colhér.'
 ```
 
-发音是对照 [infopédia](https://www.infopedia.pt) 词典（Porto Editora）核实的，而非猜测的，而且训练/测试划分是按 `(word, meaning)` 分层的，因此下游模型——比如一个 BiLSTM——会在两半中都见到每一个义项。它已在 Hugging Face 上以 [`TigreGotico/bifonia-pt-homographs`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs) 发布。
+符号就是输出。*sêde* 和 *séde* 各自只有一种读音，所以能读标准葡萄牙语重音符号的音素转换器就会读对元音。bifonia 不取代音素转换器，而是放在任何音素转换器之前。
 
-### 这个问题能解决到什么程度？
+bifonia 也适用于巴西葡萄牙语。在它的 132 个词中，大多数词在巴西的同一个元音上保持同样的对立。巴西不同的地方，`lang="pt-BR"` 会使用巴西的符号。例如，巴西葡萄牙语中 *soma* 的两个意思都是闭元音：
 
-有了按含义标注的数据，我们就能衡量不同方法在挑选正确含义——因而挑选正确发音——上的表现：
+```python
+add_extra_diacritics("Ele soma os números.", "pt-PT")
+# 'Ele sóma os números.'
+add_extra_diacritics("Ele soma os números.", "pt-BR")
+# 'Ele sôma os números.'
+```
 
-| 方法 | 准确率 |
-| --- | --- |
-| 总是猜最常见的义项 | 约 53% |
-| spaCy POS → 含义 | 约 66% |
-| Stanza POS → 含义 | 约 75% |
-| `bifonia` 规则 + 含义消解器 | **约 94%** |
+### 数据
 
-基于 POS 的方法恰好在你预料之处停滞：它们能按语法路由，却永远无法按含义路由，所以名词内部的分裂遥不可及。我们的消解器——[`bifonia`](https://github.com/TigreGotico/bifonia) 库，轻量且 **完全零依赖**——达到 **约 94%**，而且关键在于，它在 POS 标注器得 **0%** 的 `sede`/*口渴* 情形上达到了 **100%**。
+Hugging Face 上有两个数据集用于测试 bifonia。每一行标注了词、词义以及该词义的读音。标注由语言模型代理写成，没有人工逐条标注：
 
-亮点不只是那个数字。而是一个小巧、快速、完全开放的组件，在这项任务上击败了重量级的神经 POS 标注器——因为它消解的是 *含义*，而不仅仅是语法。没有 GPU，没有模型下载，没有网络调用。
+- [`bifonia-pt-homographs-gold`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-gold)：40 个词，2,233 个句子。每个词的各个意思句子数量相近。
+- [`bifonia-pt-homographs-wild`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-wild)：110 个词，6,640 个真实句子。
 
-### 为什么这很重要
+第三个数据集 [`bifonia-pt-homographs`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs) 包含 132 个词的 155,427 个已标注句子，供想训练自己模型的人使用。
 
-正确的发音是基础性的，而非装饰性的。屏幕阅读器和语音助手是盲人及仅靠语音的用户阅读世界的方式，而一个把常见词读错的前端，会悄悄地劣化它所触及的每一个句子。在源头修复异音词消歧，意味着声音说出的正是文本所表达的意思。
+这些是**回归测试集**。bifonia 使用规则，没有训练好的模型替它做选择。但我们在构建这些数据集时，用这些句子调整了规则。所以这些数据集大体上是循环的：高分只说明规则适合这些句子。数据集能显示规则的改动如何影响结果，但不能衡量 bifonia 读其他文本的效果。
 
-因为数据集是开放的，消解器又小又可分叉，任何构建葡萄牙语 TTS 前端的人都能在没有巨型模型的情况下把这件事做对——而且同样的方法可以干净地移植到像加利西亚语这样的近亲语言上，那里的开/闭元音区别制造了同样的陷阱。这份标注数据还身兼两职：它正是你训练紧凑的统计模型（比如一个逐词分类器）所需要的，供那些拥有语料、想在基于规则的消解器之外再要一个学习式消解器的团队使用。
+### 符号带来的变化
 
-### 试用它
+基准测试把每个句子交给三个音素转换器各两次：一次按原文，一次加上 bifonia 符号。对每个句子，它把同形词的重读元音与所标注词义的读音进行比较。基准测试按欧洲葡萄牙语读这些句子。版本为 bifonia 0.8.3a1、orthography2ipa 7.140.4a2、espeak-ng 1.52.0 和 epitran 1.35.3。
 
-数据集在 Hugging Face 上，地址是 [`TigreGotico/bifonia-pt-homographs`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs)，消解器位于 [`bifonia`](https://github.com/TigreGotico/bifonia)。它嵌入了更广泛的葡萄牙语语音学工作之中，背后是 **[面向葡萄牙语的经典 NLP](/zh/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)** 以及 **[面向 350 多种语言的字素转 IPA 技术栈](/zh/blog/2026-01-15-grapheme-to-ipa-for-350-languages)**——它们都是小巧、确定性的部件，让一个声音以其使用者实际使用的方式来念出一门语言。
+<picture>
+  <source srcset="/blog/bifonia/accuracy-dark.svg" media="(prefers-color-scheme: dark)">
+  <img src="/blog/bifonia/accuracy-light.svg" alt="柱状图：音素转换器读对同形词重读元音的句子比例，分别为不加和加上 bifonia 符号。Gold 集：orthography2ipa 0.50 到 0.96，espeak-ng 0.77 到 0.96，epitran 0.62 到 0.94。Wild 集：orthography2ipa 0.38 到 0.95，espeak-ng 0.64 到 0.94，epitran 0.61 到 0.92。" width="900" loading="lazy">
+</picture>
+
+| 数据集 | 音素转换器 | 不加 bifonia | 加上 bifonia |
+| :--- | :--- | ---: | ---: |
+| gold | orthography2ipa | 49.7% | **96.4%** |
+| gold | espeak-ng | 77.1% | **96.4%** |
+| gold | epitran | 61.8% | **93.6%** |
+| wild | orthography2ipa | 38.3% | **95.4%** |
+| wild | espeak-ng | 64.5% | **93.6%** |
+| wild | epitran | 60.5% | **92.3%** |
+
+不加符号时，每个音素转换器对每个拼写只读一个元音，所以总有一个意思读错。加上符号后，orthography2ipa 和 espeak-ng 能读对带重音符号的元音。epitran 能读对 ó 和 ô，但把 é 读成闭元音，所以它在 `sede` 和 `colher` 上的部分错误来自 epitran，而不是来自符号。其余错误来自错误的符号，以及即使有符号音素转换器也读错的词。
+
+这些是样本内数字：规则就是在这些句子上调整的。从"不加"到"加上"的提升说明符号对每个音素转换器都有帮助，但不能衡量 bifonia 读未经调整的文本时的效果。
+
+在 wild 集上，bifonia 选出的词义在 91.9% 的句子中是正确的。如果总是为每个词选最常见的意思，结果是 52.7%。两个数字都来自 bifonia 仓库中的 `scripts/benchmark_ood.py` 脚本。
+
+### 为什么重要
+
+正确的读音是基本要求。盲人用户和只用语音的用户靠屏幕阅读器和语音助手来读文本。把常用词读错的前端会让每个句子都不那么清楚。前端选对了词义，声音才会说出文本的意思。
+
+bifonia 小巧、快速、开源。它不需要 GPU，不需要下载模型，也不需要网络调用，并且可以放在任何葡萄牙语音素转换器之前使用。
+
+### 试一试
+
+用 `pip install bifonia` 安装该库，或在浏览器中使用 [bifonia 演示](https://huggingface.co/spaces/TigreGotico/bifonia)。源代码在 [GitHub](https://github.com/TigreGotico/bifonia) 上。bifonia 是 **[Classical NLP for Portuguese](/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)** 和 **[grapheme-to-IPA stack for 350+ languages](/blog/2026-01-15-grapheme-to-ipa-for-350-languages)** 中葡萄牙语语音工作的一部分。
