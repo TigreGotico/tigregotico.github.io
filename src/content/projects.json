@@ -402,7 +402,8 @@
       "ko": "대화형 AI를 위한 ONNX 기반 추론 엔진.",
       "ja": "会話型AIのためのONNXベース推論エンジン。"
     },
-    "pypi": "chatterbox-onnx"
+    "pypi": "chatterbox-onnx",
+    "hidden": true
   },
   {
     "id": "tugaphone",
@@ -579,7 +580,8 @@
       "ko": "인터랙티브 픽션 엔진을 위한 Python 래퍼.",
       "ja": "インタラクティブフィクションエンジンのPythonラッパー。"
     },
-    "pypi": "pyFrotz"
+    "pypi": "pyFrotz",
+    "hidden": true
   },
   {
     "id": "ovos-flashrank-reranker-plugin",
@@ -698,7 +700,8 @@
       "ko": "OpenVoiceOS를 위한 로컬 GGUF 임베딩 플러그인.",
       "ja": "OpenVoiceOSのためのローカルGGUF埋め込みプラグイン。"
     },
-    "pypi": "ovos-gguf-embeddings-plugin"
+    "pypi": "ovos-gguf-embeddings-plugin",
+    "hidden": true
   },
   {
     "id": "ovos-qdrant-embeddings-plugin",
@@ -1558,7 +1561,8 @@
       "ko": "바랑케뉴어를 위한 자소-음소 변환.",
       "ja": "バランケーニョ語向けの書記素から音素への変換。"
     },
-    "pypi": "g2p-barranquenho"
+    "pypi": "g2p-barranquenho",
+    "hidden": true
   },
   {
     "id": "sotaque_forcado",
@@ -2237,7 +2241,8 @@
       "ko": "Matxa 멀티스피커 카탈루냐어 합성을 위한 OVOS TTS 플러그인.",
       "ja": "Matxaマルチスピーカーによるカタルーニャ語合成のためのOVOS TTSプラグイン。"
     },
-    "pypi": "ovos-tts-plugin-matxa-multispeaker-cat"
+    "pypi": "ovos-tts-plugin-matxa-multispeaker-cat",
+    "hidden": true
   },
   {
     "id": "ovos-tts-plugin-nos",
@@ -2266,7 +2271,8 @@
       "ko": "NOS 갈리시아어 음성 합성을 위한 OVOS TTS 플러그인.",
       "ja": "NOSガリシア語音声合成のためのOVOS TTSプラグイン。"
     },
-    "pypi": "ovos-tts-plugin-nos"
+    "pypi": "ovos-tts-plugin-nos",
+    "hidden": true
   },
   {
     "id": "ovos-tts-plugin-ahotts",
@@ -2324,7 +2330,8 @@
       "ko": "NOS 갈리시아어 음성 인식을 위한 OVOS ASR 플러그인.",
       "ja": "NOSガリシア語音声認識のためのOVOS ASRプラグイン。"
     },
-    "pypi": "ovos-stt-plugin-nos"
+    "pypi": "ovos-stt-plugin-nos",
+    "hidden": true
   },
   {
     "id": "ovos-stt-plugin-hitz",
@@ -2353,7 +2360,8 @@
       "ko": "HiTZ 바스크어 음성 인식을 위한 OVOS ASR 플러그인.",
       "ja": "HiTZバスク語音声認識のためのOVOS ASRプラグイン。"
     },
-    "pypi": "ovos-stt-plugin-HiTZ"
+    "pypi": "ovos-stt-plugin-HiTZ",
+    "hidden": true
   },
   {
     "id": "ovos-stt-plugin-whisper-lm",
@@ -2411,7 +2419,8 @@
       "ko": "갈리시아어 음성 합성 엔진 Cotovia를 위한 OVOS TTS 플러그인.",
       "ja": "ガリシア語音声合成エンジンCotovia向けのOVOS TTSプラグイン。"
     },
-    "pypi": "ovos-tts-plugin-cotovia-remote"
+    "pypi": "ovos-tts-plugin-cotovia-remote",
+    "hidden": true
   },
   {
     "id": "ovos-stt-plugin-fasterwhisper-zuazo",
@@ -2440,7 +2449,8 @@
       "ko": "바스크어를 위한 Zuazo 파인튜닝 Faster-Whisper 모델을 사용하는 OVOS ASR 플러그인.",
       "ja": "バスク語向けにZuazoがファインチューニングしたFaster-Whisperモデルを用いるOVOS ASRプラグイン。"
     },
-    "pypi": "ovos-stt-plugin-fasterwhisper-zuazo"
+    "pypi": "ovos-stt-plugin-fasterwhisper-zuazo",
+    "hidden": true
   },
   {
     "id": "ovos-stt-plugin-wav2vec2",
@@ -2584,7 +2594,8 @@
       "ko": "Meta MMS 대규모 다국어 음성 인식을 사용하는 OVOS ASR 플러그인.",
       "ja": "Meta MMSの大規模多言語音声認識を用いるOVOS ASRプラグイン。"
     },
-    "pypi": "ovos-stt-plugin-mms"
+    "pypi": "ovos-stt-plugin-mms",
+    "hidden": true
   },
   {
     "id": "classical-archives",
@@ -2612,7 +2623,8 @@
       "zh": "从 Classical Archives 获取古典音乐作曲家信息的 Python 包。",
       "ko": "Classical Archives에서 클래식 작곡가 정보를 가져오는 Python 패키지.",
       "ja": "Classical Archivesからクラシック作曲家の情報を取得するPythonパッケージ。"
-    }
+    },
+    "hidden": true
   },
   {
     "id": "pygutenberg",
