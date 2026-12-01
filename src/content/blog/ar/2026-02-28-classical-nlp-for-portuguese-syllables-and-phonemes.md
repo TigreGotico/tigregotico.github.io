@@ -32,7 +32,7 @@ syllabify("computador")
 # ['com', 'pu', 'ta', 'dor']
 ```
 
-جرى ضبطه واختباره على بيانات نظيفة من [Portal da Língua Portuguesa](http://www.portaldalinguaportuguesa.org)، وقياس أدائه على [Portuguese Phonetic Lexicon](https://huggingface.co/datasets/TigreGotico/portuguese_phonetic_lexicon) — وهو مجموعة بيانات مفتوحة تضم أكثر من 100,000 مدخل مستمدة من المصدر نفسه. التقطيع المقطعي خطوة أساسية لإسناد النبر، والتقطيع بالشرطات، والنسخ الفونيمي، ولذلك فإن أداءه بدقة وسرعة يؤتي ثماره في كل ما يأتي لاحقًا في المسار.
+جرى ضبطه واختباره على بيانات نظيفة من [Portal da Língua Portuguesa](http://portaldalinguaportuguesa.org)، وقياس أدائه على [Portuguese Phonetic Lexicon](https://huggingface.co/datasets/TigreGotico/portuguese_phonetic_lexicon) — وهو مجموعة بيانات مفتوحة تضم أكثر من 100,000 مدخل مستمدة من المصدر نفسه. التقطيع المقطعي خطوة أساسية لإسناد النبر، والتقطيع بالشرطات، والنسخ الفونيمي، ولذلك فإن أداءه بدقة وسرعة يؤتي ثماره في كل ما يأتي لاحقًا في المسار.
 
 ### TugaPhone: تحويل الحروف إلى فونيمات بما يراعي اللهجة
 

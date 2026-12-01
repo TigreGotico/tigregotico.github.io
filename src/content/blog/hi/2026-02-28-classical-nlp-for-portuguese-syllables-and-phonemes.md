@@ -32,7 +32,7 @@ syllabify("computador")
 # ['com', 'pu', 'ta', 'dor']
 ```
 
-इसे [Portal da Língua Portuguesa](http://www.portaldalinguaportuguesa.org) के स्वच्छ डेटा के विरुद्ध ट्यून और परीक्षित किया गया था, और [Portuguese Phonetic Lexicon](https://huggingface.co/datasets/TigreGotico/portuguese_phonetic_lexicon) पर बेंचमार्क किया गया — उसी स्रोत से लिए गए 100,000 से अधिक प्रविष्टियों का एक ओपन डेटासेट। अक्षर खंडन बल आवंटन, हाइफ़नेशन, और फ़ोनीम ट्रांसक्रिप्शन के लिए एक आधारभूत चरण है, इसलिए इसे सही और तेज़ करना डाउनस्ट्रीम हर जगह लाभ देता है।
+इसे [Portal da Língua Portuguesa](http://portaldalinguaportuguesa.org) के स्वच्छ डेटा के विरुद्ध ट्यून और परीक्षित किया गया था, और [Portuguese Phonetic Lexicon](https://huggingface.co/datasets/TigreGotico/portuguese_phonetic_lexicon) पर बेंचमार्क किया गया — उसी स्रोत से लिए गए 100,000 से अधिक प्रविष्टियों का एक ओपन डेटासेट। अक्षर खंडन बल आवंटन, हाइफ़नेशन, और फ़ोनीम ट्रांसक्रिप्शन के लिए एक आधारभूत चरण है, इसलिए इसे सही और तेज़ करना डाउनस्ट्रीम हर जगह लाभ देता है।
 
 ### TugaPhone: बोली-जागरूक ग्रैफ़ीम-टू-फ़ोनीम
 

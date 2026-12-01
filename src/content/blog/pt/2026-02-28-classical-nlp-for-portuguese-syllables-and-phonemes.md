@@ -32,7 +32,7 @@ syllabify("computador")
 # ['com', 'pu', 'ta', 'dor']
 ```
 
-Foi afinado e testado com dados limpos do [Portal da Língua Portuguesa](http://www.portaldalinguaportuguesa.org) e avaliado sobre o [Portuguese Phonetic Lexicon](https://huggingface.co/datasets/TigreGotico/portuguese_phonetic_lexicon), um dataset aberto com mais de 100 000 entradas provenientes da mesma fonte. A segmentação silábica é um passo fundamental para a atribuição de acento, a translineação e a transcrição fonémica, pelo que fazê-la bem e depressa compensa em tudo o que vem a jusante.
+Foi afinado e testado com dados limpos do [Portal da Língua Portuguesa](http://portaldalinguaportuguesa.org) e avaliado sobre o [Portuguese Phonetic Lexicon](https://huggingface.co/datasets/TigreGotico/portuguese_phonetic_lexicon), um dataset aberto com mais de 100 000 entradas provenientes da mesma fonte. A segmentação silábica é um passo fundamental para a atribuição de acento, a translineação e a transcrição fonémica, pelo que fazê-la bem e depressa compensa em tudo o que vem a jusante.
 
 ### TugaPhone: grafema-para-fonema sensível ao dialeto
 

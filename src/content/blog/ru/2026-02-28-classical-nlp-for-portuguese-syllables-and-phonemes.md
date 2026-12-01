@@ -32,7 +32,7 @@ syllabify("computador")
 # ['com', 'pu', 'ta', 'dor']
 ```
 
-Он был настроен и протестирован на чистых данных из [Portal da Língua Portuguesa](http://www.portaldalinguaportuguesa.org) и оценён на [Portuguese Phonetic Lexicon](https://huggingface.co/datasets/TigreGotico/portuguese_phonetic_lexicon) — открытом наборе данных из более чем 100 000 записей, взятых из того же источника. Слоговая сегментация — фундаментальный шаг для расстановки ударения, переноса слов и фонемной транскрипции, поэтому сделать её правильно и быстро окупается на всех последующих этапах.
+Он был настроен и протестирован на чистых данных из [Portal da Língua Portuguesa](http://portaldalinguaportuguesa.org) и оценён на [Portuguese Phonetic Lexicon](https://huggingface.co/datasets/TigreGotico/portuguese_phonetic_lexicon) — открытом наборе данных из более чем 100 000 записей, взятых из того же источника. Слоговая сегментация — фундаментальный шаг для расстановки ударения, переноса слов и фонемной транскрипции, поэтому сделать её правильно и быстро окупается на всех последующих этапах.
 
 ### TugaPhone: графема-в-фонему с учётом диалекта
 

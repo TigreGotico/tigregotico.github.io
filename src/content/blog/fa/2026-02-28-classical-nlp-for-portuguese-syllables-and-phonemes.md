@@ -32,7 +32,7 @@ syllabify("computador")
 # ['com', 'pu', 'ta', 'dor']
 ```
 
-این کتابخانه بر پایه‌ی داده‌های تمیز از [Portal da Língua Portuguesa](http://www.portaldalinguaportuguesa.org) تنظیم و آزموده شد، و روی [Portuguese Phonetic Lexicon](https://huggingface.co/datasets/TigreGotico/portuguese_phonetic_lexicon) محک زده شد — یک مجموعه‌داده‌ی باز با بیش از ۱۰۰٬۰۰۰ مدخل که از همان منبع برگرفته شده است. قطعه‌بندی هجا یک گام بنیادی برای تخصیص تکیه، خط‌تیره‌گذاری و رونویسی واجی است، پس درست و سریع انجام دادن آن در همه‌ی لایه‌های پایین‌دستی سود می‌رساند.
+این کتابخانه بر پایه‌ی داده‌های تمیز از [Portal da Língua Portuguesa](http://portaldalinguaportuguesa.org) تنظیم و آزموده شد، و روی [Portuguese Phonetic Lexicon](https://huggingface.co/datasets/TigreGotico/portuguese_phonetic_lexicon) محک زده شد — یک مجموعه‌داده‌ی باز با بیش از ۱۰۰٬۰۰۰ مدخل که از همان منبع برگرفته شده است. قطعه‌بندی هجا یک گام بنیادی برای تخصیص تکیه، خط‌تیره‌گذاری و رونویسی واجی است، پس درست و سریع انجام دادن آن در همه‌ی لایه‌های پایین‌دستی سود می‌رساند.
 
 ### TugaPhone: گرافم به واجِ آگاه به گویش
 

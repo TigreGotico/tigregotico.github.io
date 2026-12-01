@@ -32,7 +32,7 @@ syllabify("computador")
 # ['com', 'pu', 'ta', 'dor']
 ```
 
-它使用来自 [Portal da Língua Portuguesa](http://www.portaldalinguaportuguesa.org) 的干净数据进行调优和测试，并在 [Portuguese Phonetic Lexicon](https://huggingface.co/datasets/TigreGotico/portuguese_phonetic_lexicon) 上进行了基准测试 —— 这是一个源自同一来源、包含超过 10 万条目的开放数据集。音节切分是重音标注、断字和音素转写的基础步骤，因此把它做对、做快，会在下游的方方面面带来回报。
+它使用来自 [Portal da Língua Portuguesa](http://portaldalinguaportuguesa.org) 的干净数据进行调优和测试，并在 [Portuguese Phonetic Lexicon](https://huggingface.co/datasets/TigreGotico/portuguese_phonetic_lexicon) 上进行了基准测试 —— 这是一个源自同一来源、包含超过 10 万条目的开放数据集。音节切分是重音标注、断字和音素转写的基础步骤，因此把它做对、做快，会在下游的方方面面带来回报。
 
 ### TugaPhone：支持方言的字素到音素转换
 

@@ -32,7 +32,7 @@ syllabify("computador")
 # ['com', 'pu', 'ta', 'dor']
 ```
 
-Er wurde anhand sauberer Daten aus dem [Portal da Língua Portuguesa](http://www.portaldalinguaportuguesa.org) abgestimmt und getestet sowie auf dem [Portuguese Phonetic Lexicon](https://huggingface.co/datasets/TigreGotico/portuguese_phonetic_lexicon) getestet, einem offenen Datensatz mit über 100.000 Einträgen aus derselben Quelle. Die Silbensegmentierung ist ein grundlegender Schritt für Betonungszuweisung, Silbentrennung und Phonemtranskription, daher zahlt es sich überall nachgelagert aus, sie richtig und schnell zu machen.
+Er wurde anhand sauberer Daten aus dem [Portal da Língua Portuguesa](http://portaldalinguaportuguesa.org) abgestimmt und getestet sowie auf dem [Portuguese Phonetic Lexicon](https://huggingface.co/datasets/TigreGotico/portuguese_phonetic_lexicon) getestet, einem offenen Datensatz mit über 100.000 Einträgen aus derselben Quelle. Die Silbensegmentierung ist ein grundlegender Schritt für Betonungszuweisung, Silbentrennung und Phonemtranskription, daher zahlt es sich überall nachgelagert aus, sie richtig und schnell zu machen.
 
 ### TugaPhone: dialektbewusstes Graphem-zu-Phonem
 

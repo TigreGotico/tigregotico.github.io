@@ -31,7 +31,7 @@ syllabify("computador")
 # ['com', 'pu', 'ta', 'dor']
 ```
 
-It was tuned and tested against clean data from the [Portal da Língua Portuguesa](http://www.portaldalinguaportuguesa.org), and benchmarked on the [Portuguese Phonetic Lexicon](https://huggingface.co/datasets/TigreGotico/portuguese_phonetic_lexicon), an open dataset of over 100,000 entries drawn from the same source. Syllable segmentation is a foundational step for stress assignment, hyphenation, and phoneme transcription, so getting it right and fast pays off everywhere downstream.
+It was tuned and tested against clean data from the [Portal da Língua Portuguesa](http://portaldalinguaportuguesa.org), and benchmarked on the [Portuguese Phonetic Lexicon](https://huggingface.co/datasets/TigreGotico/portuguese_phonetic_lexicon), an open dataset of over 100,000 entries drawn from the same source. Syllable segmentation is a foundational step for stress assignment, hyphenation, and phoneme transcription, so getting it right and fast pays off everywhere downstream.
 
 ### TugaPhone: dialect-aware grapheme-to-phoneme
 

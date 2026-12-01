@@ -32,7 +32,7 @@ syllabify("computador")
 # ['com', 'pu', 'ta', 'dor']
 ```
 
-이는 [Portal da Língua Portuguesa](http://www.portaldalinguaportuguesa.org)의 깨끗한 데이터로 조정 및 테스트되었으며, 동일한 출처에서 추출한 10만 개 이상의 항목으로 이루어진 오픈 데이터셋인 [Portuguese Phonetic Lexicon](https://huggingface.co/datasets/TigreGotico/portuguese_phonetic_lexicon)으로 벤치마크되었습니다. 음절 분절은 강세 할당, 하이픈 처리, 음소 전사의 기초 단계이므로, 이를 정확하고 빠르게 처리하면 하위의 모든 곳에서 이득이 됩니다.
+이는 [Portal da Língua Portuguesa](http://portaldalinguaportuguesa.org)의 깨끗한 데이터로 조정 및 테스트되었으며, 동일한 출처에서 추출한 10만 개 이상의 항목으로 이루어진 오픈 데이터셋인 [Portuguese Phonetic Lexicon](https://huggingface.co/datasets/TigreGotico/portuguese_phonetic_lexicon)으로 벤치마크되었습니다. 음절 분절은 강세 할당, 하이픈 처리, 음소 전사의 기초 단계이므로, 이를 정확하고 빠르게 처리하면 하위의 모든 곳에서 이득이 됩니다.
 
 ### TugaPhone: 방언을 인식하는 자소-음소 변환
 

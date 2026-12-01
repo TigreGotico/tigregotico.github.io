@@ -32,7 +32,7 @@ syllabify("computador")
 # ['com', 'pu', 'ta', 'dor']
 ```
 
-Hij is afgesteld en getest tegen schone data van het [Portal da Língua Portuguesa](http://www.portaldalinguaportuguesa.org) en gebenchmarkt op het [Portuguese Phonetic Lexicon](https://huggingface.co/datasets/TigreGotico/portuguese_phonetic_lexicon), een open dataset van meer dan 100.000 vermeldingen uit dezelfde bron. Lettergreepsegmentatie is een fundamentele stap voor klemtoontoewijzing, afbreking en foneemtranscriptie, dus het goed en snel doen loont overal verderop in de keten.
+Hij is afgesteld en getest tegen schone data van het [Portal da Língua Portuguesa](http://portaldalinguaportuguesa.org) en gebenchmarkt op het [Portuguese Phonetic Lexicon](https://huggingface.co/datasets/TigreGotico/portuguese_phonetic_lexicon), een open dataset van meer dan 100.000 vermeldingen uit dezelfde bron. Lettergreepsegmentatie is een fundamentele stap voor klemtoontoewijzing, afbreking en foneemtranscriptie, dus het goed en snel doen loont overal verderop in de keten.
 
 ### TugaPhone: dialectbewuste grafeem-naar-foneem
 

@@ -32,7 +32,7 @@ syllabify("computador")
 # ['com', 'pu', 'ta', 'dor']
 ```
 
-È stato regolato e testato con dati puliti del [Portal da Língua Portuguesa](http://www.portaldalinguaportuguesa.org) e valutato sul [Portuguese Phonetic Lexicon](https://huggingface.co/datasets/TigreGotico/portuguese_phonetic_lexicon) — un dataset aperto con oltre 100.000 voci provenienti dalla stessa fonte. La segmentazione sillabica è un passo fondamentale per l'assegnazione dell'accento, la sillabazione a fine riga e la trascrizione fonemica, perciò farla bene e velocemente ripaga in tutto ciò che sta a valle.
+È stato regolato e testato con dati puliti del [Portal da Língua Portuguesa](http://portaldalinguaportuguesa.org) e valutato sul [Portuguese Phonetic Lexicon](https://huggingface.co/datasets/TigreGotico/portuguese_phonetic_lexicon) — un dataset aperto con oltre 100.000 voci provenienti dalla stessa fonte. La segmentazione sillabica è un passo fondamentale per l'assegnazione dell'accento, la sillabazione a fine riga e la trascrizione fonemica, perciò farla bene e velocemente ripaga in tutto ciò che sta a valle.
 
 ### TugaPhone: grafema-in-fonema sensibile al dialetto
 

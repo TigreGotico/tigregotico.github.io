@@ -32,7 +32,7 @@ syllabify("computador")
 # ['com', 'pu', 'ta', 'dor']
 ```
 
-これは [Portal da Língua Portuguesa](http://www.portaldalinguaportuguesa.org) のクリーンなデータを用いて調整・テストされ、[Portuguese Phonetic Lexicon](https://huggingface.co/datasets/TigreGotico/portuguese_phonetic_lexicon) — 同じソースから引き出された10万件を超えるエントリからなるオープンなデータセット — で評価されました。音節分割はアクセント付与、ハイフネーション、音素転写のための基礎的なステップであるため、それを正確かつ高速に行うことは下流のあらゆる処理で報われます。
+これは [Portal da Língua Portuguesa](http://portaldalinguaportuguesa.org) のクリーンなデータを用いて調整・テストされ、[Portuguese Phonetic Lexicon](https://huggingface.co/datasets/TigreGotico/portuguese_phonetic_lexicon) — 同じソースから引き出された10万件を超えるエントリからなるオープンなデータセット — で評価されました。音節分割はアクセント付与、ハイフネーション、音素転写のための基礎的なステップであるため、それを正確かつ高速に行うことは下流のあらゆる処理で報われます。
 
 ### TugaPhone: 方言を考慮した書記素から音素への変換
 

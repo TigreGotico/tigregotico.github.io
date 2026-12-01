@@ -32,7 +32,7 @@ syllabify("computador")
 # ['com', 'pu', 'ta', 'dor']
 ```
 
-Il a été ajusté et testé sur des données propres du [Portal da Língua Portuguesa](http://www.portaldalinguaportuguesa.org), et évalué sur le [Portuguese Phonetic Lexicon](https://huggingface.co/datasets/TigreGotico/portuguese_phonetic_lexicon), un jeu de données ouvert de plus de 100 000 entrées issues de la même source. La segmentation syllabique est une étape fondamentale pour l'attribution de l'accent, la césure et la transcription phonémique : bien la faire, et vite, porte ses fruits partout en aval.
+Il a été ajusté et testé sur des données propres du [Portal da Língua Portuguesa](http://portaldalinguaportuguesa.org), et évalué sur le [Portuguese Phonetic Lexicon](https://huggingface.co/datasets/TigreGotico/portuguese_phonetic_lexicon), un jeu de données ouvert de plus de 100 000 entrées issues de la même source. La segmentation syllabique est une étape fondamentale pour l'attribution de l'accent, la césure et la transcription phonémique : bien la faire, et vite, porte ses fruits partout en aval.
 
 ### TugaPhone : graphème-vers-phonème sensible au dialecte
 
