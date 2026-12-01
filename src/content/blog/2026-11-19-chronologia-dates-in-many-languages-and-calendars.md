@@ -2,6 +2,7 @@
 title: "chronologia: From “Next Friday at 3” to 66 Million Years Ago"
 description: "A voice assistant must turn 'daqui a duas semanas' or 'von Juni bis August' into a span on a calendar. chronologia does this with one engine, language data, 18 calendars and dates with no year limit. Why, how and what you can build with it."
 date: 2026-11-19
+updated: 2026-12-02
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
   - "chronologia"
@@ -221,6 +222,38 @@ Python's `datetime` stops at year 1 and year 9999:
 | "44 a.C." (44 BC) | no year before 1 | year -43, in astronomical numbering |
 | "27 de junho de 2017" | `strptime(..., "%d de %B de %Y")`: ValueError in the default locale | 27 June 2017 |
 | "amanhã às cinco da tarde" | `fromisoformat`: ValueError | 2017-06-28 17:00 |
+
+## How sure is it?
+
+Every reading carries a `confidence`. A voice assistant uses it to decide whether to act on a date or to ask first: "Tomorrow at 15:00, is that right?". The score is a rank, not a probability, and chronologia exports two cut-offs, `medium` and `high`:
+
+```python
+from datetime import datetime
+from chronologia.extract import extract_candidates
+from chronologia.extract.confidence import SETTINGS
+
+print(SETTINGS)
+# {'low': 0.0, 'medium': 0.4846, 'high': 0.7572}
+
+now = datetime(2026, 12, 1, 10, 0)
+for text, lang in [("le 14 juillet", "fr"), ("in two weeks", "en"), ("next summer", "en")]:
+    best = extract_candidates(text, lang, now)[0]
+    print(text, best.construction, round(best.confidence, 3))
+# le 14 juillet holiday_ref 0.845
+# in two weeks relative_offset 0.776
+# next summer season_ref 0.048
+```
+
+A simple policy: act at `high`, confirm between `medium` and `high`, and ask again under `medium`. Season readings were never right on the benchmark, because where a season starts depends on the convention, so "next summer" scores low.
+
+The score of a reading starts from a prior for its construction: a calendar date, a clock time, a season and so on. These priors come from the measured accuracy of each construction on one fifth of the benchmark rows. We measured the result on the other four fifths (16,198 rows), where nothing was fitted. Before, with hand-set priors, the score ranked right readings above wrong ones no better than chance: AUROC 0.508. Now the AUROC is 0.789. It goes up in all 12 measured languages, and the rise is significant in 11 of them. In Bengali the score already ranked well, and the rise of 0.06 is not significant.
+
+<picture>
+  <source srcset="/blog/chronologia-confidence/risk-coverage-dark.svg" media="(prefers-color-scheme: dark)">
+  <img src="/blog/chronologia-confidence/risk-coverage-light.svg" alt="Risk against coverage for all 11,312 test readings. Before the fix the risk goes up and down between 0.07 and 0.24 and does not fall when coverage falls. After the fix it is 0.04 at 20% coverage, 0.05 at 50% and 0.08 at 80%, and both curves meet at 0.15 at full coverage." width="900" loading="lazy">
+</picture>
+
+The curve sorts the readings by confidence, keeps the top share, and counts the wrong ones among them. Among the half with the highest scores, 5.2% are wrong, against 16.5% before. At `high`, 96.2% of the kept readings are right, and `high` keeps one reading in five instead of one in twelve. Hindi (87.6%) and Kabyle (88.3%) are still under the 90% target at `high`. "until Christmas" readings are still wrong at a high score: the error is in the reading, not in the score. The benchmark is a regression set of mostly model-written sentences, so real text can give other numbers.
 
 ## What you can build with it
 
