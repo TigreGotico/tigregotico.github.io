@@ -37,7 +37,7 @@ A part-of-speech tagger separates `colher` the noun from `colher` the verb. But 
 
 ### What bifonia does
 
-[bifonia](https://github.com/TigreGotico/bifonia) is a small Python library. It reads the sentence, selects the meaning of each homograph with rules and small statistical models, and writes the accent mark that the meaning needs:
+[bifonia](https://github.com/TigreGotico/bifonia) is a small Python library. It reads the sentence, selects the meaning of each homograph with rules, and writes the accent mark that the meaning needs:
 
 ```python
 from bifonia import add_extra_diacritics
@@ -57,7 +57,7 @@ Two datasets on Hugging Face test bifonia. Each row labels the word, its meaning
 
 A third set, [`bifonia-pt-homographs`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs), holds 155,427 labelled sentences for 132 words, for those who want to train their own model.
 
-These are **regression sets**. bifonia was tuned on them, so its scores show how well it fits these sentences, and how a change affects them. They are not a measure of accuracy on text that bifonia never saw.
+These are **regression sets**. bifonia uses rules, and it is not trained on data. But its rules helped to label these sets, and we corrected the rules and the labels together while we built them. So the sets are mostly circular: a high score shows that bifonia agrees with labels that its own rules helped to make. The sets show how a change to the rules affects the results. They do not measure how well bifonia reads other text.
 
 ### What the marks change
 
