@@ -65,7 +65,7 @@ The benchmark gives each sentence to three phonemizers twice: once as written, a
 
 <picture>
   <source srcset="/blog/bifonia/accuracy-dark.svg" media="(prefers-color-scheme: dark)">
-  <img src="/blog/bifonia/accuracy-light.svg" alt="Bar chart of the share of sentences where the phonemizer reads the stressed vowel of the homograph correctly, without and with bifonia marks. Gold set: orthography2ipa 0.50 to 0.96, espeak-ng 0.77 to 0.96, epitran 0.62 to 0.94. Wild set: orthography2ipa 0.38 to 0.95, espeak-ng 0.65 to 0.94, epitran 0.61 to 0.92." width="900" loading="lazy">
+  <img src="/blog/bifonia/accuracy-light.svg" alt="Bar chart of the share of sentences where the phonemizer reads the stressed vowel of the homograph correctly, without and with bifonia marks. Gold set: orthography2ipa 0.50 to 0.96, espeak-ng 0.77 to 0.96, epitran 0.62 to 0.94. Wild set: orthography2ipa 0.38 to 0.95, espeak-ng 0.64 to 0.94, epitran 0.61 to 0.92." width="900" loading="lazy">
 </picture>
 
 | Set | Phonemizer | Without bifonia | With bifonia |
@@ -77,7 +77,7 @@ The benchmark gives each sentence to three phonemizers twice: once as written, a
 | wild | espeak-ng | 64.5% | **93.6%** |
 | wild | epitran | 60.5% | **92.3%** |
 
-Without the marks, each phonemizer reads one vowel for each spelling, so it is wrong for one of the meanings. With the marks, all three phonemizers read the accented vowels correctly. Almost all of the remaining errors are wrong marks from bifonia, mostly for `colher` and `sede`.
+Without the marks, each phonemizer reads one vowel for each spelling, so it is wrong for one of the meanings. With the marks, all three phonemizers read the accented vowels correctly. The largest remaining errors are in `posto` and `solto`, and in `pelo` for espeak-ng. The marks also make some correct readings wrong, most of them for `colher` and `sede`.
 
 On the wild set, the meaning that bifonia selects is correct in 91.9% of the sentences. If you always select the most frequent meaning of each word, you get 52.7%. Both numbers come from the `scripts/benchmark_ood.py` script in the bifonia repository.
 
