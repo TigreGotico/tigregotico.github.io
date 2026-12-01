@@ -24,10 +24,18 @@ This is a front-end problem. The grapheme-to-phoneme stage decides which sounds 
 
 Portuguese, in Portugal and in Brazil, has many words with one spelling and two pronunciations. The difference is an *open* vowel or a *closed* vowel, and the **meaning** selects it, not only the grammar. Some examples:
 
-- **`sede`**: *thirst* (closed e, `ˈsedɨ`) or *headquarters* (open e, `ˈsɛdɨ`). Both are nouns.
-- **`forma`**: *mould, baking tin* (closed o, `ˈfoɾmɐ`, also written *fôrma*) or *shape, way* (open o, `ˈfɔɾmɐ`).
-- **`molho`**: *sauce* (closed o) or *bundle* (open o).
-- **`colher`**: *spoon* (open e, a noun) or *to pick* (closed e, a verb).
+| Word | Meaning | Marked form | Vowel |
+| :--- | :--- | :--- | :--- |
+| `sede` | *thirst* | **sêde** | closed e, `ˈsedɨ` |
+| `sede` | *headquarters* | **séde** | open e, `ˈsɛdɨ` |
+| `forma` | *mould, baking tin* | **fôrma** | closed o, `ˈfoɾmɐ` |
+| `forma` | *shape, way* | **fórma** | open o, `ˈfɔɾmɐ` |
+| `molho` | *sauce* | **môlho** | closed o, `ˈmoʎu` |
+| `molho` | *bundle* | **mólho** | open o, `ˈmɔʎu` |
+| `colher` | *to pick* (a verb) | **colhêr** | closed e, `kuˈʎeɾ` |
+| `colher` | *spoon* (a noun) | **colhér** | open e, `kuˈʎɛɾ` |
+
+The circumflex (ê, ô) marks a closed vowel, and the acute accent (é, ó) marks an open vowel. Both meanings of `sede`, `forma` and `molho` are nouns.
 
 A simple TTS front end gives each spelling one pronunciation. It reads *thirst* with the vowel of *headquarters* every time, and the listener hears the wrong word.
 
@@ -44,9 +52,15 @@ from bifonia import add_extra_diacritics
 
 add_extra_diacritics("Depois da corrida tinha tanta sede.", "pt-PT")
 # 'Depois da corrida tinha tanta sêde.'
+add_extra_diacritics("A sede da empresa fica em Lisboa.", "pt-PT")
+# 'A séde da empresa fica em Lisboa.'
+add_extra_diacritics("O molho de tomate.", "pt-PT")
+# 'O môlho de tomate.'
+add_extra_diacritics("Dá-me uma colher.", "pt-PT")
+# 'Dá-me uma colhér.'
 ```
 
-The mark is the output. *sêde* has only one pronunciation, so a phonemizer that reads standard Portuguese accents now reads the correct vowel. bifonia does not replace the phonemizer. It goes in front of any phonemizer.
+The mark is the output. *sêde* and *séde* each have only one pronunciation, so a phonemizer that reads standard Portuguese accents now reads the correct vowel. bifonia does not replace the phonemizer. It goes in front of any phonemizer.
 
 bifonia also works for Brazilian Portuguese. For most of its 132 words, Brazil keeps the same contrast on the same vowel. Where Brazil differs, `lang="pt-BR"` applies the Brazilian marks. For example, Brazilian Portuguese has a closed vowel in *soma* for both meanings:
 
