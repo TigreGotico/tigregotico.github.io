@@ -158,7 +158,7 @@ A port is only useful if it gives the same output. We measured:
 
 | Check | Result |
 | :--- | ---: |
-| Lua interpreter on loom against Python o2i, conformance cases | 3,880 of 3,880 identical |
+| Lua interpreter on loom against Python o2i, conformance cases | 6,307 of 6,307 identical |
 | Same, gold sentences in 188 lects | 6,369 of 6,369 identical |
 | Kabyle file: IPA against Python o2i 7.133.1a3, Common Voice sentences | 2,000 of 2,000 identical |
 | Kabyle file: audio against the phoonnx voice, same seed | 50 of 50 sample-identical |
