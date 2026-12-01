@@ -1,8 +1,9 @@
 ---
-title: "제대로 말하기: TTS를 위한 포르투갈어 이음동철어 중의성 해소"
-description: "많은 유럽 포르투갈어 단어는 철자가 같지만 의미에 따라 다르게 발음됩니다 — 그리고 모음을 틀리면 TTS 음성이 다른 단어를 말하게 됩니다. 우리는 27개 단어에 걸친 56,891개 문장의, 의미가 라벨링된 개방형 데이터셋 bifonia-pt-homographs를, 그리고 무거운 POS 태거가 약 75%에서 정체되는 곳에서 약 94%에 도달하는 작고 의존성 없는 해석기를 만들었습니다."
+title: "바르게 말하기: TTS를 위한 포르투갈어 이음 동철어 구별"
+description: "포르투갈과 브라질의 많은 포르투갈어 단어는 철자는 하나인데 발음이 두 가지이며, 의미가 모음을 정합니다. 모음이 틀리면 TTS 음성은 다른 단어를 말합니다. bifonia는 의미를 고르고, 어떤 모음을 읽을지 모든 음소 변환기에 알려 주는 악센트 부호를 씁니다. 이 부호를 쓰면 세 음소 변환기가 테스트 문장의 92~96%에서 강세 모음을 바르게 읽습니다."
 date: 2026-06-12
 lang: ko
+updated: 2026-12-01
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
   - "Datasets"
@@ -15,68 +16,104 @@ tags:
 draft: false
 ---
 
-## 제대로 말하기: TTS를 위한 포르투갈어 이음동철어 중의성 해소
+## 바르게 말하기: TTS를 위한 포르투갈어 이음 동철어 구별
 
-텍스트 음성 변환 음성이 "Tenho sede"를 읽을 때, 포르투갈어 청자는 *갈증*을 듣기를 기대합니다. 하지만 바로 같은 철자 `sede`는 *본사*를 뜻할 수도 있으며 — 그 둘은 서로 다른 모음으로 발음됩니다. 틀린 모음으로 말하면 음성은 단지 이상하게 들리는 데 그치지 않습니다. 다른 단어를 소리 내어 말하는 것입니다. 화면을 대신 읽어주는 데 TTS에 의존하는 사람에게, 그것은 알아들을 수 있음과 혼란스러움을 가르는 경계선입니다.
+텍스트 음성 변환(TTS) 음성이 "Tenho sede"를 읽으면, 포르투갈어 청자는 *갈증*을 들을 것으로 기대합니다. 하지만 같은 철자 `sede`는 *본사*라는 뜻도 될 수 있고, 두 단어의 모음은 다릅니다. 모음이 틀리면 음성은 이상하게 들리기만 하는 것이 아닙니다. 다른 단어를 말합니다. 화면을 읽기 위해 TTS를 쓰는 사람에게 이것은 분명한 말과 혼란의 차이입니다.
 
-이것은 프런트엔드 문제입니다 — 어떤 신경 보코더가 그 소리를 오디오로 바꾸기 훨씬 전에, 단어가 *어떤 소리*로 매핑되는지 결정하는 자소-음소 단계입니다. 어떤 수준의 보코더 품질도 이것을 고치지 못합니다. 프런트엔드가 틀린 발음을 고르면, 음성은 틀린 단어를 또렷하게 발음합니다.
+이것은 프런트엔드 문제입니다. 신경망 보코더가 소리로 오디오를 만들기 전에, grapheme-to-phoneme 단계가 단어에 어떤 소리를 줄지 정합니다. 더 좋은 보코더로는 고칠 수 없습니다. 프런트엔드가 틀린 발음을 고르면, 음성은 틀린 단어를 또렷하게 말합니다.
 
-### 이음동철 동철이의어: 같은 철자, 다른 소리, 다른 의미
+### 이음 동철어: 철자 하나, 소리 둘, 의미 둘
 
-유럽 포르투갈어에는 동일하게 철자되지만 다른 모음 품질 — *열린* 모음 대 *닫힌* 모음 — 으로 발음되는 단어가 가득하며, 그 올바른 선택은 문법이 아니라 **의미**에 달려 있습니다. 몇 가지 예:
+포르투갈과 브라질의 포르투갈어에는 철자는 하나이고 발음이 두 가지인 단어가 많습니다. 차이는 *열린* 모음인가 *닫힌* 모음인가이며, 이를 정하는 것은 문법만이 아니라 **의미**입니다. 몇 가지 예:
 
-- **`sede`** — *갈증*(닫힌 e, `ˈsedɨ`) 대 *본사/소재지*(열린 e, `ˈsɛdɨ`). 둘 다 명사입니다.
-- **`forma`** — *틀 / 제빵 틀*(닫힌 o, `ˈfoɾmɐ`, *fôrma*로 표기) 대 *형태 / 방식*(열린 o, `ˈfɔɾmɐ`).
-- **`molho`** — *소스*(닫힌 o) 대 *묶음*(열린 o).
-- **`corte`** — *왕궁*(닫힌 o) 대 *절단*(열린 o).
+| 단어 | 의미 | 표시된 형태 | 모음 |
+| :--- | :--- | :--- | :--- |
+| `sede` | *갈증* | **sêde** | 닫힌 e, `ˈsedɨ` |
+| `sede` | *본사* | **séde** | 열린 e, `ˈsɛdɨ` |
+| `forma` | *틀, 빵 굽는 틀* | **fôrma** | 닫힌 o, `ˈfoɾmɐ` |
+| `forma` | *모양, 방법* | **fórma** | 열린 o, `ˈfɔɾmɐ` |
+| `molho` | *소스* | **môlho** | 닫힌 o, `ˈmoʎu` |
+| `molho` | *다발* | **mólho** | 열린 o, `ˈmɔʎu` |
+| `colher` | *따다* (동사) | **colhêr** | 닫힌 e, `kuˈʎeɾ` |
+| `colher` | *숟가락* (명사) | **colhér** | 열린 e, `kuˈʎɛɾ` |
 
-순진한 TTS 시스템은 철자당 하나의 발음에 전념합니다. 그래서 *갈증*을 *본사*의 모음으로 읽으며 — 매번 — 청자는 틀린 단어를 듣게 됩니다.
+곡절 부호(ê, ô)는 닫힌 모음을, 양음 부호(é, ó)는 열린 모음을 나타냅니다. `sede`, `forma`, `molho`의 두 의미는 모두 명사입니다.
 
-### "그냥 품사를 태깅하면" 되지 않는 이유
+단순한 TTS 프런트엔드는 각 철자에 발음 하나만 줍니다. *갈증*을 항상 *본사*의 모음으로 읽고, 청자는 틀린 단어를 듣습니다.
 
-명백한 해결책은 문장에 품사(POS) 태거를 돌려 POS로 발음을 고르는 것입니다. 그것은 일부 쌍에는 도움이 되지만, 두 의미가 품사를 공유할 때마다 *구조적으로* 실패합니다.
+### 품사만으로는 부족한 이유
 
-다시 `sede`를 봅시다. *갈증*과 *본사*는 **둘 다 명사**입니다. POS 태거는 이들을 동일하게 라벨링합니다 — 이들을 구별할 문법적 신호가 없기 때문에 — 그래서 언제나 더 흔한 해석만을 추측할 수 있을 뿐입니다. 우리는 정확히 이것을 측정했습니다: 우리의 테스트 세트에서 spaCy와 Stanza 모두 `sede`의 *갈증* 의미에서 **0%**를 기록합니다. 그들은 항상 *본사*를 고릅니다. 같은 구조적 천장이 `corte`(절단 대 왕궁), `forma`(틀 대 형태), `molho`(소스 대 묶음)에서도 나타납니다: 의미가 하나의 품사 안에서 갈릴 때, 문법은 그것을 볼 수 없습니다.
+품사 태거는 명사 `colher`와 동사 `colher`를 구별합니다. 하지만 품사가 같은 두 의미는 구별하지 못합니다. *갈증*과 *본사*는 둘 다 명사이므로 태거는 둘에게 같은 레이블을 줍니다. `forma`와 `molho`에서도 같은 문제가 생깁니다. 발음은 의미를 따르므로, 프런트엔드는 의미를 골라야 합니다.
 
-### 데이터셋: 문법이 아니라 의미를 라벨링하기
+### bifonia가 하는 일
 
-그래서 우리는 실제로 중요한 것 — 의미 — 을 라벨링하는 개방형 데이터셋을 만들었습니다. **`bifonia-pt-homographs`**는 **27개의 이음동철 동철이의어**를 다루는 **56,891개의 유럽 포르투갈어 문장**입니다. 모든 문장은 단어, 그 **의미**(뜻), 품사, IPA 발음, 그리고 의도한 해석을 지면에서 명확하게 만드는 발음 구별 부호 복원 형태(예: *sêde* 대 *séde*)로 라벨링되어 있습니다.
+[bifonia](https://github.com/TigreGotico/bifonia)는 작은 Python 라이브러리입니다. 문장을 읽고, 규칙으로 각 동철어의 의미를 고르고, 그 의미에 필요한 악센트 부호를 씁니다:
 
-버킷 키는 의미입니다 — 그것이 전부의 핵심입니다. 단일 레코드는 다음과 같습니다:
+```python
+from bifonia import add_extra_diacritics
 
-```json
-{
-  "word": "sede",
-  "sense": "thirst",
-  "pos": "NOUN",
-  "ipa": "ˈsedɨ",
-  "sentence": "Depois da corrida tinha tanta sede que bebi um litro de água."
-}
+add_extra_diacritics("Depois da corrida tinha tanta sede.", "pt-PT")
+# 'Depois da corrida tinha tanta sêde.'
+add_extra_diacritics("A sede da empresa fica em Lisboa.", "pt-PT")
+# 'A séde da empresa fica em Lisboa.'
+add_extra_diacritics("O molho de tomate.", "pt-PT")
+# 'O môlho de tomate.'
+add_extra_diacritics("Dá-me uma colher.", "pt-PT")
+# 'Dá-me uma colhér.'
 ```
 
-발음은 추측이 아니라 [infopédia](https://www.infopedia.pt) 사전(Porto Editora)에 대조하여 검증되었으며, train/test 분할은 `(word, meaning)`별로 계층화되어 다운스트림 모델 — 예컨대 BiLSTM — 이 양쪽 절반에서 모든 의미를 보게 됩니다. 이것은 [`TigreGotico/bifonia-pt-homographs`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs)로 Hugging Face에 게시되어 있습니다.
+부호가 곧 출력입니다. *sêde*와 *séde*는 각각 발음이 하나뿐이므로, 표준 포르투갈어 악센트를 읽는 음소 변환기는 이제 올바른 모음을 읽습니다. bifonia는 음소 변환기를 대체하지 않습니다. 어떤 음소 변환기 앞에도 놓입니다.
 
-### 얼마나 잘 풀 수 있는가?
+bifonia는 브라질 포르투갈어에서도 작동합니다. 132개 단어 대부분에서 브라질은 같은 모음에 같은 대립을 유지합니다. 브라질이 다른 경우에는 `lang="pt-BR"`이 브라질 부호를 적용합니다. 예를 들어 브라질 포르투갈어의 *soma*는 두 의미 모두 닫힌 모음입니다:
 
-의미가 라벨링된 데이터로, 우리는 서로 다른 접근법이 올바른 의미 — 따라서 올바른 발음 — 를 고르는 데 얼마나 잘하는지 측정할 수 있었습니다:
+```python
+add_extra_diacritics("Ele soma os números.", "pt-PT")
+# 'Ele sóma os números.'
+add_extra_diacritics("Ele soma os números.", "pt-BR")
+# 'Ele sôma os números.'
+```
 
-| 접근법 | 정확도 |
-| --- | --- |
-| 항상 가장 흔한 의미를 추측 | 약 53% |
-| spaCy POS → 의미 | 약 66% |
-| Stanza POS → 의미 | 약 75% |
-| `bifonia` 규칙 + 의미 해석기 | **약 94%** |
+### 데이터
 
-POS 기반 접근법은 예상되는 바로 그 지점에서 정체됩니다: 문법으로는 경로를 정할 수 있지만 결코 의미로는 정할 수 없어서, 명사 내부의 분할은 손이 닿지 않습니다. 우리의 해석기 — 가볍고 **완전히 의존성 없는** [`bifonia`](https://github.com/TigreGotico/bifonia) 라이브러리 — 는 **약 94%**에 도달하며, 결정적으로 POS 태거가 **0%**를 기록하는 `sede`/*갈증* 사례에서 **100%**를 달성합니다.
+Hugging Face의 두 데이터셋이 bifonia를 테스트합니다. 각 행은 단어, 그 의미, 그 의미의 발음을 레이블로 가집니다. 레이블은 언어 모델 에이전트가 썼으며, 사람이 직접 레이블을 달지 않았습니다:
 
-핵심은 단지 그 숫자가 아닙니다. 작고 빠르며 완전히 개방적인 컴포넌트가 이 작업에서 무거운 신경망 POS 태거를 이긴다는 것 — 단지 문법이 아니라 *의미*를 해석하기 때문입니다. GPU도, 모델 다운로드도, 네트워크 호출도 없습니다.
+- [`bifonia-pt-homographs-gold`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-gold): 40개 단어에 대한 2,233개 문장. 각 단어의 의미마다 문장 수가 비슷합니다.
+- [`bifonia-pt-homographs-wild`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-wild): 110개 단어에 대한 6,640개 실제 문장.
+
+세 번째 세트인 [`bifonia-pt-homographs`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs)에는 132개 단어에 대한 155,427개의 레이블 문장이 있으며, 자신의 모델을 학습하려는 사람을 위한 것입니다.
+
+이것들은 **회귀 세트**입니다. bifonia는 규칙을 사용하며, 학습된 모델이 선택을 하지 않습니다. 하지만 우리는 세트를 만들면서 이 문장들로 규칙을 조정했습니다. 그래서 세트는 대체로 순환적입니다. 높은 점수는 규칙이 이 문장들에 맞는다는 것을 보여 줍니다. 세트는 규칙 변경이 결과에 어떤 영향을 주는지 보여 줍니다. bifonia가 다른 텍스트를 얼마나 잘 읽는지는 측정하지 않습니다.
+
+### 부호가 바꾸는 것
+
+벤치마크는 각 문장을 세 음소 변환기에 두 번 줍니다. 한 번은 쓰인 그대로, 한 번은 bifonia 부호를 붙여서입니다. 각 문장에서 동철어의 강세 모음을 레이블된 의미의 발음과 비교합니다. 벤치마크는 문장을 유럽 포르투갈어로 읽습니다. 버전은 bifonia 0.8.3a1, orthography2ipa 7.140.4a2, espeak-ng 1.52.0, epitran 1.35.3입니다.
+
+<picture>
+  <source srcset="/blog/bifonia/accuracy-dark.svg" media="(prefers-color-scheme: dark)">
+  <img src="/blog/bifonia/accuracy-light.svg" alt="막대 그래프: 음소 변환기가 동철어의 강세 모음을 바르게 읽은 문장의 비율, bifonia 부호 없이와 있을 때. Gold 세트: orthography2ipa 0.50에서 0.96, espeak-ng 0.77에서 0.96, epitran 0.62에서 0.94. Wild 세트: orthography2ipa 0.38에서 0.95, espeak-ng 0.64에서 0.94, epitran 0.61에서 0.92." width="900" loading="lazy">
+</picture>
+
+| 세트 | 음소 변환기 | bifonia 없이 | bifonia 사용 |
+| :--- | :--- | ---: | ---: |
+| gold | orthography2ipa | 49.7% | **96.4%** |
+| gold | espeak-ng | 77.1% | **96.4%** |
+| gold | epitran | 61.8% | **93.6%** |
+| wild | orthography2ipa | 38.3% | **95.4%** |
+| wild | espeak-ng | 64.5% | **93.6%** |
+| wild | epitran | 60.5% | **92.3%** |
+
+부호가 없으면 각 음소 변환기는 철자마다 모음 하나만 읽으므로, 두 의미 중 하나에서는 틀립니다. 부호가 있으면 orthography2ipa와 espeak-ng는 악센트가 있는 모음을 바르게 읽습니다. epitran은 ó와 ô는 바르게 읽지만 é를 닫힌 모음으로 읽으므로, `sede`와 `colher`에서 나는 일부 오류는 부호가 아니라 epitran 때문입니다. 나머지 오류는 틀린 부호와, 부호가 있어도 음소 변환기가 틀리게 읽는 단어에서 나옵니다.
+
+이것은 표본 내 수치입니다. 규칙은 같은 문장으로 조정되었습니다. "없이"에서 "사용"으로의 향상은 부호가 각 음소 변환기에 도움이 된다는 것을 보여 줍니다. bifonia가 조정에 쓰이지 않은 텍스트를 얼마나 잘 읽는지는 측정하지 않습니다.
+
+wild 세트에서 bifonia가 고른 의미는 91.9%의 문장에서 맞습니다. 각 단어에서 항상 가장 흔한 의미를 고르면 52.7%가 나옵니다. 두 수치 모두 bifonia 저장소의 `scripts/benchmark_ood.py` 스크립트에서 나옵니다.
 
 ### 왜 중요한가
 
-올바른 발음은 화장품이 아니라 기초입니다. 스크린 리더와 음성 비서는 시각장애인과 음성 전용 사용자가 세상을 읽는 방식이며, 흔한 단어를 잘못 발음하는 프런트엔드는 자신이 건드리는 모든 문장을 조용히 저하시킵니다. 이음동철어 중의성 해소를 원천에서 고친다는 것은 음성이 텍스트가 뜻하는 바를 말한다는 뜻입니다.
+올바른 발음은 기본 요건입니다. 시각 장애 사용자와 음성만 쓰는 사용자는 화면 낭독기와 음성 비서로 텍스트를 읽습니다. 흔한 단어를 틀리게 말하는 프런트엔드는 모든 문장을 덜 분명하게 만듭니다. 프런트엔드가 올바른 의미를 고르면, 음성은 텍스트가 뜻하는 바를 말합니다.
 
-데이터셋이 개방적이고 해석기가 작고 포크할 수 있기 때문에, 포르투갈어 TTS 프런트엔드를 만드는 누구든 거대한 모델 없이 이것을 제대로 할 수 있습니다 — 그리고 같은 접근법은 열림/닫힘 모음 구별이 같은 함정을 만드는 갈리시아어 같은 관련 언어로 깔끔하게 이식됩니다. 라벨링된 데이터는 이중 역할도 합니다: 코퍼스를 갖추고 규칙 기반 해석기와 나란히 학습된 해석기를 원하는 팀에게, 단어별 분류기 같은 소형 통계 모델을 훈련하는 데 필요한 바로 그것입니다.
+bifonia는 작고, 빠르고, 개방형입니다. GPU도, 모델 다운로드도, 네트워크 호출도 필요 없으며, 어떤 포르투갈어 음소 변환기 앞에서도 작동합니다.
 
 ### 사용해 보기
 
-데이터셋은 [`TigreGotico/bifonia-pt-homographs`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs)로 Hugging Face에 있으며, 해석기는 [`bifonia`](https://github.com/TigreGotico/bifonia)에 있습니다. 이것은 **[포르투갈어를 위한 고전 NLP](/ko/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)**와 **[350개 이상 언어를 위한 자소-IPA 스택](/ko/blog/2026-01-15-grapheme-to-ipa-for-350-languages)** 뒤에 있는 더 넓은 포르투갈어 음성학 작업에 끼워 맞춰집니다 — 언어를 그 화자들이 실제로 하는 방식대로 음성이 발음하게 만드는, 작고 결정론적인 조각들입니다.
+`pip install bifonia`로 라이브러리를 설치하거나, 브라우저에서 [bifonia 데모](https://huggingface.co/spaces/TigreGotico/bifonia)를 사용하세요. 소스는 [GitHub](https://github.com/TigreGotico/bifonia)에 있습니다. bifonia는 **[Classical NLP for Portuguese](/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)**와 **[grapheme-to-IPA stack for 350+ languages](/blog/2026-01-15-grapheme-to-ipa-for-350-languages)**의 포르투갈어 음성학 작업의 한 부분입니다.

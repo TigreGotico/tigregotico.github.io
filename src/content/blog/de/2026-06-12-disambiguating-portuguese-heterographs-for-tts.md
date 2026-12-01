@@ -1,8 +1,9 @@
 ---
-title: "Richtig ausgesprochen: Portugiesische Heterophone für TTS disambiguieren"
-description: "Viele europäisch-portugiesische Wörter werden gleich geschrieben, aber je nach Bedeutung unterschiedlich ausgesprochen, und ein falscher Vokal lässt eine TTS-Stimme das falsche Wort sagen. Wir haben bifonia-pt-homographs erstellt, einen offenen, nach Bedeutung annotierten Datensatz mit 56.891 Sätzen über 27 Wörter, sowie einen winzigen, abhängigkeitsfreien Resolver, der ≈94 % erreicht, wo schwergewichtige POS-Tagger bei ≈75 % stagnieren."
+title: "Richtig aussprechen: portugiesische Heterophone für TTS eindeutig machen"
+description: "Viele portugiesische Wörter haben in Portugal und in Brasilien eine Schreibung und zwei Aussprachen, und die Bedeutung bestimmt den Vokal. Ein falscher Vokal lässt eine TTS-Stimme ein anderes Wort sagen. bifonia bestimmt die Bedeutung und schreibt ein Akzentzeichen, das jedem Phonemisierer sagt, welchen Vokal er lesen soll. Mit den Zeichen lesen drei Phonemisierer den betonten Vokal in 92 bis 96 % der Testsätze richtig."
 date: 2026-06-12
 lang: de
+updated: 2026-12-01
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
   - "Datasets"
@@ -15,68 +16,104 @@ tags:
 draft: false
 ---
 
-## Richtig ausgesprochen: Portugiesische Heterophone für TTS disambiguieren
+## Richtig aussprechen: portugiesische Heterophone für TTS eindeutig machen
 
-Wenn eine Sprachsynthese-Stimme "Tenho sede" vorliest, erwartet eine portugiesische Zuhörerschaft *Durst* zu hören. Aber genau dieselbe Schreibweise, `sede`, kann auch *Hauptsitz* bedeuten, und die beiden werden mit unterschiedlichen Vokalen ausgesprochen. Sagen Sie es mit dem falschen Vokal, und die Stimme klingt nicht nur seltsam. Sie spricht ein anderes Wort laut aus. Für jemanden, der auf TTS angewiesen ist, um den Bildschirm vorgelesen zu bekommen, verläuft genau hier die Grenze zwischen verständlich und verwirrend.
+Wenn eine Sprachausgabe "Tenho sede" vorliest, erwartet ein portugiesischer Hörer *Durst*. Aber dieselbe Schreibung, `sede`, kann auch *Sitz (einer Firma)* bedeuten, und die zwei Wörter haben verschiedene Vokale. Mit dem falschen Vokal klingt die Stimme nicht nur seltsam. Sie sagt ein anderes Wort. Für eine Person, die mit TTS den Bildschirm liest, ist das der Unterschied zwischen klarer Sprache und Verwirrung.
 
-Dies ist ein Front-End-Problem: die Graphem-zu-Phonem-Stufe, die entscheidet, *welche Laute* ein Wort abbildet, lange bevor irgendein neuronaler Vocoder diese Laute in Audio verwandelt. Keine noch so hohe Vocoder-Qualität behebt das. Wählt das Front-End die falsche Aussprache, artikuliert die Stimme das falsche Wort, und zwar klar und deutlich.
+Das ist ein Problem des Frontends. Die Stufe Graphem zu Phonem bestimmt, welche Laute ein Wort bekommt, bevor ein neuronaler Vocoder daraus Audio macht. Ein besserer Vocoder kann das nicht beheben. Wenn das Frontend die falsche Aussprache wählt, sagt die Stimme deutlich das falsche Wort.
 
-### Heterophone Homographe: gleiche Schreibweise, anderer Laut, andere Bedeutung
+### Heterophone Homographe: eine Schreibung, zwei Laute, zwei Bedeutungen
 
-Das europäische Portugiesisch ist voll von Wörtern, die identisch geschrieben, aber mit einer unterschiedlichen Vokalqualität ausgesprochen werden, ein *offener* Vokal gegenüber einem *geschlossenen*, wobei die korrekte Wahl von der **Bedeutung** abhängt, nicht nur von der Grammatik. Einige Beispiele:
+Das Portugiesische hat in Portugal und in Brasilien viele Wörter mit einer Schreibung und zwei Aussprachen. Der Unterschied ist ein *offener* oder ein *geschlossener* Vokal, und die **Bedeutung** bestimmt ihn, nicht nur die Grammatik. Einige Beispiele:
 
-- **`sede`**: *Durst* (geschlossenes e, `ˈsedɨ`) vs *Hauptsitz/Sitz* (offenes e, `ˈsɛdɨ`). Beides sind Substantive.
-- **`forma`**: *Backform / Backblech* (geschlossenes o, `ˈfoɾmɐ`, geschrieben *fôrma*) vs *Form / Art und Weise* (offenes o, `ˈfɔɾmɐ`).
-- **`molho`**: *Soße* (geschlossenes o) vs *Bündel* (offenes o).
-- **`corte`**: *königlicher Hof* (geschlossenes o) vs *ein Schnitt* (offenes o).
+| Wort | Bedeutung | Markierte Form | Vokal |
+| :--- | :--- | :--- | :--- |
+| `sede` | *Durst* | **sêde** | geschlossenes e, `ˈsedɨ` |
+| `sede` | *Sitz, Hauptsitz* | **séde** | offenes e, `ˈsɛdɨ` |
+| `forma` | *Form, Backform* | **fôrma** | geschlossenes o, `ˈfoɾmɐ` |
+| `forma` | *Gestalt, Art und Weise* | **fórma** | offenes o, `ˈfɔɾmɐ` |
+| `molho` | *Soße* | **môlho** | geschlossenes o, `ˈmoʎu` |
+| `molho` | *Bund, Bündel* | **mólho** | offenes o, `ˈmɔʎu` |
+| `colher` | *pflücken* (ein Verb) | **colhêr** | geschlossenes e, `kuˈʎeɾ` |
+| `colher` | *Löffel* (ein Nomen) | **colhér** | offenes e, `kuˈʎɛɾ` |
 
-Ein naives TTS-System legt sich auf eine einzige Aussprache pro Schreibweise fest. Also liest es *Durst* mit dem *Hauptsitz*-Vokal jedes Mal, und die Zuhörerschaft hört das falsche Wort.
+Der Zirkumflex (ê, ô) markiert einen geschlossenen Vokal, und der Akut (é, ó) markiert einen offenen Vokal. Beide Bedeutungen von `sede`, `forma` und `molho` sind Nomen.
 
-### Warum "einfach die Wortart taggen" nicht funktioniert
+Ein einfaches TTS-Frontend gibt jeder Schreibung eine Aussprache. Es liest *Durst* jedes Mal mit dem Vokal von *Hauptsitz*, und der Hörer hört das falsche Wort.
 
-Die naheliegende Lösung besteht darin, einen Wortarten-Tagger (POS) über den Satz laufen zu lassen und die Aussprache anhand der Wortart auszuwählen. Das hilft bei einigen Paaren, scheitert aber *konstruktionsbedingt* immer dann, wenn sich zwei Bedeutungen dieselbe Wortart teilen.
+### Warum die Wortart nicht ausreicht
 
-Nehmen wir noch einmal `sede`. *Durst* und *Hauptsitz* sind **beide Substantive**. Ein POS-Tagger etikettiert sie identisch, da es kein grammatisches Signal gibt, das sie unterscheidet, und kann daher nur die häufigere Lesart erraten. Genau das haben wir gemessen: In unserem Testset erzielen sowohl spaCy als auch Stanza **0 %** bei der Bedeutung *Durst* von `sede`. Sie wählen immer *Hauptsitz*. Dieselbe strukturelle Obergrenze zeigt sich bei `corte` (Schnitt vs Hof), `forma` (Backform vs Form) und `molho` (Soße vs Bündel): Wenn sich die Bedeutung innerhalb einer einzigen Wortart aufteilt, kann die Grammatik sie nicht erkennen.
+Ein Wortart-Tagger trennt `colher` als Nomen von `colher` als Verb. Aber er kann zwei Bedeutungen mit derselben Wortart nicht trennen. *Durst* und *Hauptsitz* sind beide Nomen, also gibt ein Tagger beiden dieselbe Markierung. Dasselbe Problem tritt bei `forma` und `molho` auf. Die Aussprache folgt der Bedeutung, also muss das Frontend die Bedeutung bestimmen.
 
-### Der Datensatz: Bedeutung annotieren, nicht Grammatik
+### Was bifonia macht
 
-Deshalb haben wir einen offenen Datensatz erstellt, der genau das annotiert, worauf es wirklich ankommt: die Bedeutung. **`bifonia-pt-homographs`** besteht aus **56.891 europäisch-portugiesischen Sätzen**, die **27 heterophone Homographe** abdecken. Jeder Satz ist mit dem Wort, seiner **Bedeutung** (Sinn), seiner Wortart, seiner IPA-Aussprache und einer mit Diakritika wiederhergestellten Form (zum Beispiel *sêde* vs *séde*) annotiert, die die beabsichtigte Lesart auf dem Papier eindeutig macht.
+[bifonia](https://github.com/TigreGotico/bifonia) ist eine kleine Python-Bibliothek. Sie liest den Satz, bestimmt mit Regeln die Bedeutung jedes Homographs und schreibt das Akzentzeichen, das diese Bedeutung braucht:
 
-Der Gruppierungsschlüssel ist die Bedeutung. Das ist der ganze Sinn der Sache. Ein einzelner Datensatz sieht so aus:
+```python
+from bifonia import add_extra_diacritics
 
-```json
-{
-  "word": "sede",
-  "sense": "thirst",
-  "pos": "NOUN",
-  "ipa": "ˈsedɨ",
-  "sentence": "Depois da corrida tinha tanta sede que bebi um litro de água."
-}
+add_extra_diacritics("Depois da corrida tinha tanta sede.", "pt-PT")
+# 'Depois da corrida tinha tanta sêde.'
+add_extra_diacritics("A sede da empresa fica em Lisboa.", "pt-PT")
+# 'A séde da empresa fica em Lisboa.'
+add_extra_diacritics("O molho de tomate.", "pt-PT")
+# 'O môlho de tomate.'
+add_extra_diacritics("Dá-me uma colher.", "pt-PT")
+# 'Dá-me uma colhér.'
 ```
 
-Die Aussprachen wurden gegen das Wörterbuch [infopédia](https://www.infopedia.pt) (Porto Editora) verifiziert und nicht geraten, und die Train/Test-Splits sind nach `(word, meaning)` stratifiziert, sodass ein nachgelagertes Modell, etwa ein BiLSTM, jede Bedeutung in beiden Hälften sieht. Er ist auf Hugging Face als [`TigreGotico/bifonia-pt-homographs`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs) veröffentlicht.
+Das Zeichen ist die Ausgabe. *sêde* und *séde* haben jeweils nur eine Aussprache, also liest ein Phonemisierer, der die üblichen portugiesischen Akzente liest, dann den richtigen Vokal. bifonia ersetzt den Phonemisierer nicht. Es steht vor jedem beliebigen Phonemisierer.
 
-### Wie gut lässt es sich lösen?
+bifonia funktioniert auch für brasilianisches Portugiesisch. Bei den meisten seiner 132 Wörter behält Brasilien denselben Kontrast auf demselben Vokal. Wo Brasilien abweicht, setzt `lang="pt-BR"` die brasilianischen Zeichen. Zum Beispiel hat brasilianisches Portugiesisch in *soma* für beide Bedeutungen einen geschlossenen Vokal:
 
-Mit nach Bedeutung annotierten Daten konnten wir messen, wie gut verschiedene Ansätze bei der Wahl der korrekten Bedeutung, und damit der korrekten Aussprache, abschneiden:
+```python
+add_extra_diacritics("Ele soma os números.", "pt-PT")
+# 'Ele sóma os números.'
+add_extra_diacritics("Ele soma os números.", "pt-BR")
+# 'Ele sôma os números.'
+```
 
-| Ansatz | Genauigkeit |
-| --- | --- |
-| Immer die häufigste Bedeutung raten | ≈53 % |
-| spaCy POS → Bedeutung | ≈66 % |
-| Stanza POS → Bedeutung | ≈75 % |
-| `bifonia`-Regel + Bedeutungs-Resolver | **≈94 %** |
+### Die Daten
 
-Die POS-basierten Ansätze stagnieren genau dort, wo man es erwarten würde: Sie können nach Grammatik routen, aber niemals nach Bedeutung, sodass die Aufteilungen innerhalb der Substantivklasse außer Reichweite bleiben. Unser Resolver, die Bibliothek [`bifonia`](https://github.com/TigreGotico/bifonia), ist leichtgewichtig und **völlig abhängigkeitsfrei**. Er erreicht **≈94 %** und, was entscheidend ist, **100 %** im Fall `sede`/*Durst*, bei dem die POS-Tagger **0 %** erzielen.
+Zwei Datensätze auf Hugging Face testen bifonia. Jede Zeile gibt das Wort, seine Bedeutung und die Aussprache dieser Bedeutung an. Agenten auf Basis von Sprachmodellen haben die Labels geschrieben, und kein Mensch hat sie von Hand vergeben:
 
-Die Zahl zählt weniger als der Grund dahinter: Eine kleine, schnelle, vollständig offene Komponente schlägt schwergewichtige neuronale POS-Tagger bei dieser Aufgabe, weil sie die *Bedeutung* auflöst, nicht nur die Grammatik. Keine GPU, kein Modell-Download, kein Netzwerkaufruf.
+- [`bifonia-pt-homographs-gold`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-gold): 2.233 Sätze für 40 Wörter. Jede Bedeutung eines Worts hat eine ähnliche Anzahl von Sätzen.
+- [`bifonia-pt-homographs-wild`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-wild): 6.640 echte Sätze für 110 Wörter.
 
-### Warum das wichtig ist
+Ein dritter Datensatz, [`bifonia-pt-homographs`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs), enthält 155.427 gelabelte Sätze für 132 Wörter, für alle, die ein eigenes Modell trainieren wollen.
 
-Die korrekte Aussprache ist grundlegend, nicht kosmetisch. Bildschirmleser und Sprachassistenten sind für blinde und ausschließlich auf Sprache angewiesene Nutzende die Art und Weise, wie sie die Welt lesen, und ein Front-End, das gängige Wörter falsch ausspricht, verschlechtert stillschweigend jeden Satz, den es berührt. Die Disambiguierung von Heterophonen an der Quelle zu beheben bedeutet, dass die Stimme sagt, was der Text meint.
+Das sind **Regressionssätze**. bifonia nutzt Regeln, und kein trainiertes Modell trifft seine Entscheidungen. Aber wir haben die Regeln an diesen Sätzen abgestimmt, während wir die Datensätze erstellt haben. Die Datensätze sind also größtenteils zirkulär: Ein hoher Wert zeigt, dass die Regeln zu diesen Sätzen passen. Die Datensätze zeigen, wie eine Änderung der Regeln die Ergebnisse beeinflusst. Sie messen nicht, wie gut bifonia andere Texte liest.
 
-Da der Datensatz offen und der Resolver winzig und forkbar ist, kann jede Person, die ein portugiesisches TTS-Front-End baut, dies ohne ein gigantisches Modell richtig hinbekommen. Derselbe Ansatz lässt sich sauber auf eine verwandte Sprache wie das Galicische übertragen, wo die Unterscheidung zwischen offenem und geschlossenem Vokal dieselbe Falle schafft. Die annotierten Daten erfüllen zudem einen doppelten Zweck: Sie sind genau das, was man braucht, um kompakte statistische Modelle zu trainieren, etwa einen Klassifikator pro Wort, für Teams, die über das Korpus verfügen und neben dem regelbasierten einen gelernten Resolver wünschen.
+### Was die Zeichen ändern
+
+Der Benchmark gibt jeden Satz zweimal an drei Phonemisierer: einmal wie geschrieben und einmal mit den bifonia-Zeichen. Für jeden Satz vergleicht er den betonten Vokal des Homographs mit der Aussprache der gelabelten Bedeutung. Der Benchmark liest die Sätze als europäisches Portugiesisch. Die Versionen sind bifonia 0.8.3a1, orthography2ipa 7.140.4a2, espeak-ng 1.52.0 und epitran 1.35.3.
+
+<picture>
+  <source srcset="/blog/bifonia/accuracy-dark.svg" media="(prefers-color-scheme: dark)">
+  <img src="/blog/bifonia/accuracy-light.svg" alt="Balkendiagramm des Anteils der Sätze, in denen der Phonemisierer den betonten Vokal des Homographs richtig liest, ohne und mit bifonia-Zeichen. Gold-Datensatz: orthography2ipa 0,50 bis 0,96, espeak-ng 0,77 bis 0,96, epitran 0,62 bis 0,94. Wild-Datensatz: orthography2ipa 0,38 bis 0,95, espeak-ng 0,64 bis 0,94, epitran 0,61 bis 0,92." width="900" loading="lazy">
+</picture>
+
+| Datensatz | Phonemisierer | Ohne bifonia | Mit bifonia |
+| :--- | :--- | ---: | ---: |
+| gold | orthography2ipa | 49,7 % | **96,4 %** |
+| gold | espeak-ng | 77,1 % | **96,4 %** |
+| gold | epitran | 61,8 % | **93,6 %** |
+| wild | orthography2ipa | 38,3 % | **95,4 %** |
+| wild | espeak-ng | 64,5 % | **93,6 %** |
+| wild | epitran | 60,5 % | **92,3 %** |
+
+Ohne die Zeichen liest jeder Phonemisierer einen Vokal pro Schreibung, also liegt er bei einer der Bedeutungen falsch. Mit den Zeichen lesen orthography2ipa und espeak-ng die akzentuierten Vokale richtig. epitran liest ó und ô richtig, aber é als geschlossenen Vokal, also kommen einige seiner Fehler bei `sede` und `colher` von epitran und nicht von den Zeichen. Die übrigen Fehler kommen von falschen Zeichen und von Wörtern, die ein Phonemisierer auch mit dem Zeichen falsch liest.
+
+Das sind Werte innerhalb der Stichprobe: Die Regeln wurden an denselben Sätzen abgestimmt. Der Gewinn von "ohne" zu "mit" zeigt, dass die Zeichen jedem Phonemisierer helfen. Er misst nicht, wie gut bifonia Texte liest, an denen es nicht abgestimmt wurde.
+
+Im Wild-Datensatz ist die Bedeutung, die bifonia wählt, in 91,9 % der Sätze richtig. Wählt man immer die häufigste Bedeutung jedes Worts, erhält man 52,7 %. Beide Werte stammen aus dem Skript `scripts/benchmark_ood.py` im bifonia-Repository.
+
+### Warum es wichtig ist
+
+Richtige Aussprache ist eine Grundanforderung. Mit Screenreadern und Sprachassistenten lesen blinde Menschen und Menschen, die nur per Sprache arbeiten, Texte. Ein Frontend, das häufige Wörter falsch ausspricht, macht jeden Satz weniger klar. Wenn das Frontend die richtige Bedeutung wählt, sagt die Stimme, was der Text bedeutet.
+
+bifonia ist klein, schnell und offen. Es braucht keine GPU, keinen Modell-Download und keinen Netzwerkzugriff, und es funktioniert vor jedem portugiesischen Phonemisierer.
 
 ### Ausprobieren
 
-Der Datensatz befindet sich auf Hugging Face unter [`TigreGotico/bifonia-pt-homographs`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs), und der Resolver liegt unter [`bifonia`](https://github.com/TigreGotico/bifonia). Er fügt sich in die umfassendere portugiesische Phonetik-Arbeit ein, die hinter **[Klassisches NLP für Portugiesisch](/de/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)** und dem **[Graphem-zu-IPA-Stack für über 350 Sprachen](/de/blog/2026-01-15-grapheme-to-ipa-for-350-languages)** steht: kleine, deterministische Bausteine, die eine Stimme eine Sprache so aussprechen lassen, wie ihre Sprechenden es tatsächlich tun.
+Installieren Sie die Bibliothek mit `pip install bifonia`, oder nutzen Sie die [bifonia-Demo](https://huggingface.co/spaces/TigreGotico/bifonia) im Browser. Der Quellcode liegt auf [GitHub](https://github.com/TigreGotico/bifonia). bifonia ist ein Teil der Arbeit zur portugiesischen Phonetik in **[Klassisches NLP für Portugiesisch](/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)** und im **[Graphem-zu-IPA-Stack für über 350 Sprachen](/blog/2026-01-15-grapheme-to-ipa-for-350-languages)**.

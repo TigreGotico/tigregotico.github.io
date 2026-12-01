@@ -1,8 +1,9 @@
 ---
-title: "Dizê-lo Corretamente: Desambiguar Heterófonos do Português para TTS"
-description: "Muitas palavras do português europeu escrevem-se da mesma forma mas pronunciam-se de modo diferente consoante o significado, e errar a vogal faz uma voz de TTS dizer a palavra errada. Construímos o bifonia-pt-homographs, um dataset aberto e anotado por significado com 56.891 frases sobre 27 palavras, e um resolvedor minúsculo e sem dependências que atinge ≈94% onde etiquetadores morfossintáticos pesados estagnam nos ≈75%."
+title: "Dizer Bem: Desambiguar Heterófonos do Português para TTS"
+description: "Muitas palavras portuguesas, em Portugal e no Brasil, têm uma grafia e duas pronúncias, e o significado escolhe a vogal. Uma vogal errada faz uma voz de TTS dizer outra palavra. O bifonia escolhe o significado e escreve um acento que diz a qualquer fonemizador que vogal ler. Com os acentos, três fonemizadores leem bem a vogal tónica em 92 a 96% das frases de teste."
 date: 2026-06-12
 lang: pt
+updated: 2026-12-01
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
   - "Datasets"
@@ -15,68 +16,104 @@ tags:
 draft: false
 ---
 
-## Dizê-lo Corretamente: Desambiguar Heterófonos do Português para TTS
+## Dizer Bem: Desambiguar Heterófonos do Português para TTS
 
-Quando uma voz de síntese de fala lê "Tenho sede", um ouvinte português espera ouvir *thirst* (o sentido de ter sede). Mas exatamente a mesma grafia, `sede`, também pode significar *sede/quartel-general*, e as duas pronunciam-se com vogais diferentes. Diga-a com a vogal errada e a voz não soa apenas estranha. Diz uma palavra diferente em voz alta. Para alguém que depende do TTS para lhe ler o ecrã, essa é a fronteira entre o inteligível e o confuso.
+Quando uma voz de síntese lê "Tenho sede", quem ouve espera *vontade de beber*. Mas a mesma grafia, `sede`, também quer dizer *sede de uma empresa*, e as duas palavras têm vogais diferentes. Com a vogal errada, a voz não soa apenas estranha. Diz outra palavra. Para quem usa TTS para ler o ecrã, é a diferença entre uma fala clara e a confusão.
 
-Isto é um problema de front-end: a fase de grafema-para-fonema que decide *que sons* uma palavra representa, muito antes de qualquer vocoder neuronal transformar esses sons em áudio. Nenhuma qualidade de vocoder resolve isto. Se o front-end escolhe a pronúncia errada, a voz articula a palavra errada, de forma nítida.
+Este é um problema do front end. A etapa de grafema para fonema decide que sons recebe cada palavra, antes de um vocoder neural fazer o áudio. Um vocoder melhor não resolve isto. Se o front end escolhe a pronúncia errada, a voz diz a palavra errada com toda a clareza.
 
-### Homógrafos heterófonos: mesma grafia, som diferente, significado diferente
+### Homógrafos heterófonos: uma grafia, dois sons, dois significados
 
-O português europeu está cheio de palavras escritas de forma idêntica mas pronunciadas com uma qualidade vocálica diferente, uma vogal *aberta* versus uma *fechada*, em que a escolha correta depende do **significado**, e não apenas da gramática. Algumas:
+O português, em Portugal e no Brasil, tem muitas palavras com uma grafia e duas pronúncias. A diferença é uma vogal *aberta* ou *fechada*, e é o **significado** que a escolhe, não só a gramática. Alguns exemplos:
 
-- **`sede`**: *sede/ter sede* (e fechado, `ˈsedɨ`) vs *sede/quartel-general* (e aberto, `ˈsɛdɨ`). Ambas são nomes.
-- **`forma`**: *forma de cozinha/molde* (o fechado, `ˈfoɾmɐ`, escrito *fôrma*) vs *forma/maneira* (o aberto, `ˈfɔɾmɐ`).
-- **`molho`**: *molho/tempero* (o fechado) vs *molho/feixe* (o aberto).
-- **`corte`**: *corte real* (o fechado) vs *um corte* (o aberto).
+| Palavra | Significado | Forma acentuada | Vogal |
+| :--- | :--- | :--- | :--- |
+| `sede` | *vontade de beber* | **sêde** | e fechado, `ˈsedɨ` |
+| `sede` | *sede de uma empresa* | **séde** | e aberto, `ˈsɛdɨ` |
+| `forma` | *molde de bolo* | **fôrma** | o fechado, `ˈfoɾmɐ` |
+| `forma` | *feitio, maneira* | **fórma** | o aberto, `ˈfɔɾmɐ` |
+| `molho` | *tempero, como molho de tomate* | **môlho** | o fechado, `ˈmoʎu` |
+| `molho` | *conjunto, como um molho de chaves* | **mólho** | o aberto, `ˈmɔʎu` |
+| `colher` | *apanhar* (verbo) | **colhêr** | e fechado, `kuˈʎeɾ` |
+| `colher` | *talher* (nome) | **colhér** | e aberto, `kuˈʎɛɾ` |
 
-Um sistema de TTS ingénuo compromete-se com uma única pronúncia por grafia. Assim, lê *ter sede* com a vogal de *quartel-general* sempre, e o ouvinte ouve a palavra errada.
+O acento circunflexo (ê, ô) marca uma vogal fechada, e o acento agudo (é, ó) marca uma vogal aberta. Os dois significados de `sede`, `forma` e `molho` são nomes.
 
-### Porque "basta etiquetar a classe gramatical" não funciona
+Um front end de TTS simples dá uma só pronúncia a cada grafia. Lê *vontade de beber* com a vogal de *sede de uma empresa* todas as vezes, e quem ouve ouve a palavra errada.
 
-A correção óbvia é passar um etiquetador morfossintático (POS) sobre a frase e escolher a pronúncia pela classe gramatical. Isso ajuda em alguns pares, mas falha *por construção* sempre que dois significados partilham a mesma classe gramatical.
+### Porque a classe gramatical não chega
 
-Voltemos a `sede`. *Ter sede* e *quartel-general* são **ambos nomes**. Um etiquetador POS rotula-os de forma idêntica, dado que não há sinal gramatical que os distinga, pelo que só pode adivinhar a leitura mais comum. Medimos exatamente isto: no nosso conjunto de teste, tanto o spaCy como o Stanza obtêm **0%** no sentido de *ter sede* de `sede`. Escolhem sempre *quartel-general*. O mesmo teto estrutural surge em `corte` (corte vs corte real), `forma` (molde vs forma) e `molho` (tempero vs feixe): quando o significado se divide dentro de uma única classe gramatical, a gramática não o consegue ver.
+Um etiquetador morfossintático separa `colher` nome de `colher` verbo. Mas não separa dois significados com a mesma classe gramatical. Os dois sentidos de `sede` são nomes, e por isso o etiquetador dá a mesma etiqueta aos dois. O mesmo acontece com `forma` e `molho`. A pronúncia segue o significado, e por isso o front end tem de escolher o significado.
 
-### O dataset: anotar o significado, não a gramática
+### O que faz o bifonia
 
-Por isso construímos um dataset aberto que anota aquilo que realmente importa: o significado. O **`bifonia-pt-homographs`** é composto por **56.891 frases em português europeu** que cobrem **27 homógrafos heterófonos**. Cada frase está anotada com a palavra, o seu **significado** (sentido), a sua classe gramatical, a sua pronúncia em IPA e uma forma com diacríticos restaurados (por exemplo *sêde* vs *séde*) que torna a leitura pretendida inequívoca na página.
+O [bifonia](https://github.com/TigreGotico/bifonia) é uma pequena biblioteca Python. Lê a frase, escolhe o significado de cada homógrafo com regras e escreve o acento que esse significado pede:
 
-A chave de agrupamento é o significado. É esse todo o objetivo. Um único registo tem este aspeto:
+```python
+from bifonia import add_extra_diacritics
 
-```json
-{
-  "word": "sede",
-  "sense": "thirst",
-  "pos": "NOUN",
-  "ipa": "ˈsedɨ",
-  "sentence": "Depois da corrida tinha tanta sede que bebi um litro de água."
-}
+add_extra_diacritics("Depois da corrida tinha tanta sede.", "pt-PT")
+# 'Depois da corrida tinha tanta sêde.'
+add_extra_diacritics("A sede da empresa fica em Lisboa.", "pt-PT")
+# 'A séde da empresa fica em Lisboa.'
+add_extra_diacritics("O molho de tomate.", "pt-PT")
+# 'O môlho de tomate.'
+add_extra_diacritics("Dá-me uma colher.", "pt-PT")
+# 'Dá-me uma colhér.'
 ```
 
-As pronúncias foram verificadas contra o dicionário [infopédia](https://www.infopedia.pt) (Porto Editora) em vez de adivinhadas, e as divisões train/test estão estratificadas por `(word, meaning)`, de modo a que um modelo a jusante, um BiLSTM, por exemplo, veja cada sentido em ambas as metades. Está publicado no Hugging Face como [`TigreGotico/bifonia-pt-homographs`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs).
+O acento é o resultado. *sêde* e *séde* têm cada uma uma só pronúncia, e assim um fonemizador que lê os acentos normais do português lê a vogal certa. O bifonia não substitui o fonemizador. Vai à frente de qualquer fonemizador.
 
-### Até que ponto pode ser resolvido?
+O bifonia também funciona para o português do Brasil. Na maior parte das suas 132 palavras, o Brasil mantém o mesmo contraste na mesma vogal. Onde o Brasil é diferente, `lang="pt-BR"` aplica os acentos brasileiros. Por exemplo, no português do Brasil *soma* tem vogal fechada nos dois significados:
 
-Com dados anotados por significado, pudemos medir como diferentes abordagens se saem a escolher o significado correto, e, portanto, a pronúncia correta:
+```python
+add_extra_diacritics("Ele soma os números.", "pt-PT")
+# 'Ele sóma os números.'
+add_extra_diacritics("Ele soma os números.", "pt-BR")
+# 'Ele sôma os números.'
+```
 
-| Abordagem | Exatidão |
-| --- | --- |
-| Adivinhar sempre o sentido mais comum | ≈53% |
-| POS do spaCy → significado | ≈66% |
-| POS do Stanza → significado | ≈75% |
-| Regra `bifonia` + resolvedor de significado | **≈94%** |
+### Os dados
 
-As abordagens baseadas em POS estagnam exatamente onde seria de esperar: conseguem encaminhar por gramática mas nunca por significado, pelo que as divisões dentro da mesma classe de nome ficam fora de alcance. O nosso resolvedor, a biblioteca [`bifonia`](https://github.com/TigreGotico/bifonia), leve e **totalmente sem dependências**, atinge **≈94%** e, crucialmente, chega aos **100%** no caso `sede`/*ter sede* em que os etiquetadores POS obtêm **0%**.
+Dois datasets no Hugging Face testam o bifonia. Cada linha indica a palavra, o significado e a pronúncia desse significado. Agentes de modelos de linguagem escreveram as etiquetas, e nenhuma pessoa as etiquetou à mão:
 
-O número importa menos do que a razão por detrás dele: um componente pequeno, rápido e totalmente aberto supera etiquetadores POS neuronais pesados nesta tarefa porque resolve o *significado*, e não apenas a gramática. Sem GPU, sem descarregar modelos, sem chamadas de rede.
+- [`bifonia-pt-homographs-gold`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-gold): 2.233 frases para 40 palavras. Cada significado de uma palavra tem um número de frases parecido.
+- [`bifonia-pt-homographs-wild`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-wild): 6.640 frases reais para 110 palavras.
 
-### Porque é que isto importa
+Um terceiro conjunto, [`bifonia-pt-homographs`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs), tem 155.427 frases etiquetadas para 132 palavras, para quem quiser treinar o seu próprio modelo.
 
-A pronúncia correta é fundacional, não cosmética. Os leitores de ecrã e os assistentes de voz são a forma como utilizadores cegos e que dependem apenas da voz leem o mundo, e um front-end que pronuncia mal palavras comuns degrada silenciosamente cada frase em que toca. Corrigir a desambiguação de heterófonos na origem significa que a voz diz aquilo que o texto significa.
+Estes são **conjuntos de regressão**. O bifonia usa regras, e nenhum modelo treinado faz as suas escolhas. Mas afinámos as regras nestas frases enquanto construíamos os conjuntos. Por isso, os conjuntos são em grande parte circulares: um resultado alto mostra que as regras se ajustam a estas frases. Os conjuntos mostram o efeito de uma mudança nas regras. Não medem quão bem o bifonia lê outro texto.
 
-Como o dataset é aberto e o resolvedor é minúsculo e passível de fork, qualquer pessoa que construa um front-end de TTS para português pode acertar nisto sem um modelo gigantesco. A mesma abordagem transfere-se de forma limpa para uma língua aparentada como o galego, onde a distinção de vogal aberta/fechada cria a mesma armadilha. Os dados anotados servem ainda um duplo propósito: são exatamente o que é preciso para treinar modelos estatísticos compactos, como um classificador por palavra, para equipas que têm o corpus e querem um resolvedor aprendido a par do baseado em regras.
+### O que os acentos mudam
+
+O benchmark dá cada frase a três fonemizadores duas vezes: uma vez como está escrita e outra com os acentos do bifonia. Em cada frase, compara a vogal tónica do homógrafo com a pronúncia do significado etiquetado. O benchmark lê as frases como português europeu. As versões são bifonia 0.8.3a1, orthography2ipa 7.140.4a2, espeak-ng 1.52.0 e epitran 1.35.3.
+
+<picture>
+  <source srcset="/blog/bifonia/accuracy-dark.svg" media="(prefers-color-scheme: dark)">
+  <img src="/blog/bifonia/accuracy-light.svg" alt="Gráfico de barras da percentagem de frases em que o fonemizador lê bem a vogal tónica do homógrafo, sem e com os acentos do bifonia. Conjunto gold: orthography2ipa 0,50 para 0,96, espeak-ng 0,77 para 0,96, epitran 0,62 para 0,94. Conjunto wild: orthography2ipa 0,38 para 0,95, espeak-ng 0,64 para 0,94, epitran 0,61 para 0,92." width="900" loading="lazy">
+</picture>
+
+| Conjunto | Fonemizador | Sem bifonia | Com bifonia |
+| :--- | :--- | ---: | ---: |
+| gold | orthography2ipa | 49,7% | **96,4%** |
+| gold | espeak-ng | 77,1% | **96,4%** |
+| gold | epitran | 61,8% | **93,6%** |
+| wild | orthography2ipa | 38,3% | **95,4%** |
+| wild | espeak-ng | 64,5% | **93,6%** |
+| wild | epitran | 60,5% | **92,3%** |
+
+Sem os acentos, cada fonemizador lê uma só vogal para cada grafia, e erra num dos significados. Com os acentos, o orthography2ipa e o espeak-ng leem bem as vogais acentuadas. O epitran lê bem ó e ô, mas lê é como vogal fechada, e por isso parte dos seus erros em `sede` e `colher` vêm do epitran e não dos acentos. Os restantes erros vêm de acentos errados e de palavras que um fonemizador lê mal mesmo com o acento.
+
+Estes números são dentro da amostra: as regras foram afinadas nas mesmas frases. O ganho de "sem" para "com" mostra que os acentos ajudam cada fonemizador. Não mede quão bem o bifonia lê texto em que não foi afinado.
+
+No conjunto wild, o significado que o bifonia escolhe está certo em 91,9% das frases. Escolher sempre o significado mais frequente de cada palavra dá 52,7%. Os dois números vêm do script `scripts/benchmark_ood.py` do repositório do bifonia.
+
+### Porque importa
+
+A pronúncia certa é um requisito de base. Os leitores de ecrã e os assistentes de voz são a forma como pessoas cegas e quem só usa a voz leem texto. Um front end que diz mal palavras comuns torna cada frase menos clara. Quando o front end escolhe o significado certo, a voz diz o que o texto quer dizer.
+
+O bifonia é pequeno, rápido e aberto. Não precisa de GPU, de descarregar modelos nem de rede, e funciona à frente de qualquer fonemizador de português.
 
 ### Experimente
 
-O dataset está no Hugging Face em [`TigreGotico/bifonia-pt-homographs`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs), e o resolvedor vive em [`bifonia`](https://github.com/TigreGotico/bifonia). Encaixa-se no trabalho mais amplo de fonética do português por detrás de **[NLP Clássico para Português](/pt/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)** e da **[stack de grafema-para-IPA para mais de 350 línguas](/pt/blog/2026-01-15-grapheme-to-ipa-for-350-languages)**: peças pequenas e determinísticas que fazem uma voz pronunciar uma língua da forma como os seus falantes realmente o fazem.
+Instale a biblioteca com `pip install bifonia`, ou use a [demo do bifonia](https://huggingface.co/spaces/TigreGotico/bifonia) no navegador. O código está no [GitHub](https://github.com/TigreGotico/bifonia). O bifonia é uma parte do trabalho de fonética do português em **[NLP Clássico para Português](/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)** e na **[pilha de grafema para IPA para mais de 350 línguas](/blog/2026-01-15-grapheme-to-ipa-for-350-languages)**.
