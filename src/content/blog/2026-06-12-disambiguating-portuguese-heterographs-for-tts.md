@@ -77,7 +77,7 @@ The benchmark gives each sentence to three phonemizers twice: once as written, a
 | wild | espeak-ng | 64.5% | **93.6%** |
 | wild | epitran | 60.5% | **92.3%** |
 
-Without the marks, each phonemizer reads one vowel for each spelling, so it is wrong for one of the meanings. With the marks, all three phonemizers read the accented vowels correctly. The largest remaining errors are in `posto` and `solto`, and in `pelo` for espeak-ng. The marks also make some correct readings wrong, most of them for `colher` and `sede`.
+Without the marks, each phonemizer reads one vowel for each spelling, so it is wrong for one of the meanings. With the marks, all three phonemizers read the accented vowels correctly. The remaining errors come from wrong marks and from words that a phonemizer reads wrong even with the mark.
 
 On the wild set, the meaning that bifonia selects is correct in 91.9% of the sentences. If you always select the most frequent meaning of each word, you get 52.7%. Both numbers come from the `scripts/benchmark_ood.py` script in the bifonia repository.
 
