@@ -62,7 +62,7 @@ Ces quatre jeux de données sont des **jeux de régression**. Ce ne sont pas des
 
 Nos bibliothèques sont réglées sur ces lignes. On écrit une règle parce qu'une ligne a échoué, puis la ligne réussit. Un score sur un jeu qui a façonné la bibliothèque indique dans quelle mesure la bibliothèque s'ajuste au jeu. Il n'indique pas dans quelle mesure elle lit un texte qu'elle n'a jamais vu. Les phrases écrites par un modèle sont aussi plus propres et plus régulières que le texte réel.
 
-C'est pourquoi chaque fiche de jeu de données commence par cet avertissement, et nous n'utilisons les jeux que pour une seule tâche : voir ce que fait une modification entre deux versions. Pour affirmer une précision, nous utilisons des données que les bibliothèques n'ont jamais vues, comme les cas de test de normalisation de texte de NeMo ou le jeu de traductions NTREX.
+C'est pourquoi chaque fiche de jeu de données débute par cet avertissement, et nous n'utilisons les jeux que pour une seule tâche : voir ce que fait une modification entre deux versions. Pour affirmer une précision, nous utilisons des données que les bibliothèques n'ont jamais vues, comme les cas de test de normalisation de texte de NeMo ou le jeu de traductions NTREX.
 
 Les jeux orthography2ipa offrent un outil de plus pour un usage honnête. La colonne `tuned_on` marque les lignes sur lesquelles les règles ont été réglées, et la colonne `split` place ces lignes dans `dev`. Calibrez un seuil sur `dev`, mesurez sur `test`, et donnez à chaque niveau son propre score.
 

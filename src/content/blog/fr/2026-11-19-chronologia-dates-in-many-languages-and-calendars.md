@@ -70,7 +70,7 @@ mois entier.
 
 chronologia renvoie un **intervalle semi-ouvert**, `[start, end)`. La largeur de l'intervalle
 est l'incertitude. « Às três e meia » a une largeur d'une minute. « Von Juni bis August »
-commence le 1er juin et se termine le 1er septembre : il contient donc tout le mois d'août.
+débute le 1er juin et se termine le 1er septembre : il contient donc tout le mois d'août.
 L'intervalle connaît sa propre résolution grâce à sa largeur, donc aucune étiquette séparée
 ne peut contredire la valeur.
 
@@ -113,7 +113,7 @@ extract_timespan("the 15th of Ramadan 1446", "en", anchor)
 ```
 
 Chaque intervalle porte aussi une **base** : exacte, tabulée, reconstruite ou prédite. Un mois
-islamique qui commence quand on voit la nouvelle lune n'a pas de date exacte dans le futur.
+islamique qui débute quand on voit la nouvelle lune n'a pas de date exacte dans le futur.
 chronologia le donne comme un intervalle de deux jours avec la base `predicted`. Les ides de
 mars de l'an 44 av. J.-C., dans le calendrier julien proleptique, tombent le 13 mars du
 calendrier grégorien.
