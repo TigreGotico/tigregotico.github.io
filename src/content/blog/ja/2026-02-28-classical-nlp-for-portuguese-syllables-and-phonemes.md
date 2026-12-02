@@ -75,7 +75,7 @@ TugaPhone はその限界について正直です。辞書のカバレッジは�
 ここで紹介したものはすべてオープンソースであり、今日インストールできます。
 
 ```bash
-pip install tugaphone
+pip install --pre tugaphone
 pip install git+https://github.com/TigreGotico/silabificador
 ```
 

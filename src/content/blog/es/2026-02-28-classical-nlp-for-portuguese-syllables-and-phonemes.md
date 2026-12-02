@@ -77,7 +77,7 @@ Ese es el mismo instinto tras `pt-PT`, `pt-BR`, `pt-AO`, `pt-MZ` y `pt-TL` en Tu
 Todo lo de aquí es de código abierto e instalable hoy mismo:
 
 ```bash
-pip install tugaphone
+pip install --pre tugaphone
 pip install git+https://github.com/TigreGotico/silabificador
 ```
 

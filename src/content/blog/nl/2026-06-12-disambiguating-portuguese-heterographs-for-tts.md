@@ -116,4 +116,4 @@ bifonia is klein, snel en open. Het heeft geen GPU, geen modeldownload en geen n
 
 ### Probeer het
 
-Installeer de bibliotheek met `pip install bifonia`, of gebruik de [bifonia-demo](https://huggingface.co/spaces/TigreGotico/bifonia) in je browser. De broncode staat op [GitHub](https://github.com/TigreGotico/bifonia). bifonia is een deel van het werk aan Portugese fonetiek in **[Classical NLP for Portuguese](/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)** en de **[grapheme-to-IPA stack voor 350+ talen](/blog/2026-01-15-grapheme-to-ipa-for-350-languages)**.
+Installeer de bibliotheek met `pip install --pre bifonia`, of gebruik de [bifonia-demo](https://huggingface.co/spaces/TigreGotico/bifonia) in je browser. De broncode staat op [GitHub](https://github.com/TigreGotico/bifonia). bifonia is een deel van het werk aan Portugese fonetiek in **[Classical NLP for Portuguese](/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)** en de **[grapheme-to-IPA stack voor 350+ talen](/blog/2026-01-15-grapheme-to-ipa-for-350-languages)**.

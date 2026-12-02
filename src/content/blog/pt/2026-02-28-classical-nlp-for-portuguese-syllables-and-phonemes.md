@@ -77,7 +77,7 @@ O português é uma variedade entre muitas, e o mesmo padrão de engenharia gene
 Tudo o que aqui está é open source e pode ser instalado já hoje:
 
 ```bash
-pip install tugaphone
+pip install --pre tugaphone
 pip install git+https://github.com/TigreGotico/silabificador
 ```
 

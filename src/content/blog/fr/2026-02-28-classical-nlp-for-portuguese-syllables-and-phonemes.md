@@ -77,7 +77,7 @@ C'est le même instinct qui sous-tend `pt-PT`, `pt-BR`, `pt-AO`, `pt-MZ` et `pt-
 Tout ce qui figure ici est open source et installable dès aujourd'hui :
 
 ```bash
-pip install tugaphone
+pip install --pre tugaphone
 pip install git+https://github.com/TigreGotico/silabificador
 ```
 

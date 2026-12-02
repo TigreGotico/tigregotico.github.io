@@ -116,4 +116,4 @@ bifonia کوچک، سریع و باز است. به GPU، دانلود مدل ی�
 
 ### امتحانش کنید
 
-کتابخانه را با `pip install bifonia` نصب کنید، یا از [نسخهٔ نمایشی bifonia](https://huggingface.co/spaces/TigreGotico/bifonia) در مرورگر خود استفاده کنید. کد منبع در [GitHub](https://github.com/TigreGotico/bifonia) است. bifonia بخشی از کار آواشناسی پرتغالی در **[Classical NLP for Portuguese](/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)** و **[پشتهٔ grapheme-to-IPA برای بیش از ۳۵۰ زبان](/blog/2026-01-15-grapheme-to-ipa-for-350-languages)** است.
+کتابخانه را با `pip install --pre bifonia` نصب کنید، یا از [نسخهٔ نمایشی bifonia](https://huggingface.co/spaces/TigreGotico/bifonia) در مرورگر خود استفاده کنید. کد منبع در [GitHub](https://github.com/TigreGotico/bifonia) است. bifonia بخشی از کار آواشناسی پرتغالی در **[Classical NLP for Portuguese](/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)** و **[پشتهٔ grapheme-to-IPA برای بیش از ۳۵۰ زبان](/blog/2026-01-15-grapheme-to-ipa-for-350-languages)** است.

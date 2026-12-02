@@ -116,4 +116,4 @@ bifonia صغيرة وسريعة ومفتوحة. لا تحتاج إلى GPU ول�
 
 ### جرّبها
 
-ثبّت المكتبة بالأمر `pip install bifonia`، أو استخدم [عرض bifonia التجريبي](https://huggingface.co/spaces/TigreGotico/bifonia) في متصفحك. الشيفرة المصدرية على [GitHub](https://github.com/TigreGotico/bifonia). bifonia جزء من العمل على الصوتيات البرتغالية في **[Classical NLP for Portuguese](/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)** وفي **[منظومة grapheme-to-IPA لأكثر من 350 لغة](/blog/2026-01-15-grapheme-to-ipa-for-350-languages)**.
+ثبّت المكتبة بالأمر `pip install --pre bifonia`، أو استخدم [عرض bifonia التجريبي](https://huggingface.co/spaces/TigreGotico/bifonia) في متصفحك. الشيفرة المصدرية على [GitHub](https://github.com/TigreGotico/bifonia). bifonia جزء من العمل على الصوتيات البرتغالية في **[Classical NLP for Portuguese](/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)** وفي **[منظومة grapheme-to-IPA لأكثر من 350 لغة](/blog/2026-01-15-grapheme-to-ipa-for-350-languages)**.

@@ -116,4 +116,4 @@ bifonia は小さく、速く、オープンです。GPU も、モデルのダ�
 
 ### 試してみる
 
-`pip install bifonia` でライブラリをインストールするか、ブラウザで [bifonia デモ](https://huggingface.co/spaces/TigreGotico/bifonia) を使ってください。ソースは [GitHub](https://github.com/TigreGotico/bifonia) にあります。bifonia は **[Classical NLP for Portuguese](/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)** と **[grapheme-to-IPA stack for 350+ languages](/blog/2026-01-15-grapheme-to-ipa-for-350-languages)** におけるポルトガル語音声学の取り組みの一部です。
+`pip install --pre bifonia` でライブラリをインストールするか、ブラウザで [bifonia デモ](https://huggingface.co/spaces/TigreGotico/bifonia) を使ってください。ソースは [GitHub](https://github.com/TigreGotico/bifonia) にあります。bifonia は **[Classical NLP for Portuguese](/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)** と **[grapheme-to-IPA stack for 350+ languages](/blog/2026-01-15-grapheme-to-ipa-for-350-languages)** におけるポルトガル語音声学の取り組みの一部です。
