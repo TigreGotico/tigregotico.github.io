@@ -20,6 +20,11 @@ UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
 TIMEOUT = 20
 RETRIES = 2
+RATE_RETRIES = 5
+RATE_WAIT_DEFAULT = 10
+RATE_WAIT_MAX = 60
+HF_WORKERS = 2
+OTHER_WORKERS = 4
 SKIP_HOSTS = {"localhost", "127.0.0.1", "example.com", "www.example.com"}
 # Hosts that block scripted clients: 403 and 429 are warnings there.
 BOT_HOSTS = ("linkedin.com", "twitter.com", "x.com", "facebook.com",
@@ -71,22 +76,37 @@ def request(url, method):
         with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
             return resp.status, ""
     except urllib.error.HTTPError as err:
+        if err.code == 429:
+            return 429, err.headers.get("Retry-After", "")
         return err.code, str(err.reason)
     except Exception as err:  # DNS, TLS, timeout, reset
         return None, f"{type(err).__name__}: {err}"
 
 
+def rate_wait(retry_after):
+    wait = int(retry_after) if retry_after.isdigit() else RATE_WAIT_DEFAULT
+    return min(wait, RATE_WAIT_MAX)
+
+
 def probe(url):
     status, note = None, ""
-    for attempt in range(RETRIES + 1):
+    attempt = rate_hits = 0
+    while attempt <= RETRIES:
         status, note = request(url, "HEAD")
         if status is None or status >= 400:
             status, note = request(url, "GET")
+        if status == 429:
+            if rate_hits == RATE_RETRIES:
+                return status, "Too Many Requests"
+            rate_hits += 1
+            time.sleep(rate_wait(note))
+            continue
+        attempt += 1
         if status is not None and status < 400:
             return status, note
         if status in (403, 404, 410):
             return status, note
-        time.sleep(2 * (attempt + 1))
+        time.sleep(2 * attempt)
     return status, note
 
 
@@ -110,8 +130,15 @@ def main():
             if host not in SKIP_HOSTS and "." in host:
                 sources.setdefault(url, []).append(path)
     urls = sorted(sources)
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        results = list(pool.map(probe, urls))
+    hf_urls = [u for u in urls if host_of(u).endswith("huggingface.co")]
+    other_urls = [u for u in urls if u not in set(hf_urls)]
+    with ThreadPoolExecutor(HF_WORKERS) as hf_pool, \
+            ThreadPoolExecutor(OTHER_WORKERS) as other_pool:
+        hf_run = hf_pool.map(probe, hf_urls)
+        other_run = other_pool.map(probe, other_urls)
+        found = dict(zip(hf_urls, hf_run))
+        found.update(zip(other_urls, other_run))
+    results = [found[u] for u in urls]
     failed = warned = 0
     for url, (status, note) in zip(urls, results):
         kind = classify(url, status)
