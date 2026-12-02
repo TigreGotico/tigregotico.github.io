@@ -7,6 +7,7 @@ only those of them that are English content files. Exit code 1 on failures;
 warnings (bot-blocking hosts) do not fail.
 """
 import glob
+import json
 import re
 import sys
 import time
@@ -35,8 +36,19 @@ def english_files():
     return sorted(files)
 
 
+def visible(node):
+    """Drop JSON objects marked hidden: the site does not show them."""
+    if isinstance(node, list):
+        return [visible(n) for n in node if not (isinstance(n, dict) and n.get("hidden"))]
+    if isinstance(node, dict):
+        return {k: visible(v) for k, v in node.items()}
+    return node
+
+
 def extract(path):
     text = open(path, encoding="utf-8").read()
+    if path.endswith(".json"):
+        text = json.dumps(visible(json.loads(text)))
     urls = []
     for match in URL_RE.findall(text):
         url = match.rstrip(TRAIL)
@@ -98,7 +110,7 @@ def main():
             if host not in SKIP_HOSTS and "." in host:
                 sources.setdefault(url, []).append(path)
     urls = sorted(sources)
-    with ThreadPoolExecutor(max_workers=8) as pool:
+    with ThreadPoolExecutor(max_workers=4) as pool:
         results = list(pool.map(probe, urls))
     failed = warned = 0
     for url, (status, note) in zip(urls, results):
