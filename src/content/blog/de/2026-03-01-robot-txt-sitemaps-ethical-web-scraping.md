@@ -130,8 +130,8 @@ befinden, bevor Sie in einen Parser investieren.
 ## Das Werkzeug
 
 ```bash
-pip install sitemapper
-pip install sitemapper[stealth]   # adds curl_cffi TLS impersonation
+pip install "sitemapper @ git+https://github.com/LeMetadatarr/sitemapper"
+pip install "sitemapper[stealth] @ git+https://github.com/LeMetadatarr/sitemapper"  # adds curl_cffi TLS impersonation
 ```
 
 Nutzen Sie es als Bibliothek oder über die Kommandozeile: `--json DATEI` schreibt die
