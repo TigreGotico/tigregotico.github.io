@@ -69,9 +69,10 @@ draft: false
 
 ### المحرك: orthography2ipa
 
-[orthography2ipa](https://github.com/TigreGotico/orthography2ipa) هو المحرك العابر للغات. يأخذ مواصفة لغة — وصفًا تصريحيًا لقواعد تحويل الحرف إلى الفونيم لتلك اللغة — وقطعة نص، وينتج IPA. يشحن 1,108 مواصفة تتضمن قواعد نسخ صوتي، لـ**900 لغة**. من بين هذه اللغات، لدى 554 لغة مواصفات جرى التحقق منها مقابل علم الأصوات المنشور. كما تعيد `available_codes()` رموزًا شكلية (stub)، لها اسم وعائلة وكتابة لكن بلا قواعد، لذا عُدّ فقط المواصفات التي ليست شكلية:
+[orthography2ipa](https://github.com/TigreGotico/orthography2ipa) هو المحرك العابر للغات. يأخذ مواصفة لغة — وصفًا تصريحيًا لقواعد تحويل الحرف إلى الفونيم لتلك اللغة — وقطعة نص، وينتج IPA. يشحن 1,108 مواصفة تتضمن قواعد نسخ صوتي، لـ**900 لغة**. من بين هذه اللغات، لدى 554 لغة مواصفات مبنية على وصف موثّق بمصدر، مع النبر ومجموعة مرجعية مقيسة. كما تعيد `available_codes()` رموزًا شكلية (stub)، لها اسم وعائلة وكتابة لكن بلا قواعد، لذا عُدّ فقط المواصفات التي ليست شكلية:
 
 ```python
+# orthography2ipa 7.144.1a2
 >>> from orthography2ipa.registry import available_codes, get
 >>> specs = [c for c in available_codes() if get(c).quality.value != "stub"]
 >>> len(specs), len({c.split("-")[0] for c in specs})

@@ -72,6 +72,7 @@ draft: false
 ‏[orthography2ipa](https://github.com/TigreGotico/orthography2ipa) موتور میان‌زبانی است. یک اسپک زبانی — توصیفی اعلانی از قواعد گرافم‌به‌واجِ آن زبان — و یک تکه متن می‌گیرد و IPA تولید می‌کند. این موتور ۱٬۱۰۸ اسپک با قواعد رونویسی عرضه می‌کند، برای **۹۰۰ زبان**. ۵۵۴ مورد از آن زبان‌ها اسپک‌هایی دارند که در برابر واج‌شناسیِ منتشرشده اعتبارسنجی شده‌اند. `available_codes()` کدهای خالی (stub) را نیز برمی‌گرداند که نام، خانواده و رسم‌الخط دارند اما قاعده ندارند، پس تنها اسپک‌هایی را بشمارید که stub نیستند:
 
 ```python
+# orthography2ipa 7.144.1a2
 >>> from orthography2ipa.registry import available_codes, get
 >>> specs = [c for c in available_codes() if get(c).quality.value != "stub"]
 >>> len(specs), len({c.split("-")[0] for c in specs})

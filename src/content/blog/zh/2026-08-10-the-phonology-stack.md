@@ -69,9 +69,10 @@ draft: false
 
 ### 引擎：orthography2ipa
 
-[orthography2ipa](https://github.com/TigreGotico/orthography2ipa) 是跨语言引擎。它接收一份语言规格——对该语言字素转音素规则的声明式描述——和一段文本，产出 IPA。它包含 1,108 份带有转写规则的规格，覆盖 **900 种语言**。其中 554 种语言的规格已对照已发表的音系学文献进行了验证。`available_codes()` 还会返回占位（stub）代码，这些代码只有名称、语系和文字，没有规则，因此只需统计那些不是占位的规格：
+[orthography2ipa](https://github.com/TigreGotico/orthography2ipa) 是跨语言引擎。它接收一份语言规格——对该语言字素转音素规则的声明式描述——和一段文本，产出 IPA。它包含 1,108 份带有转写规则的规格，覆盖 **900 种语言**。其中 554 种语言的规格有出处明确的描述、重音标注和实测的金标准集。`available_codes()` 还会返回占位（stub）代码，这些代码只有名称、语系和文字，没有规则，因此只需统计那些不是占位的规格：
 
 ```python
+# orthography2ipa 7.144.1a2
 >>> from orthography2ipa.registry import available_codes, get
 >>> specs = [c for c in available_codes() if get(c).quality.value != "stub"]
 >>> len(specs), len({c.split("-")[0] for c in specs})

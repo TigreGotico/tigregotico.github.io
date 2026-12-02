@@ -1,6 +1,6 @@
 ---
 title: "Grafema a IPA para 900 lenguas"
-description: "orthography2ipa es un recurso de datos puros, con fundamento lingüístico, que mapea la ortografía a IPA y modela cómo los fonemas se realizan como alófonos con reglas para 900 lenguas, 554 de ellas validadas frente a fonología publicada, en más de 20 familias lingüísticas. Incluye enrejado de candidatos, tokenizador de máxima coincidencia y métricas de distancia fonológica, sin pesos entrenados y totalmente autoalojable."
+description: "orthography2ipa es un recurso de datos puros, con fundamento lingüístico, que mapea la ortografía a IPA y modela cómo los fonemas se realizan como alófonos con reglas para 900 lenguas, 554 de ellas con una descripción citada, con acento y un conjunto de referencia medido, en más de 20 familias lingüísticas. Incluye enrejado de candidatos, tokenizador de máxima coincidencia y métricas de distancia fonológica, sin pesos entrenados y totalmente autoalojable."
 date: 2026-01-15
 lang: es
 updated: 2026-08-01
@@ -17,7 +17,7 @@ tags:
 draft: false
 ---
 
-**[orthography2ipa](https://github.com/TigreGotico/orthography2ipa)** es un paquete de Python de datos puros: JSON declarativo, lógica fina y conectable, sin pesos entrenados. Mapea la ortografía a IPA y modela cómo esos fonemas se realizan en contexto. Incluye **1108 especificaciones con reglas de transcripción para 900 lenguas**, y **554 de esas lenguas están validadas frente a fonología publicada**, a lo largo de **más de 20 familias lingüísticas**. Instálelo, lea los datos, bifurque los datos. Nada está oculto en un checkpoint.
+**[orthography2ipa](https://github.com/TigreGotico/orthography2ipa)** es un paquete de Python de datos puros: JSON declarativo, lógica fina y conectable, sin pesos entrenados. Mapea la ortografía a IPA y modela cómo esos fonemas se realizan en contexto. Incluye **1108 especificaciones con reglas de transcripción para 900 lenguas**, y **554 de esas lenguas tienen una descripción citada, con acento y un conjunto de referencia medido**, a lo largo de **más de 20 familias lingüísticas**. Instálelo, lea los datos, bifurque los datos. Nada está oculto en un checkpoint.
 
 Es la capa de fonología que hay debajo de todo lo que está aguas abajo. El enrejado de candidatos que produce alimenta varios proyectos: el frontend de TTS árabe [arbtok](https://github.com/TigreGotico/arbtok), las pilas del portugués [TugaPhone](https://github.com/TigreGotico/tugaphone) y [silabificador](https://github.com/TigreGotico/silabificador) (véase **[NLP clásico para sílabas y fonemas del portugués](/es/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)**), el [fonemizador del barranqueño](/es/blog/2025-12-12-barranquenho), el fonemizador del mirandés y la base fonémica para **[TTS que funciona en una patata](/es/blog/2026-05-10-tts-that-runs-on-a-potato)**.
 

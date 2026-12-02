@@ -69,9 +69,10 @@ Every layer above this one can assume notation conversion is already solved.
 
 ### The engine: orthography2ipa
 
-[orthography2ipa](https://github.com/TigreGotico/orthography2ipa) is the cross-language engine. It takes a language spec, a declarative description of that language's grapheme-to-phoneme rules, and a piece of text, and produces IPA. It ships 1,108 specs with transcription rules, for **900 languages**. 554 of those languages have specs validated against published phonology. `available_codes()` also returns stub codes, which have a name, family and script but no rules, so count only the specs that are not stubs:
+[orthography2ipa](https://github.com/TigreGotico/orthography2ipa) is the cross-language engine. It takes a language spec, a declarative description of that language's grapheme-to-phoneme rules, and a piece of text, and produces IPA. It ships 1,108 specs with transcription rules, for **900 languages**. 554 of those languages have specs built from a cited description, with stress and a measured gold set. `available_codes()` also returns stub codes, which have a name, family and script but no rules, so count only the specs that are not stubs:
 
 ```python
+# orthography2ipa 7.144.1a2
 >>> from orthography2ipa.registry import available_codes, get
 >>> specs = [c for c in available_codes() if get(c).quality.value != "stub"]
 >>> len(specs), len({c.split("-")[0] for c in specs})

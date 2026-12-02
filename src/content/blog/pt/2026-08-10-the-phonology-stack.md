@@ -69,9 +69,10 @@ Todas as camadas acima desta podem assumir que a conversão de notação já est
 
 ### O motor: orthography2ipa
 
-O [orthography2ipa](https://github.com/TigreGotico/orthography2ipa) é o motor interlinguístico. Recebe uma spec de língua, uma descrição declarativa das regras de grafema-para-fonema dessa língua, e um trecho de texto, e produz IPA. Traz 1.108 specs com regras de transcrição, para **900 línguas**. 554 dessas línguas têm specs validadas face à fonologia publicada. `available_codes()` devolve também códigos stub, que têm um nome, uma família e uma escrita mas não têm regras, por isso conte apenas as specs que não são stubs:
+O [orthography2ipa](https://github.com/TigreGotico/orthography2ipa) é o motor interlinguístico. Recebe uma spec de língua, uma descrição declarativa das regras de grafema-para-fonema dessa língua, e um trecho de texto, e produz IPA. Traz 1.108 specs com regras de transcrição, para **900 línguas**. 554 dessas línguas têm specs baseadas numa descrição citada, com acento e um conjunto de referência medido. `available_codes()` devolve também códigos stub, que têm um nome, uma família e uma escrita mas não têm regras, por isso conte apenas as specs que não são stubs:
 
 ```python
+# orthography2ipa 7.144.1a2
 >>> from orthography2ipa.registry import available_codes, get
 >>> specs = [c for c in available_codes() if get(c).quality.value != "stub"]
 >>> len(specs), len({c.split("-")[0] for c in specs})
