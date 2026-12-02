@@ -1,6 +1,6 @@
 ---
 title: "Grafeem-naar-IPA voor 900 talen"
-description: "orthography2ipa is een taalkundig gefundeerde bron van pure data die spelling op IPA afbeeldt en modelleert hoe fonemen als allofonen tot uiting komen, met regels voor 900 talen, waarvan er 554 zijn gevalideerd tegen gepubliceerde fonologie, over meer dan 20 taalfamilies. Een kandidaat-lattice, een maximal-munch-tokenizer, fonologische en schriftafstandsmetrieken, dialectlijn en een schema-gevalideerde specificatieset, geciteerd naar de dialectologische literatuur — zonder getrainde gewichten, volledig zelf te hosten."
+description: "orthography2ipa is een taalkundig gefundeerde bron van pure data die spelling op IPA afbeeldt en modelleert hoe fonemen als allofonen tot uiting komen, met regels voor 900 talen, waarvan er 554 zijn gevalideerd tegen gepubliceerde fonologie, over meer dan 20 taalfamilies. Zonder getrainde gewichten en volledig zelf te hosten."
 date: 2026-01-15
 lang: nl
 updated: 2026-08-01

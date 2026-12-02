@@ -1,6 +1,6 @@
 ---
 title: "Graphème-vers-IPA pour 900 langues"
-description: "orthography2ipa est une ressource en données pures, ancrée linguistiquement, qui associe l'orthographe à l'IPA et modélise la façon dont les phonèmes se réalisent en tant qu'allophones, avec des règles pour 900 langues, dont 554 validées par rapport à la phonologie publiée, à travers plus de 20 familles linguistiques. Un treillis de candidats, une lignée dialectale et un ensemble de spécifications validé par schéma et cité à la littérature dialectologique — sans poids entraînés, entièrement auto-hébergeable."
+description: "orthography2ipa est une ressource de données pures, ancrée linguistiquement, qui associe l'orthographe à l'IPA et modélise la réalisation des phonèmes en allophones, avec des règles pour 900 langues, dont 554 validées par rapport à la phonologie publiée, dans plus de 20 familles linguistiques. Spécifications validées par schéma et citées à la littérature dialectologique, sans poids entraînés, entièrement auto-hébergeable."
 date: 2026-01-15
 updated: 2026-08-01
 lang: fr

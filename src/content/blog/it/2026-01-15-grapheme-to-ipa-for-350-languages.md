@@ -1,6 +1,6 @@
 ---
 title: "Grafema-in-IPA per 900 Lingue"
-description: "orthography2ipa è una risorsa a dati puri, linguisticamente fondata, che mappa l'ortografia in IPA e modella come i fonemi si realizzano come allofoni con regole per 900 lingue, 554 delle quali validate rispetto alla fonologia pubblicata, attraverso più di 20 famiglie linguistiche. Una lattice di candidati, un tokenizzatore maximal-munch, metriche di distanza fonologica e di scrittura, lignaggio dialettale e un insieme di specifiche validato tramite schema e citato alla letteratura dialettologica — senza pesi addestrati, completamente auto-ospitabile."
+description: "orthography2ipa è una risorsa a dati puri, linguisticamente fondata, che mappa l'ortografia in IPA e modella la realizzazione dei fonemi come allofoni tramite regole per 900 lingue, 554 delle quali validate rispetto alla fonologia pubblicata, in più di 20 famiglie linguistiche. Include specifiche validate tramite schema e citate alla letteratura dialettologica, senza pesi addestrati e completamente auto-ospitabile."
 date: 2026-01-15
 lang: it
 updated: 2026-08-01
