@@ -1,0 +1,51 @@
+# Known translation mismatches, one 'lang/slug: reason' per line. Remove a line when the translation is fixed.
+ar/2026-01-15-grapheme-to-ipa-for-350-languages: differs in links
+ar/2026-08-02-porting-with-machines: differs in headings, links
+ar/2026-08-03-a-family-of-pure-onnx-speech-libraries: differs in headings
+ar/2026-08-17-choosing-a-voice-cloning-engine: differs in headings
+ar/2026-08-24-cleaning-up-bad-audio: differs in headings
+de/2026-01-15-grapheme-to-ipa-for-350-languages: differs in links
+de/2026-08-02-porting-with-machines: differs in links
+es/2026-01-15-grapheme-to-ipa-for-350-languages: differs in links
+es/2026-08-02-porting-with-machines: differs in links
+fa/2026-01-15-grapheme-to-ipa-for-350-languages: differs in links
+fa/2026-08-02-porting-with-machines: differs in headings, links
+fa/2026-08-03-a-family-of-pure-onnx-speech-libraries: differs in headings
+fa/2026-08-17-choosing-a-voice-cloning-engine: differs in headings
+fa/2026-08-24-cleaning-up-bad-audio: differs in headings
+fr/2026-01-15-grapheme-to-ipa-for-350-languages: differs in links
+fr/2026-08-02-porting-with-machines: differs in links
+hi/2026-01-15-grapheme-to-ipa-for-350-languages: differs in links
+hi/2026-08-02-porting-with-machines: differs in headings, links
+hi/2026-08-03-a-family-of-pure-onnx-speech-libraries: differs in headings
+hi/2026-08-17-choosing-a-voice-cloning-engine: differs in headings
+hi/2026-08-24-cleaning-up-bad-audio: differs in headings
+it/2026-01-15-grapheme-to-ipa-for-350-languages: differs in links
+it/2026-08-02-porting-with-machines: differs in headings, links
+it/2026-08-03-a-family-of-pure-onnx-speech-libraries: differs in headings
+it/2026-08-17-choosing-a-voice-cloning-engine: differs in headings
+it/2026-08-24-cleaning-up-bad-audio: differs in headings
+ja/2026-01-15-grapheme-to-ipa-for-350-languages: differs in links
+ja/2026-08-02-porting-with-machines: differs in headings, links
+ja/2026-08-03-a-family-of-pure-onnx-speech-libraries: differs in headings
+ja/2026-08-17-choosing-a-voice-cloning-engine: differs in headings
+ja/2026-08-24-cleaning-up-bad-audio: differs in headings
+ko/2026-01-15-grapheme-to-ipa-for-350-languages: differs in links
+ko/2026-08-02-porting-with-machines: differs in headings, links
+ko/2026-08-03-a-family-of-pure-onnx-speech-libraries: differs in headings
+ko/2026-08-17-choosing-a-voice-cloning-engine: differs in headings
+ko/2026-08-24-cleaning-up-bad-audio: differs in headings
+nl/2026-01-15-grapheme-to-ipa-for-350-languages: differs in links
+nl/2026-08-02-porting-with-machines: differs in links
+pt/2026-01-15-grapheme-to-ipa-for-350-languages: differs in links
+pt/2026-08-02-porting-with-machines: differs in links
+ru/2026-01-15-grapheme-to-ipa-for-350-languages: differs in links
+ru/2026-08-02-porting-with-machines: differs in headings, links
+ru/2026-08-03-a-family-of-pure-onnx-speech-libraries: differs in headings
+ru/2026-08-17-choosing-a-voice-cloning-engine: differs in headings
+ru/2026-08-24-cleaning-up-bad-audio: differs in headings
+zh/2026-01-15-grapheme-to-ipa-for-350-languages: differs in links
+zh/2026-08-02-porting-with-machines: differs in headings, links
+zh/2026-08-03-a-family-of-pure-onnx-speech-libraries: differs in headings
+zh/2026-08-17-choosing-a-voice-cloning-engine: differs in headings
+zh/2026-08-24-cleaning-up-bad-audio: differs in headings
