@@ -11,7 +11,6 @@
 - [Contact](https://tigregotico.pt/contact): Project inquiries and FOSS collaboration.
 
 ## Projects & Resources
-- [Games](https://tigregotico.pt/games): Accessible text and voice games — classic interactive fiction to LLM-generated worlds, in the terminal or by voice.
 - [Open Source](https://tigregotico.pt/projects): Open-source libraries and tools, community collaborations, and work donated to OpenVoiceOS.
 - [Blog](https://tigregotico.pt/blog): Articles on voice AI, OpenVoiceOS development, and synthetic data.
 - [Demo](https://tigregotico.pt/demo): Browser-based text-to-speech demo, no install required.
