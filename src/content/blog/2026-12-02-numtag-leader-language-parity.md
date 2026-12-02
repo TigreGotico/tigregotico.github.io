@@ -66,7 +66,7 @@ The gap is not equal across languages or tasks.
 - **Reading is ahead of speaking.** The lowest floors are mostly in speak groups. A speaker writes the same number in several natural ways, and numtag does not offer every one yet.
 - **Spoken decimals are the common weak point.** The floor for variant decimals is 0.098 in es-CO, 0.142 in it, 0.209 in fr, 0.234 in nl and 0.5 in da. The fix for es, fr, it and nl is one planned task: write the spoken decimal as one number after the mark.
 - **Kabyle and Marwari have the most open groups.** kab has 7 of 10 groups below 0.95, and its variant decimal floor is 0.0. mwr has 6 of 11, and its lowest floor is 0.306. For both languages, many forms are marked SILVER, which means that no saved source gives the form yet. The planned next step is to send the leaders the SILVER list in order, so that each answer becomes a cited lexicon entry.
-- **Bengali and Hindi** each have one low group in the tier that has no source. For bn it is the read cardinal group at 0.285. For hi it is the speak cardinal variant group at 0.6.
+- **Bengali and Hindi** have low groups in the tier that has no source. Bengali has three, at 0.285, 0.808 and 0.925; the lowest is the read cardinal group. Hindi has one, at 0.911.
 
 ## What you can run today
 
