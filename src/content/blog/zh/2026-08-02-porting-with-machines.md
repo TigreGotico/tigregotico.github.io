@@ -11,7 +11,6 @@ tags:
   - "Python"
   - "G2P"
 draft: false
-lang: en
 ---
 
 我们用 Python 重写了几个老程序，每一个都在这里与它的原版并列给出链接。[espeak-ng](https://github.com/espeak-ng/espeak-ng) 的 G2P 前端变成了 [espyak](https://github.com/TigreGotico/espyak)。[Cotovia](https://gtm.uvigo.es/en/transfer/software/cotovia/) 的加利西亚语和西班牙语转写规则变成了 [pycotovia](https://github.com/TigreGotico/pycotovia)。[AhoTTS](https://github.com/aholab/AhoTTS) 的巴斯克语语言处理变成了 [ahotts-g2p](https://github.com/TigreGotico/ahotts-g2p) 和 [pyAhoTTS-Iparrahotsa](https://github.com/TigreGotico/pyAhoTTS-Iparrahotsa)。[EYE](https://github.com/eyereasoner/eye) N3 推理器变成了 [pyeye](https://github.com/TigreGotico/pyeye)，OWL 2 DL 推理器 [HermiT](http://www.hermit-reasoner.com/) 变成了 [pyhermit](https://github.com/TigreGotico/pyhermit)。它们是 C、C++ 和 Java 程序，大多已有十多年历史。
