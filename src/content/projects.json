@@ -13,7 +13,22 @@
     "imageLocal": "phoonnx.png",
     "featured": true,
     "pypi": "phoonnx",
-    "demo": "https://tigregotico.pt/demo/"
+    "demo": "https://tigregotico.pt/demo/",
+    "descriptions": {
+      "pt": "Execute vozes de síntese de voz (text-to-speech) de mais de 30 arquiteturas offline em Python, com ONNX Runtime e sem PyTorch.",
+      "es": "Ejecuta voces de síntesis de voz (text-to-speech) de más de 30 arquitecturas sin conexión en Python, con ONNX Runtime y sin PyTorch.",
+      "de": "Führen Sie Text-to-Speech-Stimmen aus über 30 Architekturen offline in Python aus, mit ONNX Runtime und ohne PyTorch.",
+      "nl": "Voer text-to-speech-stemmen van meer dan 30 architecturen offline uit in Python, met ONNX Runtime en zonder PyTorch.",
+      "fr": "Exécutez hors ligne en Python des voix de synthèse vocale (text-to-speech) issues de plus de 30 architectures, avec ONNX Runtime et sans PyTorch.",
+      "it": "Esegui offline in Python voci di sintesi vocale (text-to-speech) di oltre 30 architetture, con ONNX Runtime e senza PyTorch.",
+      "ru": "Запускайте голоса для синтеза речи (text-to-speech) более чем из 30 архитектур офлайн на Python с помощью ONNX Runtime и без PyTorch.",
+      "ar": "شغّل أصوات تحويل النص إلى كلام (text-to-speech) من أكثر من 30 بنية دون اتصال بالإنترنت في بايثون، باستخدام ONNX Runtime ودون الحاجة إلى PyTorch.",
+      "fa": "صداهای تبدیل متن به گفتار (text-to-speech) از بیش از ۳۰ معماری را به‌صورت آفلاین در پایتون و با ONNX Runtime و بدون PyTorch اجرا کنید.",
+      "hi": "30 से अधिक आर्किटेक्चर की टेक्स्ट-टू-स्पीच आवाज़ों को Python में ऑफ़लाइन चलाएँ, ONNX Runtime के साथ और PyTorch के बिना।",
+      "zh": "在 Python 中离线运行来自 30 多种架构的文本转语音(text-to-speech)声音,使用 ONNX Runtime,无需 PyTorch。",
+      "ko": "ONNX Runtime을 사용하여 PyTorch 없이 Python에서 30개 이상의 아키텍처의 텍스트 음성 변환(text-to-speech) 음성을 오프라인으로 실행하세요.",
+      "ja": "30以上のアーキテクチャのテキスト読み上げ(text-to-speech)音声を、ONNX Runtimeを使い、PyTorchなしでPython上でオフライン実行できます。"
+    }
   },
   {
     "id": "phoonnx-js",
@@ -30,7 +45,22 @@
     ],
     "featured": false,
     "selfHosted": true,
-    "demo": "https://tigregotico.pt/demo/"
+    "demo": "https://tigregotico.pt/demo/",
+    "descriptions": {
+      "pt": "Execute vozes phoonnx no navegador com onnxruntime-web: sem servidor, sem API e sem que nenhum dado saia do dispositivo.",
+      "es": "Ejecuta voces phoonnx en el navegador con onnxruntime-web: sin servidor, sin API y sin que ningún dato salga del dispositivo.",
+      "de": "Führe phoonnx-Stimmen mit onnxruntime-web im Browser aus: kein Server, keine API, und keine Daten verlassen das Gerät.",
+      "nl": "Draai phoonnx-stemmen in de browser met onnxruntime-web: geen server, geen API en er verlaten geen gegevens het apparaat.",
+      "fr": "Exécutez des voix phoonnx dans le navigateur avec onnxruntime-web : pas de serveur, pas d'API, et aucune donnée ne quitte l'appareil.",
+      "it": "Esegui le voci phoonnx nel browser con onnxruntime-web: nessun server, nessuna API e nessun dato lascia il dispositivo.",
+      "ru": "Запускайте голоса phoonnx в браузере с помощью onnxruntime-web: без сервера, без API, и никакие данные не покидают устройство.",
+      "ar": "شغّل أصوات phoonnx في المتصفح باستخدام onnxruntime-web: دون خادم ودون واجهة برمجة تطبيقات (API)، ولا تغادر أي بيانات الجهاز.",
+      "fa": "صداهای phoonnx را با onnxruntime-web در مرورگر اجرا کنید: بدون سرور، بدون API و بدون اینکه هیچ داده‌ای از دستگاه خارج شود.",
+      "hi": "onnxruntime-web के साथ ब्राउज़र में phoonnx आवाज़ें चलाएँ: न कोई सर्वर, न कोई API, और कोई भी डेटा डिवाइस से बाहर नहीं जाता।",
+      "zh": "使用 onnxruntime-web 在浏览器中运行 phoonnx 语音：无需服务器，无需 API，任何数据都不会离开设备。",
+      "ko": "onnxruntime-web으로 브라우저에서 phoonnx 음성을 실행하세요. 서버도, API도 필요 없으며 어떤 데이터도 기기 밖으로 나가지 않습니다.",
+      "ja": "onnxruntime-web を使って、ブラウザ上で phoonnx の音声を実行できます。サーバーも API も不要で、データがデバイスの外に出ることはありません。"
+    }
   },
   {
     "id": "precise-onnx-js",
@@ -77,7 +107,22 @@
     ],
     "featured": true,
     "demo": "https://huggingface.co/spaces/TigreGotico/orthography2ipa",
-    "pypi": "orthography2ipa"
+    "pypi": "orthography2ipa",
+    "descriptions": {
+      "pt": "Conversão de grafemas para AFI baseada em regras para centenas de línguas e dialetos, com regras documentadas com fontes e interpretadores em Python e Lua.",
+      "es": "Conversión de grafemas a AFI basada en reglas para cientos de lenguas y dialectos, con reglas con fuentes citadas e intérpretes en Python y Lua.",
+      "de": "Regelbasierte Graphem-zu-IPA-Umwandlung für Hunderte von Sprachen und Dialekten, mit belegten Regeln und Interpretern in Python und Lua.",
+      "nl": "Regelgebaseerde grafeem-naar-IPA-conversie voor honderden talen en dialecten, met onderbouwde regels met bronvermelding en interpreters in Python en Lua.",
+      "fr": "Conversion de graphèmes en API fondée sur des règles pour des centaines de langues et de dialectes, avec des règles sourcées et des interpréteurs en Python et en Lua.",
+      "it": "Conversione da grafemi a IPA basata su regole per centinaia di lingue e dialetti, con regole corredate di fonti e interpreti in Python e Lua.",
+      "ru": "Основанное на правилах преобразование графем в IPA для сотен языков и диалектов, с правилами со ссылками на источники и интерпретаторами на Python и Lua.",
+      "ar": "تحويل الحروف إلى الأبجدية الصوتية الدولية (IPA) قائم على القواعد لمئات اللغات واللهجات، مع قواعد موثقة بالمصادر ومفسّرات بلغتي Python وLua.",
+      "fa": "تبدیل گرافم به الفبای آوایی بین‌المللی (IPA) مبتنی بر قاعده برای صدها زبان و گویش، با قواعدی دارای ارجاع به منابع و مفسّرهایی به زبان‌های Python و Lua.",
+      "hi": "सैकड़ों भाषाओं और बोलियों के लिए नियम-आधारित ग्रैफ़ीम-से-IPA रूपांतरण, जिसमें स्रोतों सहित उद्धृत नियम और Python तथा Lua इंटरप्रेटर शामिल हैं।",
+      "zh": "基于规则的字素到国际音标（IPA）转换，支持数百种语言和方言，规则附有引用来源，并提供 Python 和 Lua 解释器。",
+      "ko": "수백 개의 언어와 방언을 위한 규칙 기반 자소-IPA 변환 도구로, 출처가 명시된 규칙과 Python 및 Lua 인터프리터를 제공합니다.",
+      "ja": "数百の言語と方言に対応した、ルールベースの書記素からIPAへの変換。ルールには出典が明記されており、PythonとLuaのインタープリターを備えています。"
+    }
   },
   {
     "id": "phonematcher",
@@ -420,7 +465,22 @@
     ],
     "featured": true,
     "demo": "https://huggingface.co/spaces/TigreGotico/tugaphone",
-    "pypi": "tugaphone"
+    "pypi": "tugaphone",
+    "descriptions": {
+      "pt": "Texto português para AFI para TTS, em 40 variedades do português de todo o mundo.",
+      "es": "Texto en portugués a AFI para TTS, en 40 variedades del portugués de todo el mundo.",
+      "de": "Portugiesischer Text in IPA für TTS, in 40 Varietäten des Portugiesischen auf der ganzen Welt.",
+      "nl": "Portugese tekst naar IPA voor TTS, in 40 variëteiten van het Portugees over de hele wereld.",
+      "fr": "Texte portugais vers API pour la synthèse vocale (TTS), dans 40 variétés du portugais à travers le monde.",
+      "it": "Testo portoghese in IPA per TTS, in 40 varietà del portoghese in tutto il mondo.",
+      "ru": "Преобразование португальского текста в МФА для TTS, в 40 вариантах португальского языка по всему миру.",
+      "ar": "تحويل النص البرتغالي إلى الأبجدية الصوتية الدولية (IPA) لتقنية TTS، في 40 لهجة ومتغيرة من اللغة البرتغالية حول العالم.",
+      "fa": "تبدیل متن پرتغالی به الفبای آوایی بین‌المللی (IPA) برای TTS، در ۴۰ گونه از زبان پرتغالی در سراسر جهان.",
+      "hi": "TTS के लिए पुर्तगाली पाठ से IPA में रूपांतरण, दुनिया भर की पुर्तगाली भाषा की 40 किस्मों में।",
+      "zh": "面向 TTS 的葡萄牙语文本转 IPA,支持全球 40 种葡萄牙语变体。",
+      "ko": "TTS를 위한 포르투갈어 텍스트의 IPA 변환, 전 세계 40가지 포르투갈어 변종 지원.",
+      "ja": "TTS向けのポルトガル語テキストからIPAへの変換。世界中の40種類のポルトガル語の変種に対応。"
+    }
   },
   {
     "id": "rake-keywords",
@@ -550,7 +610,22 @@
     ],
     "featured": false,
     "demo": "https://huggingface.co/spaces/TigreGotico/silabificador",
-    "pypi": "silabificador"
+    "pypi": "silabificador",
+    "descriptions": {
+      "pt": "Divide palavras portuguesas em sílabas e identifica a sílaba tónica, de acordo com o Acordo Ortográfico de 1990.",
+      "es": "Divide palabras portuguesas en sílabas y encuentra la sílaba tónica, siguiendo el Acuerdo Ortográfico de 1990.",
+      "de": "Teilt portugiesische Wörter in Silben und ermittelt die betonte Silbe gemäß der Rechtschreibreform von 1990.",
+      "nl": "Splitst Portugese woorden in lettergrepen en bepaalt de beklemtoonde lettergreep, volgens het spellingsakkoord van 1990.",
+      "fr": "Découpe les mots portugais en syllabes et trouve la syllabe accentuée, conformément à l'accord orthographique de 1990.",
+      "it": "Divide le parole portoghesi in sillabe e individua quella tonica, secondo l'accordo ortografico del 1990.",
+      "ru": "Разбивает португальские слова на слоги и определяет ударный слог в соответствии с орфографическим соглашением 1990 года.",
+      "ar": "يقسّم الكلمات البرتغالية إلى مقاطع ويحدد المقطع المنبور، وفقًا للاتفاقية الإملائية لعام 1990.",
+      "fa": "کلمات پرتغالی را به هجا تقسیم می‌کند و هجای تکیه‌دار را پیدا می‌کند، مطابق با توافق‌نامه املایی ۱۹۹۰.",
+      "hi": "पुर्तगाली शब्दों को अक्षरों (सिलेबल) में बाँटता है और बलाघात वाला अक्षर ढूँढता है, 1990 के वर्तनी समझौते के अनुसार।",
+      "zh": "按照1990年正字法协议,将葡萄牙语单词拆分为音节,并找出重读音节。",
+      "ko": "1990년 철자법 협정에 따라 포르투갈어 단어를 음절로 나누고 강세 음절을 찾아냅니다.",
+      "ja": "1990年の正書法合意に従って、ポルトガル語の単語を音節に分割し、強勢のある音節を特定します。"
+    }
   },
   {
     "id": "pyfrotz",
@@ -1446,7 +1521,22 @@
       "lexicon"
     ],
     "featured": false,
-    "pypi": "tugalex"
+    "pypi": "tugalex",
+    "descriptions": {
+      "pt": "Dados lexicais do português: palavras regionais, géneros dos substantivos, nomes próprios de pessoas, arcaísmos e pares do acordo ortográfico.",
+      "es": "Datos léxicos del portugués: palabras regionales, géneros de los sustantivos, nombres de pila, arcaísmos y pares del acuerdo ortográfico.",
+      "de": "Lexikalische Daten des Portugiesischen: regionale Wörter, Genera von Substantiven, Vornamen, Archaismen und Wortpaare der Rechtschreibreform.",
+      "nl": "Lexicale gegevens van het Portugees: regionale woorden, geslachten van zelfstandige naamwoorden, voornamen, archaïsmen en spellingakkoordparen.",
+      "fr": "Données lexicales du portugais : mots régionaux, genres des noms, prénoms, archaïsmes et paires de l'accord orthographique.",
+      "it": "Dati lessicali del portoghese: parole regionali, generi dei sostantivi, nomi propri di persona, arcaismi e coppie dell'accordo ortografico.",
+      "ru": "Лексические данные португальского языка: региональные слова, роды существительных, личные имена, архаизмы и пары слов в связи с орфографическим соглашением.",
+      "ar": "بيانات معجمية للغة البرتغالية: كلمات إقليمية، وأجناس الأسماء، وأسماء الأعلام الشخصية، والألفاظ القديمة، وأزواج الكلمات الخاصة باتفاقية التهجئة.",
+      "fa": "داده‌های واژگانی زبان پرتغالی: واژه‌های منطقه‌ای، جنسیت دستوری اسم‌ها، نام‌های کوچک، باستان‌گرایی‌ها و جفت‌واژه‌های توافق‌نامهٔ املایی.",
+      "hi": "पुर्तगाली भाषा का शब्दकोशीय डेटा: क्षेत्रीय शब्द, संज्ञाओं के लिंग, व्यक्तिवाचक नाम, प्राचीन शब्द और वर्तनी-समझौते के शब्द-युग्म।",
+      "zh": "葡萄牙语词汇数据：地区性词语、名词的性、人名、古旧词语以及拼写协议前后的词形对照。",
+      "ko": "포르투갈어 어휘 데이터: 지역어, 명사의 성, 사람 이름, 고어, 철자법 통일안에 따른 철자 쌍.",
+      "ja": "ポルトガル語の語彙データ：地域語、名詞の性、人名、古語、正書法協定による綴りの対応ペア。"
+    }
   },
   {
     "id": "tugamorph",
@@ -2107,7 +2197,22 @@
       "lightweight"
     ],
     "featured": false,
-    "pypi": "baresipy"
+    "pypi": "baresipy",
+    "descriptions": {
+      "pt": "Wrapper em Python para o agente de utilizador SIP baresip: efetue e atenda chamadas VoIP, transmita TTS ou áudio para uma chamada e envie e receba DTMF.",
+      "es": "Wrapper en Python para el agente de usuario SIP baresip: realiza y contesta llamadas VoIP, transmite TTS o audio a una llamada, y envía y recibe DTMF.",
+      "de": "Python-Wrapper für den SIP-User-Agent baresip: VoIP-Anrufe tätigen und annehmen, TTS oder Audio in einen Anruf streamen sowie DTMF senden und empfangen.",
+      "nl": "Python-wrapper rond de SIP-useragent baresip: voer VoIP-gesprekken en neem ze aan, stream TTS of audio in een gesprek, en verzend en ontvang DTMF.",
+      "fr": "Wrapper Python autour de l'agent utilisateur SIP baresip : passez et répondez à des appels VoIP, diffusez de la synthèse vocale (TTS) ou de l'audio dans un appel, et envoyez et recevez des DTMF.",
+      "it": "Wrapper Python per lo user agent SIP baresip: effettua e rispondi a chiamate VoIP, trasmetti TTS o audio in una chiamata e invia e ricevi DTMF.",
+      "ru": "Python-обёртка для SIP-клиента baresip: совершайте и принимайте VoIP-звонки, передавайте в звонок синтезированную речь (TTS) или аудио, отправляйте и получайте DTMF.",
+      "ar": "غلاف بايثون (Python) لوكيل المستخدم SIP المسمى baresip: إجراء مكالمات VoIP والرد عليها، وبث تحويل النص إلى كلام (TTS) أو الصوت داخل المكالمة، وإرسال نغمات DTMF واستقبالها.",
+      "fa": "یک پوشش (wrapper) پایتون برای عامل کاربر SIP به نام baresip: برقراری و پاسخ به تماس‌های VoIP، پخش TTS یا صدا در تماس، و ارسال و دریافت DTMF.",
+      "hi": "baresip SIP यूज़र एजेंट के लिए Python रैपर: VoIP कॉल करें और उनका उत्तर दें, कॉल में TTS या ऑडियो स्ट्रीम करें, और DTMF भेजें व प्राप्त करें।",
+      "zh": "baresip SIP 用户代理的 Python 封装:拨打和接听 VoIP 通话,向通话中推送 TTS 或音频流,并发送和接收 DTMF。",
+      "ko": "baresip SIP 사용자 에이전트를 감싼 Python 래퍼: VoIP 통화를 걸고 받으며, 통화에 TTS 또는 오디오를 스트리밍하고, DTMF를 보내고 받을 수 있습니다.",
+      "ja": "SIPユーザーエージェント baresip の Python ラッパー:VoIP 通話の発信と応答、通話への TTS や音声のストリーミング、DTMF の送受信ができます。"
+    }
   },
   {
     "id": "virtual-habitat",
@@ -3156,7 +3261,22 @@
     ],
     "featured": true,
     "demo": "https://huggingface.co/spaces/TigreGotico/bifonia",
-    "pypi": "bifonia"
+    "pypi": "bifonia",
+    "descriptions": {
+      "pt": "Seleciona a leitura correta de palavras portuguesas que se escrevem da mesma forma mas se pronunciam de modo diferente (sede, colher), para TTS.",
+      "es": "Elige la lectura correcta de palabras portuguesas que se escriben igual pero se pronuncian de forma distinta (sede, colher), para TTS.",
+      "de": "Wählt für TTS die richtige Lesart portugiesischer Wörter aus, die gleich geschrieben, aber unterschiedlich ausgesprochen werden (sede, colher).",
+      "nl": "Kiest voor TTS de juiste uitspraak van Portugese woorden die hetzelfde gespeld worden maar anders worden uitgesproken (sede, colher).",
+      "fr": "Choisit la bonne lecture des mots portugais qui s'écrivent de la même façon mais se prononcent différemment (sede, colher), pour la TTS.",
+      "it": "Sceglie la lettura corretta delle parole portoghesi che si scrivono allo stesso modo ma si pronunciano in modo diverso (sede, colher), per la TTS.",
+      "ru": "Выбирает правильное прочтение португальских слов, которые пишутся одинаково, но произносятся по-разному (sede, colher), для TTS.",
+      "ar": "يختار القراءة الصحيحة للكلمات البرتغالية التي تُكتب بالطريقة نفسها وتُنطق بشكل مختلف (sede, colher) لأغراض تحويل النص إلى كلام (TTS).",
+      "fa": "برای TTS، تلفظ درست واژه‌های پرتغالی را که املای یکسان اما تلفظ متفاوت دارند (sede، colher) انتخاب می‌کند.",
+      "hi": "TTS के लिए पुर्तगाली के उन शब्दों का सही उच्चारण चुनता है जिनकी वर्तनी एक जैसी होती है पर उच्चारण अलग होता है (sede, colher)।",
+      "zh": "为 TTS 选择拼写相同但读音不同的葡萄牙语单词(sede、colher)的正确读音。",
+      "ko": "TTS를 위해 철자는 같지만 발음이 다른 포르투갈어 단어(sede, colher)의 올바른 발음을 선택합니다.",
+      "ja": "TTS向けに、綴りが同じで発音が異なるポルトガル語の単語(sede、colher)の正しい読みを選択します。"
+    }
   },
   {
     "id": "voiceclonnx",
@@ -3171,7 +3291,22 @@
       "multilingual"
     ],
     "featured": false,
-    "pypi": "voiceclonnx"
+    "pypi": "voiceclonnx",
+    "descriptions": {
+      "pt": "Conversão de voz multimotor em ONNX puro — transforme qualquer fala na voz de um locutor de referência, sem qualquer PyTorch na inferência. 10 motores (kNN-VC, OpenVoice, RVC, CosyVoice…) por trás de uma única API VoiceCloner, além de uma CLI e versões INT8.",
+      "es": "Conversión de voz multimotor en ONNX puro: transforma cualquier voz hablada en la voz de un hablante de referencia, sin PyTorch en la inferencia. 10 motores (kNN-VC, OpenVoice, RVC, CosyVoice…) tras una única API VoiceCloner, además de una CLI y compilaciones INT8.",
+      "de": "Reine ONNX-Sprachkonvertierung mit mehreren Engines – wandelt jede Sprachaufnahme in die Stimme eines Referenzsprechers um, ganz ohne PyTorch bei der Inferenz. 10 Engines (kNN-VC, OpenVoice, RVC, CosyVoice…) hinter einer einheitlichen VoiceCloner-API, dazu eine CLI und INT8-Builds.",
+      "nl": "Pure ONNX-stemconversie met meerdere engines — zet elke spraak om naar de stem van een referentiespreker, zonder PyTorch tijdens de inferentie. 10 engines (kNN-VC, OpenVoice, RVC, CosyVoice…) achter één VoiceCloner-API, plus een CLI en INT8-builds.",
+      "fr": "Conversion vocale multi-moteurs en pur ONNX — transformez n'importe quelle parole en la voix d'un locuteur de référence, sans PyTorch à l'inférence. 10 moteurs (kNN-VC, OpenVoice, RVC, CosyVoice…) derrière une seule API VoiceCloner, plus une CLI et des builds INT8.",
+      "it": "Conversione vocale multi-motore in puro ONNX — trasforma qualsiasi parlato nella voce di un parlante di riferimento, senza PyTorch in inferenza. 10 motori (kNN-VC, OpenVoice, RVC, CosyVoice…) dietro un'unica API VoiceCloner, più una CLI e build INT8.",
+      "ru": "Преобразование голоса на чистом ONNX с поддержкой нескольких движков — превращайте любую речь в голос эталонного говорящего без PyTorch при инференсе. 10 движков (kNN-VC, OpenVoice, RVC, CosyVoice…) за единым API VoiceCloner, а также CLI и INT8-сборки.",
+      "ar": "تحويل الصوت متعدد المحركات بـ ONNX الخالص — حوّل أي كلام إلى صوت متحدث مرجعي دون الحاجة إلى PyTorch أثناء الاستدلال. 10 محركات (kNN-VC وOpenVoice وRVC وCosyVoice…) خلف واجهة برمجية واحدة هي VoiceCloner، بالإضافة إلى واجهة سطر أوامر (CLI) وإصدارات INT8.",
+      "fa": "تبدیل صدای چندموتوره با ONNX خالص — هر گفتاری را به صدای یک گوینده مرجع تبدیل کنید، بدون PyTorch در زمان استنتاج. 10 موتور (kNN-VC، OpenVoice، RVC، CosyVoice و…) پشت یک API واحد به نام VoiceCloner، به‌علاوه CLI و نسخه‌های INT8.",
+      "hi": "शुद्ध ONNX पर आधारित, मल्टी-इंजन वॉइस कन्वर्ज़न — किसी भी आवाज़ को संदर्भ वक्ता की आवाज़ में बदलें, इन्फ़रेंस के समय PyTorch की ज़रूरत नहीं। 10 इंजन (kNN-VC, OpenVoice, RVC, CosyVoice…) एक ही VoiceCloner API के पीछे, साथ में CLI और INT8 बिल्ड।",
+      "zh": "纯 ONNX、多引擎语音转换——将任意语音转换为参考说话人的声音,推理时完全不需要 PyTorch。10 个引擎(kNN-VC、OpenVoice、RVC、CosyVoice 等)统一在一个 VoiceCloner API 之后,另提供 CLI 和 INT8 构建版本。",
+      "ko": "순수 ONNX 기반의 멀티 엔진 음성 변환 — 어떤 음성이든 참조 화자의 목소리로 바꿔 주며, 추론 시 PyTorch가 전혀 필요 없습니다. 10개 엔진(kNN-VC, OpenVoice, RVC, CosyVoice 등)을 하나의 VoiceCloner API로 제공하며, CLI와 INT8 빌드도 지원합니다.",
+      "ja": "純粋な ONNX によるマルチエンジン音声変換 — あらゆる音声を参照話者の声に変換し、推論時に PyTorch は一切不要。10 種類のエンジン(kNN-VC、OpenVoice、RVC、CosyVoice など)を単一の VoiceCloner API で利用でき、CLI と INT8 ビルドも用意。"
+    }
   },
   {
     "id": "vadonnx",
@@ -3508,7 +3643,22 @@
     ],
     "featured": false,
     "demo": "https://huggingface.co/spaces/TigreGotico/arbtok",
-    "pypi": "arbtok"
+    "pypi": "arbtok",
+    "descriptions": {
+      "pt": "Conversão de texto árabe para AFI (Alfabeto Fonético Internacional) para o árabe padrão moderno e os dialetos falados, com diacritização, desenvolvida com base no orthography2ipa.",
+      "es": "Conversión de texto árabe a AFI (Alfabeto Fonético Internacional) para el árabe estándar moderno y los dialectos hablados, con diacritización, basada en orthography2ipa.",
+      "de": "Arabischer Text zu IPA für Modernes Hocharabisch und die gesprochenen Dialekte, mit Diakritisierung, aufbauend auf orthography2ipa.",
+      "nl": "Arabische tekst naar IPA voor Modern Standaardarabisch en de gesproken dialecten, met diacritisering, gebouwd op orthography2ipa.",
+      "fr": "Conversion de texte arabe en API (alphabet phonétique international) pour l'arabe standard moderne et les dialectes parlés, avec diacritisation, construite sur orthography2ipa.",
+      "it": "Conversione di testo arabo in IPA per l'arabo standard moderno e i dialetti parlati, con diacritizzazione, basata su orthography2ipa.",
+      "ru": "Преобразование арабского текста в МФА для современного литературного арабского языка и разговорных диалектов, с диакритизацией, на основе orthography2ipa.",
+      "ar": "تحويل النص العربي إلى الأبجدية الصوتية الدولية (IPA) للفصحى الحديثة واللهجات المحكية، مع التشكيل، وهو مبني على orthography2ipa.",
+      "fa": "تبدیل متن عربی به الفبای آوایی بین‌المللی (IPA) برای عربی معیار نوین و گویش‌های محاوره‌ای، همراه با اعراب‌گذاری، بر پایه orthography2ipa.",
+      "hi": "अरबी पाठ से IPA में रूपांतरण, आधुनिक मानक अरबी और बोलचाल की बोलियों के लिए, हरकत (स्वर-चिह्न) जोड़ने की सुविधा के साथ, orthography2ipa पर आधारित।",
+      "zh": "将阿拉伯语文本转换为国际音标（IPA），支持现代标准阿拉伯语和各类口语方言，并带有变音符号标注，基于 orthography2ipa 构建。",
+      "ko": "현대 표준 아랍어와 구어 방언을 위한 아랍어 텍스트-IPA 변환기로, 발음 구별 기호(보모음 부호) 표기를 지원하며 orthography2ipa를 기반으로 만들어졌습니다.",
+      "ja": "現代標準アラビア語と各地の口語方言に対応した、アラビア語テキストからIPA（国際音声記号）への変換。母音記号などの補助記号の付与にも対応し、orthography2ipa をベースに構築されています。"
+    }
   },
   {
     "id": "pyahotts-iparrahotsa",
@@ -3554,7 +3704,22 @@
       "117 languages"
     ],
     "featured": false,
-    "pypi": "espyak"
+    "pypi": "espyak",
+    "descriptions": {
+      "pt": "Reimplementação em Python puro, sem dependências, do front-end de conversão de grafemas em fonemas do espeak-ng — apenas de texto para fonemas, sem extensão em C. Coincide com o binário do espeak-ng em 99,71 % das entradas do dicionário em 105 idiomas (59 a 100 %); 117 idiomas incluídos.",
+      "es": "Reimplementación en Python puro, sin dependencias, del front-end de grafema a fonema de espeak-ng: solo de texto a fonemas, sin extensión en C. Coincide con el binario de espeak-ng en el 99,71 % de las entradas de diccionario en 105 idiomas (59 al 100 %); incluye 117 idiomas.",
+      "de": "Reimplementierung des Graphem-zu-Phonem-Frontends von espeak-ng in reinem Python, ohne Abhängigkeiten – nur Text zu Phonemen, keine C-Erweiterung. Stimmt in 105 Sprachen bei 99,71 % der Stichwörter mit dem espeak-ng-Binary überein (59 davon zu 100 %); 117 Sprachen enthalten.",
+      "nl": "Herimplementatie in puur Python, zonder afhankelijkheden, van de grafeem-naar-foneem-front-end van espeak-ng — alleen tekst naar fonemen, geen C-extensie. Komt overeen met de espeak-ng-binary bij 99,71% van de trefwoorden in 105 talen (59 op 100%); 117 talen meegeleverd.",
+      "fr": "Réimplémentation en Python pur, sans dépendances, du front-end graphème-phonème d'espeak-ng — uniquement du texte vers les phonèmes, sans extension C. Correspond au binaire espeak-ng pour 99,71 % des entrées lexicales dans 105 langues (59 à 100 %) ; 117 langues incluses.",
+      "it": "Reimplementazione in Python puro, senza dipendenze, del front-end grafema-fonema di espeak-ng — solo da testo a fonemi, senza estensione C. Coincide con il binario di espeak-ng sul 99,71% dei lemmi in 105 lingue (59 al 100%); 117 lingue incluse.",
+      "ru": "Реализация на чистом Python без зависимостей фронтенда espeak-ng для преобразования графем в фонемы — только текст в фонемы, без расширений на C. Совпадает с бинарным файлом espeak-ng на 99,71 % заглавных слов в 105 языках (59 из них — на 100 %); в комплекте 117 языков.",
+      "ar": "إعادة تنفيذ بلغة Python الخالصة ودون أي تبعيات للواجهة الأمامية في espeak-ng المسؤولة عن تحويل الحروف إلى أصوات — من النص إلى الفونيمات فقط، دون امتداد بلغة C. تطابق مخرجات الملف التنفيذي espeak-ng في 99.71٪ من المداخل المعجمية عبر 105 لغات (59 منها بنسبة 100٪)؛ ومضمّنة فيها 117 لغة.",
+      "fa": "بازپیاده‌سازی بخش پیشین تبدیل نویسه به واج در espeak-ng با پایتون خالص و بدون وابستگی — فقط متن به واج، بدون افزونهٔ C. در ۱۰۵ زبان، روی ۹۹٫۷۱٪ از سرواژه‌ها با فایل اجرایی espeak-ng مطابقت دارد (۵۹ زبان با ۱۰۰٪)؛ ۱۱۷ زبان همراه بسته است.",
+      "hi": "espeak-ng के ग्राफ़ीम-से-फ़ोनीम फ़्रंट-एंड का शुद्ध Python में, बिना किसी निर्भरता के पुनर्कार्यान्वयन — केवल टेक्स्ट से फ़ोनीम, कोई C एक्सटेंशन नहीं। 105 भाषाओं में 99.71% शीर्ष शब्दों पर espeak-ng बाइनरी से मेल खाता है (59 भाषाओं में 100%); 117 भाषाएँ शामिल हैं।",
+      "zh": "espeak-ng 字素到音素前端的纯 Python、无依赖重新实现——仅负责文本到音素，无 C 扩展。在 105 种语言的词条上与 espeak-ng 二进制程序的一致率为 99.71%（其中 59 种达到 100%）；内置 117 种语言。",
+      "ko": "espeak-ng의 자소-음소 변환 프런트엔드를 순수 Python으로, 의존성 없이 다시 구현했습니다. 텍스트에서 음소로의 변환만 지원하며 C 확장은 없습니다. 105개 언어의 표제어 99.71%에서 espeak-ng 바이너리와 일치하며(59개 언어는 100%), 117개 언어를 포함합니다.",
+      "ja": "espeak-ng の書記素から音素への変換フロントエンドを、依存関係なしの純粋な Python で再実装したものです。テキストから音素への変換のみを行い、C 拡張はありません。105 言語の見出し語の 99.71% で espeak-ng バイナリと一致し（59 言語は 100%）、117 言語を同梱しています。"
+    }
   },
   {
     "id": "speakeronnx",
@@ -3629,7 +3794,22 @@
     ],
     "featured": false,
     "demo": "https://huggingface.co/spaces/TigreGotico/desacordo_ortografico",
-    "pypi": "desacordo-ortografico"
+    "pypi": "desacordo-ortografico",
+    "descriptions": {
+      "pt": "Deteta e converte texto português entre oito normas ortográficas, desde a ortografia etimológica anterior a 1911 até ao Acordo de 1990.",
+      "es": "Detecta y convierte texto en portugués entre ocho normas ortográficas, desde la ortografía etimológica anterior a 1911 hasta el Acuerdo de 1990.",
+      "de": "Erkennt und konvertiert portugiesische Texte zwischen acht Rechtschreibnormen, von der etymologischen Schreibweise vor 1911 bis zum Abkommen von 1990.",
+      "nl": "Detecteert en converteert Portugese tekst tussen acht spellingnormen, van de etymologische spelling van vóór 1911 tot en met het akkoord van 1990.",
+      "fr": "Détecte et convertit du texte portugais entre huit normes orthographiques, de l'orthographe étymologique antérieure à 1911 jusqu'à l'accord de 1990.",
+      "it": "Rileva e converte testi portoghesi tra otto norme ortografiche, dall'ortografia etimologica precedente al 1911 fino all'accordo del 1990.",
+      "ru": "Определяет и преобразует португальский текст между восемью орфографическими нормами — от этимологического правописания до 1911 года до соглашения 1990 года.",
+      "ar": "يكتشف النصوص البرتغالية ويحوّلها بين ثمانية معايير إملائية، من الإملاء الاشتقاقي السابق لعام 1911 إلى اتفاقية عام 1990.",
+      "fa": "متن پرتغالی را میان هشت هنجار املایی تشخیص می‌دهد و تبدیل می‌کند، از املای ریشه‌شناختی پیش از ۱۹۱۱ تا توافق‌نامه ۱۹۹۰.",
+      "hi": "पुर्तगाली पाठ को आठ वर्तनी मानकों के बीच पहचानता और परिवर्तित करता है, 1911 से पहले की व्युत्पत्ति-आधारित वर्तनी से लेकर 1990 के समझौते तक।",
+      "zh": "在八种拼写规范之间检测并转换葡萄牙语文本，涵盖从1911年之前的词源拼写到1990年协议的各个阶段。",
+      "ko": "1911년 이전의 어원적 철자법부터 1990년 협정까지, 여덟 가지 철자 규범 사이에서 포르투갈어 텍스트를 감지하고 변환합니다.",
+      "ja": "1911年以前の語源的綴りから1990年の協定まで、8つの正書法の間でポルトガル語のテキストを検出し変換します。"
+    }
   },
   {
     "id": "ahotts-g2p",
@@ -3938,7 +4118,22 @@
       "zero dependencies"
     ],
     "featured": false,
-    "pypi": "scriptconv"
+    "pypi": "scriptconv",
+    "descriptions": {
+      "pt": "Kit de ferramentas sem dependências para sistemas de escrita e notação fonética: deteção de sistemas de escrita, IPA ↔ ARPABET/X-SAMPA, romanizações e um único registo para vários fonemizadores.",
+      "es": "Conjunto de herramientas sin dependencias para sistemas de escritura y notación fonética: detección de escritura, IPA ↔ ARPABET/X-SAMPA, romanizaciones y un único registro para múltiples fonemizadores.",
+      "de": "Abhängigkeitsfreies Toolkit für Schriftsysteme und phonetische Notation: Schrifterkennung, IPA ↔ ARPABET/X-SAMPA, Romanisierungen und eine zentrale Registry für viele Phonemizer.",
+      "nl": "Toolkit zonder afhankelijkheden voor schriftsystemen en fonetische notatie: schriftdetectie, IPA ↔ ARPABET/X-SAMPA, romanisaties en één register voor veel fonemizers.",
+      "fr": "Boîte à outils sans dépendances pour les systèmes d'écriture et la notation phonétique : détection d'écriture, IPA ↔ ARPABET/X-SAMPA, romanisations et un registre unique pour de nombreux phonémiseurs.",
+      "it": "Toolkit senza dipendenze per sistemi di scrittura e notazione fonetica: rilevamento della scrittura, IPA ↔ ARPABET/X-SAMPA, romanizzazioni e un unico registro per molti fonemizzatori.",
+      "ru": "Набор инструментов без зависимостей для систем письма и фонетической нотации: определение системы письма, IPA ↔ ARPABET/X-SAMPA, романизации и единый реестр для множества фонемизаторов.",
+      "ar": "مجموعة أدوات بلا اعتماديات للأنظمة الكتابية والترميز الصوتي: اكتشاف نظام الكتابة، والتحويل بين IPA ↔ ARPABET/X-SAMPA، والرومنة (الكتابة بالحروف اللاتينية)، وسجل واحد للعديد من محوّلات الفونيمات.",
+      "fa": "مجموعه‌ابزار بدون وابستگی برای نظام‌های نوشتاری و نمادگذاری آوایی: تشخیص خط، تبدیل IPA ↔ ARPABET/X-SAMPA، رومی‌سازی و یک رجیستری واحد برای واج‌نویس‌های متعدد.",
+      "hi": "शून्य निर्भरता वाला लिपि और ध्वन्यात्मक संकेतन टूलकिट: लिपि की पहचान, IPA ↔ ARPABET/X-SAMPA, रोमनीकरण, और अनेक फ़ोनेमाइज़रों के लिए एक रजिस्ट्री।",
+      "zh": "零依赖的文字系统与语音标记工具包：文字检测、IPA ↔ ARPABET/X-SAMPA 转换、罗马化，以及面向多种音素化器的统一注册表。",
+      "ko": "의존성이 없는 문자 체계 및 음성 표기 툴킷: 문자 체계 감지, IPA ↔ ARPABET/X-SAMPA, 로마자 표기, 그리고 여러 음소화기를 위한 단일 레지스트리.",
+      "ja": "依存関係ゼロの文字体系・音声表記ツールキット：文字体系の判定、IPA ↔ ARPABET/X-SAMPA 変換、ローマ字化、そして多数の音素化器を一元管理する単一のレジストリ。"
+    }
   },
   {
     "id": "ovos-scriptconv-g2p-plugin",
@@ -3952,7 +4147,22 @@
       "IPA"
     ],
     "featured": false,
-    "pypi": "ovos-scriptconv-g2p-plugin"
+    "pypi": "ovos-scriptconv-g2p-plugin",
+    "descriptions": {
+      "pt": "Plugin OVOS G2P: qualquer fonemizador do scriptconv em IPA, configurado pelo nome.",
+      "es": "Plugin OVOS G2P: cualquier fonemizador de scriptconv como IPA, configurado por nombre.",
+      "de": "OVOS-G2P-Plugin: jeder scriptconv-Phonemizer als IPA, konfiguriert über den Namen.",
+      "nl": "OVOS G2P-plug-in: elke scriptconv-fonemizer als IPA, geconfigureerd op naam.",
+      "fr": "Plugin OVOS G2P : n'importe quel phonémiseur scriptconv en IPA, configuré par son nom.",
+      "it": "Plugin OVOS G2P: qualsiasi fonemizzatore scriptconv come IPA, configurato per nome.",
+      "ru": "Плагин OVOS G2P: любой фонемизатор scriptconv в виде IPA, настраиваемый по имени.",
+      "ar": "إضافة OVOS G2P: أي محوّل صوتي (phonemizer) من scriptconv بصيغة IPA، يُضبط بالاسم.",
+      "fa": "افزونه OVOS G2P: هر واج‌نگار scriptconv به‌صورت IPA، قابل پیکربندی با نام.",
+      "hi": "OVOS G2P प्लगइन: कोई भी scriptconv फ़ोनेमाइज़र IPA के रूप में, नाम से कॉन्फ़िगर किया जाता है।",
+      "zh": "OVOS G2P 插件:以 IPA 形式提供任意 scriptconv 音素转换器,按名称配置。",
+      "ko": "OVOS G2P 플러그인: 모든 scriptconv 음소 변환기를 IPA로 제공하며, 이름으로 설정합니다.",
+      "ja": "OVOS G2P プラグイン:任意の scriptconv フォネマイザーを IPA として利用でき、名前で設定します。"
+    }
   },
   {
     "id": "euskaphone",
@@ -4397,7 +4607,22 @@
     ],
     "featured": true,
     "demo": "https://huggingface.co/spaces/TigreGotico/chronologia",
-    "pypi": "chronologia"
+    "pypi": "chronologia",
+    "descriptions": {
+      "pt": "Lê datas e horas em 65 idiomas, converte entre 18 calendários e o gregoriano, e pronuncia datas em português.",
+      "es": "Lee fechas y horas en 65 idiomas, convierte entre 18 calendarios y el gregoriano, y pronuncia fechas en portugués.",
+      "de": "Liest Datums- und Zeitangaben in 65 Sprachen, konvertiert zwischen 18 Kalendern und dem Gregorianischen und spricht portugiesische Datumsangaben.",
+      "nl": "Leest datums en tijden in 65 talen, converteert tussen 18 kalenders en de Gregoriaanse, en spreekt Portugese datums uit.",
+      "fr": "Lit les dates et les heures en 65 langues, convertit entre 18 calendriers et le grégorien, et prononce les dates en portugais.",
+      "it": "Legge date e orari in 65 lingue, converte tra 18 calendari e il gregoriano, e pronuncia le date in portoghese.",
+      "ru": "Распознаёт даты и время на 65 языках, преобразует между 18 календарями и григорианским и произносит даты на португальском.",
+      "ar": "يقرأ التواريخ والأوقات بـ65 لغة، ويحوّل بين 18 تقويمًا والتقويم الميلادي، وينطق التواريخ بالبرتغالية.",
+      "fa": "تاریخ و زمان را به ۶۵ زبان می‌خواند، بین ۱۸ تقویم و تقویم میلادی تبدیل می‌کند و تاریخ‌ها را به پرتغالی بیان می‌کند.",
+      "hi": "65 भाषाओं में तारीख़ और समय पढ़ता है, 18 कैलेंडरों और ग्रेगोरियन के बीच रूपांतरण करता है, और पुर्तगाली में तारीख़ें बोलता है।",
+      "zh": "可读取65种语言的日期和时间,在18种历法与公历之间转换,并能用葡萄牙语朗读日期。",
+      "ko": "65개 언어의 날짜와 시간을 읽고, 18개 달력과 그레고리력 간에 변환하며, 포르투갈어로 날짜를 말해 줍니다.",
+      "ja": "65言語の日付と時刻を読み取り、18種類の暦とグレゴリオ暦の間で変換し、ポルトガル語で日付を読み上げます。"
+    }
   },
   {
     "id": "numtag",
@@ -4412,7 +4637,22 @@
     ],
     "featured": true,
     "demo": "https://huggingface.co/spaces/TigreGotico/numtag",
-    "pypi": "numtag"
+    "pypi": "numtag",
+    "descriptions": {
+      "pt": "Encontra todos os números num texto, em algarismos ou por extenso, com o respetivo valor, tipo e posição, e escreve valores por extenso.",
+      "es": "Encuentra todos los números de un texto, en cifras o en palabras, con su valor, tipo y posición, y escribe valores con letras.",
+      "de": "Findet jede Zahl in einem Text, in Ziffern oder Worten, mit Wert, Art und Position und schreibt Werte in Worten aus.",
+      "nl": "Vindt elk getal in een tekst, in cijfers of woorden, met waarde, soort en positie, en schrijft waarden in woorden uit.",
+      "fr": "Trouve chaque nombre dans un texte, en chiffres ou en lettres, avec sa valeur, son type et sa position, et écrit des valeurs en toutes lettres.",
+      "it": "Trova ogni numero in un testo, in cifre o in parole, con il suo valore, tipo e posizione, e scrive i valori in lettere.",
+      "ru": "Находит все числа в тексте, записанные цифрами или словами, с их значением, видом и позицией, а также записывает значения словами.",
+      "ar": "يعثر على كل رقم في النص، سواء كُتب بالأرقام أو بالكلمات، مع قيمته ونوعه وموضعه، ويكتب القيم بالحروف.",
+      "fa": "همه‌ی اعداد موجود در یک متن را، چه با رقم و چه با حروف، همراه با مقدار، نوع و موقعیتشان پیدا می‌کند و مقادیر را با حروف می‌نویسد.",
+      "hi": "किसी पाठ में अंकों या शब्दों में लिखी हर संख्या को उसके मान, प्रकार और स्थिति के साथ खोजता है, और मानों को शब्दों में लिखता है।",
+      "zh": "查找文本中以数字或文字形式出现的每个数,并给出其值、类型和位置,还可将数值拼写为文字。",
+      "ko": "텍스트에서 숫자나 단어로 표현된 모든 수를 값, 종류, 위치와 함께 찾아내고, 값을 단어로 풀어 씁니다.",
+      "ja": "テキスト中の数字や単語で表された数をすべて、その値・種類・位置とともに検出し、値を単語で表記します。"
+    }
   },
   {
     "id": "text2spoken",
@@ -4426,7 +4666,22 @@
     ],
     "featured": true,
     "pypi": "text2spoken",
-    "demo": "https://huggingface.co/spaces/TigreGotico/text2spoken"
+    "demo": "https://huggingface.co/spaces/TigreGotico/text2spoken",
+    "descriptions": {
+      "pt": "Reescreve números, datas, horas, valores monetários, unidades e abreviaturas nas palavras que uma voz pronuncia.",
+      "es": "Reescribe números, fechas, horas, dinero, unidades y abreviaturas como las palabras que pronuncia una voz.",
+      "de": "Schreibt Zahlen, Datumsangaben, Uhrzeiten, Geldbeträge, Einheiten und Abkürzungen in die Wörter um, die eine Stimme spricht.",
+      "nl": "Herschrijft getallen, datums, tijden, geldbedragen, eenheden en afkortingen naar de woorden die een stem uitspreekt.",
+      "fr": "Réécrit les nombres, dates, heures, montants, unités et abréviations sous la forme des mots que prononce une voix.",
+      "it": "Riscrive numeri, date, orari, importi di denaro, unità e abbreviazioni nelle parole che una voce pronuncia.",
+      "ru": "Переписывает числа, даты, время, денежные суммы, единицы измерения и сокращения словами, которые произносит голос.",
+      "ar": "يعيد كتابة الأرقام والتواريخ والأوقات والمبالغ المالية والوحدات والاختصارات في صورة الكلمات التي ينطق بها الصوت.",
+      "fa": "اعداد، تاریخ‌ها، ساعت‌ها، مبالغ پول، واحدها و مخفف‌ها را به واژه‌هایی که یک صدا بر زبان می‌آورد بازنویسی می‌کند.",
+      "hi": "संख्याओं, तिथियों, समय, धनराशि, इकाइयों और संक्षिप्त रूपों को उन शब्दों में बदलता है जिन्हें कोई आवाज़ बोलती है।",
+      "zh": "将数字、日期、时间、金额、单位和缩写改写为语音朗读时所说的文字。",
+      "ko": "숫자, 날짜, 시간, 금액, 단위, 약어를 음성이 말하는 단어로 바꿔 씁니다.",
+      "ja": "数字、日付、時刻、金額、単位、略語を、音声が読み上げる言葉に書き換えます。"
+    }
   },
   {
     "id": "linguatag",
@@ -4440,7 +4695,22 @@
     ],
     "featured": false,
     "pypi": "linguatag",
-    "demo": "https://huggingface.co/spaces/TigreGotico/linguatag"
+    "demo": "https://huggingface.co/spaces/TigreGotico/linguatag",
+    "descriptions": {
+      "pt": "Lê, normaliza e faz a correspondência de etiquetas de língua BCP 47, com variedades regionais referenciadas, locais e uma árvore genealógica das línguas.",
+      "es": "Lee, estandariza y empareja etiquetas de idioma BCP 47, con variedades regionales citadas, lugares y un árbol genealógico de las lenguas.",
+      "de": "Liest, standardisiert und gleicht BCP-47-Sprach-Tags ab, mit zitierten regionalen Varietäten, Orten und einem Stammbaum der Sprachen.",
+      "nl": "Leest, standaardiseert en matcht BCP 47-taaltags, met geciteerde regionale variëteiten, plaatsen en een stamboom van talen.",
+      "fr": "Lit, normalise et fait correspondre les balises de langue BCP 47, avec des variétés régionales citées, des lieux et un arbre généalogique des langues.",
+      "it": "Legge, standardizza e confronta i tag di lingua BCP 47, con varietà regionali citate, luoghi e un albero genealogico delle lingue.",
+      "ru": "Считывает, стандартизирует и сопоставляет языковые теги BCP 47, с цитируемыми региональными разновидностями, местами и генеалогическим деревом языков.",
+      "ar": "يقرأ وسوم اللغات وفق BCP 47 ويوحّدها ويطابقها، مع أصناف إقليمية موثّقة بالمراجع وأماكن وشجرة عائلة للغات.",
+      "fa": "برچسب‌های زبان BCP 47 را می‌خواند، استانداردسازی می‌کند و تطبیق می‌دهد، همراه با گونه‌های منطقه‌ای دارای منبع، مکان‌ها و درخت تبارشناختی زبان‌ها.",
+      "hi": "BCP 47 भाषा टैग को पढ़ता, मानकीकृत करता और मिलान करता है, उद्धृत क्षेत्रीय भाषा-रूपों, स्थानों और भाषाओं के वंश-वृक्ष के साथ।",
+      "zh": "读取、标准化并匹配 BCP 47 语言标签,附带有引用来源的地区变体、地点以及语言谱系树。",
+      "ko": "BCP 47 언어 태그를 읽고, 표준화하고, 매칭하며, 출처가 명시된 지역 변종, 장소, 언어 계통수를 함께 제공합니다.",
+      "ja": "BCP 47 言語タグを読み取り、標準化し、照合します。出典付きの地域変種、地名、言語の系統樹も収録しています。"
+    }
   },
   {
     "id": "linguonnx",
@@ -4454,7 +4724,22 @@
       "ONNX"
     ],
     "featured": false,
-    "pypi": "linguonnx"
+    "pypi": "linguonnx",
+    "descriptions": {
+      "pt": "Tradução offline e identificação de idioma sobre ONNX Runtime, com um router que encadeia modelos pequenos.",
+      "es": "Traducción sin conexión e identificación de idiomas sobre ONNX Runtime, con un enrutador que encadena modelos pequeños.",
+      "de": "Offline-Übersetzung und Sprachidentifikation auf ONNX Runtime, mit einem Router, der kleine Modelle verkettet.",
+      "nl": "Offline vertaling en taalherkenning op ONNX Runtime, met een router die kleine modellen aaneenschakelt.",
+      "fr": "Traduction hors ligne et identification de la langue avec ONNX Runtime, avec un routeur qui enchaîne de petits modèles.",
+      "it": "Traduzione offline e identificazione della lingua su ONNX Runtime, con un router che concatena modelli di piccole dimensioni.",
+      "ru": "Офлайн-перевод и определение языка на ONNX Runtime с маршрутизатором, который объединяет небольшие модели в цепочку.",
+      "ar": "ترجمة وتحديد اللغة دون اتصال بالإنترنت على ONNX Runtime، مع موجِّه يربط النماذج الصغيرة في سلسلة.",
+      "fa": "ترجمه و شناسایی زبان به‌صورت آفلاین روی ONNX Runtime، با یک مسیریاب که مدل‌های کوچک را زنجیره‌ای به هم متصل می‌کند.",
+      "hi": "ONNX Runtime पर ऑफ़लाइन अनुवाद और भाषा की पहचान, एक राउटर के साथ जो छोटे मॉडलों को श्रृंखला में जोड़ता है।",
+      "zh": "基于 ONNX Runtime 的离线翻译和语言识别,配有可串联小型模型的路由器。",
+      "ko": "ONNX Runtime 기반의 오프라인 번역 및 언어 식별 기능을 제공하며, 작은 모델들을 연결하는 라우터를 갖추고 있습니다.",
+      "ja": "ONNX Runtime 上で動作するオフライン翻訳と言語識別。小さなモデルを連結するルーター付き。"
+    }
   },
   {
     "id": "pt2barranquenho",
@@ -4469,7 +4754,22 @@
     ],
     "featured": false,
     "demo": "https://huggingface.co/spaces/TigreGotico/pt2barranquenho",
-    "pypi": "pt2barranquenho"
+    "pypi": "pt2barranquenho",
+    "descriptions": {
+      "pt": "Tradutor baseado em regras do português europeu para o barranquenho, a variedade fronteiriça de Barrancos, avaliado face a um conjunto de referência (gold set).",
+      "es": "Traductor basado en reglas del portugués europeo al barranqueño, la variedad fronteriza de Barrancos, evaluado con un conjunto de referencia (gold set).",
+      "de": "Regelbasierter Übersetzer vom europäischen Portugiesisch ins Barranquenho, die Grenzvarietät von Barrancos, bewertet anhand eines Gold-Datensatzes.",
+      "nl": "Regelgebaseerde vertaler van Europees Portugees naar het Barranquenho, de grensvariëteit van Barrancos, beoordeeld aan de hand van een gouden standaardset (gold set).",
+      "fr": "Traducteur à base de règles du portugais européen vers le barranquenho, la variété frontalière de Barrancos, évalué par rapport à un jeu de référence (gold set).",
+      "it": "Traduttore basato su regole dal portoghese europeo al barranquenho, la varietà di confine di Barrancos, valutato rispetto a un insieme di riferimento (gold set).",
+      "ru": "Переводчик на основе правил с европейского португальского на баранкеньо — пограничный говор Барранкуша, с оценкой качества по эталонному набору (gold set).",
+      "ar": "مترجم قائم على القواعد من البرتغالية الأوروبية إلى لهجة البارانكينيو، وهي اللهجة الحدودية في بارانكوس، ويجري تقييمه بالمقارنة مع مجموعة مرجعية (gold set).",
+      "fa": "مترجم قاعده‌محور از پرتغالی اروپایی به بارانکنیو، گونه مرزی بارانکوس، که با یک مجموعه مرجع (gold set) ارزیابی می‌شود.",
+      "hi": "यूरोपीय पुर्तगाली से बारांकेन्यो (Barranquenho), यानी बारांकोस की सीमावर्ती बोली, में नियम-आधारित अनुवादक, जिसका मूल्यांकन एक मानक संदर्भ सेट (gold set) के विरुद्ध किया जाता है।",
+      "zh": "基于规则的翻译器，可将欧洲葡萄牙语翻译为巴兰科斯边境方言巴兰克尼奥语（Barranquenho），并以黄金标准集（gold set）进行评分。",
+      "ko": "유럽 포르투갈어를 바랑코스의 국경 방언인 바랑케뇨어로 번역하는 규칙 기반 번역기이며, 골드 셋(gold set)을 기준으로 점수를 매깁니다.",
+      "ja": "ヨーロッパ・ポルトガル語から、バランコスの国境地域の変種であるバランケーニョ語への規則ベースの翻訳器。ゴールドセットに照らしてスコアを算出します。"
+    }
   },
   {
     "id": "pt2mirandese",
@@ -4484,6 +4784,21 @@
     ],
     "featured": false,
     "demo": "https://huggingface.co/spaces/TigreGotico/pt2mirandese",
-    "pypi": "pt2mirandese"
+    "pypi": "pt2mirandese",
+    "descriptions": {
+      "pt": "Tradutor baseado em regras do português europeu para o mirandês, com artigos, género e elisão do mirandês, avaliado com base num conjunto de referência (gold set) em mirandês.",
+      "es": "Traductor basado en reglas del portugués europeo al mirandés, con artículos, género y elisión del mirandés, evaluado con un conjunto de referencia (gold set) en mirandés.",
+      "de": "Regelbasierter Übersetzer vom europäischen Portugiesisch ins Mirandesische, mit mirandesischen Artikeln, Genus und Elision, bewertet anhand eines mirandesischen Gold-Sets.",
+      "nl": "Regelgebaseerde vertaler van Europees Portugees naar Mirandees, met Mirandese lidwoorden, geslacht en elisie, beoordeeld aan de hand van een Mirandese gold set (referentieset).",
+      "fr": "Traducteur à base de règles du portugais européen vers le mirandais, avec articles, genre et élision mirandais, évalué par rapport à un jeu de référence (gold set) en mirandais.",
+      "it": "Traduttore basato su regole dal portoghese europeo al mirandese, con articoli, genere ed elisione mirandesi, valutato rispetto a un gold set mirandese.",
+      "ru": "Основанный на правилах переводчик с европейского португальского на мирандский, поддерживающий мирандские артикли, род и элизию и оцениваемый по эталонному набору (gold set) на мирандском.",
+      "ar": "مترجم قائم على القواعد من البرتغالية الأوروبية إلى الميراندية، يراعي أدوات التعريف والجنس والإدغام الصوتي (الحذف) في الميراندية، ويُقيَّم بالمقارنة مع مجموعة مرجعية (gold set) بالميراندية.",
+      "fa": "مترجم قاعده‌محور از پرتغالی اروپایی به میراندی، با در نظر گرفتن حروف تعریف، جنسیت و حذف (الیزیون) در میراندی، که بر اساس یک مجموعه مرجع (gold set) میراندی ارزیابی می‌شود.",
+      "hi": "यूरोपीय पुर्तगाली से मिरांडी में नियम-आधारित अनुवादक, जिसमें मिरांडी के आर्टिकल, लिंग और एलिज़न (स्वर-लोप) शामिल हैं, और जिसका मूल्यांकन मिरांडी गोल्ड सेट के विरुद्ध किया जाता है।",
+      "zh": "基于规则的欧洲葡萄牙语到米兰德语翻译器,支持米兰德语的冠词、性别和省音(元音省略),并以米兰德语黄金标准集进行评分。",
+      "ko": "유럽 포르투갈어에서 미란다어로 번역하는 규칙 기반 번역기로, 미란다어의 관사, 성, 모음 생략(elision)을 처리하며 미란다어 골드 셋으로 평가합니다.",
+      "ja": "ヨーロッパ・ポルトガル語からミランダ語への規則ベース翻訳器。ミランダ語の冠詞、性、エリジオン(母音省略)に対応し、ミランダ語のゴールドセットで評価します。"
+    }
   }
 ]
