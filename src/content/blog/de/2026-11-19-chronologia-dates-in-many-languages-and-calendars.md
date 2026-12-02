@@ -164,15 +164,16 @@ wenn eine Stimme ein portugiesisches Datum vorliest.
 
 ## Im Vergleich mit anderen Datumsbibliotheken
 
-Wir haben chronologia 0.48.6a1 mit drei Python-Paketen verglichen, die Daten lesen:
+Wir haben chronologia 0.55.8a1 mit drei Python-Paketen verglichen, die Daten lesen:
 [dateparser](https://pypi.org/project/dateparser/) 1.5.1,
 [parsedatetime](https://pypi.org/project/parsedatetime/) 2.6 und
 [dateutil](https://pypi.org/project/python-dateutil/) 4.0.0. Der Testsatz hat 15.145
 Sätze in 12 Sprachen. Sie decken Wochentage, Tageszeiten, Uhrzeiten, Feiertage,
 zweiteilige Daten, gebeugte Formen und häufige Wörter ab, die nur wie Daten aussehen.
 Ein Modell schrieb jeden Satz, ein zweites Modell prüfte ihn. Python berechnete jedes
-korrekte Datum von einem festen Anker aus. Das sind die eigenen Regressionstests von
-chronologia, der Satz bevorzugt es also.
+korrekte Datum von einem festen Anker aus. Ein Sprachmodell schrieb die Sätze, und
+chronologia ist darauf abgestimmt, das ist also ein Regressionssatz und keine
+zurückgehaltenen Daten. Der Satz bevorzugt chronologia.
 
 Die Pakete erledigen nicht dieselbe Aufgabe:
 
@@ -188,14 +189,13 @@ nicht mit. Der Test gibt jedem Paket den ganzen Satz und prüft sein erstes Datu
 
 <picture>
   <source srcset="/blog/chronologia/thirdparty-sentence-dark.svg" media="(prefers-color-scheme: dark)">
-  <img src="/blog/chronologia/thirdparty-sentence-light.svg" alt="Balkendiagramm des Anteils der Sätze, bei denen das Datum richtig gelesen wurde. chronologia: pt-PT 0,97, pt-BR 0,96, es-CO 0,84, fr 0,99, it 0,92, de 0,92, nl 0,97, da 0,84, hi 0,80, bn 0,72, kab 0,51. dateparser: 0,18 bis 0,36, kein kab. parsedatetime: 0,11 bis 0,45 in pt-PT, pt-BR, es-CO, fr, de und nl." width="900" loading="lazy">
+  <img src="/blog/chronologia/thirdparty-sentence-light.svg" alt="Balkendiagramm des Anteils der Sätze, bei denen das Datum richtig gelesen wurde. chronologia: pt-PT 0,98, pt-BR 0,97, es-CO 0,88, fr 0,99, it 0,92, de 0,92, nl 0,97, da 0,86, hi 0,80, bn 0,80, kab 0,60, mwr 0,49. dateparser: 0,18 bis 0,36, kein kab oder mwr. parsedatetime: 0,11 bis 0,45 in pt-PT, pt-BR, es-CO, fr, de und nl." width="900" loading="lazy">
 </picture>
 
-In den acht europäischen Sprachen liest chronologia 84 bis 99 % der Daten, dateparser
+In den acht europäischen Sprachen liest chronologia 86 bis 99 % der Daten, dateparser
 24 bis 36 % und parsedatetime 11 bis 45 %. In Hindi und Bengalisch liest chronologia
-etwa drei Viertel, dateparser etwa ein Fünftel. Für Kabylisch ist chronologia das
-einzige Paket, und es liest die Hälfte. Der Test enthält auch Marwari, und dort liest
-chronologia nichts: Es hat keine Marwari-Daten.
+80 % und dateparser 25 % und 18 %. Für Kabylisch und Marwari ist chronologia das
+einzige Paket. Es liest 60 % der kabylischen und 49 % der Marwari-Sätze.
 
 Die andere Seite zählt ebenfalls: Ein Datumsleser darf keine Daten finden, wo keine
 sind. „Verão“ ist „Sommer“, aber in „eles verão o filme“ ist es ein Verb: „sie werden
@@ -203,14 +203,14 @@ den Film sehen“. Eine bloße Zahl ist meistens kein Tag.
 
 <picture>
   <source srcset="/blog/chronologia/thirdparty-false-dark.svg" media="(prefers-color-scheme: dark)">
-  <img src="/blog/chronologia/thirdparty-false-light.svg" alt="Balkendiagramm des Anteils der Sätze ohne Datum, bei denen ein Paket ein Datum liefert, niedriger ist besser. chronologia: pt-PT 0,20, pt-BR 0,21, es-CO 0,48, fr 0,34, it 0,12, de 0,22, nl 0,23, da 0,18, hi 0,05, bn 0,01, kab 0,06. dateparser: pt-PT 0,14, pt-BR 0,08, es-CO 0,56, fr 0,60, it 0,00, de 0,69, nl 0,16, da 0,47, hi 0,39, bn 0,24. parsedatetime: pt-PT 0,08, pt-BR 0,03, es-CO 0,26, fr 0,29, de 0,42, nl 0,28." width="900" loading="lazy">
+  <img src="/blog/chronologia/thirdparty-false-light.svg" alt="Balkendiagramm des Anteils der Sätze ohne Datum, bei denen ein Paket ein Datum liefert, niedriger ist besser. chronologia: pt-PT 0,05, pt-BR 0,03, es-CO 0,30, fr 0,28, it 0,03, de 0,02, nl 0,06, da 0,15, hi 0,05, bn 0,01, kab 0,03, mwr 0,02. dateparser: pt-PT 0,14, pt-BR 0,08, es-CO 0,56, fr 0,60, it 0,00, de 0,69, nl 0,16, da 0,47, hi 0,39, bn 0,24. parsedatetime: pt-PT 0,08, pt-BR 0,03, es-CO 0,26, fr 0,29, de 0,42, nl 0,28." width="900" loading="lazy">
 </picture>
 
-Hier ist chronologia nicht das beste Paket. Es liest „verão“ in „eles verão o filme“ als
-Sommer. Es liefert im Portugiesischen, Italienischen und Niederländischen mehr falsche
-Daten als dateparser und im Portugiesischen, Spanischen und Französischen mehr als
-parsedatetime. Die meisten dieser Sätze sind Fallen, die wir absichtlich geschrieben
-haben, aber jeder davon ist ein echter Fehler.
+Hier liefert chronologia in den meisten Sprachen die wenigsten falschen Daten, aber
+nicht in allen. Im Italienischen sind es 3 % gegenüber 0 % bei dateparser. Im
+Spanischen sind es 30 % gegenüber 26 % bei parsedatetime. Spanisch (30 %) und
+Französisch (28 %) sind außerdem seine höchsten Raten. Die meisten dieser Sätze sind
+Fallen, die wir absichtlich geschrieben haben, aber jeder davon ist ein echter Fehler.
 
 chronologia ist auch das langsamste Paket: etwa 12 ms pro Satz auf einem Laptop-Kern,
 gegenüber 1,6 ms bei dateparser und 0,2 ms bei parsedatetime. Es liest jedes Datum in
