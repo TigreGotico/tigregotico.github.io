@@ -60,7 +60,8 @@ draft: false
 
 ## दूसरे पक्ष का सबसे मज़बूत तर्क
 
-इस पक्ष में एक गंभीर दलील है कि भाषाओं के आर पार पुनर्कार्यान्वयन ठीक है। [*SAS Institute v World Programming*](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62010CJ0406) (CJEU, C-406/10, 2 मई 2012) में अदालत ने कहा कि "neither the functionality of a computer program nor the programming language and the format of data files used in a computer program in order to exploit certain of its functions constitute a form of expression of that program"।
+इस पक्ष में एक गंभीर दलील है कि भाषाओं के आर पार पुनर्कार्यान्वयन ठीक है। [*SAS Institute v World Programming*](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62010CJ0406) (CJEU, C-406/10, 2 मई 2012) में अदालत ने कहा कि "neither the functionality of a computer program nor the programming language and the format of data files used in a computer program in order
+to exploit certain of its functions constitute a form of expression of that program"।
 [सॉफ़्टवेयर निर्देश](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009L0024) अनुच्छेद 1(2) में यही बात कहता है: "Ideas and principles which underlie any element of a computer program, including those which underlie its interfaces, are not protected by copyright under this Directive." अदालत ने यह भी कहा कि लाइसेंसधारी किसी प्रोग्राम के कामकाज को देख सकता है, उसका अध्ययन कर सकता है या परख सकता है, ताकि उसके पीछे के विचार समझ सके, और उन्हें दोबारा लागू कर सकता है।
 
 इसका मतलब है कि फ़ोनीमाइज़र जो *करता* है, यानी इस ग्रैफ़ीम अनुक्रम को उस फ़ोनीम में बदलना, उसका स्वामी कोई नहीं है। गैलिशियन के बलाघात नियम गैलिशियन भाषा के तथ्य हैं, और OWL 2 की डायरेक्ट सिमैंटिक्स W3C का प्रकाशित विनिर्देश है। जो पुनर्कार्यान्वयन अभिव्यक्ति के बजाय व्यवहार को दोहराता है वह वैध है, और भाषाओं के आर पार पुनर्लेखन कॉपी-पेस्ट की तुलना में उल्लंघन से कहीं दूर है।
