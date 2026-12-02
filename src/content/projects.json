@@ -245,7 +245,7 @@
     "id": "ovoscope",
     "name": "ovoscope",
     "description": "End-to-end testing framework for OVOS skills with a lightweight in-process runtime.",
-    "url": "https://github.com/TigreGotico/ovoscope",
+    "url": "https://github.com/OpenVoiceOS/ovoscope",
     "category": "NLnet",
     "tags": [
       "OVOS skills",
@@ -304,7 +304,7 @@
     "id": "ovos-m2v-pipeline",
     "name": "OVOS M2V Pipeline",
     "description": "Model2Vec intent pipeline for OpenVoiceOS intent handling.",
-    "url": "https://github.com/TigreGotico/ovos-m2v-pipeline",
+    "url": "https://github.com/OpenVoiceOS/ovos-m2v-pipeline",
     "category": "ILENIA",
     "tags": [
       "Model2Vec",
@@ -544,7 +544,7 @@
     "id": "kw-template-matcher",
     "name": "KW Template Matcher",
     "description": "Keyword template matching engine for intent recognition.",
-    "url": "https://github.com/TigreGotico/kw-template-matcher",
+    "url": "https://github.com/OpenVoiceOS/kw-template-matcher",
     "category": "NLP & Language",
     "tags": [
       "NLU",
@@ -663,7 +663,7 @@
     "id": "ovos-flashrank-reranker-plugin",
     "name": "OVOS FlashRank Reranker Plugin",
     "description": "Fast semantic reranking plugin for OVOS query results.",
-    "url": "https://github.com/TigreGotico/ovos-flashrank-reranker-plugin",
+    "url": "https://github.com/OpenVoiceOS/ovos-flashrank-reranker-plugin",
     "category": "Visio",
     "tags": [
       "FlashRank",
@@ -693,7 +693,7 @@
     "id": "ovos-gguf-solver-plugin",
     "name": "OVOS GGUF Solver Plugin",
     "description": "Local LLM solver using GGUF models in OpenVoiceOS.",
-    "url": "https://github.com/TigreGotico/ovos-solver-gguf-plugin",
+    "url": "https://github.com/OpenVoiceOS/ovos-gguf-plugin",
     "category": "NLnet",
     "tags": [
       "GGUF",
@@ -722,7 +722,7 @@
     "id": "ovos-chromadb-embeddings-plugin",
     "name": "OVOS ChromaDB Embeddings Plugin",
     "description": "ChromaDB vector embeddings plugin for OpenVoiceOS.",
-    "url": "https://github.com/TigreGotico/ovos-chromadb-embeddings-plugin",
+    "url": "https://github.com/OpenVoiceOS/ovos-chromadb-embeddings-plugin",
     "category": "Visio",
     "tags": [
       "ChromaDB",
@@ -752,7 +752,7 @@
     "id": "ovos-gguf-embeddings-plugin",
     "name": "OVOS GGUF Embeddings Plugin",
     "description": "Local GGUF embeddings plugin for OpenVoiceOS.",
-    "url": "https://github.com/TigreGotico/ovos-gguf-embeddings-plugin",
+    "url": "https://github.com/OpenVoiceOS/ovos-gguf-embeddings-plugin",
     "category": "Visio",
     "tags": [
       "GGUF",
@@ -783,7 +783,7 @@
     "id": "ovos-qdrant-embeddings-plugin",
     "name": "OVOS Qdrant Embeddings Plugin",
     "description": "Qdrant vector database embeddings plugin for OpenVoiceOS.",
-    "url": "https://github.com/TigreGotico/ovos-qdrant-embeddings-plugin",
+    "url": "https://github.com/OpenVoiceOS/ovos-qdrant-embeddings-plugin",
     "category": "NLnet",
     "tags": [
       "Qdrant",
@@ -812,7 +812,7 @@
     "id": "ovos-wyoming-docker",
     "name": "OVOS Wyoming Docker",
     "description": "Docker setup for OpenVoiceOS with Wyoming services.",
-    "url": "https://github.com/TigreGotico/ovos-wyoming-docker",
+    "url": "https://github.com/OpenVoiceOS/ovos-wyoming-docker",
     "category": "NLnet",
     "tags": [
       "Docker",
@@ -965,7 +965,7 @@
     "id": "tutubo",
     "name": "tutubo",
     "description": "Lightweight YouTube scraper that emits typed media-metadata releases.",
-    "url": "https://github.com/TigreGotico/tutubo",
+    "url": "https://github.com/LeMetadatarr/tutubo",
     "category": "Media & Music",
     "tags": [
       "YouTube",
@@ -994,7 +994,7 @@
     "id": "pyfanedit",
     "name": "pyfanedit",
     "description": "Scraping client for fanedit.org / IFDB.",
-    "url": "https://github.com/TigreGotico/pyfanedit",
+    "url": "https://github.com/LeMetadatarr/pyfanedit",
     "category": "Media & Music",
     "tags": [
       "IFDB",
@@ -1023,7 +1023,7 @@
     "id": "audiobooker",
     "name": "audiobooker",
     "description": "Search and stream public-domain audiobooks from LibriVox and similar sources.",
-    "url": "https://github.com/TigreGotico/audiobooker",
+    "url": "https://github.com/LeMetadatarr/audiobooker",
     "category": "Media & Music",
     "tags": [
       "LibriVox",
@@ -1052,7 +1052,7 @@
     "id": "nuvem_de_som",
     "name": "nuvem_de_som",
     "description": "SoundCloud client that emits typed media-metadata releases.",
-    "url": "https://github.com/TigreGotico/nuvem_de_som",
+    "url": "https://github.com/LeMetadatarr/nuvem_de_som",
     "category": "Media & Music",
     "tags": [
       "SoundCloud",
@@ -1081,7 +1081,7 @@
     "id": "py_bandcamp",
     "name": "py_bandcamp",
     "description": "Bandcamp scraper that emits typed media-metadata releases.",
-    "url": "https://github.com/TigreGotico/py_bandcamp",
+    "url": "https://github.com/LeMetadatarr/py_bandcamp",
     "category": "Media & Music",
     "tags": [
       "Bandcamp",
@@ -1110,7 +1110,7 @@
     "id": "pyclassicalarchives",
     "name": "pyclassicalarchives",
     "description": "Typed Python client for Classical Archives.",
-    "url": "https://github.com/TigreGotico/pyclassicalarchives",
+    "url": "https://github.com/LeMetadatarr/pyclassicalarchives",
     "category": "Media & Music",
     "tags": [
       "classical music",
@@ -1139,7 +1139,7 @@
     "id": "pyheartradio",
     "name": "pyheartradio",
     "description": "iHeartRadio API client.",
-    "url": "https://github.com/TigreGotico/pyheartradio",
+    "url": "https://github.com/LeMetadatarr/pyheartradio",
     "category": "Media & Music",
     "tags": [
       "API client",
@@ -1168,7 +1168,7 @@
     "id": "pyjazzmusicarchives",
     "name": "pyjazzmusicarchives",
     "description": "Typed Python client for Jazz Music Archives.",
-    "url": "https://github.com/TigreGotico/pyjazzmusicarchives",
+    "url": "https://github.com/LeMetadatarr/pyjazzmusicarchives",
     "category": "Media & Music",
     "tags": [
       "jazz",
@@ -1196,7 +1196,7 @@
     "id": "pymal",
     "name": "pymal",
     "description": "Scraper / API client for MyAnimeList — anime and manga.",
-    "url": "https://github.com/TigreGotico/pymal",
+    "url": "https://github.com/LeMetadatarr/pymal",
     "category": "Media & Music",
     "tags": [
       "anime",
@@ -1224,7 +1224,7 @@
     "id": "pymetal",
     "name": "pymetal",
     "description": "Encyclopaedia Metallum (Metal Archives) API client.",
-    "url": "https://github.com/TigreGotico/pymetal",
+    "url": "https://github.com/LeMetadatarr/pymetal",
     "category": "Media & Music",
     "tags": [
       "API client",
@@ -1253,7 +1253,7 @@
     "id": "pyprogarchives",
     "name": "pyprogarchives",
     "description": "Typed Python client for Prog Archives.",
-    "url": "https://github.com/TigreGotico/pyprogarchives",
+    "url": "https://github.com/LeMetadatarr/pyprogarchives",
     "category": "Media & Music",
     "tags": [
       "prog rock",
@@ -1281,7 +1281,7 @@
     "id": "tunein",
     "name": "tunein",
     "description": "TuneIn radio scraper that emits typed media-metadata releases.",
-    "url": "https://github.com/TigreGotico/tunein",
+    "url": "https://github.com/LeMetadatarr/tunein",
     "category": "Media & Music",
     "tags": [
       "TuneIn",
@@ -1310,7 +1310,7 @@
     "id": "radiosoma",
     "name": "radiosoma",
     "description": "SomaFM client that emits typed media-metadata releases.",
-    "url": "https://github.com/TigreGotico/radiosoma",
+    "url": "https://github.com/LeMetadatarr/radiosoma",
     "category": "Media & Music",
     "tags": [
       "SomaFM",
@@ -1339,7 +1339,7 @@
     "id": "unblock_requests",
     "name": "unblock_requests",
     "description": "A requests.Session subclass that bypasses Cloudflare (curl_cffi impersonation, FlareSolverr, Wayback fallback) — the anti-bot transport behind our scrapers.",
-    "url": "https://github.com/TigreGotico/unblock_requests",
+    "url": "https://github.com/LeMetadatarr/unblock_requests",
     "category": "Data & Scraping",
     "tags": [
       "HTTP",
@@ -1367,7 +1367,7 @@
     "id": "anon_requests",
     "name": "anon_requests",
     "description": "Anonymous HTTP with IP rotation; composes with unblock_requests for rotation plus bot-wall bypass.",
-    "url": "https://github.com/TigreGotico/anon_requests",
+    "url": "https://github.com/LeMetadatarr/anon_requests",
     "category": "Data & Scraping",
     "tags": [
       "HTTP",
@@ -1425,7 +1425,7 @@
     "id": "metadatarr",
     "name": "metadatarr",
     "description": "Pydantic-powered media-metadata clients and a keyless cross-source entity resolver.",
-    "url": "https://github.com/TigreGotico/metadatarr",
+    "url": "https://github.com/LeMetadatarr/metadatarr",
     "category": "Media & Music",
     "tags": [
       "Pydantic",
@@ -1454,7 +1454,7 @@
     "id": "media-archivist",
     "name": "media-archivist",
     "description": "Index, canonicalize, deduplicate and serve media catalogues from YouTube and other sources.",
-    "url": "https://github.com/TigreGotico/media-archivist",
+    "url": "https://github.com/LeMetadatarr/media-archivist",
     "category": "Media & Music",
     "tags": [
       "catalogue",
@@ -1484,7 +1484,7 @@
     "id": "pywikihow",
     "name": "PyWikiHow",
     "description": "Python client for WikiHow.",
-    "url": "https://github.com/TigreGotico/PyWikiHow",
+    "url": "https://github.com/LeMetadatarr/PyWikiHow",
     "category": "Data & Scraping",
     "tags": [
       "API client",
@@ -1945,7 +1945,7 @@
     "id": "ovos-gguf-plugin",
     "name": "ovos-gguf-plugin",
     "description": "Local LLM (GGUF) plugin for OpenVoiceOS.",
-    "url": "https://github.com/TigreGotico/ovos-gguf-plugin",
+    "url": "https://github.com/OpenVoiceOS/ovos-gguf-plugin",
     "category": "Visio",
     "tags": [
       "GGUF",
@@ -1975,7 +1975,7 @@
     "id": "ovos-document-chunkers",
     "name": "ovos-document-chunkers",
     "description": "Document chunking for retrieval/RAG in OpenVoiceOS.",
-    "url": "https://github.com/TigreGotico/ovos-document-chunkers",
+    "url": "https://github.com/OpenVoiceOS/ovos-document-chunkers",
     "category": "Visio",
     "tags": [
       "OpenVoiceOS",
@@ -2065,7 +2065,7 @@
     "id": "wyoming-ovos-stt",
     "name": "Wyoming OVOS ASR",
     "description": "OpenVoiceOS ASR service for the Wyoming protocol — lightweight speech recognition.",
-    "url": "https://github.com/TigreGotico/wyoming-ovos-stt",
+    "url": "https://github.com/OpenVoiceOS/wyoming-ovos-stt",
     "category": "NLnet",
     "tags": [
       "Home Assistant",
@@ -2096,7 +2096,7 @@
     "id": "wyoming-ovos-tts",
     "name": "Wyoming OVOS TTS",
     "description": "OpenVoiceOS TTS service for the Wyoming protocol — lightweight text-to-speech.",
-    "url": "https://github.com/TigreGotico/wyoming-ovos-tts",
+    "url": "https://github.com/OpenVoiceOS/wyoming-ovos-tts",
     "category": "NLnet",
     "tags": [
       "Home Assistant",
@@ -2127,7 +2127,7 @@
     "id": "wyoming-ovos-wakeword",
     "name": "Wyoming OVOS Wakeword",
     "description": "OpenVoiceOS wake-word detection service for the Wyoming protocol.",
-    "url": "https://github.com/TigreGotico/wyoming-ovos-wakeword",
+    "url": "https://github.com/OpenVoiceOS/wyoming-ovos-wakeword",
     "category": "NLnet",
     "tags": [
       "Home Assistant",
@@ -2158,7 +2158,7 @@
     "id": "ovos-agentic-loop",
     "name": "OVOS Agentic Loop",
     "description": "Agent integration framework for OpenVoiceOS — enable voice-driven agentic workflows.",
-    "url": "https://github.com/TigreGotico/ovos-agentic-loop",
+    "url": "https://github.com/OpenVoiceOS/ovos-agentic-loop",
     "category": "NLnet",
     "tags": [
       "OpenVoiceOS",
@@ -2279,7 +2279,7 @@
     "id": "sitemapper",
     "name": "sitemapper",
     "description": "Site reconnaissance utility for learning site structure before building scrapers. Maps robots.txt, sitemaps, and link graphs using unblock_requests transport for resilient exploration of protected or complex sites.",
-    "url": "https://github.com/TigreGotico/sitemapper",
+    "url": "https://github.com/LeMetadatarr/sitemapper",
     "category": "Data & Scraping",
     "tags": [
       "web scraping",
@@ -2721,7 +2721,7 @@
     "id": "pygutenberg",
     "name": "pygutenberg",
     "description": "Python client for Project Gutenberg — book metadata via the open catalogue.",
-    "url": "https://github.com/TigreGotico/pygutenberg",
+    "url": "https://github.com/LeMetadatarr/pygutenberg",
     "category": "Media & Music",
     "tags": [
       "Project Gutenberg",
@@ -2750,7 +2750,7 @@
     "id": "pyvndb",
     "name": "pyvndb",
     "description": "Python client for the VNDB (Visual Novel Database) kana public JSON API.",
-    "url": "https://github.com/TigreGotico/pyvndb",
+    "url": "https://github.com/LeMetadatarr/pyvndb",
     "category": "Developer Tools",
     "tags": [
       "Visual Novels",
@@ -2779,7 +2779,7 @@
     "id": "pywod",
     "name": "pywod",
     "description": "Multi-language Word-of-the-Day aggregator client.",
-    "url": "https://github.com/TigreGotico/pywod",
+    "url": "https://github.com/LeMetadatarr/pywod",
     "category": "Data & Scraping",
     "tags": [
       "Word of the Day",
@@ -2808,7 +2808,7 @@
     "id": "pywiktionary",
     "name": "pywiktionary",
     "description": "Typed Python client for the English Wiktionary MediaWiki API.",
-    "url": "https://github.com/TigreGotico/pywiktionary",
+    "url": "https://github.com/LeMetadatarr/pywiktionary",
     "category": "Data & Scraping",
     "tags": [
       "Wiktionary",
@@ -2837,7 +2837,7 @@
     "id": "pyportaldalingua",
     "name": "pyportaldalingua",
     "description": "Typed Python client for the Portal da Lingua Portuguesa.",
-    "url": "https://github.com/TigreGotico/pyportaldalingua",
+    "url": "https://github.com/LeMetadatarr/pyportaldalingua",
     "category": "Data & Scraping",
     "tags": [
       "Portuguese",
@@ -2866,7 +2866,7 @@
     "id": "pymusicbrainz",
     "name": "pymusicbrainz",
     "description": "Python metadata client for MusicBrainz — the open music encyclopedia.",
-    "url": "https://github.com/TigreGotico/pymusicbrainz",
+    "url": "https://github.com/LeMetadatarr/pymusicbrainz",
     "category": "Media & Music",
     "tags": [
       "MusicBrainz",
@@ -2894,7 +2894,7 @@
     "id": "pyshazam",
     "name": "pyshazam",
     "description": "A modular, async Python client for the Shazam API, built on top of shazamio_core for robust audio fingerprinting.",
-    "url": "https://github.com/TigreGotico/pyshazam",
+    "url": "https://github.com/LeMetadatarr/xazam",
     "category": "Media & Music",
     "tags": [
       "Shazam",
@@ -2923,7 +2923,7 @@
     "id": "pydiscogs",
     "name": "pydiscogs",
     "description": "Streaming Python client for the Discogs monthly data dumps.",
-    "url": "https://github.com/TigreGotico/pydiscogs",
+    "url": "https://github.com/LeMetadatarr/pydiscogs",
     "category": "Media & Music",
     "tags": [
       "Discogs",
@@ -2952,7 +2952,7 @@
     "id": "pyrateyourmusic",
     "name": "pyrateyourmusic",
     "description": "Python HTML scraper for rateyourmusic.com.",
-    "url": "https://github.com/TigreGotico/pyrateyourmusic",
+    "url": "https://github.com/LeMetadatarr/pyrateyourmusic",
     "category": "Media & Music",
     "tags": [
       "RateYourMusic",
@@ -2980,7 +2980,7 @@
     "id": "pyerowid",
     "name": "pyerowid",
     "description": "Typed Python client + markdown dataset dumper for Erowid (erowid.org).",
-    "url": "https://github.com/TigreGotico/pyerowid",
+    "url": "https://github.com/LeMetadatarr/pyerowid",
     "category": "Data & Scraping",
     "tags": [
       "Erowid",
@@ -3009,7 +3009,7 @@
     "id": "pypsychonaut",
     "name": "pypsychonaut",
     "description": "Typed Python client + markdown dataset dumper for PsychonautWiki (psychonautwiki.org).",
-    "url": "https://github.com/TigreGotico/pypsychonaut",
+    "url": "https://github.com/LeMetadatarr/pypsychonaut",
     "category": "Data & Scraping",
     "tags": [
       "PsychonautWiki",
@@ -3038,7 +3038,7 @@
     "id": "pytripsit",
     "name": "pytripsit",
     "description": "TripSit drug factsheets + interaction matrix client (harm-reduction).",
-    "url": "https://github.com/TigreGotico/pytripsit",
+    "url": "https://github.com/LeMetadatarr/pytripsit",
     "category": "Data & Scraping",
     "tags": [
       "TripSit",
@@ -3067,7 +3067,7 @@
     "id": "pyinspirobot",
     "name": "pyinspirobot",
     "description": "A Python package to interact with InspiroBot (inspirobot.me).",
-    "url": "https://github.com/TigreGotico/pyinspirobot",
+    "url": "https://github.com/LeMetadatarr/pyinspirobot",
     "category": "Data & Scraping",
     "tags": [
       "InspiroBot",
@@ -3096,7 +3096,7 @@
     "id": "pytvtropes",
     "name": "pytvtropes",
     "description": "Python HTML scraper for the tvtropes.org PmWiki.",
-    "url": "https://github.com/TigreGotico/pytvtropes",
+    "url": "https://github.com/LeMetadatarr/pytvtropes",
     "category": "Media & Music",
     "tags": [
       "TV Tropes",
@@ -3124,7 +3124,7 @@
     "id": "pyimdb",
     "name": "pyimdb",
     "description": "Python metadata client for IMDb. Resolves free-text queries to canonical IMDb titles.",
-    "url": "https://github.com/TigreGotico/pyimdb",
+    "url": "https://github.com/LeMetadatarr/pyimdb",
     "category": "Media & Music",
     "tags": [
       "IMDb",
@@ -3153,7 +3153,7 @@
     "id": "temporalis",
     "name": "temporalis",
     "description": "Unified multi-provider weather abstraction library for Python. Query OpenWeatherMap, Open-Meteo, MetNo, IPMA, NWS and more through one consistent API.",
-    "url": "https://github.com/JarbasAl/temporalis",
+    "url": "https://github.com/TigreGotico/temporalis",
     "category": "Data & Scraping",
     "tags": [
       "Weather",
@@ -3372,7 +3372,7 @@
     "id": "opentone",
     "name": "OpenTone",
     "description": "Data-over-sound toolkit in pure Python — carry text and data through an audio channel (DTMF and more) using shared WAV/sine/Goertzel primitives. Core schemes are dependency-free.",
-    "url": "https://github.com/JarbasAl/OpenTone",
+    "url": "https://github.com/TigreGotico/OpenTone",
     "category": "Developer Tools",
     "tags": [
       "data-over-sound",
@@ -3574,7 +3574,7 @@
     "id": "xazam",
     "name": "xazam",
     "description": "Modular, async Python client for the Shazam API — audio fingerprinting via shazamio-core with typed Track/Artist models and a catalog scraper.",
-    "url": "https://github.com/TigreGotico/xazam",
+    "url": "https://github.com/LeMetadatarr/xazam",
     "category": "Media & Music",
     "tags": [
       "Shazam",
@@ -3845,7 +3845,7 @@
     "id": "pyinfopedia",
     "name": "pyinfopedia",
     "description": "Typed Python client for Infopédia, Porto Editora's European-Portuguese dictionary — parses each entry into IPA pronunciations, syllabification, etymology and senses, correctly separating heterophonic homographs for G2P and disambiguation work.",
-    "url": "https://github.com/TigreGotico/pyinfopedia",
+    "url": "https://github.com/LeMetadatarr/pyinfopedia",
     "category": "Data & Scraping",
     "tags": [
       "Portuguese",
@@ -3875,7 +3875,7 @@
     "id": "pyliveatc",
     "name": "pyliveatc",
     "description": "Python client for LiveATC.net — discover, stream, and archive live and historical Air Traffic Control audio feeds, with dataset export for ASR training.",
-    "url": "https://github.com/TigreGotico/pyliveatc",
+    "url": "https://github.com/LeMetadatarr/pyliveatc",
     "category": "Data & Scraping",
     "tags": [
       "API client",
@@ -3904,7 +3904,7 @@
     "id": "pysmwcentral",
     "name": "pysmwcentral",
     "description": "Python client for the smwcentral.net public JSON API — paginated access to the Super Mario World / SM64 / Yoshi's Island ROM-hacking catalogue.",
-    "url": "https://github.com/TigreGotico/pysmwcentral",
+    "url": "https://github.com/LeMetadatarr/pysmwcentral",
     "category": "Data & Scraping",
     "tags": [
       "API client",
@@ -3932,7 +3932,7 @@
     "id": "pyromhacking",
     "name": "pyromhacking",
     "description": "Python scraper for romhacking.net (RHDN) — the community database of ROM hacks, fan translations, patching utilities, and documentation.",
-    "url": "https://github.com/TigreGotico/pyromhacking",
+    "url": "https://github.com/LeMetadatarr/pyromhacking",
     "category": "Data & Scraping",
     "tags": [
       "scraper",
@@ -3989,7 +3989,7 @@
     "id": "py-music-assistant",
     "name": "py-music-assistant",
     "description": "Python HTTP client and mediavocab bridge for a Music Assistant server — the shared transport and conversion layer behind the OVOS Music Assistant integration.",
-    "url": "https://github.com/TigreGotico/py-music-assistant",
+    "url": "https://github.com/LeMetadatarr/py-music-assistant",
     "category": "Smart Home",
     "tags": [
       "Music Assistant",
