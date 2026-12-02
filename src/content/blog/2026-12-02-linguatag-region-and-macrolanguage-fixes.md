@@ -1,6 +1,6 @@
 ---
 title: "A Tag Is More Than a Language: Regions and Macrolanguages in linguatag"
-description: "Language tags such as ar-EG, zh-HK and mwr hide choices. Which language does Arabic in Egypt mean? Which member does a macrolanguage stand for? linguatag now reads the region and the macrolanguage as data from CLDR, Glottolog and IANA. In a sweep of 13,888 tags, 25 moved from the macrolanguage to the lect that most of the region speaks."
+description: "Language tags such as ar-EG, zh-HK and mwr hide choices. Which language does Arabic in Egypt mean? Which member does a macrolanguage stand for? linguatag reads the region and the macrolanguage as data from CLDR, Glottolog and IANA. In a sweep of 13,888 tags, 25 moved from the macrolanguage to the lect that most of the region speaks."
 date: 2026-12-02
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
@@ -28,7 +28,7 @@ ISO 639 has macrolanguages. `ar` (Arabic), `zh` (Chinese), `ms` (Malay) and `sq`
 
 ### How: three rules, all from data
 
-**A member with no node reads its macrolanguage.** If a tag has no lineage node, linguatag folds it with the CLDR macrolanguage rule and reads that node. The tag `cmn` now has a family. The sweep ran over all 8,276 language subtags of the IANA registry. 35 changed, each from no lineage to the node of its macrolanguage, and no tag that already had a node moved (linguatag commit `f254e0a`, PR 211).
+**A member with no node reads its macrolanguage.** If a tag has no lineage node, linguatag folds it with the CLDR macrolanguage rule and reads that node. The tag `cmn` has a family. The sweep ran over all 8,276 language subtags of the IANA registry. 35 changed, each from no lineage to the node of its macrolanguage, and no tag that already had a node moved (linguatag commit `f254e0a`, PR 211).
 
 ```python
 >>> import linguatag
@@ -42,7 +42,7 @@ ISO 639 has macrolanguages. `ar` (Arabic), `zh` (Chinese), `ms` (Malay) and `sq`
 
 The last line is deliberate. CLDR does not fold `yue` into `zh`, so linguatag does not either.
 
-**A region reads the member that most of it speaks.** When a macrolanguage comes with a region that has no node of its own, linguatag reads the CLDR territory data. If one member language has a share of 50 percent or more in that region, the tag reads that member. The bar keeps a small minority from taking a tag: CLDR gives Najdi Arabic 3 percent of Saudi Arabia, so `ar-SA` stays Modern Standard Arabic. The data file covers 258 territories, and 59 of them have such a member (commit `02698ff`, PR 199).
+**A region reads the member that most of it speaks.** When a macrolanguage comes with a region that has no node of its own, linguatag reads the CLDR territory data. If one member language has a share of 50 percent or more in that region, the tag reads that member. The bar keeps a small minority from taking a tag: CLDR gives Najdi Arabic 3 percent of Saudi Arabia, so `ar-SA` stays Modern Standard Arabic. CLDR covers 258 territories. The data file lists a member share for 59 of them, and in 19 of those a member has 50 percent or more (commit `02698ff`, PR 199).
 
 ```python
 >>> linguatag.catalog_ids("ar-EG")
@@ -74,7 +74,7 @@ The sweep behind this rule ran five lookups on 13,888 tags: every genealogy node
 'rwr'
 ```
 
-Before the change, the distance between `mwr` and `rwr` was 80, and between `mwr` and `mve` it was 134. Now each is 4. For `closest_lang("mwr", ["dhd","rwr","hi"])`, the old answer was `dhd` and the new one is `rwr`, in all 6 orders of the candidate list. The change leaves other macrolanguage pairs as they were. The PR checked `no`, `sq`, `ms`, `sw`, `fa`, `zh` and `ar` against their old results (commit `d4f53bb`).
+Before the change, the distance between `mwr` and `rwr` was 80, and between `mwr` and `mve` it was 134. After the change, `mwr` to `rwr` is 4 and `mwr` to `mve` is 58. For `closest_lang("mwr", ["dhd","rwr","hi"])`, the old answer was `dhd` and the new one is `rwr`, in all 6 orders of the candidate list. The change leaves other macrolanguage pairs as they were. The PR checked `no`, `sq`, `ms`, `sw`, `fa`, `zh` and `ar` against their old results (commit `d4f53bb`).
 
 ### What for: regions as data, and a fast first call
 
@@ -100,6 +100,6 @@ A speed rule limits all this. A match between two languages must not read the la
 
 ### Where this helps
 
-A TTS front end that picks a voice for `ar-EG` now looks at Egyptian Arabic data, not Modern Standard Arabic. A tool that has a Cantonese voice can serve `zh-HK`. A tool that has a Marwari voice under the member code `rwr` serves a request for `mwr`. And a package that needs the regions of `419` asks linguatag and keeps no list of its own.
+A TTS front end that picks a voice for `ar-EG` looks at Egyptian Arabic data, not Modern Standard Arabic. A tool that has a Cantonese voice can serve `zh-HK`. A tool that has a Marwari voice under the member code `rwr` serves a request for `mwr`. And a package that needs the regions of `419` asks linguatag and keeps no list of its own.
 
 Every number in this post comes from a pull request of the linguatag repository, named with its commit. The examples ran against linguatag 0.23.3a1 from the alpha channel. The library is free software, and the data tables list their sources.
