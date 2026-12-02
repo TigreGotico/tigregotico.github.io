@@ -145,7 +145,7 @@ servidor de media, ou um dataset de investigação.
 
 Cada um destes clientes é software livre, auto-alojável, e corre no teu próprio
 hardware, sem necessidade de chave de API. Escolhe a fonte que te interessa: faz
-`pip install` se estiver no PyPI, ou `pip install git+https://github.com/TigreGotico/<repo>` para o pyprogarchives e o pyjazzmusicarchives, que são apenas GitHub. Depois começa a construir.
+`pip install` se estiver no PyPI, ou `pip install git+https://github.com/LeMetadatarr/<repo>` para o pyprogarchives e o pyjazzmusicarchives, que são apenas GitHub. Depois começa a construir.
 
 Todos os scrapers andam sobre as nossas
 **[sessões requests componíveis e prontas a usar](/pt/blog/2026-03-15-beating-bot-walls-with-drop-in-requests-sessions)**.

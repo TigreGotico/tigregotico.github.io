@@ -54,6 +54,6 @@ draft: false
 
 真正的回报，发生在你不再把这些当作九个独立工具的时候。因为它们全部输出同一套类型化的元数据词汇，也全部暴露规范的外部 id，你可以把单个艺人在 Bandcamp、SoundCloud、电台目录和百科全书之间散布展开，然后把结果折叠进一个连贯的目录——按身份去重、感知许可证、可直接喂给推荐引擎、媒体服务器或研究数据集。
 
-这些客户端每一个都是自由软件，可自托管，在你自己的硬件上运行，无需任何 API 密钥。挑选你在意的来源：如果它在 PyPI 上就 `pip install`，否则对于只在 GitHub 上发布的 pyprogarchives 和 pyjazzmusicarchives，用 `pip install git+https://github.com/TigreGotico/<repo>`——然后开始构建。
+这些客户端每一个都是自由软件，可自托管，在你自己的硬件上运行，无需任何 API 密钥。挑选你在意的来源：如果它在 PyPI 上就 `pip install`，否则对于只在 GitHub 上发布的 pyprogarchives 和 pyjazzmusicarchives，用 `pip install git+https://github.com/LeMetadatarr/<repo>`——然后开始构建。
 
 所有抓取器都搭载我们的 **[可组合、即插即用的 requests 会话](/zh/blog/2026-03-15-beating-bot-walls-with-drop-in-requests-sessions)**。流媒体与电台客户端直接输出 **[mediavocab](https://github.com/TigreGotico/mediavocab)** 模式，且每个客户端都暴露规范的外部 id，因此音乐元数据可与 **[media-archivist](https://github.com/TigreGotico/media-archivist)**（我们的跨来源索引器与去重元数据服务器）集成。

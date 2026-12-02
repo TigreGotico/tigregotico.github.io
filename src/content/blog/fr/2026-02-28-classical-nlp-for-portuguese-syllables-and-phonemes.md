@@ -78,7 +78,7 @@ Tout ce qui figure ici est open source et installable dès aujourd'hui :
 
 ```bash
 pip install tugaphone
-pip install git+https://github.com/TigreGotico/silabificador
+pip install --pre silabificador
 ```
 
 Pour les correspondances multilingues plus larges, voyez [orthography2ipa](https://github.com/TigreGotico/orthography2ipa). Déterministe, rapide, hors ligne et conçu pour toute l'ampleur du monde lusophone.

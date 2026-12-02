@@ -76,7 +76,7 @@ TugaPhone はその限界について正直です。辞書のカバレッジは�
 
 ```bash
 pip install tugaphone
-pip install git+https://github.com/TigreGotico/silabificador
+pip install --pre silabificador
 ```
 
 より広範な多言語マッピングについては、[orthography2ipa](https://github.com/TigreGotico/orthography2ipa) をご覧ください。決定論的で、高速で、オフラインで、ポルトガル語圏の全幅にわたって構築されています。

@@ -52,6 +52,6 @@ draft: false
 
 진정한 보상은 이것들을 아홉 개의 별개 도구로 생각하기를 멈출 때 나옵니다. 모두가 같은 타입 지정 메타데이터 어휘를 내보내고 모두가 정규 외부 id를 노출하기 때문에, 단일 아티스트를 Bandcamp, SoundCloud, 라디오 디렉터리, 백과사전에 걸쳐 펼친 다음, 그 결과를 하나의 일관된 카탈로그로 접을 수 있습니다 — 정체성으로 중복 제거되고, 라이선스를 인식하며, 추천 엔진이나 미디어 서버, 또는 연구 데이터셋에 공급할 준비가 된 채로.
 
-이 클라이언트들 하나하나는 자유 소프트웨어이며, 자체 호스팅 가능하고, API 키 없이 자신의 하드웨어에서 실행됩니다. 관심 있는 소스를 고르세요: PyPI에 있다면 `pip install` 하고, GitHub 전용인 pyprogarchives와 pyjazzmusicarchives라면 `pip install git+https://github.com/TigreGotico/<repo>` — 그리고 만들기를 시작하세요.
+이 클라이언트들 하나하나는 자유 소프트웨어이며, 자체 호스팅 가능하고, API 키 없이 자신의 하드웨어에서 실행됩니다. 관심 있는 소스를 고르세요: PyPI에 있다면 `pip install` 하고, GitHub 전용인 pyprogarchives와 pyjazzmusicarchives라면 `pip install git+https://github.com/LeMetadatarr/<repo>` — 그리고 만들기를 시작하세요.
 
 모든 스크래퍼는 우리의 **[조합 가능하고 즉시 교체 가능한 requests 세션](/ko/blog/2026-03-15-beating-bot-walls-with-drop-in-requests-sessions)** 위에서 동작합니다. 스트리밍 및 라디오 클라이언트는 **[mediavocab](https://github.com/TigreGotico/mediavocab)** 스키마를 직접 내보내고, 모든 클라이언트가 정규 외부 id를 노출하므로, 음악 메타데이터는 우리의 다중 소스 인덱서이자 중복 제거 메타데이터 서버인 **[media-archivist](https://github.com/TigreGotico/media-archivist)**와 통합됩니다.

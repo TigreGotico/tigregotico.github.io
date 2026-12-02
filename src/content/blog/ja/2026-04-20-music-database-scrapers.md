@@ -52,6 +52,6 @@ draft: false
 
 本当の見返りは、これらを九つの別々のツールとして考えるのをやめたときに起こることです。それらはすべて同じ型付きメタデータ語彙を出力し、すべてが正規の外部 id を公開するので、単一のアーティストを Bandcamp、SoundCloud、ラジオディレクトリ、そして百科事典にわたって扇状に広げ、その結果を一つの一貫したカタログに畳み込むことができます — アイデンティティで重複排除され、ライセンスを意識し、推薦エンジン、メディアサーバー、あるいは研究用データセットに供給する準備が整っています。
 
-これらのクライアントはすべて自由ソフトウェアで、自己ホスト可能で、API キー不要であなた自身のハードウェア上で動作します。あなたが関心を持つソースを選んでください。PyPI にあれば `pip install` し、GitHub 専用の pyprogarchives と pyjazzmusicarchives であれば `pip install git+https://github.com/TigreGotico/<repo>` としてください — そして構築を始めてください。
+これらのクライアントはすべて自由ソフトウェアで、自己ホスト可能で、API キー不要であなた自身のハードウェア上で動作します。あなたが関心を持つソースを選んでください。PyPI にあれば `pip install` し、GitHub 専用の pyprogarchives と pyjazzmusicarchives であれば `pip install git+https://github.com/LeMetadatarr/<repo>` としてください — そして構築を始めてください。
 
 すべてのスクレイパーは私たちの **[組み合わせ可能でそのまま差し替えられる requests セッション](/ja/blog/2026-03-15-beating-bot-walls-with-drop-in-requests-sessions)** の上で動作します。ストリーミングとラジオのクライアントは **[mediavocab](https://github.com/TigreGotico/mediavocab)** スキーマを直接出力し、すべてのクライアントが正規の外部 id を公開するので、音楽メタデータは私たちのクロスソース・インデクサーおよび重複排除メタデータサーバーである **[media-archivist](https://github.com/TigreGotico/media-archivist)** と統合されます。
