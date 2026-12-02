@@ -30,6 +30,8 @@ The check is a search, not a judgment. Each quote is searched in the saved file.
 
 ### What the counts say
 
+The table gives the state of the library on the day of the audit. Later repairs change the counts, so the lint gives other numbers today.
+
 | Check | Items | Result |
 | :--- | :--- | :--- |
 | Check strings from verdict messages | 164 | 164 found in the saved file |
@@ -38,9 +40,9 @@ The check is a search, not a judgment. Each quote is searched in the saved file.
 | Verdicts read on page images | 6 | 4 correct, 1 not supported, 1 not decided |
 | Quotes in «» in index lines | 537 | 467 found; 31 more found when punctuation and markup are ignored; 39 not found by the script |
 | Links in folder notes | 3305 | 8 with no file, 2 to a file in a different folder |
-| Files with no index line | 124 | listed for repair |
+| Files with no index line | 124 | to repair |
 
-The quotes themselves hold up well. All 164 check strings are in the saved files. Of the 39 index quotes that the script did not find, we read 15 by hand. One is a real misquote. The others are text from OCR, labels or negative statements. The other 24 are not read yet.
+The quotes themselves hold up well. All 164 check strings are in the saved files. Of the 39 index quotes that the script did not find, we read 15 by hand. One is a real misquote. The others are text from OCR, labels or negative statements. At the audit, the other 24 were not read.
 
 The weak points are around the quotes. Three of 16 page numbers were wrong, because a PDF page is not the printed page. One of six verdicts that rested on a page image said more than the page shows. Among 2936 index lines, 523 hold only a link, with no citation, URL or claim.
 
@@ -48,6 +50,6 @@ The audit found four serious defects. One is a verdict that said a quote was not
 
 ### What this is for
 
-The audit gives each defect a path, the string that was searched and the result, so an owner can repeat the search in a minute. Each finding became a task for the `citations` work. The lint `papers_lint.py --quotes` now runs after each library change and prints the quotes that it cannot find.
+The audit gives each defect a path, the string that was searched and the result, so an owner can repeat the search in a minute. Each finding became a task for the `citations` work. After each library change, we run the lint `papers_lint.py --quotes`. It prints the quotes that it cannot find.
 
 The rule behind the audit is simple. A citation is a claim that a person can test. When the test fails, we fix the verdict, not the quote.
