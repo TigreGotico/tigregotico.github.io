@@ -7,6 +7,7 @@
 
 ## Infrastructure
 
+- CI has no ESLint, no Lighthouse CI and no visual regression check
 - No unit tests or e2e tests
 - No `.env.example` or documentation of env variables (currently none needed)
 
