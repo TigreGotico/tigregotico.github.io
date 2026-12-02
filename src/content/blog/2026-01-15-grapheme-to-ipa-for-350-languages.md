@@ -1,6 +1,6 @@
 ---
-title: "Grapheme-to-IPA for 820 Languages"
-description: "orthography2ipa is a pure-data, linguistically grounded resource that maps spelling to IPA and models how phonemes surface as allophones across 909 language specs, 820 languages, and 20+ language families. A candidate lattice, a maximal-munch tokenizer, phonological and script distance metrics, dialect lineage, and a schema-validated spec set cited to the dialectological literature — no trained weights, fully self-hostable."
+title: "Grapheme-to-IPA for 900 Languages"
+description: "orthography2ipa is a pure-data, linguistically grounded resource that maps spelling to IPA and models how phonemes surface as allophones with rules for 900 languages, 554 of them validated against published phonology, across 20+ language families. A candidate lattice, a maximal-munch tokenizer, phonological and script distance metrics, dialect lineage, and a schema-validated spec set cited to the dialectological literature — no trained weights, fully self-hostable."
 date: 2026-01-15
 updated: 2026-08-01
 authors: ["Casimiro Ferreira", "Claude"]
@@ -16,7 +16,7 @@ tags:
 draft: false
 ---
 
-**[orthography2ipa](https://github.com/TigreGotico/orthography2ipa)** is a pure-data Python package: declarative JSON, thin pluggable logic, no trained weights. It maps spelling to IPA and models how those phonemes surface in context. It ships **909 language specs covering 820 languages** (plus 89 classification-only clade nodes) across **20+ language families**. Install it, read the data, fork the data. Nothing is hidden in a checkpoint.
+**[orthography2ipa](https://github.com/TigreGotico/orthography2ipa)** is a pure-data Python package: declarative JSON, thin pluggable logic, no trained weights. It maps spelling to IPA and models how those phonemes surface in context. It ships **1,108 specs with transcription rules for 900 languages**, and **554 of those languages are validated against published phonology**, across **20+ language families**. Install it, read the data, fork the data. Nothing is hidden in a checkpoint.
 
 It is the phonology layer beneath everything downstream. The candidate lattice it produces feeds several projects: the Arabic TTS frontend [arbtok](https://github.com/TigreGotico/arbtok), the Portuguese [TugaPhone](https://github.com/TigreGotico/tugaphone) and [silabificador](https://github.com/TigreGotico/silabificador) stacks (see **[classical NLP for Portuguese syllables and phonemes](/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)**), the [Barranquenho phonemizer](/blog/2025-12-12-barranquenho), the Mirandese phonemizer, and the phoneme grounding for **[TTS that runs on a potato](/blog/2026-05-10-tts-that-runs-on-a-potato)**.
 
@@ -51,7 +51,7 @@ Dialect trees stay maintainable because JSON files support `graphemes_base` / `a
 
 ## Deep on the ground, not just wide
 
-The 820 figure is breadth. The depth is where the work is. A lect is a specific language variety, such as a dialect or a standard register. The specs go lect by lect where the dialectological literature does, and each one is cited to that literature with page pins rather than pattern-matched from a phoneme chart.
+The 900 figure is breadth. The depth is where the work is. A lect is a specific language variety, such as a dialect or a standard register. The specs go lect by lect where the dialectological literature does, and each one is cited to that literature with page pins rather than pattern-matched from a phoneme chart.
 
 The **Iberian** coverage is the clearest example: **100+ specs** for the languages of the peninsula. This covers every Romance language of Spain: Castilian, Catalan/Valencian, Galician (both the RAG and reintegrationist norms), Asturian, Aragonese and its valley varieties (Ansotano, Chistabín, Benasqués…), and Extremaduran. It also covers Basque, the Ibero-Romance creoles, and the historical layers most resources skip entirely: **Andalusi Arabic** and **Mozarabic**. The Arabic side carries **34 dialect lects** (from Najdi and Hejazi through Levantine, Maghrebi and the peninsular varieties). The Lusophone side carries **46 Portuguese-and-Portugal-language lects**, down to Rionorese, Guadramilese, and the Mirandese sub-dialects.
 

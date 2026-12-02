@@ -72,7 +72,7 @@ faz o trabalho linguístico pesado *à cabeça*, no phonemizer. Um phonemizer
 que o modelo de facto fala, para que a rede VITS nunca tenha de aprender ortografia,
 apenas som.
 
-O nosso trabalho com fonemas assenta em **[grafema-para-IPA para mais de 350 línguas](/pt/blog/2026-01-15-grapheme-to-ipa-for-350-languages)** e em **[fonética clássica do português](/pt/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)**, que tornam possível treinar vozes para línguas de poucos recursos sem semanas de anotação especializada.
+O nosso trabalho com fonemas assenta em **[grafema-para-IPA para 900 línguas](/pt/blog/2026-01-15-grapheme-to-ipa-for-350-languages)** e em **[fonética clássica do português](/pt/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)**, que tornam possível treinar vozes para línguas de poucos recursos sem semanas de anotação especializada.
 
 O phoonnx é deliberadamente agnóstico quanto ao phonemizer e traz consigo um pequeno
 exército deles: `espeak-ng`, [gruut](https://github.com/rhasspy/gruut),

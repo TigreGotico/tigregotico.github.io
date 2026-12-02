@@ -69,12 +69,13 @@ Every layer above this one can assume notation conversion is already solved.
 
 ### The engine: orthography2ipa
 
-[orthography2ipa](https://github.com/TigreGotico/orthography2ipa) is the cross-language engine. It takes a language spec, a declarative description of that language's grapheme-to-phoneme rules, and a piece of text, and produces IPA. As of this writing it ships specs covering **820 languages** (`available_codes()` on the installed package returns a list of that length; treat the exact figure as a moving target, since specs are added over time).
+[orthography2ipa](https://github.com/TigreGotico/orthography2ipa) is the cross-language engine. It takes a language spec, a declarative description of that language's grapheme-to-phoneme rules, and a piece of text, and produces IPA. It ships 1,108 specs with transcription rules, for **900 languages**. 554 of those languages have specs validated against published phonology. `available_codes()` also returns stub codes, which have a name, family and script but no rules, so count only the specs that are not stubs:
 
 ```python
->>> import orthography2ipa as o
->>> len(o.available_codes())
-820
+>>> from orthography2ipa.registry import available_codes, get
+>>> specs = [c for c in available_codes() if get(c).quality.value != "stub"]
+>>> len(specs), len({c.split("-")[0] for c in specs})
+(1108, 900)
 ```
 
 The engine itself has no language-specific code baked in. A new language is a new spec file, checked against the same schema as every other spec.
@@ -154,7 +155,7 @@ Portuguese has the deepest stack, because Portuguese pronunciation depends on mo
 - **[tugamorph](https://github.com/TigreGotico/tugamorph)** is a rule-based morphological analyser: it segments a word into prefix, root, suffix, inflection and clitic, using only the Python standard library, optionally sharpened by silabificador and tugatagger.
 - **[bifonia](https://github.com/TigreGotico/bifonia)** resolves European Portuguese heterophonic homographs: words like "sede" (thirst, `ˈsedɨ`, vs. headquarters, `ˈsɛdɨ`) where the correct pronunciation depends on meaning, not grammar. See **[Saying It Right: Disambiguating Portuguese Heterophones for TTS](/blog/2026-06-12-disambiguating-portuguese-heterographs-for-tts)** for how it was built and evaluated. This is the concrete case behind the lattice idea above: orthography2ipa can supply both candidate readings of "sede", but only a meaning-aware layer like bifonia can choose between them.
 
-For more on how silabificador and tugaphone work together day to day, see **[Classical NLP for Portuguese: Syllabification and Grapheme-to-Phoneme](/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)**, and for the broader engine underneath all of this, **[Grapheme-to-IPA for 820 Languages](/blog/2026-01-15-grapheme-to-ipa-for-350-languages)**.
+For more on how silabificador and tugaphone work together day to day, see **[Classical NLP for Portuguese: Syllabification and Grapheme-to-Phoneme](/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)**, and for the broader engine underneath all of this, **[Grapheme-to-IPA for 900 Languages](/blog/2026-01-15-grapheme-to-ipa-for-350-languages)**.
 
 ## Sound-based search: phonematcher
 
@@ -174,7 +175,7 @@ That distance metric is useful in two concrete situations: searching a catalogue
 
 ## Honest limits
 
-Coverage across 820 language specs is uneven by construction: languages with an established phonological literature and a lexicon get better output than languages with a thin spec inferred mostly from general orthographic conventions. Quality is consistently best where a curated lexicon exists: Portuguese, backed by tugalex, is the strongest case in the stack. Languages relying purely on spec rules without a lexicon will mishandle irregular and loan vocabulary.
+Coverage across 1,108 language specs is uneven by construction: languages with an established phonological literature and a lexicon get better output than languages with a thin spec inferred mostly from general orthographic conventions. Quality is consistently best where a curated lexicon exists: Portuguese, backed by tugalex, is the strongest case in the stack. Languages relying purely on spec rules without a lexicon will mishandle irregular and loan vocabulary.
 
 A few components are explicitly not finished, native-reviewed references: arbtok is maintained by a non-native Arabic speaker and should be checked against native judgment before use in anything user-facing. Frontends built on thin specs inherit that thinness. A frontend is only as good as the spec and lexicon underneath it.
 

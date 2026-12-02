@@ -1,6 +1,6 @@
 ---
-title: "Grafema-para-IPA para 820 Línguas"
-description: "O orthography2ipa é um recurso de dados puros, linguisticamente fundamentado, que mapeia a grafia para IPA e modela alofones ao longo de 909 especificações, 820 línguas e mais de 20 famílias linguísticas. Lattice de candidatos, tokenizador maximal-munch, métricas de distância e linhagem dialetal — sem pesos treinados, totalmente auto-hospedável."
+title: "Grafema-para-IPA para 900 Línguas"
+description: "O orthography2ipa é um recurso de dados puros, linguisticamente fundamentado, que mapeia a grafia para IPA e modela como os fonemas se realizam como alofones, com regras para 900 línguas, 554 delas validadas contra fonologia publicada, ao longo de mais de 20 famílias linguísticas. Lattice de candidatos, tokenizador maximal-munch, métricas de distância fonológica e de escrita, linhagem dialetal e um conjunto de especificações validado por esquema e citado à literatura dialetológica — sem pesos treinados, totalmente auto-hospedável."
 date: 2026-01-15
 updated: 2026-08-01
 lang: pt
@@ -17,7 +17,7 @@ tags:
 draft: false
 ---
 
-O **[orthography2ipa](https://github.com/TigreGotico/orthography2ipa)** é um pacote Python de dados puros: JSON declarativo, lógica fina e plugável, sem pesos treinados. Mapeia a grafia para IPA e modela como esses fonemas se realizam em contexto. Traz **909 especificações de língua que cobrem 820 línguas** (mais 89 nós de clado apenas para classificação) ao longo de **mais de 20 famílias linguísticas**. Instale-o, leia os dados, faça fork dos dados. Nada está escondido num checkpoint.
+O **[orthography2ipa](https://github.com/TigreGotico/orthography2ipa)** é um pacote Python de dados puros: JSON declarativo, lógica fina e plugável, sem pesos treinados. Mapeia a grafia para IPA e modela como esses fonemas se realizam em contexto. Traz **1.108 especificações com regras de transcrição para 900 línguas**, e **554 dessas línguas estão validadas contra fonologia publicada**, ao longo de **mais de 20 famílias linguísticas**. Instale-o, leia os dados, faça fork dos dados. Nada está escondido num checkpoint.
 
 É a camada de fonologia por baixo de tudo o que vem a jusante. A lattice de candidatos que produz alimenta vários projetos: o frontend de TTS árabe [arbtok](https://github.com/TigreGotico/arbtok), as stacks portuguesas [TugaPhone](https://github.com/TigreGotico/tugaphone) e [silabificador](https://github.com/TigreGotico/silabificador) (ver **[NLP clássico para sílabas e fonemas do português](/pt/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)**), o [phonemizer do barranquenho](/pt/blog/2025-12-12-barranquenho), o phonemizer do mirandês, e a fundamentação fonémica do **[TTS que corre numa batata](/pt/blog/2026-05-10-tts-that-runs-on-a-potato)**.
 
@@ -52,7 +52,7 @@ As árvores de dialetos mantêm-se sustentáveis porque os ficheiros JSON suport
 
 ## Profundo no terreno, não apenas amplo
 
-O número 820 é a amplitude. A profundidade é onde está o trabalho. Um lecto é uma variedade específica de uma língua, como um dialeto ou um registo padrão. As especificações vão lecto a lecto onde a literatura dialetológica o faz, e cada uma é citada a essa literatura com fixação de página, em vez de ser inferida por correspondência de padrões a partir de uma tabela de fonemas.
+O número 900 é a amplitude. A profundidade é onde está o trabalho. Um lecto é uma variedade específica de uma língua, como um dialeto ou um registo padrão. As especificações vão lecto a lecto onde a literatura dialetológica o faz, e cada uma é citada a essa literatura com fixação de página, em vez de ser inferida por correspondência de padrões a partir de uma tabela de fonemas.
 
 A cobertura **ibérica** é o exemplo mais claro: **mais de 100 especificações** para as línguas da península. Isto cobre todas as línguas românicas de Espanha: castelhano, catalão/valenciano, galego (tanto a norma da RAG como a reintegracionista), asturiano, aragonês e as suas variedades de vale (ansotano, chistabín, benasqués…), e estremenho. Cobre também o basco, os crioulos ibero-românicos e as camadas históricas que a maioria dos recursos ignora por completo: o **árabe andalusi** e o **moçárabe**. O lado árabe transporta **34 lectos dialetais** (do najdi e do hijazi ao levantino, ao magrebino e às variedades peninsulares). O lado lusófono transporta **46 lectos do português e das línguas de Portugal**, até ao rionorês, ao guadramilês e aos subdialetos do mirandês.
 
