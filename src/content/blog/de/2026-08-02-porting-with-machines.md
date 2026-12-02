@@ -13,115 +13,312 @@ tags:
 draft: false
 ---
 
-Wir haben eine Handvoll alter Programme in Python neu geschrieben. Das G2P-Frontend von [espeak-ng](https://github.com/espeak-ng/espeak-ng), die galicischen und spanischen Transkriptionsregeln von [Cotovía](https://gtm.uvigo.es/en/transfer/software/cotovia/), die baskische linguistische Verarbeitung von [AhoTTS](https://github.com/aholab/AhoTTS), den N3-Reasoner [EYE](https://github.com/eyereasoner/eye) und den OWL-2-DL-Reasoner [HermiT](http://www.hermit-reasoner.com/). C, C++ und Java, die meisten davon älter als ein Jahrzehnt.
+Wir haben einige alte Programme in Python neu geschrieben. Jedes ist hier neben dem
+Original verlinkt, aus dem es entstand. Das G2P-Frontend von
+[espeak-ng](https://github.com/espeak-ng/espeak-ng) wurde zu
+[espyak](https://github.com/TigreGotico/espyak). Die galicischen und spanischen
+Transkriptionsregeln von [Cotovia](https://gtm.uvigo.es/en/transfer/software/cotovia/)
+wurden zu [pycotovia](https://github.com/TigreGotico/pycotovia). Die baskische
+Sprachverarbeitung von [AhoTTS](https://github.com/aholab/AhoTTS) wurde zu
+[ahotts-g2p](https://github.com/TigreGotico/ahotts-g2p) und
+[pyAhoTTS-Iparrahotsa](https://github.com/TigreGotico/pyAhoTTS-Iparrahotsa). Der
+N3-Reasoner [EYE](https://github.com/eyereasoner/eye) wurde zu
+[pyeye](https://github.com/TigreGotico/pyeye), und der OWL-2-DL-Reasoner
+[HermiT](http://www.hermit-reasoner.com/) wurde zu
+[pyhermit](https://github.com/TigreGotico/pyhermit). C, C++ und Java, die meisten
+älter als zehn Jahre.
 
-Das Motiv war gewöhnlich. Ein C-Programm, das Galicisch phonemisiert, ist hervorragend, bis man es innerhalb eines Python-Sprachstacks auf einer ARM-Platine haben möchte: ein Compiler, eine Toolchain, Cross-Compilation, eine Subprozessgrenze, über die man Text marshallen muss. Ein Java-Reasoner braucht eine JVM; reines Python braucht `pip install`, und man kann die Datei öffnen, die entscheidet, wo die Betonung liegt, und sie ändern.
+Der Grund war gewöhnlich. Ein C-Programm, das Galicisch phonemisiert, ist
+ausgezeichnet, bis man es in einem Python-Sprachstack auf einem ARM-Board einsetzen
+will: ein Compiler, eine Toolchain, Cross-Kompilierung, eine Subprozess-Grenze, über
+die man Text übergeben muss. Ein Java-Reasoner braucht eine JVM; reines Python
+braucht `pip install`, und man kann die Datei öffnen, die entscheidet, wo die
+Betonung liegt, und sie ändern.
 
-Die Portierungen wurden halbautonom durchgeführt: Eine KI las den Original-Quellcode und schrieb das Python, ein Mensch leitete die Arbeit und prüfte die Ausgabe gegen die ursprüngliche Binärdatei. Bei mehreren davon hat niemand auf unserer Seite jemals den Original-Quellcode gelesen. Das Modell tat es, und wir lasen die Diffs und die Paritätstests.
+Die Portierungen liefen halbautonom: Eine KI las den Originalquelltext und schrieb
+das Python, ein Mensch lenkte die Arbeit und prüfte die Ausgabe gegen die
+Original-Binärdatei. Bei mehreren Portierungen hat auf unserer Seite nie jemand den
+Originalquelltext gelesen. Das Modell hat ihn gelesen, und wir haben die Diffs und
+die Paritätstests gelesen.
 
-Das lässt eine Frage übrig, die wir nicht beantworten konnten: **Ist das Ergebnis ein abgeleitetes Werk, und wem gehört es?**
+Daraus folgt eine Frage, die wir nicht beantworten konnten: **Ist das Ergebnis ein
+abgeleitetes Werk, und wem gehört es?**
 
-Wir sind Ingenieure. Nichts hier ist Rechtsberatung, und wir sind nicht qualifiziert, welche zu geben: Dies ist eine Beschreibung einer Entscheidung, die wir getroffen haben, und der Überlegung dahinter.
+Wir sind Ingenieure. Nichts hier ist Rechtsberatung, und wir sind nicht qualifiziert,
+sie zu geben: Dies ist die Beschreibung einer Entscheidung, die wir getroffen haben,
+und der Gründe dafür.
 
 ## Zwei Fragen, die ständig vermischt werden
 
-Ein Programm durch Lesen seines Quellcodes neu zu implementieren ist nicht neu. Neu ist die Anordnung: Der Leser ist eine Maschine, der Implementierer ist dieselbe Maschine, und die Menschen in der Schleife haben das Original nie gesehen.
+Eine Neuimplementierung durch Lesen des Quelltextes ist nicht neu. Neu ist die
+Anordnung: Der Leser ist eine Maschine, der Implementierer ist dieselbe Maschine,
+und die Menschen im Ablauf haben das Original nie gesehen.
 
-Es gibt hier zwei unabhängige Fragen, fast immer zu einer zusammengefasst, obwohl man die eine mit Ja und die andere mit Nein beantworten kann.
+Es gibt hier zwei unabhängige Fragen, die fast immer zu einer verschmolzen werden,
+obwohl man die eine mit Ja und die andere mit Nein beantworten kann.
 
-1. **Kann das Ergebnis überhaupt jemandem gehören?** Urheberrecht knüpft an Werke mit Urhebern an. Wenn eine Maschine den Code produziert hat, wer ist dann der Urheber?
-2. **Ist das Ergebnis ein abgeleitetes Werk der Eingabe?** Wer auch immer es verfasst hat, falls überhaupt jemand, verletzt das Ergebnis das Original?
+1. **Kann die Ausgabe überhaupt jemandem gehören?** Das Urheberrecht knüpft an
+   Werke mit Urhebern an. Wenn eine Maschine den Code erzeugt hat, wer ist dann der
+   Urheber?
+2. **Ist die Ausgabe eine Ableitung der Eingabe?** Wer auch immer der Urheber ist,
+   falls es einen gibt: Verletzt das Ergebnis das Original?
 
-Ein **abgeleitetes Werk** ist ein Werk, das auf einem bereits bestehenden basiert, etwa eine Übersetzung oder ein Port. **Copyleft**-Lizenzen (die GPL-Familie) lassen Sie den Code unter der Bedingung verwenden und verändern, dass das, was Sie verteilen, unter denselben Bedingungen bleibt. **Permissive** Lizenzen (MIT, Apache-2.0, BSD) lassen Sie das Ergebnis innerhalb proprietärer Software ausliefern. Die **LGPL** liegt dazwischen.
+Ein **abgeleitetes Werk** ist ein Werk, das auf einem bestehenden Werk beruht, etwa
+eine Übersetzung oder eine Portierung. **Copyleft**-Lizenzen (die GPL-Familie)
+erlauben es, Code zu verwenden und zu ändern, unter der Bedingung, dass das
+Weitergegebene unter denselben Bedingungen bleibt. **Permissive** Lizenzen (MIT,
+Apache-2.0, BSD) erlauben es, das Ergebnis in proprietärer Software auszuliefern.
+Die **LGPL** liegt zwischen beiden.
 
-## Frage eins: Gibt es einen Urheber?
+## Erste Frage: Gibt es einen Urheber?
 
-Urheberrecht braucht einen menschlichen Urheber. Das US Copyright Office hat das durchgängig so vertreten, und in *Thaler v. Perlmutter* stimmte der D.C. Circuit zu: Das Urheberrechtsgesetz "verlangt, dass jedes berechtigte Werk in erster Instanz von einem Menschen verfasst wird" (Nr. 23-5233, D.C. Cir., 18. März 2025; der Oberste Gerichtshof lehnte die Zulassung der Revision im März 2026 ab). Der europäische Standard landet an einem ähnlichen Ort: Schutz erfordert die "eigene geistige Schöpfung des Urhebers", was einen Urheber voraussetzt, der schafft.
+Das Urheberrecht braucht einen menschlichen Urheber. Das US Copyright Office
+vertritt das durchgehend in seinen
+[Leitlinien zu KI](https://copyright.gov/ai/ai_policy_guidance.pdf), und in
+[*Thaler v. Perlmutter*](https://media.cadc.uscourts.gov/opinions/docs/2025/03/23-5233.pdf)
+stimmte der D.C. Circuit zu: Der Copyright Act „verlangt, dass jedes schutzfähige
+Werk zunächst von einem Menschen geschaffen wird" (No. 23-5233, D.C. Cir., 18. März
+2025). Der Supreme Court [lehnte die Annahme der Revision ab](https://www.scotusblog.com/cases/thaler-v-perlmutter/)
+(certiorari denied) am 2. März 2026 und ließ diese Entscheidung bestehen. Der
+europäische Maßstab kommt zu einem ähnlichen Ergebnis: Schutz setzt die „eigene
+geistige Schöpfung des Urhebers" voraus, und die setzt einen Urheber voraus, der
+schöpft.
 
-Keine dieser Aussagen besagt, dass KI-unterstützte Arbeit nicht schützbar wäre, nur dass das, was eine Maschine allein generiert, es nicht ist, und wo genau die Grenze fällt, hängt davon ab, wie viel ein Mensch beigetragen hat: In unseren Portierungen ist der Beitrag real, aber dünn, das Ziel auswählen, das Paket strukturieren, die Paritätsfehler beurteilen. Es ist nicht offensichtlich, dass uns das zu den Urhebern der Transkriptionsregeln macht.
+Keine der beiden Quellen sagt, KI-gestützte Werke seien nicht schützbar. Sie sagen
+nur, dass nicht geschützt ist, was eine Maschine allein erzeugt, und wo die Grenze
+liegt, hängt davon ab, wie viel ein Mensch beigetragen hat: In unseren Portierungen
+war der Beitrag real, aber gering. Wir wählten das Ziel, strukturierten das Paket
+und beurteilten die Paritätsfehler. Es ist nicht offensichtlich, dass uns das zu
+Urhebern der Transkriptionsregeln macht.
 
-Das erzeugt ein unbequemes Objekt: Eine Lizenz ist eine Erlaubniserteilung durch einen Rechteinhaber, wenn also niemand Rechte am Ergebnis hält, ist die Lizenzdatei im Wurzelverzeichnis des Repositorys Dekoration, und das Argument frisst seinen eigenen Schwanz. Wer argumentiert, dass maschinengenerierter Code niemandem gehört, argumentiert, dass die eigenen Vertriebsbedingungen nicht durchsetzbar sind, lange bevor er sich überhaupt in die Nähe der Rechte des Ursprungsprojekts begibt.
+Daraus entsteht ein unbequemer Gegenstand: Eine Lizenz ist die Erteilung einer
+Erlaubnis durch einen Rechteinhaber. Wenn niemand Rechte an der Ausgabe hält, ist die
+Lizenzdatei im Wurzelverzeichnis des Repositorys Dekoration, und das Argument beißt
+sich in den Schwanz. Wer argumentiert, maschinell erzeugter Code gehöre niemandem,
+argumentiert, dass seine eigenen Veröffentlichungsbedingungen nicht durchsetzbar
+sind, noch bevor er in die Nähe der Bedingungen des Originals kommt.
 
-## Frage zwei: Ist es abgeleitet?
+## Zweite Frage: Ist es abgeleitet?
 
-Diese kümmert sich nicht darum, wer der Urheber ist. Rechtsverletzung dreht sich um Zugang zum Original plus wesentliche Ähnlichkeit mit seiner geschützten **Ausdrucksform**, der besonderen Art, wie die Sache geschrieben wurde, nicht was sie tut, und wir hatten Zugang: Das Modell las den Quellcode, und diese Hälfte steht nicht zur Debatte.
+Diese Frage kümmert sich nicht darum, wer der Urheber ist. Eine Verletzung hängt vom
+Zugang zum Original ab und von einer wesentlichen Ähnlichkeit mit seinem
+geschützten **Ausdruck**, also der besonderen Art, wie das Ding geschrieben wurde,
+nicht mit dem, was es tut. Wir hatten Zugang: Das Modell las den Quelltext, und
+dieser Teil ist unstrittig.
 
-Die Ähnlichkeitshälfte ist, wo der Sprachenwechsel weniger zählt, als man erwarten würde. Einen Roman zu übersetzen erzeugt ein abgeleitetes Werk; die Sprache zu ändern entkräftet einen Vorwurf wörtlichen Kopierens, aber nicht einen Vorwurf bezüglich der Struktur, der Reihenfolge der Transformationen, der Zerlegung in Funktionen, der Form der Regeltabellen.
+Beim Teil der Ähnlichkeit wiegt der Wechsel der Sprache weniger, als man erwartet.
+Die Übersetzung eines Romans ist ein abgeleitetes Werk; der Sprachwechsel entkräftet
+den Vorwurf des wörtlichen Kopierens, aber nicht den Vorwurf, Struktur übernommen zu
+haben: die Reihenfolge der Transformationen, die Zerlegung in Funktionen, die Form
+der Regeltabellen.
 
-Ein Werkzeug wäscht auch nichts rein: Wenn Sie eine Kopie anleiten und das Ergebnis ausliefern, haben Sie es gemacht, und "das Modell hat es geschrieben" ist keine Verteidigung, ebenso wenig wie "der Compiler hat es ausgegeben" eine wäre.
+Auch ein Werkzeug wäscht nichts rein: Wer eine Kopie anordnet und das Ergebnis
+ausliefert, hat sie gemacht, und „das Modell hat es geschrieben" ist keine bessere
+Verteidigung als „der Compiler hat es ausgegeben".
 
-## Das stärkste Gegenargument
+## Das stärkste Argument der Gegenseite
 
-Es gibt einen ernstzunehmenden Fall dafür, dass eine sprachübergreifende Neuimplementierung in Ordnung ist. In *SAS Institute v World Programming* (EuGH, C-406/10, 2. Mai 2012) urteilte der Gerichtshof, dass "weder die Funktionalität eines Computerprogramms noch die Programmiersprache und das Format der Datendateien, die in einem Computerprogramm verwendet werden, um bestimmte seiner Funktionen zu nutzen, eine Ausdrucksform dieses Programms darstellen". Die Softwarerichtlinie (2009/24/EG, Artikel 1(2)) sagt dasselbe über die Ideen und Grundsätze, die einem Programm zugrunde liegen, und der Gerichtshof urteilte, dass ein Lizenznehmer die Funktionsweise eines Programms studieren darf, um die dahinterstehenden Ideen zu ermitteln, und sie neu implementieren darf.
+Es gibt ein ernstes Argument dafür, dass eine sprachübergreifende Neuimplementierung
+in Ordnung ist. In
+[*SAS Institute v World Programming*](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62010CJ0406)
+(EuGH, C-406/10, 2. Mai 2012) entschied das Gericht, dass „weder die Funktionalität
+eines Computerprogramms noch die Programmiersprache und das Format der
+Datendateien, die in einem Computerprogramm verwendet werden, um bestimmte seiner
+Funktionen zu nutzen, eine Ausdrucksform dieses Programms darstellen". Die
+[Softwarerichtlinie](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009L0024)
+sagt in Artikel 1 Absatz 2 dasselbe: „Ideen und Grundsätze, die irgendeinem Element
+eines Computerprogramms zugrunde liegen, einschließlich der Ideen und Grundsätze,
+die seinen Schnittstellen zugrunde liegen, sind nicht im Sinne dieser Richtlinie
+urheberrechtlich geschützt." Das Gericht entschied auch, dass ein Lizenznehmer das
+Funktionieren eines Programms beobachten, untersuchen oder testen darf, um die
+zugrunde liegenden Ideen zu ermitteln, und sie neu implementieren darf.
 
-Das bedeutet, dass das, was ein Phonemizer *tut*, diese Graphemfolge in jenes Phonem zu verwandeln, niemandem gehört: Die galicischen Betonungsregeln sind Fakten über das Galicische, und die direkte Semantik von OWL 2 ist eine veröffentlichte W3C-Spezifikation. Eine Neuimplementierung, die Verhalten statt Ausdruck reproduziert, ist rechtmäßig, und eine sprachübergreifende Neufassung liegt weit weiter von einer Rechtsverletzung entfernt als ein Kopieren und Einfügen.
+Das heißt: Was ein Phonemisierer *tut*, nämlich diese Graphemfolge in jenes Phonem
+umzuwandeln, gehört niemandem. Die galicischen Betonungsregeln sind Tatsachen über
+das Galicische, und die direkte Semantik von OWL 2 ist eine veröffentlichte
+W3C-Spezifikation. Eine Neuimplementierung, die Verhalten statt Ausdruck
+reproduziert, ist rechtmäßig, und ein Neuschreiben über Sprachgrenzen liegt viel
+weiter von einer Verletzung entfernt als ein Copy-and-paste.
 
-Die Lücke zwischen diesem Argument und unserer Situation ist die Quelle: *SAS* handelt vom Studium des Verhaltens, und unser Modell las den Code.
+Die Lücke zwischen diesem Argument und unserer Lage ist der Quelltext: *SAS* handelt
+vom Untersuchen des Verhaltens, und unser Modell hat den Code gelesen.
 
-## Der bereits existierende Präzedenzfall, und wie weit er reicht
+## Der Präzedenzfall, den es schon gibt, und wie weit er reicht
 
-Das Argument "maschinelle Ausgabe hat keinen Urheber, also greift kein Urheberrecht" ist kein Gedankenexperiment: Modelldestillation und synthetische Trainingsdaten ruhen beide darauf, branchenweit. Die klarste öffentliche Aussage dazu ist [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), ein weit verbreitetes offenes TTS-Modell, dessen Karte sagt, es wurde ausschließlich mit permissivem oder nicht urheberrechtlich geschütztem Audio trainiert, und listet unter den zulässigen Quellen auf:
+Das Argument „Maschinenausgabe hat keinen Urheber, also entsteht kein Urheberrecht"
+ist kein Gedankenexperiment: Modelldestillation und synthetische Trainingsdaten
+beruhen beide darauf, branchenweit. Die klarste öffentliche Aussage ist
+[Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), ein weit verbreitetes
+offenes TTS-Modell, dessen Karte angibt, es sei ausschließlich mit permissiven oder
+nicht urheberrechtlich geschützten Audiodaten trainiert worden. Unter den zulässigen
+Quellen steht:
 
-> Synthetisches Audio, das von geschlossenen TTS-Modellen großer Anbieter generiert wurde
+> Synthetic audio generated by closed TTS models from large providers
 
-mit einer Fußnote zu den [KI-Politik-Leitlinien](https://copyright.gov/ai/ai_policy_guidance.pdf) des US Copyright Office: Maschinelle Ausgabe hat keinen menschlichen Urheber, also besteht nichts, das durch Training darauf verletzt werden könnte. Das Modell wird unter Apache-2.0 ausgeliefert, und die Karte schließt auch synthetisches Audio von *offenen* TTS-Modellen und von benutzerdefinierten Stimmklonen aus, ein Zeichen dafür, dass die Autoren ausgearbeitet haben, wo das Argument aufhört.
+mit einer Fußnote auf die
+[KI-Leitlinien](https://copyright.gov/ai/ai_policy_guidance.pdf) des US Copyright
+Office: Maschinenausgabe hat keinen menschlichen Urheber, also besteht nichts, was
+man durch Training darauf verletzen könnte. Das Modell erscheint unter Apache-2.0,
+und die Karte schließt auch synthetisches Audio von *offenen* TTS-Modellen und
+eigene Stimmklone aus, ein Zeichen, dass die Autoren herausgearbeitet haben, wo das
+Argument endet.
 
-Dieser Präzedenzfall löst die andere Hälfte des Problems. Kokoros Argument betrifft die **Eingabe**: Was sie konsumierten, war selbst maschinengeneriert, sodass der Anspruch lautet, es habe von vornherein kein Urheberrecht getragen. Unsere Situation ist das Spiegelbild: Was wir konsumierten, das C von espeak-ng, das C++ von Cotovía und das Java von HermiT, ist von Menschen geschrieben und urheberrechtlich geschützt, von namentlich genannten Personen an namentlich genannten Universitäten, und was *herauskam*, war maschinengeschrieben. Das Argument landet also auf unserer Ausgabe, nicht auf unserer Eingabe, und wandert nicht stromaufwärts.
+Dieser Präzedenzfall löst die andere Hälfte des Problems nicht. Das Argument von
+Kokoro betrifft die **Eingabe**: Was sie verbrauchten, war selbst maschinell erzeugt,
+also trug es nach ihrer Behauptung von Anfang an kein Urheberrecht. Unsere Lage ist
+das Spiegelbild: Was wir verbrauchten, das C von espeak-ng, das C++ von Cotovia und
+das Java von HermiT, ist von Menschen geschrieben und urheberrechtlich geschützt,
+mit benannten Urhebern an benannten Universitäten. Was herauskam, ist maschinell
+geschrieben. Das Argument trifft also unsere Ausgabe, nicht unsere Eingabe, und
+reicht nicht flussaufwärts.
 
-Es gibt eine weitere Asymmetrie: Kokoros verbleibendes Risiko ist, wenn überhaupt, vertraglicher und nicht urheberrechtlicher Natur, und diese Verpflichtung überlebt auch dort, wo das Urheberrecht es nicht tut. Copyleft funktioniert nicht so; niemand klickt auf "Ich stimme zu" bei der GPL, und sie bindet Sie nur, wenn das, was Sie gemacht haben, ein abgeleitetes Werk ist.
+Es gibt eine weitere Asymmetrie: Kokoros verbleibendes Risiko, wenn überhaupt, ist
+vertraglich und nicht urheberrechtlich, und diese Pflicht besteht auch dort fort,
+wo das Urheberrecht endet. Copyleft funktioniert nicht so. Niemand klickt bei der
+GPL auf „Ich stimme zu", und sie bindet nur, wenn das, was man gemacht hat, ein
+abgeleitetes Werk ist.
 
-Damit fällt die Sache zurück auf die Frage, die niemand beantwortet hat. Wenn eine sprachübergreifende, maschinengeschriebene Neuimplementierung kein abgeleitetes Werk ist, griff die GPL nie. Wenn es eines ist, galt sie ab der ersten Zeile. Es gibt keinen dritten Zustand.
+Es fällt also auf die Frage zurück, die niemand beantwortet hat. Wenn eine
+sprachübergreifende, maschinell geschriebene Neuimplementierung kein abgeleitetes
+Werk ist, wurde die GPL nie berührt. Wenn sie eines ist, galt sie von der ersten
+Zeile an. Einen dritten Zustand gibt es nicht.
 
-## Clean Rooms, und ob zwei Modelle eines ergeben
+## Clean Rooms, und ob zwei Modelle einen ergeben
 
-Die klassische Antwort auf dieses Problem ist das Clean-Room-Protokoll: Ein Team liest das Original und schreibt eine funktionale Spezifikation dessen, was das Programm tut, und ein zweites Team, das das Original nie gesehen hat, implementiert nur aus dieser Spezifikation. So wurde das PC-BIOS neu implementiert, und deshalb überlebte es.
+Die klassische Antwort auf dieses Problem ist das Clean-Room-Verfahren: Ein Team
+liest das Original und schreibt eine funktionale Spezifikation dessen, was das
+Programm tut, und ein zweites Team, das das Original nie gesehen hat, implementiert
+nur nach dieser Spezifikation. So wurde das PC-BIOS neu implementiert, und deshalb
+hielt es stand.
 
-Der naheliegende moderne Schritt lässt ein Modell lesen und beschreiben und ein anderes Modell mit frischem Kontext implementieren, strukturell dasselbe Protokoll. Es hat die richtige Form, aber ein Clean Room ist kein technisches Konstrukt, sondern ein **beweisrechtliches**, dessen gesamter Wert darin besteht, die Trennung jemandem gegenüber zu demonstrieren, der annimmt, man habe geschummelt. Die Zwei-Modell-Version bedeutet nur dann etwas, wenn die Disziplin durchgehend eingehalten wird:
+Der naheliegende moderne Schritt lässt ein Modell lesen und beschreiben und ein
+anderes Modell mit frischem Kontext implementieren, strukturell dasselbe Verfahren.
+Es hat die richtige Form, aber ein Clean Room ist kein technisches Konstrukt, sondern
+ein **Beweiskonstrukt**, dessen ganzer Wert darin besteht, jemandem, der von Betrug
+ausgeht, die Trennung nachzuweisen. Die Zwei-Modelle-Version bedeutet nur dann etwas,
+wenn die Disziplin hält:
 
-- Die beiden Seiten teilen sich tatsächlich nie Kontext. Nicht "wir haben es gebeten zu vergessen", sondern getrennte Läufe, getrennte Transkripte.
-- Die Spezifikation trägt Verhalten und nichts sonst. Kein Pseudocode, der den Kontrollfluss des Originals widerspiegelt. Keine Bezeichnernamen. Keine Funktionsreihenfolge. Das ist Ausdruck, und eine Spezifikation voll davon ist das Original in Verkleidung.
-- Die Aufzeichnungen beider Seiten werden aufbewahrt, denn ein Clean Room, den man nicht belegen kann, ist eine Geschichte.
+- Die beiden Seiten teilen nie Kontext. Nicht „wir haben ihm gesagt, es soll
+  vergessen", sondern getrennte Läufe, getrennte Protokolle.
+- Die Spezifikation enthält Verhalten und sonst nichts. Kein Pseudocode, der den
+  Kontrollfluss des Originals spiegelt. Keine Bezeichnernamen. Keine Funktionsreihenfolge.
+  Das ist Ausdruck, und eine Spezifikation voller solcher Dinge ist das Original im
+  Kostüm.
+- Die Aufzeichnungen beider Seiten werden aufbewahrt, denn ein Clean Room, den man
+  nicht belegen kann, ist eine Geschichte.
 
-Wenn die lesende Seite Struktur ausgibt, geht die Kontamination direkt durch, und man hat ein abgeleitetes Werk mit zusätzlichen Schritten und einer höheren Token-Rechnung.
+Wenn die lesende Seite Struktur ausgibt, geht die Kontamination direkt durch, und man
+hat ein abgeleitetes Werk mit zusätzlichen Schritten und einer größeren Token-Rechnung.
 
-Wir haben das nicht getan: Das implementierende Modell las den Quellcode direkt, weshalb im README von pycotovia öffentlich steht:
+Wir haben das nicht getan: Das implementierende Modell las den Quelltext direkt.
+Deshalb steht in der README von pycotovia öffentlich:
 
-> Weil die implementierende KI **den GPL-Quellcode gelesen hat**, ist dies **keine Clean-Room-Neuimplementierung**, und wir erheben keinen solchen Anspruch. Es ist ein aus der Quelle abgeleiteter Port.
+> Because the implementing AI **read the GPL source**, this is **not a
+> clean-room reimplementation** and we make no such claim. It is a
+> source-derived port.
 
-Wir haben lieber diesen Satz niedergeschrieben, als ihn später beantworten zu müssen.
+Wir haben das lieber aufgeschrieben, als es später beantworten zu müssen.
 
 ## Was wir getan haben
 
-Wir haben die ursprünglichen Lizenzen beibehalten: Copyleft rein, Copyleft raus; permissiv rein, permissiv raus. [espyak](https://github.com/TigreGotico/espyak) ist GPL-3.0-or-later, passend zu espeak-ng; nicht einmal ein schwieriger Fall, da es die eigenen Datendateien von espeak-ng unverändert bündelt (`dictsource`, `phsource`, `lang`), und keine Urheberschaftstheorie berührt unverändert kopierte Dateien. [pycotovia](https://github.com/TigreGotico/pycotovia) ist GPL-3.0, passend zu Cotovía (GPL-3.0+). [ahotts-g2p](https://github.com/TigreGotico/ahotts-g2p) und [pyAhoTTS-Iparrahotsa](https://github.com/TigreGotico/pyAhoTTS-Iparrahotsa) sind GPL-3.0, passend zu AhoTTS. [pyeye](https://github.com/TigreGotico/pyeye) ist MIT, passend zu EYE.
+Wir behielten die Lizenzen der Originale: Copyleft hinein, Copyleft heraus;
+permissiv hinein, permissiv heraus. `espyak` steht unter GPL-3.0-or-later wie
+espeak-ng; das ist nicht einmal ein schwieriger Fall, denn es enthält die eigenen
+Datendateien von espeak-ng unverändert (`dictsource`, `phsource`, `lang`), und keine
+Theorie der Urheberschaft berührt unverändert kopierte Dateien. `pycotovia` steht
+unter GPL-3.0 wie Cotovia (GPL-3.0+). `ahotts-g2p` und `pyAhoTTS-Iparrahotsa` stehen
+unter GPL-3.0 wie AhoTTS. `pyeye` steht unter MIT wie EYE. `pyhermit` steht unter
+LGPL-3.0 wie HermiT.
 
-Wir haben das nicht getan, weil wir festgestellt hätten, dass es erforderlich sei, sondern weil die Asymmetrie die Entscheidung traf, ohne die Antwort zu brauchen: Copyleft kostet uns hier fast nichts, während eine permissive Lizenz auf etwas, das Copyleft hätte sein sollen, der schlimmere Fehler ist, spät entdeckt und öffentlich, nachdem andere Leute darauf unter Bedingungen aufgebaut haben, die man nicht anbieten durfte.
+Wir taten das nicht, weil wir festgestellt hätten, dass es nötig war, sondern weil
+die Asymmetrie die Entscheidung traf, ohne die Antwort zu brauchen: Copyleft kostet
+uns hier fast nichts, während eine permissive Lizenz auf etwas, das Copyleft hätte
+sein müssen, der schlimmere Fehler ist, spät und öffentlich entdeckt, nachdem andere
+auf Bedingungen aufgebaut haben, die wir nicht anbieten durften.
 
-Diese Asymmetrie lohnt sich generell zu beobachten: Nichts beschwert sich, wenn ein struktureller Port eines LGPL-Originals in der Übersetzung leise zu Apache-2.0 wird. HermiT ist LGPL, und unser Python-Port trägt LGPL-3.0, passend dazu. Der Rest der Sammlung förderte zwei weitere, beide unspektakulär zutage: einen Wrapper, der Apache-2.0 deklariert, dessen Ursprungsprojekt aber MIT ist, und Repositorys, deren README eine Lizenz nannte, zu der keine passende Datei existierte. Man prüft, man behebt, was zu beheben ist, und die interessante Frage bleibt offen.
+Auf diese Asymmetrie lohnt es sich allgemein zu achten: Niemand beschwert sich, wenn
+eine strukturelle Portierung eines LGPL-Originals bei der Übersetzung stillschweigend
+zu Apache-2.0 wird. Beim Durchgang durch die ganze Menge fanden wir zwei solche
+Fälle, beide undramatisch: einen Wrapper, der Apache-2.0 angab, obwohl das Original
+MIT ist, und Repositorys, deren README eine Lizenz nannte, zu der es keine Datei gab.
+Man prüft, korrigiert, was zu korrigieren ist, und die interessante Frage bleibt
+offen.
 
-Man muss die Rechtsfrage nicht lösen, um diese Entscheidung zu treffen; man wählt den Zweig, bei dem Irren überlebbar ist.
+Man muss das Recht nicht klären, um diese Entscheidung zu treffen; man nimmt den
+Zweig, auf dem ein Irrtum verkraftbar ist.
 
-## Dieselbe Frage, in die andere Richtung gerichtet
+## Dieselbe Frage, in die andere Richtung
 
-Dieselbe Logik gilt für Code, den wir empfangen: Jemand öffnet eine Pull Request, geschrieben von einem Modell, und die Frage ist, was er uns damit gewährt.
+Dieselbe Logik gilt für Code, den wir erhalten: Jemand öffnet einen Pull Request, den
+ein Modell geschrieben hat, und die Frage ist, was er uns damit gewährt.
 
-Die meisten Projekte handhaben das mit dem [Developer Certificate of Origin](https://developercertificate.org/): der `Signed-off-by:`-Zeile, die bestätigt, dass Sie den Beitrag selbst erstellt haben, oder dass er aus einer kompatiblen Quelle stammt, die Sie einreichen dürfen. So stellen der Linux-Kernel und QEMU fest, woher ihr Code stammt.
+Die meisten Projekte lösen das mit dem
+[Developer Certificate of Origin](https://developercertificate.org/): die Zeile
+`Signed-off-by:`, die bescheinigt, dass man den Beitrag selbst geschrieben hat oder
+dass er aus einer kompatiblen Quelle stammt, die einzureichen man berechtigt ist. So
+stellen der Linux-Kernel und QEMU fest, woher ihr Code kommt.
 
-Bei einem maschinengeschriebenen Patch ist keiner der beiden Zweige einfach wahr: Wenn maschinelle Ausgabe kein Urheberrecht trägt, hält der Beitragende keine Rechte daran; wenn sie stattdessen von Trainingsdaten abgeleitet ist, gehören die Rechte demjenigen, der diese Daten geschrieben hat. So oder so können sie nicht gewähren, was sie nicht besitzen, und die Signatur überträgt, ohne unehrlich zu sein, etwas, das nie ihnen gehörte.
+Bei einem maschinell geschriebenen Patch trifft keine der beiden Alternativen ohne
+Weiteres zu: Wenn Maschinenausgabe kein Urheberrecht trägt, hält der Beitragende
+keine Rechte daran. Wenn sie stattdessen aus Trainingsdaten abgeleitet ist, gehören
+die Rechte demjenigen, der diese Daten geschrieben hat. So oder so kann man nicht
+gewähren, was man nicht hält, und die Unterschrift, obwohl nicht unehrlich,
+überträgt etwas, das nie das Eigene war.
 
-Die Konsequenzen unterscheiden sich stark. Im ersten Zweig kann Material, das niemandem gehört, von jedem verwendet werden, aber Copyleft kann nicht an Material anknüpfen, das keins trägt, sodass ein GPL-Projekt, das maschinengeschriebene Patches aufnimmt, still Teile ansammelt, die seine eigene Lizenz möglicherweise nicht erreicht. Der zweite hat Zähne: Wenn ein Modell auswendig gelernte Trainingsdaten wortwörtlich reproduziert, häufiger bei Idiomen als bei neuartiger Logik, haben Sie fremden urheberrechtlich geschützten Code akzeptiert, auf Zusicherung eines Beitragenden, der keine Möglichkeit hatte, das zu prüfen, und das trifft die Projekte mit der sorgfältigsten Provenienz am härtesten.
+Die Folgen unterscheiden sich stark. Im ersten Fall kann Material, das niemandem
+gehört, von jedem verwendet werden, aber Copyleft kann nicht an Material haften, das
+kein Urheberrecht trägt. Ein GPL-Projekt, das maschinell geschriebene Patches
+aufnimmt, sammelt also stillschweigend Teile an, die seine eigene Lizenz
+möglicherweise nicht erreicht. Der zweite Fall hat Zähne: Wenn ein Modell
+auswendig gelernte Trainingsdaten wörtlich wiedergibt, was bei Redewendungen häufiger
+vorkommt als bei neuer Logik, hat man fremden urheberrechtlich geschützten Code auf
+die Zusicherung eines Beitragenden hin akzeptiert, der keine Möglichkeit hatte, ihn
+zu prüfen, und das trifft die Projekte mit der sorgfältigsten Herkunftsprüfung am
+härtesten.
 
-Debian arbeitet gerade daran. Eine [Generalresolution zur LLM-Nutzung](https://www.debian.org/vote/2026/vote_002) erreichte im Juli 2026 ihre Diskussionsphase, mit Vorschlägen, die von einem vollständigen Verbot LLM-unterstützter Beiträge bis zur Erlaubnis unter Offenlegung und Verantwortlichkeit reichen, und nichts ist entschieden. Ein [früherer Versuch im Jahr 2024](https://lwn.net/Articles/972331/) endete ebenfalls ohne Entschließung: Der Einwand war nicht, dass das Anliegen unbegründet sei, sondern dass eine Regel, die niemand durchsetzen kann, es nicht wert ist, angenommen zu werden.
+Debian arbeitet daran. Eine
+[allgemeine Abstimmung über die Nutzung von LLMs](https://www.debian.org/vote/2026/vote_002)
+erreichte im Juli 2026 die Diskussionsphase, mit Optionen vom völligen Verbot
+LLM-gestützter Beiträge bis zur Erlaubnis unter Offenlegung und Verantwortung, und
+nichts ist entschieden. Auch ein
+[früherer Versuch 2024](https://lwn.net/Articles/972331/) endete ohne Beschluss: Der
+Einwand war nicht, dass die Sorge unbegründet sei, sondern dass eine Regel, die
+niemand durchsetzen kann, nicht annehmenswert ist.
 
-Wir sind schlecht positioniert, um streng zu sein: Wir liefern von einem Modell geschriebene Ports aus, und ein Projekt, das maschinengeschriebenen Code veröffentlicht und maschinengeschriebene Beiträge zugleich ablehnt, vertritt zwei unvereinbare Positionen.
+Wir sind schlecht platziert, um streng zu sein: Wir liefern Portierungen aus, die ein
+Modell geschrieben hat, und ein Projekt, das maschinell geschriebenen Code
+veröffentlicht, aber maschinell geschriebene Beiträge ablehnt, vertritt zwei
+unvereinbare Positionen zugleich.
 
-Lizenzierung ist nicht die einzige Achse, entlang derer dieses Argument verläuft, auch wenn es die ist, um die es in diesem Beitrag geht. Codeberg verabschiedete im Juli 2026 zwei von den Mitgliedern genehmigte Anträge und [legte seine Begründung dar](https://blog.codeberg.org/protecting-our-floss-commons-from-llms.html), fast ohne Lizenzen zu erwähnen: Energie- und Hardwarekosten, Crawler-Traffic, ungepflegte Einmal-Projekte und die Prüflast, die Beiträge mit geringem Aufwand den Maintainern auferlegen. Das ist getrennt von der Frage, ob der Code lizenziert werden kann. Debian stimmt über die erste Frage ab und hat nicht abgeschlossen; Codeberg hat zur zweiten gehandelt.
+Lizenzierung ist nicht die einzige Achse, entlang der dieses Argument läuft, auch
+wenn sie die ist, um die es in diesem Beitrag geht. Codeberg nahm im Juli 2026 zwei
+von den Mitgliedern gebilligte Anträge an und
+[legte seine Begründung dar](https://blog.codeberg.org/protecting-our-floss-commons-from-llms.html),
+fast ohne Lizenzen zu erwähnen: Energie- und Hardwarekosten, Crawler-Verkehr,
+unbetreute Wegwerfprojekte und die Prüflast, die Patches mit geringem Aufwand den
+Betreuern aufbürden. Das ist getrennt von der Frage, ob der Code lizenziert werden
+kann. Debian stimmt über die erste ab und ist zu keinem Schluss gekommen; Codeberg
+hat zur zweiten gehandelt.
 
-## Der Teil, von dem wir nicht so tun werden, als sei er geklärt
+## Der Teil, den wir nicht als geklärt ausgeben werden
 
-Vielleicht hätten wir das alles gar nicht tun müssen.
+Vielleicht hätten wir nichts davon tun müssen.
 
-Betrachten Sie die drei Argumente zusammen. Funktionalität ist nicht geschützt, der EuGH sagte das direkt. Rein maschinell generierte Ausgabe hat möglicherweise keinen menschlichen Urheber, sodass es möglicherweise kein neues Urheberrecht gibt, um das man sich sorgen müsste, und, unbequemerweise, auch keins von uns. Und ein Zwei-Modell-Protokoll, das mit echter Disziplin durchgeführt wird, könnte ein echter Clean Room sein, in welchem Fall der Port nie geschützten Ausdruck berührte.
+Man nehme die drei Argumente zusammen. Funktionalität ist nicht geschützt; der EuGH
+hat das direkt gesagt. Rein maschinell erzeugte Ausgabe hat womöglich keinen
+menschlichen Urheber, also gibt es womöglich kein neues Urheberrecht, um das man sich
+sorgen müsste, und, unangenehm, auch keines von uns. Und ein Zwei-Modelle-Verfahren,
+das mit echter Disziplin läuft, könnte ein echter Clean Room sein, wobei die
+Portierung nie geschützten Ausdruck berührt hätte.
 
-Wenn alle drei zutreffen, hätten einige dieser Ports mit gutem Gewissen permissiv lizenziert werden können. Wenn keins davon zutrifft, war unsere konservative Wahl schlicht richtig. Wir wissen nicht, welcher Fall zutrifft, wir haben es nicht getestet, und wir haben kein Interesse daran, der Fall zu sein, der das klärt.
+Wenn alle drei zutreffen, hätten sich einige dieser Portierungen mit gutem Gewissen
+permissiv lizenzieren lassen. Wenn keines zutrifft, war unsere vorsichtige Wahl
+schlicht richtig. Wir wissen nicht, was gilt, wir haben es nicht getestet, und wir
+wollen nicht der Fall sein, der es entscheidet.
 
-Die Frage verschwindet nicht dadurch, dass sie ignoriert wird. Diese Art des Portierens wird alltäglich, und es gibt eine enorme Menge ungepflegten C-Codes, den es wert ist, an einen Ort zu bewegen, an dem er gepflegt werden kann. Jeder dieser Ports stellt sich denselben beiden Fragen, und die meisten werden antworten, indem sie nicht fragen. Ebenso wie jedes Projekt, das einen Patch zusammenführt, den es nicht selbst geschrieben hat, das heißt, alle.
+Die Frage verschwindet nicht, wenn man sie ignoriert. Diese Art des Portierens wird
+alltäglich, und es gibt sehr viel unbetreutes C, das es wert ist, dorthin gebracht zu
+werden, wo man es pflegen kann. Jede dieser Portierungen steht vor denselben zwei
+Fragen, und die meisten werden antworten, indem sie nicht fragen. So wird es jedes
+Projekt halten, das einen Patch übernimmt, den es nicht selbst geschrieben hat, also
+alle.
