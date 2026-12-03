@@ -69,7 +69,7 @@ Todas las capas por encima de esta pueden asumir que la conversión de notación
 
 ### El motor: orthography2ipa
 
-[orthography2ipa](https://github.com/TigreGotico/orthography2ipa) es el motor translingüe. Toma una especificación de lengua, una descripción declarativa de las reglas de grafema a fonema de esa lengua, y un fragmento de texto, y produce IPA. Incluye 1.108 especificaciones con reglas de transcripción, para **900 lenguas**. De esas lenguas, 554 tienen especificaciones con una descripción citada, con acento y un conjunto de referencia medido. `available_codes()` también devuelve códigos stub, que tienen nombre, familia y escritura pero no reglas, así que cuenta solo las especificaciones que no son stubs:
+[orthography2ipa](https://github.com/TigreGotico/orthography2ipa) es el motor translingüe. Toma una especificación de lengua, una descripción declarativa de las reglas de grafema a fonema de esa lengua, y un fragmento de texto, y produce IPA. Incluye 1.108 especificaciones con reglas de transcripción, para **900 lenguas**. De esas lenguas, 554 tienen especificaciones con una descripción citada, con acento. `available_codes()` también devuelve códigos stub, que tienen nombre, familia y escritura pero no reglas, así que cuenta solo las especificaciones que no son stubs:
 
 ```python
 # orthography2ipa 7.144.1a2

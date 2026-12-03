@@ -1,6 +1,6 @@
 ---
 title: "面向 900 种语言的字素到 IPA 转换"
-description: "orthography2ipa 是一个纯数据、以语言学为根基的资源，它将拼写映射到 IPA，并为 900 种语言建模音素如何以音位变体的形式在语境中显现，其中 554 种有出处明确的描述、重音标注和实测的金标准集，涵盖 20+ 个语系。它包含一个候选词格（lattice）、一个最大匹配（maximal-munch）分词器、音系与文字距离度量、方言谱系，以及一套经模式校验、引用至方言学文献的规范集——没有训练权重，完全可自托管。"
+description: "orthography2ipa 是一个纯数据、以语言学为根基的资源，它将拼写映射到 IPA，并为 900 种语言建模音素如何以音位变体的形式在语境中显现，其中 554 种有出处明确的描述和重音标注，涵盖 20+ 个语系。它包含一个候选词格（lattice）、一个最大匹配（maximal-munch）分词器、音系与文字距离度量、方言谱系，以及一套经模式校验、引用至方言学文献的规范集——没有训练权重，完全可自托管。"
 date: 2026-01-15
 lang: zh
 updated: 2026-08-01
@@ -17,7 +17,7 @@ tags:
 draft: false
 ---
 
-**[orthography2ipa](https://github.com/TigreGotico/orthography2ipa)** 是一个纯数据的 Python 包——声明式 JSON、轻薄可插拔的逻辑、没有训练权重——它将拼写映射到 IPA，并建模这些音素如何在语境中显现。它包含 **1,108 个规范，为 900 种语言提供转写规则**，其中 **554 种语言有出处明确的描述、重音标注和实测的金标准集**，横跨 **20+ 个语系**。安装它、读取数据、fork 数据。没有任何东西藏在检查点里。
+**[orthography2ipa](https://github.com/TigreGotico/orthography2ipa)** 是一个纯数据的 Python 包——声明式 JSON、轻薄可插拔的逻辑、没有训练权重——它将拼写映射到 IPA，并建模这些音素如何在语境中显现。它包含 **1,108 个规范，为 900 种语言提供转写规则**，其中 **554 种语言有出处明确的描述和重音标注**，横跨 **20+ 个语系**。安装它、读取数据、fork 数据。没有任何东西藏在检查点里。
 
 它是下游一切之下的音系层：它产出的候选词格被阿拉伯语 TTS 前端 [arbtok](https://github.com/TigreGotico/arbtok)、葡萄牙语的 [TugaPhone](https://github.com/TigreGotico/tugaphone) 和 [silabificador](https://github.com/TigreGotico/silabificador) 技术栈（见 **[面向葡萄牙语音节与音素的经典 NLP](/zh/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)**）、[Barranquenho 音素转换器](/zh/blog/2025-12-12-barranquenho)、米兰达语音素转换器，以及 **[能在土豆上运行的 TTS](/zh/blog/2026-05-10-tts-that-runs-on-a-potato)** 的音素基础所消费。
 

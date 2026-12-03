@@ -1,6 +1,6 @@
 ---
 title: "900개 언어를 위한 자소-IPA 변환"
-description: "orthography2ipa는 철자를 IPA에 매핑하고, 음소가 이음(allophone)으로 실현되는 방식을 20개 이상의 어족에 걸친 900개 언어(그중 554개는 출처가 있는 기술, 강세, 측정된 골드 세트를 갖춤)의 규칙으로 모델링하는 순수 데이터 기반의 언어학적 근거를 갖춘 리소스입니다. 후보 격자(lattice), 최대 일치(maximal-munch) 토크나이저, 음운론적·문자적 거리 지표, 방언 계보, 그리고 방언학 문헌에 인용된 스키마 검증 사양 집합을 제공하며, 학습된 가중치 없이 완전히 자체 호스팅이 가능합니다."
+description: "orthography2ipa는 철자를 IPA에 매핑하고, 음소가 이음(allophone)으로 실현되는 방식을 20개 이상의 어족에 걸친 900개 언어(그중 554개는 출처가 있는 기술과 강세를 갖춤)의 규칙으로 모델링하는 순수 데이터 기반의 언어학적 근거를 갖춘 리소스입니다. 후보 격자(lattice), 최대 일치(maximal-munch) 토크나이저, 음운론적·문자적 거리 지표, 방언 계보, 그리고 방언학 문헌에 인용된 스키마 검증 사양 집합을 제공하며, 학습된 가중치 없이 완전히 자체 호스팅이 가능합니다."
 date: 2026-01-15
 updated: 2026-08-01
 lang: ko
@@ -17,7 +17,7 @@ tags:
 draft: false
 ---
 
-**[orthography2ipa](https://github.com/TigreGotico/orthography2ipa)**는 순수 데이터 기반의 Python 패키지입니다 — 선언적 JSON, 얇고 플러그 가능한 로직, 학습된 가중치 없음 — 철자를 IPA에 매핑하고 그 음소들이 문맥 속에서 어떻게 실현되는지를 모델링합니다. 이 패키지는 **900개 언어에 대한 전사 규칙을 담은 1,108개의 사양**을 제공하며, **그중 554개 언어는 출처가 있는 기술, 강세, 측정된 골드 세트를 갖추었고**, **20개 이상의 어족**에 걸쳐 있습니다. 설치하고, 데이터를 읽고, 데이터를 포크하십시오. 체크포인트에 숨겨진 것은 아무것도 없습니다.
+**[orthography2ipa](https://github.com/TigreGotico/orthography2ipa)**는 순수 데이터 기반의 Python 패키지입니다 — 선언적 JSON, 얇고 플러그 가능한 로직, 학습된 가중치 없음 — 철자를 IPA에 매핑하고 그 음소들이 문맥 속에서 어떻게 실현되는지를 모델링합니다. 이 패키지는 **900개 언어에 대한 전사 규칙을 담은 1,108개의 사양**을 제공하며, **그중 554개 언어는 출처가 있는 기술과 강세를 갖추었고**, **20개 이상의 어족**에 걸쳐 있습니다. 설치하고, 데이터를 읽고, 데이터를 포크하십시오. 체크포인트에 숨겨진 것은 아무것도 없습니다.
 
 이 패키지는 하위의 모든 것 아래에 놓인 음운론 계층입니다. 이것이 만들어내는 후보 격자는 아랍어 TTS 프론트엔드 [arbtok](https://github.com/TigreGotico/arbtok), 포르투갈어 [TugaPhone](https://github.com/TigreGotico/tugaphone)과 [silabificador](https://github.com/TigreGotico/silabificador) 스택(**[포르투갈어 음절과 음소를 위한 고전 NLP](/ko/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)** 참조), [바랑케뉴어 음소화기](/ko/blog/2025-12-12-barranquenho), 미란다어 음소화기, 그리고 **[감자에서도 돌아가는 TTS](/ko/blog/2026-05-10-tts-that-runs-on-a-potato)**의 음소 근거가 소비합니다.
 
