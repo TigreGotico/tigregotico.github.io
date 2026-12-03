@@ -60,7 +60,7 @@ On that corpus, the overall exact match is 95.8% over 9,303 conversions, and tok
 | AO1990 (Portugal) to AO1990 (Brazil) | 90.9% (1,208 of 1,329) |
 | AO1990 (Brazil) to AO1990 (Portugal) | 91.3% (1,213 of 1,329) |
 
-The pairs that cross the Atlantic are the weakest, because Portugal and Brazil also differ in vocabulary (`ficheiro` and `arquivo`), and a spelling converter does not translate. Among the feature families, words with a hyphen are the weakest, at 84.4% over 385 conversions.
+The pairs that cross the Atlantic are the weakest. Among the feature families, words with a hyphen are the weakest, at 84.4% over 385 conversions.
 
 The second test uses data that others wrote. The Portal da Língua Portuguesa of the ILTEC publishes the Novo Acordo word lists, which show the old and the new form of each word. We took these lists as a dataset and checked whether the converter gives the listed form.
 
