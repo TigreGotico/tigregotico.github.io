@@ -7,12 +7,15 @@ export type Locale = 'en' | 'pt' | 'es' | 'de' | 'nl' | 'fr' | 'it' | 'ru' | 'ar
 
 export const locales: Locale[] = ['en', 'pt', 'es', 'de', 'nl', 'fr', 'it', 'ru', 'ar', 'fa', 'hi', 'zh', 'ko', 'ja'];
 
-/** Endonym shown in the language switcher. */
+/** Matches a leading locale segment; the English default has none. */
+export const localePrefix = /^\/(pt|es|de|nl|fr|it|ru|ar|fa|hi|zh|ko|ja)(?=\/|$)/;
+
 /** Text direction per locale. */
 export const dir: Record<Locale, 'ltr' | 'rtl'> = {
   en: 'ltr', pt: 'ltr', es: 'ltr', de: 'ltr', nl: 'ltr', fr: 'ltr', it: 'ltr', ru: 'ltr', ar: 'rtl', fa: 'rtl', hi: 'ltr', zh: 'ltr', ko: 'ltr', ja: 'ltr',
 };
 
+/** Endonym shown in the language switcher. */
 export const languageNames: Record<Locale, string> = {
   en: 'English',
   pt: 'Português',

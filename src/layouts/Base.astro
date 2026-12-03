@@ -7,10 +7,8 @@ import Reveal from '../components/Reveal.astro';
 import Icon from '../components/Icon.astro';
 import { site } from '../data/site';
 import { postLocales } from '../lib/postLocales';
-import { ui, dir, navItems, localePath, translatedPaths, locales, languageNames, langNote, type Locale } from '../i18n';
-// All self-hosted Inter latin weight files (400/500/600/700) are byte-identical
-// in this repo's font assets, so a single preload covers every weight used
-// above the fold (body text and header/nav semibold).
+import { ui, dir, navItems, localePath, localePrefix, translatedPaths, locales, languageNames, langNote, type Locale } from '../i18n';
+// All Inter latin weight files are byte-identical, so one preload covers every weight.
 import interLatin400 from '../assets/fonts/inter-400-latin.woff2';
 
 interface Props {
@@ -29,34 +27,33 @@ const props = Astro.props;
 const locale: Locale = props.locale ?? 'en';
 const t = ui[locale];
 const base = import.meta.env.BASE_URL;
-// Emit trailing-slash URLs to match canonicals/sitemap and avoid Pages 301s.
-const navLink = (href: string) =>
-  (base.replace(/\/$/, '') + (() => {
-    const p = localePath(locale, href);
-    return p === '/' ? '/' : p + '/';
-  })()).replace(/\/\/+$/, '/');
+const baseNoSlash = base.replace(/\/$/, '');
+const withSlash = (p: string) => (p === '/' ? '/' : p + '/');
+// Trailing-slash URLs match canonicals and the sitemap, and avoid Pages 301s.
+const url = (path: string) => (baseNoSlash + withSlash(path)).replace(/\/\/+$/, '/');
+const navLink = (href: string) => url(localePath(locale, href));
+// Pages that exist only in English (e.g. the demo) keep unprefixed URLs.
+const enLink = url;
 
-// Mark the current section active (matches /section and /section/...).
 const here = Astro.url.pathname.replace(/\/$/, '');
+// Matches /section and /section/...
 const isActive = (href: string) => {
   const target = navLink(href).replace(/\/$/, '');
-  if (href === '/') return here === target;
-  return here === target || here.startsWith(target + '/');
+  return href === '/' ? here === target : here === target || here.startsWith(target + '/');
 };
+const nav = navItems(locale).map((item) => ({
+  label: item.label,
+  href: navLink(item.href),
+  active: isActive(item.href),
+}));
 
-// Language switcher: for each locale, resolve the counterpart of the current
-// page. Strip the current locale prefix to a canonical path, then map it into
-// each target locale (falling back to a section root or home when the exact
-// page has no translation).
-const baseNoSlash = base.replace(/\/$/, '');
+// Language switcher: map the current page into each locale. A page without
+// a translation falls back to its section root, then to home; a blog post
+// falls back to the blog index.
 const sitePath = (here.startsWith(baseNoSlash) ? here.slice(baseNoSlash.length) : here) || '/';
-const localePrefix = /^\/(pt|es|de|nl|fr|it|ru|ar|fa|hi|zh|ko|ja)(?=\/|$)/;
 const enPath = sitePath.replace(localePrefix, '') || '/';
-// A translated post sits at the same slug under src/content/blog/<locale>/.
-// A locale without the translation links to its blog index.
 const isBlogPost = /^\/blog\/.+/.test(enPath);
 const postLangs = isBlogPost ? await postLocales(enPath.slice('/blog/'.length)) : [];
-const withSlash = (p: string) => (p === '/' ? '/' : p + '/');
 const targetPath = (target: Locale) => {
   let path: string;
   if (isBlogPost) {
@@ -67,13 +64,9 @@ const targetPath = (target: Locale) => {
     const root = '/' + (enPath.split('/')[1] ?? '');
     path = translatedPaths.includes(root) ? root : '/';
   }
-  return (baseNoSlash + withSlash(localePath(target, path))).replace(/\/\/+$/, '/');
+  return url(localePath(target, path));
 };
 const langLinks = locales.map((l) => ({ locale: l, name: languageNames[l], href: targetPath(l), current: l === locale }));
-
-// Pages that exist only in English (e.g. the demo) keep unprefixed URLs.
-const enLink = (href: string) =>
-  (base.replace(/\/$/, '') + (href === '/' ? '/' : href + '/')).replace(/\/\/+$/, '/');
 
 const year = new Date().getFullYear();
 const projectLinks = [
@@ -98,13 +91,11 @@ const projectLinks = [
     />
     <Seo {...props} />
 
-    <!-- Brand fonts are self-hosted (src/styles/fonts.css) — no third-party requests. -->
-    <!-- Preload the primary body-text weights (Inter, latin subset) so the
-         browser fetches them immediately instead of waiting for global.css
-         to parse and discover the @font-face rules. -->
+    <!-- Fonts are self-hosted (src/styles/fonts.css). Preload Inter so the browser
+         does not wait for global.css to reveal the @font-face rules. -->
     <link rel="preload" as="font" type="font/woff2" href={interLatin400} crossorigin />
 
-    <!-- Apply persisted/preferred theme before paint to avoid a flash. -->
+    <!-- Set the stored or preferred theme before paint to avoid a flash. -->
     <script is:inline>
       (function () {
         document.documentElement.classList.add('js');
@@ -154,16 +145,14 @@ const projectLinks = [
         </a>
         <ul class="hidden gap-6 text-sm lg:flex">
           {
-            navItems(locale).map((item) => (
+            nav.map((item) => (
               <li>
                 <a
-                  href={navLink(item.href)}
-                  aria-current={isActive(item.href) ? 'page' : undefined}
+                  href={item.href}
+                  aria-current={item.active ? 'page' : undefined}
                   class:list={[
                     'nav-link',
-                    isActive(item.href)
-                      ? 'font-semibold text-fg'
-                      : 'text-muted hover:text-fg',
+                    item.active ? 'font-semibold text-fg' : 'text-muted hover:text-fg',
                   ]}
                 >
                   {item.label}
@@ -250,16 +239,14 @@ const projectLinks = [
         class="hidden border-t border-border bg-bg/95 px-6 py-3 text-sm backdrop-blur lg:hidden"
       >
         {
-          navItems(locale).map((item) => (
+          nav.map((item) => (
             <li>
               <a
-                href={navLink(item.href)}
-                aria-current={isActive(item.href) ? 'page' : undefined}
+                href={item.href}
+                aria-current={item.active ? 'page' : undefined}
                 class:list={[
                   'block rounded-lg px-3 py-2.5 transition-colors hover:bg-surface',
-                  isActive(item.href)
-                    ? 'font-semibold text-primary'
-                    : 'text-muted hover:text-fg',
+                  item.active ? 'font-semibold text-primary' : 'text-muted hover:text-fg',
                 ]}
               >
                 {item.label}
@@ -310,9 +297,9 @@ const projectLinks = [
           <p class="mb-3 font-display text-xs uppercase tracking-[0.2em] text-fg">{t.footer.explore}</p>
           <ul class="space-y-2 text-sm text-muted">
             {
-              navItems(locale).map((item) => (
+              nav.map((item) => (
                 <li>
-                  <a class="transition-colors hover:text-fg" href={navLink(item.href)}>
+                  <a class="transition-colors hover:text-fg" href={item.href}>
                     {item.label}
                   </a>
                 </li>
@@ -373,35 +360,30 @@ const projectLinks = [
       (function () {
         var btn = document.getElementById('nav-toggle');
         var menu = document.getElementById('mobile-nav');
-        if (btn && menu) {
-          var setOpen = function (open) {
-            menu.classList.toggle('hidden', !open);
-            btn.setAttribute('aria-expanded', String(open));
-            btn.setAttribute(
-              'aria-label',
-              open ? btn.dataset.labelClose : btn.dataset.labelOpen
-            );
-            btn.querySelector('.nav-icon-open').classList.toggle('hidden', open);
-            btn.querySelector('.nav-icon-close').classList.toggle('hidden', !open);
-          };
-          var isOpen = function () {
-            return !menu.classList.contains('hidden');
-          };
-          btn.addEventListener('click', function () {
-            setOpen(!isOpen());
-          });
-          document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape' && isOpen()) {
-              setOpen(false);
-              btn.focus();
-            }
-          });
-          document.addEventListener('click', function (e) {
-            if (isOpen() && !menu.contains(e.target) && !btn.contains(e.target)) {
-              setOpen(false);
-            }
-          });
-        }
+        var setOpen = function (open) {
+          menu.classList.toggle('hidden', !open);
+          btn.setAttribute('aria-expanded', String(open));
+          btn.setAttribute('aria-label', open ? btn.dataset.labelClose : btn.dataset.labelOpen);
+          btn.querySelector('.nav-icon-open').classList.toggle('hidden', open);
+          btn.querySelector('.nav-icon-close').classList.toggle('hidden', !open);
+        };
+        var isOpen = function () {
+          return !menu.classList.contains('hidden');
+        };
+        btn.addEventListener('click', function () {
+          setOpen(!isOpen());
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && isOpen()) {
+            setOpen(false);
+            btn.focus();
+          }
+        });
+        document.addEventListener('click', function (e) {
+          if (isOpen() && !menu.contains(e.target) && !btn.contains(e.target)) {
+            setOpen(false);
+          }
+        });
         // Close the language dropdown on outside click / Escape.
         document.querySelectorAll('details.lang-switch').forEach(function (d) {
           document.addEventListener('click', function (e) {
@@ -413,17 +395,11 @@ const projectLinks = [
         });
         // Translucent backdrop-blur once the page has scrolled.
         var header = document.getElementById('site-header');
-        if (header) {
-          var onScroll = function () {
-            if (window.scrollY > 8) {
-              header.classList.add('is-scrolled');
-            } else {
-              header.classList.remove('is-scrolled');
-            }
-          };
-          onScroll();
-          window.addEventListener('scroll', onScroll, { passive: true });
-        }
+        var onScroll = function () {
+          header.classList.toggle('is-scrolled', window.scrollY > 8);
+        };
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
       })();
     </script>
 
