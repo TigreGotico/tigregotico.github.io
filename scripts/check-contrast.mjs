@@ -1,67 +1,46 @@
 #!/usr/bin/env node
-// Verifies WCAG 2.1 contrast between --color-primary-fg and each gradient
-// stop (--grad-from/--grad-via/--grad-to) for every palette block defined in
-// src/styles/global.css. Fails CI (exit 1) if any pair drops below 4.5:1.
+// Fails (exit 1) if --color-primary-fg-rgb has less than 4.5:1 contrast against
+// any of --grad-from/--grad-via/--grad-to in a src/styles/global.css block.
 
 import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import { dirname, join } from 'node:path';
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const cssPath = join(__dirname, '..', 'src', 'styles', 'global.css');
-const css = readFileSync(cssPath, 'utf8');
+const css = readFileSync(new URL('../src/styles/global.css', import.meta.url), 'utf8');
 
 const MIN_RATIO = 4.5;
-const TOKENS = ['--color-primary-fg-rgb', '--grad-from', '--grad-via', '--grad-to'];
+const FG = '--color-primary-fg-rgb';
+const STOPS = ['--grad-from', '--grad-via', '--grad-to'];
 
 function channelToLinear(c) {
   const v = c / 255;
   return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
 }
 
-function relativeLuminance([r, g, b]) {
-  const [rl, gl, bl] = [r, g, b].map(channelToLinear);
-  return 0.2126 * rl + 0.7152 * gl + 0.0722 * bl;
+function relativeLuminance(rgb) {
+  const [r, g, b] = rgb.map(channelToLinear);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
 function contrastRatio(rgbA, rgbB) {
-  const lA = relativeLuminance(rgbA);
-  const lB = relativeLuminance(rgbB);
-  const lighter = Math.max(lA, lB);
-  const darker = Math.min(lA, lB);
-  return (lighter + 0.05) / (darker + 0.05);
+  const [lA, lB] = [relativeLuminance(rgbA), relativeLuminance(rgbB)];
+  return (Math.max(lA, lB) + 0.05) / (Math.min(lA, lB) + 0.05);
 }
 
 function parseRgbTriplet(str) {
   const parts = str.trim().split(/\s+/).map(Number);
-  if (parts.length !== 3 || parts.some(Number.isNaN)) return null;
-  return parts;
+  return parts.length === 3 && !parts.some(Number.isNaN) ? parts : null;
 }
 
-// Match each top-level selector block: `<selector> { ...body... }`.
-// We only care about blocks that define at least one of our tokens.
-const blockRegex = /([^{}]+)\{([^{}]*)\}/g;
-
+// Each `<selector> { ...body... }` block that defines the fg and a gradient stop.
 const palettes = [];
-let match;
-while ((match = blockRegex.exec(css)) !== null) {
-  const selector = match[1]
-    .replace(/\/\*[\s\S]*?\*\//g, '')
-    .trim()
-    .replace(/\s+/g, ' ');
-  const body = match[2];
-
+for (const [, rawSelector, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
   const found = {};
-  for (const token of TOKENS) {
-    const tokenRegex = new RegExp(`${token}\\s*:\\s*([^;]+);`);
-    const m = body.match(tokenRegex);
-    if (m) {
-      const rgb = parseRgbTriplet(m[1]);
-      if (rgb) found[token] = rgb;
-    }
+  for (const token of [FG, ...STOPS]) {
+    const m = body.match(new RegExp(`${token}\\s*:\\s*([^;]+);`));
+    const rgb = m && parseRgbTriplet(m[1]);
+    if (rgb) found[token] = rgb;
   }
-
-  if (found['--color-primary-fg-rgb'] && (found['--grad-from'] || found['--grad-via'] || found['--grad-to'])) {
+  if (found[FG] && STOPS.some((stop) => found[stop])) {
+    const selector = rawSelector.replace(/\/\*[\s\S]*?\*\//g, '').trim().replace(/\s+/g, ' ');
     palettes.push({ selector, ...found });
   }
 }
@@ -71,68 +50,29 @@ if (palettes.length === 0) {
   process.exit(1);
 }
 
-const stopNames = ['--grad-from', '--grad-via', '--grad-to'];
 let worst = Infinity;
 let anyFail = false;
-
 const rows = [];
 for (const palette of palettes) {
-  const fg = palette['--color-primary-fg-rgb'];
-  for (const stop of stopNames) {
-    const rgb = palette[stop];
-    if (!rgb) continue;
-    const ratio = contrastRatio(fg, rgb);
+  for (const stop of STOPS) {
+    if (!palette[stop]) continue;
+    const ratio = contrastRatio(palette[FG], palette[stop]);
     const pass = ratio >= MIN_RATIO;
     if (!pass) anyFail = true;
-    if (ratio < worst) worst = ratio;
-    rows.push({
-      selector: palette.selector,
-      stop,
-      fg: fg.join(' '),
-      bg: rgb.join(' '),
-      ratio: ratio.toFixed(2),
-      pass: pass ? 'PASS' : 'FAIL',
-    });
+    worst = Math.min(worst, ratio);
+    rows.push([palette.selector, stop, palette[FG].join(' '), palette[stop].join(' '), ratio.toFixed(2), pass ? 'PASS' : 'FAIL']);
   }
 }
 
-const colWidths = {
-  selector: Math.max(...rows.map((r) => r.selector.length), 'selector'.length),
-  stop: Math.max(...rows.map((r) => r.stop.length), 'stop'.length),
-  fg: Math.max(...rows.map((r) => r.fg.length), 'fg'.length),
-  bg: Math.max(...rows.map((r) => r.bg.length), 'bg'.length),
-  ratio: Math.max(...rows.map((r) => r.ratio.length), 'ratio'.length),
-  pass: 4,
-};
+const headings = ['selector', 'stop', 'fg', 'bg', 'ratio', 'pass'];
+const widths = headings.map((h, i) => Math.max(h.length, ...rows.map((r) => r[i].length)));
+widths[5] = 4;
+const line = (cells) => cells.map((c, i) => c.padEnd(widths[i])).join(' | ');
 
-function pad(str, width) {
-  return str + ' '.repeat(Math.max(0, width - str.length));
-}
-
-const header = [
-  pad('selector', colWidths.selector),
-  pad('stop', colWidths.stop),
-  pad('fg', colWidths.fg),
-  pad('bg', colWidths.bg),
-  pad('ratio', colWidths.ratio),
-  pad('pass', colWidths.pass),
-].join(' | ');
+const header = line(headings);
 console.log(header);
 console.log('-'.repeat(header.length));
-
-for (const r of rows) {
-  console.log(
-    [
-      pad(r.selector, colWidths.selector),
-      pad(r.stop, colWidths.stop),
-      pad(r.fg, colWidths.fg),
-      pad(r.bg, colWidths.bg),
-      pad(r.ratio, colWidths.ratio),
-      pad(r.pass, colWidths.pass),
-    ].join(' | ')
-  );
-}
-
+for (const r of rows) console.log(line(r));
 console.log('-'.repeat(header.length));
 console.log(`Worst-case ratio: ${worst.toFixed(2)} (minimum required: ${MIN_RATIO})`);
 
@@ -142,4 +82,3 @@ if (anyFail) {
 }
 
 console.log('\nContrast check passed: all pairs meet or exceed 4.5:1.');
-process.exit(0);
