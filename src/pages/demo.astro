@@ -214,7 +214,7 @@ const groups = order.map((name) => ({
   </div>
 
   <script>
-    import { loadVoice, synthesize, encodeWav, type LoadedVoice } from 'phoonnx';
+    import { loadVoice, synthesize, encodeWav, type LoadedVoice, type Tokenizer } from 'phoonnx';
     import { voices } from 'phoonnx/voices';
     import { makeEspeakTokenizer } from 'phoonnx/espeak';
     // @ts-expect-error — emscripten module ships no types
@@ -287,9 +287,9 @@ const groups = order.map((name) => ({
           status.textContent = `ready (${loaded.provider})`;
         }
         status.textContent = 'synthesizing…';
-        const tokenize =
+        const tokenize: Tokenizer | undefined =
           entry.phonemeType === 'espeak'
-            ? (t: string, idMap: Record<string, number>) =>
+            ? (t, idMap) =>
                 espeakTokenize(t, idMap, entry.espeakVoice ?? undefined)
             : undefined;
         const { samples, sampleRate } = await synthesize(loaded, text, {
