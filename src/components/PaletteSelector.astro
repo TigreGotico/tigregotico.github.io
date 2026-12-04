@@ -1,31 +1,22 @@
 ---
-// Live palette (color-scheme) selector. The no-flash inline script in
-// Base.astro sets `document.documentElement.dataset.theme` before paint from
-// localStorage('palette'); this island lets the visitor switch it at runtime.
-//
-// Each palette ships both a light and dark token set in global.css, so this is
-// orthogonal to the light/dark ThemeToggle. Vanilla JS, no framework.
-//
-// `compact` renders a smaller trigger suited to the mobile menu row.
-import { ui, type Locale } from '../i18n';
+// Switches the palette that Base.astro sets before paint from localStorage('palette').
+// Each palette has light and dark tokens in global.css, so it is independent of ThemeToggle.
+// `compact` renders a labelled trigger for the mobile menu row.
+// The locale comes from the URL because Base.astro passes no `locale` prop.
+import { ui, localePrefix, type Locale } from '../i18n';
 
 interface Props {
   compact?: boolean;
   id?: string;
   locale?: Locale;
 }
-// Base.astro doesn't pass a `locale` prop down to this component, so the
-// locale is derived from the URL the same way Base.astro's own language
-// switcher does (matching a leading locale-segment prefix).
-const localePrefix = /^\/(pt|es|de|nl|fr|it|ru|ar|fa|hi|zh|ko|ja)(?=\/|$)/;
 const detected = Astro.url.pathname.match(localePrefix)?.[1] as Locale | undefined;
 const { compact = false, id = 'palette-selector', locale = detected ?? 'en' } = Astro.props;
 const t = ui[locale].a11y;
 const menuId = `${id}-menu`;
 const labelId = `${id}-label`;
 
-// Swatch dots per palette (small previews). Plain CSS colors so they render
-// regardless of the live theme.
+// Swatch dots are plain colors so they look the same under every live theme.
 const palettes = [
   {
     value: 'tiger',
@@ -163,11 +154,11 @@ const palettes = [
 
 <script is:inline>
   (function () {
-    // Both selector instances (desktop + mobile) emit this inline script; run
-    // the wiring only once for the whole document.
+    // Both instances (desktop + mobile) emit this script; wire up once.
     if (window.__paletteSelectorInit) return;
     window.__paletteSelectorInit = true;
     var VALID = ['tiger', 'hivemind', 'noir', 'slop'];
+    var selectors = document.querySelectorAll('[data-palette-selector]');
 
     function current() {
       var p = document.documentElement.dataset.theme;
@@ -180,33 +171,28 @@ const palettes = [
       try {
         localStorage.setItem('palette', value);
       } catch (e) {}
-      // Keep every selector instance (desktop + mobile) in sync.
-      var all = document.querySelectorAll('[data-palette-selector]');
-      for (var i = 0; i < all.length; i++) syncMarks(all[i], value);
+      selectors.forEach(function (root) {
+        syncMarks(root, value);
+      });
     }
 
     function syncMarks(root, value) {
-      var opts = root.querySelectorAll('[data-palette-option]');
       var activeName = null;
-      for (var i = 0; i < opts.length; i++) {
-        var on = opts[i].getAttribute('data-value') === value;
-        opts[i].setAttribute('aria-checked', String(on));
-        var check = opts[i].querySelector('.palette-check');
-        if (check) check.style.opacity = on ? '1' : '0';
-        if (on) activeName = opts[i].getAttribute('data-name');
-      }
+      root.querySelectorAll('[data-palette-option]').forEach(function (opt) {
+        var on = opt.getAttribute('data-value') === value;
+        opt.setAttribute('aria-checked', String(on));
+        opt.querySelector('.palette-check').style.opacity = on ? '1' : '0';
+        if (on) activeName = opt.getAttribute('data-name');
+      });
       var trigger = root.querySelector('[data-palette-trigger]');
-      if (trigger) {
-        var baseLabel = trigger.getAttribute('data-palette-trigger-base-label') || trigger.getAttribute('aria-label');
-        trigger.setAttribute('aria-label', activeName ? baseLabel + ': ' + activeName : baseLabel);
-      }
+      var baseLabel = trigger.getAttribute('data-palette-trigger-base-label');
+      trigger.setAttribute('aria-label', activeName ? baseLabel + ': ' + activeName : baseLabel);
     }
 
     function init(root) {
       var trigger = root.querySelector('[data-palette-trigger]');
       var menu = root.querySelector('[data-palette-menu]');
-      var options = root.querySelectorAll('[data-palette-option]');
-      if (!trigger || !menu) return;
+      var options = Array.prototype.slice.call(root.querySelectorAll('[data-palette-option]'));
 
       function isOpen() {
         return !menu.hidden;
@@ -215,9 +201,7 @@ const palettes = [
       function open() {
         menu.hidden = false;
         trigger.setAttribute('aria-expanded', 'true');
-        // Focus the active option (or the first) once visible.
-        var active = menu.querySelector('[aria-checked="true"]') || options[0];
-        if (active) active.focus();
+        (menu.querySelector('[aria-checked="true"]') || options[0]).focus();
         document.addEventListener('keydown', onKeydown, true);
         document.addEventListener('click', onDocClick, true);
       }
@@ -236,15 +220,12 @@ const palettes = [
       }
 
       function focusByOffset(delta) {
-        var list = Array.prototype.slice.call(options);
-        var idx = list.indexOf(document.activeElement);
-        var next = (idx + delta + list.length) % list.length;
-        if (idx === -1) next = delta > 0 ? 0 : list.length - 1;
-        list[next].focus();
+        var idx = options.indexOf(document.activeElement);
+        var next = idx === -1 ? (delta > 0 ? 0 : options.length - 1) : (idx + delta + options.length) % options.length;
+        options[next].focus();
       }
 
       function onKeydown(e) {
-        if (!isOpen()) return;
         switch (e.key) {
           case 'Escape':
             e.preventDefault();
@@ -277,17 +258,16 @@ const palettes = [
         else open();
       });
 
-      for (var i = 0; i < options.length; i++) {
-        options[i].addEventListener('click', function () {
-          apply(this.getAttribute('data-value'));
+      options.forEach(function (opt) {
+        opt.addEventListener('click', function () {
+          apply(opt.getAttribute('data-value'));
           close(true);
         });
-      }
+      });
 
       syncMarks(root, current());
     }
 
-    var roots = document.querySelectorAll('[data-palette-selector]');
-    for (var i = 0; i < roots.length; i++) init(roots[i]);
+    selectors.forEach(init);
   })();
 </script>

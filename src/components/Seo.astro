@@ -1,7 +1,7 @@
 ---
 import { postLocales } from '../lib/postLocales';
 import { site } from '../data/site';
-import { ui, localePath, translatedPaths, locales, type Locale } from '../i18n';
+import { ui, localePath, localePrefix, translatedPaths, locales, type Locale } from '../i18n';
 
 interface Props {
   title?: string;
@@ -33,17 +33,17 @@ const {
 
 const pageTitle = title ? `${title} — ${site.name}` : site.title;
 
-// Canonical = current page resolved against the configured site origin.
-const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
+const origin = Astro.site ?? site.url;
+const canonical = new URL(Astro.url.pathname, origin).href;
 
-// hreflang alternates for pages that exist in both locales.
-const baseNoSlash = import.meta.env.BASE_URL.replace(/\/$/, '');
+const baseUrl = import.meta.env.BASE_URL;
+const baseNoSlash = baseUrl.replace(/\/$/, '');
 const herePath = Astro.url.pathname.replace(/\/$/, '');
 const sitePath =
   (herePath.startsWith(baseNoSlash) ? herePath.slice(baseNoSlash.length) : herePath) || '/';
-const enPath = sitePath.replace(/^\/(pt|es|de|nl|fr|it|ru|ar|fa|hi|zh|ko|ja)(?=\/|$)/, '') || '/';
+const enPath = sitePath.replace(localePrefix, '') || '/';
 const withSlash = (p: string) => (p.endsWith('/') ? p : p + '/');
-const abs = (path: string) => new URL(baseNoSlash + withSlash(path), Astro.site ?? site.url).href;
+const abs = (path: string) => new URL(baseNoSlash + withSlash(path), origin).href;
 // A blog post has alternates only in the locales that publish it.
 const isBlogPost = /^\/blog\/.+/.test(enPath);
 const altLocales: Locale[] = isBlogPost ? await postLocales(enPath.slice('/blog/'.length)) : locales;
@@ -55,25 +55,11 @@ const alternates =
       ]
     : [];
 
-// Resolve OG image to an absolute URL. Astro-processed assets (under the
-// configured base, e.g. /_astro/...) and external URLs are
-// used as-is; bare root-relative paths get the base prefixed.
-const baseUrl = import.meta.env.BASE_URL;
-const ogImagePath =
-  image.startsWith('http') || image.startsWith(baseUrl)
-    ? image
-    : baseUrl.replace(/\/$/, '') + image;
-const ogImage = ogImagePath.startsWith('http')
-  ? ogImagePath
-  : new URL(ogImagePath, Astro.site ?? site.url).href;
-
-// Same absolute-URL treatment as the OG image above.
-const logoPath = site.logo.startsWith('http')
-  ? site.logo
-  : baseUrl.replace(/\/$/, '') + site.logo;
-const logoUrl = logoPath.startsWith('http')
-  ? logoPath
-  : new URL(logoPath, Astro.site ?? site.url).href;
+// External URLs and paths already under the base are kept; others get the base prefix.
+const absoluteUrl = (path: string) =>
+  new URL(path.startsWith('http') || path.startsWith(baseUrl) ? path : baseNoSlash + path, origin).href;
+const ogImage = absoluteUrl(image);
+const logoUrl = absoluteUrl(site.logo);
 
 const organizationLd = {
   '@context': 'https://schema.org',
@@ -99,8 +85,7 @@ const organizationLd = {
   ],
 };
 
-// BreadcrumbList for nested pages (blog posts, section pages). The site
-// root gets no breadcrumb trail — there's nothing to trail from.
+// Nested pages get a breadcrumb trail; the site root has none.
 const navLabelKeyByPath: Record<string, keyof (typeof ui)['en']['nav']> = {
   '/about': 'about',
   '/blog': 'blog',
@@ -108,36 +93,28 @@ const navLabelKeyByPath: Record<string, keyof (typeof ui)['en']['nav']> = {
   '/services': 'services',
   '/contact': 'contact',
 };
-const breadcrumbSegments = sitePath === '/' ? [] : enPath.split('/').filter(Boolean);
+const breadcrumbSegments = enPath.split('/').filter(Boolean);
 const breadcrumbLd =
   breadcrumbSegments.length > 0
     ? {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
-        itemListElement: (() => {
-          const items: { name: string; url: string }[] = [
-            { name: ui[locale].nav.home, url: abs(localePath(locale, '/')) },
-          ];
-          let acc = '';
-          breadcrumbSegments.forEach((seg, i) => {
-            acc += `/${seg}`;
+        itemListElement: [
+          { name: ui[locale].nav.home, url: abs(localePath(locale, '/')) },
+          ...breadcrumbSegments.map((seg, i) => {
+            const path = '/' + breadcrumbSegments.slice(0, i + 1).join('/');
+            const navKey = navLabelKeyByPath[path];
             const isLast = i === breadcrumbSegments.length - 1;
-            const navKey = navLabelKeyByPath[acc];
             const name =
-              isLast && isBlogPost && title
-                ? title
-                : navKey
-                  ? ui[locale].nav[navKey]
-                  : seg;
-            items.push({ name, url: abs(localePath(locale, acc)) });
-          });
-          return items.map((it, idx) => ({
-            '@type': 'ListItem',
-            position: idx + 1,
-            name: it.name,
-            item: it.url,
-          }));
-        })(),
+              isLast && isBlogPost && title ? title : navKey ? ui[locale].nav[navKey] : seg;
+            return { name, url: abs(localePath(locale, path)) };
+          }),
+        ].map(({ name, url }, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name,
+          item: url,
+        })),
       }
     : null;
 ---
