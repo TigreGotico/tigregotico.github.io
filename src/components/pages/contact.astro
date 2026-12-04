@@ -185,9 +185,7 @@ const S = {
 const page = await getEntry('pages', pageEntryId(locale, 'contact'));
 const { Content } = await render(page!);
 
-const subject = encodeURIComponent(S.subject);
-const body = encodeURIComponent(S.body);
-const mailtoPrefilled = `mailto:${site.email}?subject=${subject}&body=${body}`;
+const mailtoPrefilled = `mailto:${site.email}?subject=${encodeURIComponent(S.subject)}&body=${encodeURIComponent(S.body)}`;
 ---
 
 <Base title={page!.data.title} description={page!.data.description} locale={locale}>
