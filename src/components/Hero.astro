@@ -1,7 +1,5 @@
 ---
-// Full-bleed hero: animated aurora mesh background + animated equalizer
-// soundwave motif. All motion is CSS-gated behind prefers-reduced-motion
-// (see global.css .aurora / .eq-bar); static fallback otherwise.
+// Motion is CSS-gated behind prefers-reduced-motion (global.css .aurora / .eq-bar).
 import { type Locale } from '../i18n';
 
 interface Props {
@@ -152,11 +150,9 @@ const S = {
   }
 }[locale];
 
-// Equalizer bars — varied heights/delays for an organic waveform.
 const bars = [0.35, 0.6, 0.85, 1, 0.7, 0.45, 0.9, 0.55, 0.75, 1, 0.5, 0.8, 0.4, 0.65, 0.95, 0.6];
 
-// The headline is split so its second half can carry the brand gradient.
-// Japanese and Chinese run words together; Korean spaces them like Latin script.
+// Japanese and Chinese run words together.
 const headlineGap = ['ja', 'zh'].includes(locale) ? '' : ' ';
 ---
 <section
