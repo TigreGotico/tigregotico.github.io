@@ -76,7 +76,7 @@ TugaPhone अपने किनारों के बारे में ई�
 
 ```bash
 pip install tugaphone
-pip install git+https://github.com/TigreGotico/silabificador
+pip install --pre silabificador
 ```
 
 व्यापक बहुभाषी मैपिंग के लिए, [orthography2ipa](https://github.com/TigreGotico/orthography2ipa) देखें। नियतात्मक, तेज़, ऑफ़लाइन, और पुर्तगाली-भाषी दुनिया की पूरी व्यापकता के लिए निर्मित।

@@ -76,7 +76,7 @@ TugaPhone صادق بشأن حدوده: تغطية المعجم أكثر ندر�
 
 ```bash
 pip install tugaphone
-pip install git+https://github.com/TigreGotico/silabificador
+pip install --pre silabificador
 ```
 
 وللاطلاع على التعيينات متعددة اللغات الأوسع، انظر [orthography2ipa](https://github.com/TigreGotico/orthography2ipa). حتمية وسريعة وتعمل دون اتصال ومبنية لتشمل كامل اتساع العالم الناطق بالبرتغالية.

@@ -76,7 +76,7 @@ TugaPhone честен относительно своих пределов: п�
 
 ```bash
 pip install tugaphone
-pip install git+https://github.com/TigreGotico/silabificador
+pip install --pre silabificador
 ```
 
 Что касается более широких многоязычных отображений, см. [orthography2ipa](https://github.com/TigreGotico/orthography2ipa). Детерминированный, быстрый, офлайновый и созданный для всей широты португалоязычного мира.

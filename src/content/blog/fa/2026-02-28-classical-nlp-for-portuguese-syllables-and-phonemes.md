@@ -76,7 +76,7 @@ TugaPhone درباره‌ی لبه‌های خود صادق است: پوشش و�
 
 ```bash
 pip install tugaphone
-pip install git+https://github.com/TigreGotico/silabificador
+pip install --pre silabificador
 ```
 
 برای نگاشت‌های چندزبانه‌ی گسترده‌تر، به [orthography2ipa](https://github.com/TigreGotico/orthography2ipa) نگاه کنید. قطعی، سریع، آفلاین، و ساخته‌شده برای تمام گستره‌ی جهان پرتغالی‌زبان.
