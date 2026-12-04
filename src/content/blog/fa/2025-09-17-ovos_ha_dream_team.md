@@ -38,7 +38,7 @@ draft: false
 * **Matxa TTS برای کاتالان:** افزونهٔ [`ovos-tts-plugin-matxa-multispeaker-cat`](https://github.com/OpenVoiceOS/ovos-tts-plugin-matxa-multispeaker-cat) قابلیت تبدیل متن به گفتار چندگوینده را برای زبان کاتالان فراهم می‌کند.
 * **NosTTS برای گالیسیایی:** افزونهٔ [`ovos-tts-plugin-nos`](https://github.com/OpenVoiceOS/ovos-tts-plugin-nos) تبدیل متن به گفتار استوار را در زبان گالیسیایی ارائه می‌دهد.
 
-![لوگوی ILENIA](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/ilenia.png)
+![لوگوی ILENIA](/blog/ovos-ha-dream-team/ilenia.png)
 
 -----
 
@@ -46,12 +46,12 @@ draft: false
 
 می‌خواهید یک گام فراتر بروید؟ می‌توانید OVOS را با استفاده از **یکپارچه‌سازی Ollama** به‌عنوان یک عامل گفت‌وگویی تمام‌عیار برای Home Assistant راه‌اندازی کنید.
 
-![راه‌اندازی ollama در Home Assistant](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/ollama_setup.png)
+![راه‌اندازی ollama در Home Assistant](/blog/ovos-ha-dream-team/ollama_setup.png)
 
 
 در این راه‌اندازی، Home Assistant متن کاربر را به [ovos-persona-server](https://openvoiceos.github.io/ovos-technical-manual/150-personas/) می‌سپارد؛ OVOS نیت را تشخیص می‌دهد و پاسخ را برمی‌گرداند تا Home Assistant آن را بیان کند. و از آنجا که [ovos-persona-server](https://github.com/OpenVoiceOS/ovos-persona-server) نقاط پایانی سازگار با Ollama را در دسترس می‌گذارد، همان سرور به هر برنامه‌ای که با API‌های Ollama یا OpenAI صحبت می‌کند وصل می‌شود — نه فقط Home Assistant.
 
-![گفت‌وگو با OVOS در Home Assistant](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/agent_chat.png)
+![گفت‌وگو با OVOS در Home Assistant](/blog/ovos-ha-dream-team/agent_chat.png)
 
 -----
 
@@ -60,7 +60,7 @@ draft: false
 
 ‏[Home Assistant Voice Preview Edition](https://www.home-assistant.io/voice-pe) یک ماهوارهٔ سخت‌افزاری اختصاصی برای خط‌لولهٔ صوتی HA است. این دستگاه با تمام سرویس‌های Wyoming که در بالا توضیح داده شد کار می‌کند — آن را به هر نمونهٔ در حال اجرای wyoming-ovos-stt، wyoming-ovos-tts یا wyoming-ovos-wakeword متصل کنید.
 
-![پیکربندی Home Assistant Voice Preview Edition](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/voice_pe_config.png)
+![پیکربندی Home Assistant Voice Preview Edition](/blog/ovos-ha-dream-team/voice_pe_config.png)
 
 -----
 
@@ -73,7 +73,7 @@ draft: false
 
 برای یکپارچه‌سازی دستگاه‌های OVOS از طریق HiveMind، معمولاً یکپارچه‌سازی HiveMind را در Home Assistant اضافه می‌کنید. این کار شامل ارائهٔ جزئیات اتصال مانند یک `name` برای یکپارچه‌سازی، یک `access_key`، `password`، `site_id`، `host` (نشانی IP یا نام میزبانِ سرور HiveMind شما) و `port` (که به‌طور پیش‌فرض 5678 است) می‌شود. بسته به راه‌اندازی‌تان ممکن است گزینه‌هایی نیز برای `allow_self_signed` گواهی‌ها یا فعال‌سازی `legacy_audio` داشته باشید.
 
-![راه‌اندازی HiveMind در Home Assistant](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/hivemind_setup.png)
+![راه‌اندازی HiveMind در Home Assistant](/blog/ovos-ha-dream-team/hivemind_setup.png)
 
 ### **کنترل‌های در دسترس برای دستگاه‌های OVOS:**
 
@@ -87,22 +87,22 @@ draft: false
   * شروع دستی `Start Listening` یا `Stop` شنیدن
   * کنترل سطح صدا
 
-![موجودیت‌های HiveMind در Home Assistant](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/hivemind_entities.png)
+![موجودیت‌های HiveMind در Home Assistant](/blog/ovos-ha-dream-team/hivemind_entities.png)
 
 ### **یکپارچه‌سازی اعلان‌ها:**
 
 ‏HiveMind همچنین به دستگاه‌های OVOS شما امکان می‌دهد به‌عنوان مقصد اعلان‌ها درون Home Assistant عمل کنند. این یعنی می‌توانید خودکارسازی‌های Home Assistant را طوری پیکربندی کنید که اعلان‌های گفتاری را مستقیماً به دستگاه‌های OVOS شما بفرستند و به آن‌ها اجازه دهند هشدارها، یادآوری‌ها یا هر اطلاعات دیگری را که پیکربندی می‌کنید «بیان» کنند. این قابلیت به‌صورت یک موجودیت اعلان‌کنندهٔ «Speak» در Home Assistant در دسترس گذاشته می‌شود.
 
-![سرویس اعلان HiveMind در Home Assistant](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/hivemind_notify.png)
+![سرویس اعلان HiveMind در Home Assistant](/blog/ovos-ha-dream-team/hivemind_notify.png)
 
 ### **یکپارچه‌سازی Media Player و Music Assistant:**
 
 دستگاه‌های OVOS همچنین به‌عنوان پخش‌کننده‌های رسانه‌ای استاندارد در Home Assistant نمایان می‌شوند، بنابراین می‌توانید پخش را از واسط معمول پخش‌کنندهٔ رسانه کنترل کنید. همین یکپارچه‌سازی به Music Assistant نیز گسترش می‌یابد: موسیقی را از طریق دستگاه‌های OVOS خود پخش کنید و آن‌ها بخشی از سامانهٔ صوتی سراسری خانهٔ شما می‌شوند.
 
 
-![پخش‌کنندهٔ HiveMind در Home Assistant](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/ha_player.png)
+![پخش‌کنندهٔ HiveMind در Home Assistant](/blog/ovos-ha-dream-team/ha_player.png)
 
-![پخش‌کنندهٔ HiveMind در Music Assistant](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/ma_player.png)
+![پخش‌کنندهٔ HiveMind در Music Assistant](/blog/ovos-ha-dream-team/ma_player.png)
 
 -----
 

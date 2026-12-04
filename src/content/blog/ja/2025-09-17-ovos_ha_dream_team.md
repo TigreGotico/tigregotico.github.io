@@ -38,7 +38,7 @@ Wyoming プロトコルは、外部の ASR、TTS、ウェイクワードサー�
 * **カタルーニャ語向け Matxa TTS:** [`ovos-tts-plugin-matxa-multispeaker-cat`](https://github.com/OpenVoiceOS/ovos-tts-plugin-matxa-multispeaker-cat) は、カタルーニャ語のマルチスピーカー対応のテキスト読み上げ機能を提供します。
 * **ガリシア語向け NosTTS:** [`ovos-tts-plugin-nos`](https://github.com/OpenVoiceOS/ovos-tts-plugin-nos) は、ガリシア語の堅牢なテキスト読み上げを提供します。
 
-![ILENIA ロゴ](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/ilenia.png)
+![ILENIA ロゴ](/blog/ovos-ha-dream-team/ilenia.png)
 
 -----
 
@@ -46,12 +46,12 @@ Wyoming プロトコルは、外部の ASR、TTS、ウェイクワードサー�
 
 さらに一歩進めたいですか？ **Ollama 統合**を使って、OVOS を Home Assistant の本格的な会話エージェントとしてセットアップできます。
 
-![Home Assistant での Ollama セットアップ](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/ollama_setup.png)
+![Home Assistant での Ollama セットアップ](/blog/ovos-ha-dream-team/ollama_setup.png)
 
 
 このセットアップでは、Home Assistant がユーザーのテキストを [ovos-persona-server](https://openvoiceos.github.io/ovos-technical-manual/150-personas/) に渡します。OVOS がインテントを判定し、Home Assistant が発話するための答えを返します。そして [ovos-persona-server](https://github.com/OpenVoiceOS/ovos-persona-server) は Ollama 互換のエンドポイントを公開しているため、同じサーバーは Home Assistant だけでなく、Ollama または OpenAI API を扱うあらゆるアプリに接続できます。
 
-![Home Assistant での OVOS とのチャット](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/agent_chat.png)
+![Home Assistant での OVOS とのチャット](/blog/ovos-ha-dream-team/agent_chat.png)
 
 -----
 
@@ -60,7 +60,7 @@ Wyoming プロトコルは、外部の ASR、TTS、ウェイクワードサー�
 
 [Home Assistant Voice Preview Edition](https://www.home-assistant.io/voice-pe) は、HA の音声パイプライン専用のハードウェアサテライトです。上記のすべての Wyoming サービスと連携します。実行中の任意の wyoming-ovos-stt、wyoming-ovos-tts、または wyoming-ovos-wakeword インスタンスに向けるだけです。
 
-![Home Assistant Voice Preview Edition の設定](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/voice_pe_config.png)
+![Home Assistant Voice Preview Edition の設定](/blog/ovos-ha-dream-team/voice_pe_config.png)
 
 -----
 
@@ -73,7 +73,7 @@ Wyoming プロトコルは、外部の ASR、TTS、ウェイクワードサー�
 
 OVOS デバイスを HiveMind 経由で統合するには、通常、Home Assistant に HiveMind 統合を追加します。これには、統合の `name`、`access_key`、`password`、`site_id`、`host`（HiveMind サーバーの IP アドレスまたはホスト名）、`port`（デフォルトは 5678）などの接続情報の入力が含まれます。セットアップによっては、自己署名証明書を許可する `allow_self_signed` や、`legacy_audio` を有効にするオプションもあります。
 
-![Home Assistant での HiveMind セットアップ](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/hivemind_setup.png)
+![Home Assistant での HiveMind セットアップ](/blog/ovos-ha-dream-team/hivemind_setup.png)
 
 ### **OVOS デバイス向けに公開されるコントロール:**
 
@@ -87,22 +87,22 @@ OVOS デバイスを HiveMind 経由で統合するには、通常、Home Assist
   * `Start Listening` の手動実行、または `Stop` によるリスニングの停止
   * 音量レベルの制御
 
-![Home Assistant での HiveMind エンティティ](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/hivemind_entities.png)
+![Home Assistant での HiveMind エンティティ](/blog/ovos-ha-dream-team/hivemind_entities.png)
 
 ### **通知の統合:**
 
 HiveMind は、OVOS デバイスを Home Assistant 内の通知ターゲットとして機能させることもできます。つまり、Home Assistant のオートメーションを設定して、音声通知を OVOS デバイスに直接送信し、アラート、リマインダー、あるいは設定した任意の情報を「発話」させることができます。これは Home Assistant では "Speak" 通知エンティティとして公開されます。
 
-![Home Assistant での HiveMind 通知サービス](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/hivemind_notify.png)
+![Home Assistant での HiveMind 通知サービス](/blog/ovos-ha-dream-team/hivemind_notify.png)
 
 ### **メディアプレーヤーと Music Assistant の統合:**
 
 OVOS デバイスは、Home Assistant では標準的なメディアプレーヤーとしても表示されるため、通常のメディアプレーヤーインターフェースから再生を制御できます。同じ統合は Music Assistant にも拡張されます。OVOS デバイスを通じて音楽をストリーミングすれば、それらは家全体のオーディオシステムの一部となります。
 
 
-![Home Assistant での HiveMind プレーヤー](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/ha_player.png)
+![Home Assistant での HiveMind プレーヤー](/blog/ovos-ha-dream-team/ha_player.png)
 
-![Music Assistant での HiveMind プレーヤー](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/ma_player.png)
+![Music Assistant での HiveMind プレーヤー](/blog/ovos-ha-dream-team/ma_player.png)
 
 -----
 

@@ -37,7 +37,7 @@ Accessibility includes language accessibility. This integration brings high-qual
 * **Matxa TTS for Catalan:** The [`ovos-tts-plugin-matxa-multispeaker-cat`](https://github.com/OpenVoiceOS/ovos-tts-plugin-matxa-multispeaker-cat) provides multi-speaker text-to-speech capabilities for the Catalan language.
 * **NosTTS for Galician:** The [`ovos-tts-plugin-nos`](https://github.com/OpenVoiceOS/ovos-tts-plugin-nos) offers text-to-speech in Galician.
 
-![ILENIA logo](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/ilenia.png)
+![ILENIA logo](/blog/ovos-ha-dream-team/ilenia.png)
 
 -----
 
@@ -45,12 +45,12 @@ Accessibility includes language accessibility. This integration brings high-qual
 
 Want to take it a step further? You can set up OVOS as a full-fledged conversational agent for Home Assistant using the **Ollama integration**.
 
-![ollama setup in Home Assistant](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/ollama_setup.png)
+![ollama setup in Home Assistant](/blog/ovos-ha-dream-team/ollama_setup.png)
 
 
 In this setup, Home Assistant passes the user's text to the [ovos-persona-server](https://openvoiceos.github.io/ovos-technical-manual/150-personas/). OVOS works out the intent and returns the answer for Home Assistant to speak. And because [ovos-persona-server](https://github.com/OpenVoiceOS/ovos-persona-server) exposes Ollama-compatible endpoints, the same server plugs into any app that speaks the Ollama or OpenAI APIs, and not only Home Assistant.
 
-![chat with OVOS in Home Assistant](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/agent_chat.png)
+![chat with OVOS in Home Assistant](/blog/ovos-ha-dream-team/agent_chat.png)
 
 -----
 
@@ -59,7 +59,7 @@ In this setup, Home Assistant passes the user's text to the [ovos-persona-server
 
 The [Home Assistant Voice Preview Edition](https://www.home-assistant.io/voice-pe) is a dedicated hardware satellite for HA's voice pipeline. It works with all the Wyoming services described above: point it at any running wyoming-ovos-stt, wyoming-ovos-tts, or wyoming-ovos-wakeword instance.
 
-![Configuring Home Assistant Voice Preview Edition](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/voice_pe_config.png)
+![Configuring Home Assistant Voice Preview Edition](/blog/ovos-ha-dream-team/voice_pe_config.png)
 
 -----
 
@@ -72,7 +72,7 @@ If you have dedicated OVOS devices, the [HiveMind HomeAssistant](https://github.
 
 To integrate your OVOS devices via HiveMind, you'll typically add the HiveMind integration in Home Assistant. This involves providing connection details such as a `name` for the integration, an `access_key`, `password`, `site_id`, `host` (IP address or hostname of your HiveMind server), and the `port` (defaulting to 5678). You may also have options to `allow_self_signed` certificates or enable `legacy_audio` depending on your setup.
 
-![HiveMind setup in Home Assistant](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/hivemind_setup.png)
+![HiveMind setup in Home Assistant](/blog/ovos-ha-dream-team/hivemind_setup.png)
 
 ### **Exposed Controls for OVOS Devices:**
 
@@ -86,22 +86,22 @@ Once integrated, HiveMind exposes a comprehensive set of controls for your OVOS 
   * Manually `Start Listening` or `Stop` listening
   * Controlling volume level
 
-![HiveMind entities in Home Assistant](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/hivemind_entities.png)
+![HiveMind entities in Home Assistant](/blog/ovos-ha-dream-team/hivemind_entities.png)
 
 ### **Notifications Integration:**
 
 HiveMind also enables your OVOS devices to function as notification targets within Home Assistant. This means you can configure Home Assistant automations to send spoken notifications directly to your OVOS devices, allowing them to "speak" alerts, reminders, or any other information you configure. This is exposed as a "Speak" notifier entity in Home Assistant.
 
-![HiveMind notify service in Home Assistant](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/hivemind_notify.png)
+![HiveMind notify service in Home Assistant](/blog/ovos-ha-dream-team/hivemind_notify.png)
 
 ### **Media Player and Music Assistant Integration:**
 
 OVOS devices also show up as standard media players in Home Assistant, so you can control playback from the normal media-player interface. The same integration extends to Music Assistant: stream music through your OVOS devices and they become part of your whole-home audio system.
 
 
-![HiveMind player in Home Assistant](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/ha_player.png)
+![HiveMind player in Home Assistant](/blog/ovos-ha-dream-team/ha_player.png)
 
-![HiveMind player in Music Assistant](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/ma_player.png)
+![HiveMind player in Music Assistant](/blog/ovos-ha-dream-team/ma_player.png)
 
 -----
 
