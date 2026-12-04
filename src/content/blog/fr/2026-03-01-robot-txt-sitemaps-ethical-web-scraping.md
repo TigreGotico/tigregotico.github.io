@@ -132,8 +132,8 @@ vous disent dans quelle situation vous êtes avant d'investir dans un parser.
 ## L'outil
 
 ```bash
-pip install sitemapper
-pip install sitemapper[stealth]   # adds curl_cffi TLS impersonation
+pip install "sitemapper @ git+https://github.com/LeMetadatarr/sitemapper"
+pip install "sitemapper[stealth] @ git+https://github.com/LeMetadatarr/sitemapper"  # adds curl_cffi TLS impersonation
 ```
 
 Utilisez-le comme bibliothèque, ou depuis la ligne de commande : `--json FILE`

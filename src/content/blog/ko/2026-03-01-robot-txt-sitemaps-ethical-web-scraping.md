@@ -91,8 +91,8 @@ print(graph.summary())
 ## 도구
 
 ```bash
-pip install sitemapper
-pip install sitemapper[stealth]   # adds curl_cffi TLS impersonation
+pip install "sitemapper @ git+https://github.com/LeMetadatarr/sitemapper"
+pip install "sitemapper[stealth] @ git+https://github.com/LeMetadatarr/sitemapper"  # adds curl_cffi TLS impersonation
 ```
 
 라이브러리로 사용하거나 명령줄에서 사용하세요. `--json FILE`은 다른 도구가 사용할 수 있도록 전체 발견 결과를 파일로 기록하고, `--crawl`은 링크 그래프 단계를 추가합니다.
