@@ -43,7 +43,7 @@ niets voor het Duits.
 
 [**chronologia**](https://github.com/TigreGotico/chronologia) heeft één engine die de
 data van elke taal leest. Eén fix in de engine verbetert alle talen. De getallen in
-een datum, zoals "duas" in "daqui a duas semanas", komen van
+een datum, zoals "duas" in "daqui a duas semanen", komen van
 [numtag](/blog/2026-11-16-numtag-find-every-number-in-a-text), de getallenlezer uit het vorige bericht.
 
 ```bash
@@ -165,15 +165,16 @@ wanneer een stem een Portugese datum voorleest.
 
 ## Tegenover andere datumbibliotheken
 
-We vergeleken chronologia 0.48.6a1 met drie Python-pakketten die datums lezen:
+We vergeleken chronologia 0.55.8a1 met drie Python-pakketten die datums lezen:
 [dateparser](https://pypi.org/project/dateparser/) 1.5.1,
 [parsedatetime](https://pypi.org/project/parsedatetime/) 2.6 en
 [dateutil](https://pypi.org/project/python-dateutil/) 4.0.0. De testset heeft 15.145
 zinnen in 12 talen. Ze bestrijken weekdagen, dagdelen, kloktijden, feestdagen,
 tweedelige datums, verbogen vormen en gewone woorden die er alleen maar uitzien als
 datums. Een model schreef elke zin en een tweede model controleerde hem. Python
-berekende elke juiste datum vanaf een vast anker. Dit zijn de eigen regressietests van
-chronologia, dus de set bevoordeelt het.
+berekende elke juiste datum vanaf een vast anker. Een taalmodel schreef de zinnen en
+chronologia is erop afgestemd, dus dit is een regressieset en geen onafhankelijke
+data. De set bevoordeelt chronologia.
 
 De pakketten doen niet hetzelfde werk:
 
@@ -189,14 +190,14 @@ draaien. De test geeft elk pakket de hele zin en controleert de eerste datum:
 
 <picture>
   <source srcset="/blog/chronologia/thirdparty-sentence-dark.svg" media="(prefers-color-scheme: dark)">
-  <img src="/blog/chronologia/thirdparty-sentence-light.svg" alt="Staafdiagram van het aandeel zinnen waarvan de datum juist is gelezen. chronologia: pt-PT 0,97, pt-BR 0,96, es-CO 0,84, fr 0,99, it 0,92, de 0,92, nl 0,97, da 0,84, hi 0,80, bn 0,72, kab 0,51. dateparser: 0,18 tot 0,36, geen kab. parsedatetime: 0,11 tot 0,45 in pt-PT, pt-BR, es-CO, fr, de en nl." width="900" loading="lazy">
+  <img src="/blog/chronologia/thirdparty-sentence-light.svg" alt="Staafdiagram van het aandeel zinnen waarvan de datum juist is gelezen. chronologia: pt-PT 0,98, pt-BR 0,97, es-CO 0,88, fr 0,99, it 0,92, de 0,92, nl 0,97, da 0,86, hi 0,80, bn 0,80, kab 0,60, mwr 0,49. dateparser: 0,18 tot 0,36, geen kab of mwr. parsedatetime: 0,11 tot 0,45 in pt-PT, pt-BR, es-CO, fr, de en nl." width="900" loading="lazy">
 </picture>
 
-In de acht Europese talen leest chronologia 84 tot 99 % van de datums, dateparser
-24 tot 36 % en parsedatetime 11 tot 45 %. In het Hindi en het Bengaals leest chronologia
-ongeveer drie kwart, en dateparser ongeveer een vijfde. Voor het Kabylisch is
-chronologia het enige pakket, en het leest de helft. De test bevat ook Marwari, en daar
-leest chronologia niets: het heeft geen Marwari-data.
+In de acht Europese talen leest chronologia 86 tot 99 % van de datums, dateparser
+24 tot 36 % en parsedatetime 11 tot 45 %. In het Hindi en het Bengaals leest
+chronologia 80 %, en dateparser 25 % en 18 %. Voor het Kabylisch en het Marwari is
+chronologia het enige pakket. Het leest 60 % van de Kabylische zinnen en 49 % van de
+Marwari-zinnen.
 
 De andere kant telt ook: een datumlezer mag geen datums vinden waar ze niet zijn.
 "Verão" is "zomer", maar in "eles verão o filme" is het een werkwoord: "zij zullen de
@@ -204,13 +205,14 @@ film zien". Een kaal getal is meestal geen dag.
 
 <picture>
   <source srcset="/blog/chronologia/thirdparty-false-dark.svg" media="(prefers-color-scheme: dark)">
-  <img src="/blog/chronologia/thirdparty-false-light.svg" alt="Staafdiagram van het aandeel zinnen zonder datum waarvoor een pakket toch een datum geeft, lager is beter. chronologia: pt-PT 0,20, pt-BR 0,21, es-CO 0,48, fr 0,34, it 0,12, de 0,22, nl 0,23, da 0,18, hi 0,05, bn 0,01, kab 0,06. dateparser: pt-PT 0,14, pt-BR 0,08, es-CO 0,56, fr 0,60, it 0,00, de 0,69, nl 0,16, da 0,47, hi 0,39, bn 0,24. parsedatetime: pt-PT 0,08, pt-BR 0,03, es-CO 0,26, fr 0,29, de 0,42, nl 0,28." width="900" loading="lazy">
+  <img src="/blog/chronologia/thirdparty-false-light.svg" alt="Staafdiagram van het aandeel zinnen zonder datum waarvoor een pakket toch een datum geeft, lager is beter. chronologia: pt-PT 0,05, pt-BR 0,03, es-CO 0,30, fr 0,28, it 0,03, de 0,02, nl 0,06, da 0,15, hi 0,05, bn 0,01, kab 0,03, mwr 0,02. dateparser: pt-PT 0,14, pt-BR 0,08, es-CO 0,56, fr 0,60, it 0,00, de 0,69, nl 0,16, da 0,47, hi 0,39, bn 0,24. parsedatetime: pt-PT 0,08, pt-BR 0,03, es-CO 0,26, fr 0,29, de 0,42, nl 0,28." width="900" loading="lazy">
 </picture>
 
-Hier is chronologia niet de beste. Het leest "verão" in "eles verão o filme" als zomer. Het
-geeft meer valse datums dan dateparser in het Portugees, Italiaans en Nederlands, en
-meer dan parsedatetime in het Portugees, Spaans en Frans. De meeste van deze zinnen
-zijn vallen die we bewust hebben geschreven, maar elk ervan is een echt defect.
+Hier geeft chronologia in de meeste talen de minste valse datums, maar niet in alle. In
+het Italiaans geeft het 3 % tegen 0 % voor dateparser. In het Spaans geeft het 30 %
+tegen 26 % voor parsedatetime. Spaans (30 %) en Frans (28 %) zijn ook de hoogste
+percentages van chronologia. De meeste van deze zinnen zijn vallen die we bewust hebben
+geschreven, maar elk ervan is een echt defect.
 
 chronologia is ook het langzaamst: ongeveer 12 ms per zin op één laptopkern, tegen
 1,6 ms voor dateparser en 0,2 ms voor parsedatetime. Het leest elke datum in een zin
