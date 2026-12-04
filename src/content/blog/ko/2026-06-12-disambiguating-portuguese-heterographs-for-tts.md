@@ -116,4 +116,4 @@ bifonia는 작고, 빠르고, 개방형입니다. GPU도, 모델 다운로드도
 
 ### 사용해 보기
 
-`pip install bifonia`로 라이브러리를 설치하거나, 브라우저에서 [bifonia 데모](https://huggingface.co/spaces/TigreGotico/bifonia)를 사용하세요. 소스는 [GitHub](https://github.com/TigreGotico/bifonia)에 있습니다. bifonia는 **[Classical NLP for Portuguese](/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)**와 **[grapheme-to-IPA stack for 350+ languages](/blog/2026-01-15-grapheme-to-ipa-for-350-languages)**의 포르투갈어 음성학 작업의 한 부분입니다.
+`pip install --pre bifonia`로 라이브러리를 설치하거나, 브라우저에서 [bifonia 데모](https://huggingface.co/spaces/TigreGotico/bifonia)를 사용하세요. 소스는 [GitHub](https://github.com/TigreGotico/bifonia)에 있습니다. bifonia는 **[Classical NLP for Portuguese](/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)**와 **[grapheme-to-IPA stack for 350+ languages](/blog/2026-01-15-grapheme-to-ipa-for-350-languages)**의 포르투갈어 음성학 작업의 한 부분입니다.

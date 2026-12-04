@@ -75,7 +75,7 @@ Il portoghese è una varietà tra molte, e lo stesso schema ingegneristico si ge
 Tutto ciò che è qui è open source e installabile già oggi:
 
 ```bash
-pip install tugaphone
+pip install --pre tugaphone
 pip install git+https://github.com/TigreGotico/silabificador
 ```
 

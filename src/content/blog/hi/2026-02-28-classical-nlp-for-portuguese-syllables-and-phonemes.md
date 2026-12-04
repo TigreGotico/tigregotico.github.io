@@ -75,7 +75,7 @@ TugaPhone अपने किनारों के बारे में ई�
 यहाँ सब कुछ ओपन सोर्स और आज इंस्टॉल करने योग्य है:
 
 ```bash
-pip install tugaphone
+pip install --pre tugaphone
 pip install git+https://github.com/TigreGotico/silabificador
 ```
 
