@@ -1,12 +1,10 @@
 import rss from '@astrojs/rss';
-import { getCollection } from 'astro:content';
 import type { APIContext } from 'astro';
 import { site } from '../data/site';
+import { publishedPosts } from '../lib/blogPosts';
 
 export async function GET(context: APIContext) {
-  const posts = (await getCollection('blog', ({ data }) => data.lang === 'en' && !data.draft && data.date.valueOf() <= Date.now())).sort(
-    (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
-  );
+  const posts = await publishedPosts('en');
 
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
