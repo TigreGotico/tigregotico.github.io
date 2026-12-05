@@ -10,7 +10,7 @@ tags:
   - "numtag"
   - "chronologia"
   - "orthography2ipa"
-draft: false
+draft: true
 ---
 
 Ein Test für eine Sprachbibliothek besteht aus einem Satz und der Antwort, die die Bibliothek geben muss. [numtag](/blog/2026-11-16-numtag-find-every-number-in-a-text) muss „duas dúzias“ als 24 lesen. [chronologia](/blog/2026-11-19-chronologia-dates-in-many-languages-and-calendars) muss „next Tuesday“ als ein exaktes Datum lesen. orthography2ipa muss „O peixe está fresco“ in `u ˈpɐjʃɨ ʃˈta ˈfɾɛʃku` umwandeln.

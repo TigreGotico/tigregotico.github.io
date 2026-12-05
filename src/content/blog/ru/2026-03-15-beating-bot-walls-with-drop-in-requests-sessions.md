@@ -11,7 +11,7 @@ tags:
   - "Anti-Bot"
   - "Python"
   - "Open Source"
-draft: false
+draft: true
 ---
 
 Значительная часть нашей работы — клиенты метаданных медиа, обогащение

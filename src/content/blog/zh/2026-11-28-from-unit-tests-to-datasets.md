@@ -10,7 +10,7 @@ tags:
   - "numtag"
   - "chronologia"
   - "orthography2ipa"
-draft: false
+draft: true
 ---
 
 语言库的一条测试，就是一个句子，加上库必须给出的答案。[numtag](/blog/2026-11-16-numtag-find-every-number-in-a-text) 必须把 "duas dúzias" 读作 24。[chronologia](/blog/2026-11-19-chronologia-dates-in-many-languages-and-calendars) 必须把 "next Tuesday" 读作一个确切的日期。orthography2ipa 必须把 "O peixe está fresco" 转写为 `u ˈpɐjʃɨ ʃˈta ˈfɾɛʃku`。

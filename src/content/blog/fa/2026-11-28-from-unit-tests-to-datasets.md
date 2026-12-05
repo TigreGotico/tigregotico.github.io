@@ -10,7 +10,7 @@ tags:
   - "numtag"
   - "chronologia"
   - "orthography2ipa"
-draft: false
+draft: true
 ---
 
 یک تست برای کتابخانه‌ی زبانی از یک جمله و پاسخی تشکیل می‌شود که کتابخانه باید بدهد. [numtag](/blog/2026-11-16-numtag-find-every-number-in-a-text) باید «duas dúzias» را به صورت 24 بخواند. [chronologia](/blog/2026-11-19-chronologia-dates-in-many-languages-and-calendars) باید «next Tuesday» را به صورت یک تاریخ دقیق بخواند. orthography2ipa باید «O peixe está fresco» را به `u ˈpɐjʃɨ ʃˈta ˈfɾɛʃku` تبدیل کند.

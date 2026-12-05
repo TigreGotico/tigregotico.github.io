@@ -10,7 +10,7 @@ tags:
   - "numtag"
   - "chronologia"
   - "orthography2ipa"
-draft: false
+draft: true
 ---
 
 Un test per una libreria linguistica è una frase insieme alla risposta che la libreria deve dare. [numtag](/blog/2026-11-16-numtag-find-every-number-in-a-text) deve leggere "duas dúzias" come 24. [chronologia](/blog/2026-11-19-chronologia-dates-in-many-languages-and-calendars) deve leggere "next Tuesday" come una data esatta. orthography2ipa deve trasformare "O peixe está fresco" in `u ˈpɐjʃɨ ʃˈta ˈfɾɛʃku`.

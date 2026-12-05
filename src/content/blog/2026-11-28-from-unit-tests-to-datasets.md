@@ -9,7 +9,7 @@ tags:
   - "numtag"
   - "chronologia"
   - "orthography2ipa"
-draft: false
+draft: true
 ---
 
 A test for a language library is a sentence and the answer that the library must give. [numtag](/blog/2026-11-16-numtag-find-every-number-in-a-text) must read "duas dúzias" as 24. [chronologia](/blog/2026-11-19-chronologia-dates-in-many-languages-and-calendars) must read "next Tuesday" as one exact date. orthography2ipa must turn "O peixe está fresco" into `u ˈpɐjʃɨ ʃˈta ˈfɾɛʃku`.

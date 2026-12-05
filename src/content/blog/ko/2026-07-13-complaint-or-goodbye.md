@@ -12,7 +12,7 @@ tags:
   - "LILACS"
   - "Open Source"
   - "Science"
-draft: false
+draft: true
 ---
 
 지원 큐에 메시지 두 개가 들어온다.

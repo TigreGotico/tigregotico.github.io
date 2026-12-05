@@ -12,7 +12,7 @@ tags:
   - "Robots.txt"
   - "Data Collection"
   - "FOSS"
-draft: false
+draft: true
 ---
 
 ## 力任せではなく、偵察から始める

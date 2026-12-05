@@ -10,7 +10,7 @@ tags:
   - "numtag"
   - "chronologia"
   - "orthography2ipa"
-draft: false
+draft: true
 ---
 
 Тест для языковой библиотеки — это предложение и ответ, который библиотека должна дать. [numtag](/blog/2026-11-16-numtag-find-every-number-in-a-text) должна прочитать «duas dúzias» как 24. [chronologia](/blog/2026-11-19-chronologia-dates-in-many-languages-and-calendars) должна прочитать «next Tuesday» как одну точную дату. orthography2ipa должна превратить «O peixe está fresco» в `u ˈpɐjʃɨ ʃˈta ˈfɾɛʃku`.

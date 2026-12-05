@@ -12,7 +12,7 @@ tags:
   - "LILACS"
   - "Open Source"
   - "Science"
-draft: false
+draft: true
 ---
 
 サポートキューにメッセージが二つ届く。

@@ -10,7 +10,7 @@ tags:
   - "numtag"
   - "chronologia"
   - "orthography2ipa"
-draft: false
+draft: true
 ---
 
 Um teste de uma biblioteca de línguas é uma frase e a resposta que a biblioteca tem de dar. O [numtag](/blog/2026-11-16-numtag-find-every-number-in-a-text) tem de ler "duas dúzias" como 24. A [chronologia](/blog/2026-11-19-chronologia-dates-in-many-languages-and-calendars) tem de ler "next Tuesday" como uma data exata. O orthography2ipa tem de converter "O peixe está fresco" em `u ˈpɐjʃɨ ʃˈta ˈfɾɛʃku`.
