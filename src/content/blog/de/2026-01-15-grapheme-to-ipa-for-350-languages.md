@@ -74,7 +74,7 @@ for path in tok.ipa_beam("through", beam_width=8):
 Das Gitter ist der Vertrag, auf dem die gesamte nachgelagerte Familie aufbaut. Eine sprachspezifische Engine konsumiert das gemeinsame Gitter und fügt nur die Phonologie hinzu, die eine statische Tabelle nicht ausdrücken kann, sodass jeder Konsument auf demselben fundierten Kern bleibt:
 
 - **[arbtok](https://github.com/TigreGotico/arbtok)** baut die arabische TTS-Phonologie auf dem Gitter auf und ergänzt Sonnenbuchstaben-Assimilation, Elision des Hamzat al-Waṣl, Gemination und Ligaturbehandlung, plus eine neuartige **Rawi-Gitter-Fusion**, die die fehlenden Kurzvokale undiakritisierten dialektalen Textes wiederherstellt. Dazu bewertet sie die zeichenweise Verteilung eines Ensembles *unter der Lizenzierung des angeforderten Lekts*, statt einem freien Generator zu vertrauen.
-- **[TugaPhone](https://github.com/TigreGotico/tugaphone)**, **mwl_phonemizer** (Mirandesisch) und **[g2p_barranquenho](https://github.com/TigreGotico/g2p_barranquenho)** konsumieren allesamt denselben Lattice-Core für ihre lusophonen Varietäten.
+- **[TugaPhone](https://github.com/TigreGotico/tugaphone)**, **mwl_phonemizer** (Mirandesisch) und **g2p_barranquenho** konsumieren allesamt denselben Lattice-Core für ihre lusophonen Varietäten.
 
 ## Distanz zwischen Sprachen messen
 

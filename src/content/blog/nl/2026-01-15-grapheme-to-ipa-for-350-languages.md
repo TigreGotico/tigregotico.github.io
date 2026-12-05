@@ -74,7 +74,7 @@ for path in tok.ipa_beam("through", beam_width=8):
 De lattice is het contract waarop de hele stroomafwaartse familie voortbouwt. Een taalspecifieke engine gebruikt de gedeelde lattice en voegt alleen de fonologie toe die een statische tabel niet kan uitdrukken, waardoor elke consument op dezelfde gefundeerde kern blijft:
 
 - **[arbtok](https://github.com/TigreGotico/arbtok)** bouwt Arabische TTS-fonologie op de lattice en voegt zonneletterassimilatie, hamzat al-waṣl-elisie, geminatie en ligatuurafhandeling toe, plus een nieuwe **rawi-lattice-fusie** die de ontbrekende korte klinkers van ongediacriseerde dialectale tekst herstelt. Dit gebeurt door de verdeling per teken van een ensemble te scoren *onder de licentiëring van de gevraagde lect*, in plaats van een vrije generator te vertrouwen.
-- **[TugaPhone](https://github.com/TigreGotico/tugaphone)**, **mwl_phonemizer** (Mirandees) en **[g2p_barranquenho](https://github.com/TigreGotico/g2p_barranquenho)** gebruiken allemaal dezelfde lattice-kern voor hun Lusofone varianten.
+- **[TugaPhone](https://github.com/TigreGotico/tugaphone)**, **mwl_phonemizer** (Mirandees) en **g2p_barranquenho** gebruiken allemaal dezelfde lattice-kern voor hun Lusofone varianten.
 
 ## De afstand tussen talen meten
 

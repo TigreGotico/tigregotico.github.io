@@ -74,7 +74,7 @@ for path in tok.ipa_beam("through", beam_width=8):
 이 격자는 하위 계열 전체가 그 위에 구축되는 계약입니다. 언어별 엔진은 공유 격자를 소비하고 정적 테이블이 표현할 수 없는 음운론만을 추가하여, 모든 소비자를 동일한 근거 있는 코어 위에 유지합니다.
 
 - **[arbtok](https://github.com/TigreGotico/arbtok)**는 이 격자 위에 아랍어 TTS 음운론을 구축하며, 태양 문자 동화, 하므자트 알와슬 탈락, 중복자음화, 합자 처리를 추가합니다 — 그리고 자유 생성기를 신뢰하는 대신 앙상블의 문자별 분포를 *요청된 방언형의 허용 규칙 아래에서* 채점하여 비분음 방언 텍스트의 사라진 단모음을 복원하는 새로운 **rawi-lattice fusion**을 추가합니다.
-- **[TugaPhone](https://github.com/TigreGotico/tugaphone)**, **mwl_phonemizer**(미란다어), **[g2p_barranquenho](https://github.com/TigreGotico/g2p_barranquenho)**는 모두 자신들의 루소폰 변이형을 위해 동일한 lattice-core를 소비합니다.
+- **[TugaPhone](https://github.com/TigreGotico/tugaphone)**, **mwl_phonemizer**(미란다어), **g2p_barranquenho**는 모두 자신들의 루소폰 변이형을 위해 동일한 lattice-core를 소비합니다.
 
 ## 언어 간 거리 측정
 
