@@ -13,306 +13,295 @@ tags:
 draft: false
 ---
 
-Reescribimos un puñado de programas antiguos en Python. El front-end de G2P de
-[espeak-ng](https://github.com/espeak-ng/espeak-ng), las reglas de transcripción
-gallega y española de [Cotovía](https://gtm.uvigo.es/en/transfer/software/cotovia/),
-el procesamiento lingüístico del euskera de [AhoTTS](https://github.com/aholab/AhoTTS),
-el razonador N3 [EYE](https://github.com/eyereasoner/eye), y el razonador OWL 2 DL
-[HermiT](http://www.hermit-reasoner.com/). C, C++ y Java, la mayoría con más de
-una década.
+Reescribimos unos cuantos programas antiguos en Python, cada uno enlazado aquí junto
+al original del que salió. El front-end de G2P de
+[espeak-ng](https://github.com/espeak-ng/espeak-ng) se convirtió en
+[espyak](https://github.com/TigreGotico/espyak). Las reglas de transcripción
+gallegas y españolas de [Cotovia](https://gtm.uvigo.es/en/transfer/software/cotovia/)
+se convirtieron en [pycotovia](https://github.com/TigreGotico/pycotovia). El
+procesamiento lingüístico del euskera de [AhoTTS](https://github.com/aholab/AhoTTS)
+se convirtió en [ahotts-g2p](https://github.com/TigreGotico/ahotts-g2p) y
+[pyAhoTTS-Iparrahotsa](https://github.com/TigreGotico/pyAhoTTS-Iparrahotsa). El
+razonador N3 [EYE](https://github.com/eyereasoner/eye) se convirtió en
+[pyeye](https://github.com/TigreGotico/pyeye), y el razonador OWL 2 DL
+[HermiT](http://www.hermit-reasoner.com/) se convirtió en
+[pyhermit](https://github.com/TigreGotico/pyhermit). C, C++ y Java, la mayoría con
+más de una década.
 
-El motivo fue corriente. Un programa en C que fonemiza gallego es excelente
-hasta que quieres tenerlo dentro de una pila de voz en Python en una placa ARM:
-un compilador, una cadena de herramientas, compilación cruzada, una frontera de
-subproceso a través de la cual serializar texto. Un razonador en Java necesita
-una JVM; el Python puro necesita `pip install`, y puedes abrir el archivo que
-decide dónde va el acento y cambiarlo.
+El motivo era corriente. Un programa en C que fonemiza gallego es excelente hasta que
+lo quieres dentro de una pila de voz en Python sobre una placa ARM: un compilador, una
+cadena de herramientas, compilación cruzada, una frontera de subproceso para pasar el
+texto. Un razonador en Java necesita una JVM; el Python puro necesita
+`pip install`, y puedes abrir el archivo que decide dónde va el acento y cambiarlo.
 
-Los portes se hicieron de forma semiautónoma: una IA leyó el código fuente
-original y escribió el Python, un humano dirigió el trabajo y comprobó la
-salida contra el binario original. En varios de ellos nadie de nuestro lado
-llegó a leer el código fuente original; el modelo sí lo hizo, y nosotros leímos
-los diffs y las pruebas de paridad.
+Los ports se hicieron de forma semiautónoma: una IA leyó el código fuente original y
+escribió el Python, y un humano dirigió el trabajo y comprobó la salida contra el
+binario original. En varios de ellos nadie de nuestro lado leyó nunca el código
+fuente original; lo leyó el modelo, y nosotros leímos los diffs y las pruebas de
+paridad.
 
 Eso deja una pregunta que no pudimos responder: **¿es el resultado una obra
 derivada, y de quién es?**
 
-Somos ingenieros. Nada de esto es asesoramiento legal, y no estamos
-cualificados para darlo: esto es la descripción de una decisión que tomamos y
-del razonamiento detrás de ella.
+Somos ingenieros. Nada de esto es asesoramiento jurídico, y no estamos cualificados
+para darlo: es la descripción de una decisión que tomamos y del razonamiento que hay
+detrás.
 
-## Dos preguntas que se siguen confundiendo
+## Dos preguntas que se confunden una y otra vez
 
-Reimplementar un programa leyendo su código fuente no es nuevo. Lo nuevo es el
-arreglo: quien lee es una máquina, quien implementa es la misma máquina, y los
-humanos implicados nunca vieron el original.
+Reimplementar un programa leyendo su código fuente no es nuevo. Lo nuevo es la
+disposición: el lector es una máquina, el implementador es la misma máquina, y los
+humanos del proceso nunca vieron el original.
 
-Hay dos preguntas independientes aquí, casi siempre colapsadas en una sola,
-aunque se puede responder que sí a una y no a la otra.
+Hay aquí dos preguntas independientes, casi siempre fundidas en una, aunque se puede
+responder que sí a una y que no a la otra.
 
-1. **¿Puede el resultado ser propiedad de alguien siquiera?** El derecho de
-   autor se aplica a obras con autores. Si una máquina produjo el código,
-   ¿quién es el autor?
-2. **¿Es el resultado una obra derivada de la entrada?** Quienquiera que lo
-   haya autorado, si es que alguien lo hizo, ¿infringe el resultado el
-   original?
+1. **¿Puede la salida ser propiedad de alguien?** El derecho de autor se aplica a
+   obras con autores. Si una máquina produjo el código, ¿quién es el autor?
+2. **¿Es la salida un derivado de la entrada?** Sea quien sea el autor, si lo hay,
+   ¿infringe el resultado el original?
 
-Una **obra derivada** es una obra basada en una preexistente, como una
-traducción o un porte. Las licencias **copyleft** (la familia GPL) permiten
-usar y modificar código con la condición de que lo que se distribuya se
-mantenga bajo los mismos términos. Las licencias **permisivas** (MIT,
-Apache-2.0, BSD) permiten distribuir el resultado dentro de software
-propietario. La **LGPL** está en medio de las dos.
+Una **obra derivada** es una obra basada en otra preexistente, como una traducción o
+un port. Las licencias **copyleft** (la familia GPL) permiten usar y modificar el
+código a condición de que lo que distribuyas siga bajo los mismos términos. Las
+licencias **permisivas** (MIT, Apache-2.0, BSD) permiten incluir el resultado en
+software propietario. La **LGPL** queda entre las dos.
 
-## Pregunta uno: ¿hay un autor?
+## Primera pregunta: ¿hay un autor?
 
-El derecho de autor necesita un autor humano. La Oficina de Derechos de Autor
-de EE. UU. lo ha sostenido de forma consistente, y en *Thaler v. Perlmutter* el
-Tribunal de Apelaciones del Circuito de D.C. estuvo de acuerdo: la Ley de
-Derechos de Autor «requiere que toda obra elegible sea autorada en primera
-instancia por un ser humano» (n.º 23-5233, D.C. Cir., 18 de marzo de 2025; el
-Tribunal Supremo denegó el certiorari en marzo de 2026). El estándar europeo
-llega a un lugar similar: la protección requiere la «creación intelectual
-propia del autor», lo que presupone un autor que crea.
+El derecho de autor exige un autor humano. La Oficina de Derechos de Autor de EE. UU.
+lo ha sostenido de forma coherente en su
+[guía sobre política de IA](https://copyright.gov/ai/ai_policy_guidance.pdf), y en
+[*Thaler v. Perlmutter*](https://media.cadc.uscourts.gov/opinions/docs/2025/03/23-5233.pdf)
+el Circuito de D.C. coincidió: la Ley de Derechos de Autor «exige que toda obra
+protegible sea creada en primera instancia por un ser humano» (No. 23-5233, D.C. Cir.,
+18 de marzo de 2025). El Tribunal Supremo [denegó el certiorari](https://www.scotusblog.com/cases/thaler-v-perlmutter/)
+el 2 de marzo de 2026, dejando esa doctrina en pie. El criterio europeo llega a un
+punto parecido: la protección exige la «creación intelectual propia del autor», que
+presupone un autor que crea.
 
-Ninguna de las dos dice que el trabajo asistido por IA no sea protegible, solo
-que lo que una máquina genera por sí sola no lo es, y dónde cae exactamente la
-línea depende de cuánto contribuyó un humano: en nuestros portes, real pero
-delgado — elegir el objetivo, estructurar el paquete, juzgar los fallos de
-paridad. No es obvio que eso nos convierta en los autores de las reglas de
-transcripción.
+Ninguno dice que la obra asistida por IA no sea protegible, solo que lo que una
+máquina genera por sí sola no lo es, y dónde cae la línea depende de cuánto aportó un
+humano: en nuestros ports, algo real pero escaso, como elegir el destino, estructurar
+el paquete y juzgar los fallos de paridad. No es obvio que eso nos haga autores de las
+reglas de transcripción.
 
-Eso produce un objeto incómodo: una licencia es una concesión de permiso por
-parte de un titular de derechos, así que si nadie posee derechos sobre el
-resultado, el archivo de licencia en la raíz del repositorio es decoración, y
-el argumento se come su propia cola. Cualquiera que sostenga que el código
-generado por máquina no tiene dueño está sosteniendo que sus propios términos
-de distribución no son exigibles, antes siquiera de acercarse a los del
-proyecto original.
+Eso produce un objeto incómodo: una licencia es una concesión de permiso por parte de
+un titular de derechos, así que si nadie tiene derechos sobre la salida, el archivo de
+licencia en la raíz del repositorio es decoración, y el argumento se muerde la cola.
+Quien sostiene que el código generado por máquina no es de nadie sostiene que sus
+propios términos de publicación son inaplicables, antes siquiera de acercarse a los
+del original.
 
-## Pregunta dos: ¿está derivado?
+## Segunda pregunta: ¿es derivado?
 
-Esta no le importa quién sea el autor. La infracción gira sobre el acceso al
-original más la similitud sustancial con su **expresión** protegida — la forma
-particular en que se escribió la cosa, no lo que hace — y tuvimos acceso: el
-modelo leyó el código fuente, y esa mitad no está en disputa.
+A esta no le importa quién es el autor. La infracción depende del acceso al original y
+de una similitud sustancial con su **expresión** protegida, la manera particular en
+que la cosa fue escrita, no lo que hace, y nosotros tuvimos acceso: el modelo leyó el
+código fuente, y esa mitad no se discute.
 
-La mitad de la similitud es donde el cambio de lenguaje importa menos de lo
-que la gente espera. Traducir una novela produce una obra derivada; cambiar el
-lenguaje derrota una demanda por copia literal, pero no una demanda sobre la
-estructura, el orden de las transformaciones, la descomposición en funciones,
-la forma de las tablas de reglas.
+En la mitad de la similitud, el cambio de lenguaje pesa menos de lo que la gente
+espera. Traducir una novela produce una obra derivada; cambiar de lenguaje desactiva
+una reclamación de copia literal, pero no una reclamación sobre la estructura, el
+orden de las transformaciones, la descomposición en funciones, la forma de las tablas
+de reglas.
 
 Una herramienta tampoco blanquea nada: si diriges una copia y distribuyes el
-resultado, eres tú quien lo hizo, y «lo escribió el modelo» no es más defensa
-que «lo emitió el compilador».
+resultado, la hiciste tú, y «lo escribió el modelo» no es mejor defensa que «lo
+emitió el compilador».
 
-## El argumento más fuerte en el otro lado
+## El argumento más fuerte del otro lado
 
-Existe un caso serio de que una reimplementación entre lenguajes está bien. En
-*SAS Institute v World Programming* (TJUE, C-406/10, 2 de mayo de 2012), el
-Tribunal sostuvo que «ni la funcionalidad de un programa de ordenador ni el
-lenguaje de programación y el formato de los archivos de datos utilizados en
-un programa de ordenador para explotar algunas de sus funciones constituyen
-una forma de expresión de ese programa». La Directiva de Software (2009/24/CE,
-artículo 1(2)) dice lo mismo sobre las ideas y principios subyacentes a un
-programa, y el Tribunal sostuvo que un licenciatario puede estudiar el
-comportamiento de un programa para determinar las ideas que hay detrás, y
-reimplementarlas.
+Hay un caso serio de que una reimplementación entre lenguajes es lícita. En
+[*SAS Institute v World Programming*](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62010CJ0406)
+(TJUE, C-406/10, 2 de mayo de 2012), el Tribunal sostuvo que «ni la funcionalidad de
+un programa de ordenador ni el lenguaje de programación y el formato de los archivos
+de datos utilizados en un programa de ordenador para explotar determinadas
+funciones de este constituyen una forma de expresión de dicho programa». La
+[Directiva sobre programas de ordenador](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009L0024)
+dice lo mismo en el artículo 1, apartado 2: «Las ideas y principios en los que se
+basan los elementos de un programa de ordenador, incluidos los que sirven de base a
+sus interfaces, no están protegidos mediante derechos de autor con arreglo a la
+presente Directiva». El Tribunal también sostuvo que un licenciatario puede observar,
+estudiar o probar el funcionamiento de un programa para determinar las ideas que lo
+sustentan, y reimplementarlas.
 
-Eso significa que lo que un fonemizador *hace* — convertir esta secuencia de
-grafemas en aquel fonema — no es propiedad de nadie: las reglas de acentuación
-del gallego son hechos sobre el gallego, y la semántica directa de OWL 2 es
-una especificación publicada del W3C. Una reimplementación que reproduce
-comportamiento en lugar de expresión es lícita, y una reescritura entre
-lenguajes está mucho más lejos de la infracción que un copiar y pegar.
+Eso significa que lo que un fonemizador *hace*, convertir esta secuencia de grafemas
+en aquel fonema, no es de nadie: las reglas de acentuación del gallego son hechos
+sobre el gallego, y la semántica directa de OWL 2 es una especificación publicada del
+W3C. Una reimplementación que reproduce comportamiento y no expresión es lícita, y
+una reescritura entre lenguajes queda mucho más lejos de la infracción que un
+copiar y pegar.
 
-La brecha entre ese argumento y nuestra situación es la fuente: *SAS* trata
-sobre estudiar el comportamiento, y nuestro modelo leyó el código.
+La distancia entre ese argumento y nuestra situación es el código fuente: *SAS*
+trata de estudiar el comportamiento, y nuestro modelo leyó el código.
 
 ## El precedente que ya existe, y hasta dónde llega
 
-El argumento de que «la salida de una máquina no tiene autor, así que no se
-aplica derecho de autor» no es un experimento mental: tanto la destilación de
-modelos como los datos sintéticos de entrenamiento descansan sobre él, en toda
-la industria. La afirmación pública más clara es
-[Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), un modelo abierto de
-TTS ampliamente usado cuya ficha dice que se entrenó exclusivamente con audio
-permisivo o no protegido por derecho de autor, enumerando entre las fuentes
-permitidas:
+El argumento de que «la salida de una máquina no tiene autor, así que no hay derecho
+de autor» no es un experimento mental: la destilación de modelos y los datos de
+entrenamiento sintéticos se apoyan ambos en él, en todo el sector. La declaración
+pública más clara es [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), un
+modelo TTS abierto muy usado cuya ficha dice que se entrenó exclusivamente con audio
+permisivo o no protegido por derechos de autor, y que entre las fuentes admisibles
+lista:
 
-> Audio sintético generado por modelos de TTS cerrados de grandes proveedores
+> Synthetic audio generated by closed TTS models from large providers
 
-con una nota que apunta a la
-[guía de política de IA](https://copyright.gov/ai/ai_policy_guidance.pdf) de
-la Oficina de Derechos de Autor de EE. UU.: la salida de una máquina no tiene
-autor humano, así que no hay nada que infringir al entrenar con ella. El
-modelo se distribuye bajo Apache-2.0, y la ficha también excluye el audio
-sintético de modelos de TTS *abiertos* y de clones de voz personalizados, una
-señal de que sus autores calcularon dónde deja de aplicarse el argumento.
+con una nota al pie que remite a la
+[guía sobre política de IA](https://copyright.gov/ai/ai_policy_guidance.pdf) de la
+Oficina de Derechos de Autor de EE. UU.: la salida de una máquina no tiene autor
+humano, así que no subsiste nada que infringir al entrenar con ella. El modelo se
+publica bajo Apache-2.0, y la ficha también excluye el audio sintético de modelos
+TTS *abiertos* y los clones de voz a medida, señal de que los autores calcularon dónde
+se detiene el argumento.
 
-Ese precedente resuelve la otra mitad del problema. El argumento de Kokoro
-trata sobre la **entrada**: lo que consumieron era en sí mismo generado por
-máquina, así que sostienen que no llevaba derecho de autor desde el principio.
-Nuestra situación es la imagen especular: lo que consumimos — el C de
-espeak-ng, el C++ de Cotovía, el Java de HermiT — está escrito por humanos y
-protegido por derecho de autor, por personas nombradas en universidades
-nombradas, y lo que *salió* fue escrito por máquina, así que el argumento
-aterriza en nuestra salida, no en nuestra entrada, y no viaja hacia arriba.
+Ese precedente resuelve la otra mitad del problema. El argumento de Kokoro trata de
+la **entrada**: lo que consumieron era ya generado por máquina, así que sostienen que
+no tenía derechos de autor desde el principio. Nuestra situación es la imagen
+especular: lo que consumimos, el C de espeak-ng, el C++ de Cotovia y el Java de
+HermiT, está escrito por humanos y protegido por derechos de autor de personas con
+nombre en universidades con nombre, y lo que *salió* fue escrito por una máquina, así
+que el argumento cae sobre nuestra salida, no sobre nuestra entrada, y no viaja
+aguas arriba.
 
-Hay una asimetría adicional: la exposición residual de Kokoro, si la hay, es
-contractual y no de derecho de autor, y esa obligación sobrevive incluso donde
-el derecho de autor no lo hace. El copyleft no funciona así; nadie hace clic
-en «acepto» para la GPL, y solo te vincula si lo que hiciste es una obra
-derivada.
+Hay otra asimetría: la exposición residual de Kokoro, si la hay, es contractual y no
+de derecho de autor, y esa obligación sobrevive incluso donde el derecho de autor no.
+El copyleft no funciona así; nadie hace clic en «Acepto» ante la GPL, y solo te
+obliga si lo que hiciste es una obra derivada.
 
-Así que todo colapsa de vuelta sobre la pregunta que nadie ha respondido. Si
-una reimplementación entre lenguajes, escrita por máquina, no es una obra
-derivada, la GPL nunca entró en juego. Si lo es, se aplicó desde la primera
-línea. No hay un tercer estado.
+Así que todo vuelve a la pregunta que nadie ha respondido. Si una reimplementación
+entre lenguajes, escrita por una máquina, no es una obra derivada, la GPL nunca entró
+en juego. Si lo es, se aplicó desde la primera línea. No hay un tercer estado.
 
 ## Salas limpias, y si dos modelos hacen una
 
-La respuesta clásica a este problema es el protocolo de sala limpia: un equipo
-lee el original y escribe una especificación funcional de lo que hace el
-programa, y un segundo equipo, que nunca ha visto el original, implementa solo
-a partir de esa especificación. Así se reimplementó la BIOS del PC, y por eso
-sobrevivió.
+La respuesta clásica a este problema es el protocolo de sala limpia: un equipo lee el
+original y escribe una especificación funcional de lo que hace el programa, y un
+segundo equipo, que nunca ha visto el original, implementa solo a partir de esa
+especificación. Así se reimplementó la BIOS del PC, y por eso resistió.
 
-El movimiento moderno obvio es ejecutar un modelo para leer y describir, y un
-modelo distinto con un contexto fresco para implementar — estructuralmente el
-mismo protocolo. Tiene la forma correcta, pero una sala limpia no es un
-constructo técnico, es uno **probatorio**, cuyo valor entero está en poder
-demostrar la separación ante alguien que asume que hiciste trampa. La versión
-de dos modelos significa algo solo si la disciplina se mantiene:
+El movimiento moderno obvio hace que un modelo lea y describa, y que otro modelo con
+contexto nuevo implemente, estructuralmente el mismo protocolo. Tiene la forma
+correcta, pero una sala limpia no es una construcción técnica, es una construcción
+**probatoria**, cuyo valor entero consiste en demostrar la separación a alguien que
+supone que hiciste trampa. La versión de dos modelos significa algo solo si se
+mantiene la disciplina:
 
-- Los dos lados genuinamente nunca comparten contexto. No «le dijimos que lo
-  olvidara», sino ejecuciones separadas, transcripciones separadas.
-- La especificación lleva comportamiento y nada más. Sin pseudocódigo que
-  refleje el flujo de control del original. Sin nombres de identificadores.
-  Sin orden de funciones. Eso es expresión, y una especificación llena de ello
-  es el original disfrazado.
-- Se conservan los registros de ambos lados, porque una sala limpia que no
-  puedes evidenciar es una historia.
+- Los dos lados no comparten nunca contexto. No «le dijimos que lo olvidara», sino
+  ejecuciones separadas, transcripciones separadas.
+- La especificación contiene comportamiento y nada más. Nada de pseudocódigo que
+  refleje el flujo de control del original. Nada de nombres de identificadores. Nada
+  del orden de las funciones. Eso es expresión, y una especificación llena de eso es
+  el original con disfraz.
+- Se conservan los registros de ambos lados, porque una sala limpia que no puedes
+  probar es un cuento.
 
-Si el lado que lee emite estructura, la contaminación pasa directamente y
-tienes una obra derivada con pasos adicionales y una factura de tokens mayor.
+Si el lado lector emite estructura, la contaminación pasa de largo, y tienes una obra
+derivada con pasos adicionales y una factura de tokens mayor.
 
-No hicimos esto: el modelo que implementaba leyó el código fuente
-directamente, por eso el README de pycotovia dice, en público:
+Nosotros no hicimos esto: el modelo implementador leyó el código fuente directamente,
+y por eso el README de pycotovia dice, en público:
 
-> Debido a que la IA que implementa **leyó el código fuente GPL**, esto **no
-> es una reimplementación de sala limpia** y no hacemos tal afirmación. Es un
-> porte derivado de la fuente.
+> Because the implementing AI **read the GPL source**, this is **not a
+> clean-room reimplementation** and we make no such claim. It is a
+> source-derived port.
 
-Preferimos tener eso escrito a tener que responderlo más tarde.
+Preferimos tenerlo por escrito a tener que responder más tarde.
 
 ## Lo que hicimos
 
-Mantuvimos las licencias originales: copyleft entra, copyleft sale; permisivo
-entra, permisivo sale. [espyak](https://github.com/TigreGotico/espyak) es
-GPL-3.0-or-later, igual que espeak-ng; ni siquiera es un caso difícil, porque
-incluye los propios archivos de datos de espeak-ng sin modificar
-(`dictsource`, `phsource`, `lang`), y ninguna teoría de autoría toca archivos
-copiados sin cambios. [pycotovia](https://github.com/TigreGotico/pycotovia)
-es GPL-3.0, igual que Cotovía (GPL-3.0+).
-[ahotts-g2p](https://github.com/TigreGotico/ahotts-g2p) y
-[pyAhoTTS-Iparrahotsa](https://github.com/TigreGotico/pyAhoTTS-Iparrahotsa)
-son GPL-3.0, igual que AhoTTS. [pyeye](https://github.com/TigreGotico/pyeye)
-es MIT, igual que EYE.
+Mantuvimos las licencias de origen: copyleft de entrada, copyleft de salida;
+permisiva de entrada, permisiva de salida. `espyak` es GPL-3.0-or-later, igual que
+espeak-ng; ni siquiera es un caso difícil, porque incluye los archivos de datos
+propios de espeak-ng tal cual (`dictsource`, `phsource`, `lang`), y ninguna teoría de
+autoría toca archivos copiados sin cambios. `pycotovia` es GPL-3.0, igual que Cotovia
+(GPL-3.0+). `ahotts-g2p` y `pyAhoTTS-Iparrahotsa` son GPL-3.0, igual que AhoTTS.
+`pyeye` es MIT, igual que EYE. `pyhermit` es LGPL-3.0, igual que HermiT.
 
-No hicimos esto porque estableciéramos que fuera obligatorio, sino porque la
-asimetría tomaba la decisión sin necesitar la respuesta: el copyleft casi no
-nos cuesta nada aquí, mientras que una licencia permisiva sobre algo que
-debería haber sido copyleft es el error peor, descubierto tarde y en público,
-después de que otras personas hayan construido sobre términos que no
-estábamos autorizados a ofrecer.
+Lo hicimos no porque hubiéramos establecido que era obligatorio, sino porque la
+asimetría tomó la decisión sin necesitar la respuesta: aquí el copyleft nos cuesta
+casi nada, mientras que una licencia permisiva sobre algo que debió ser copyleft es
+el error peor, descubierto tarde y en público, cuando la gente ya ha construido sobre
+términos que no teníamos derecho a ofrecer.
 
-Esa asimetría merece vigilarse en general: nada se queja cuando el porte
-estructural de un original LGPL se convierte silenciosamente en Apache-2.0 al
-traducirse. HermiT es LGPL y nuestro porte en Python lleva LGPL-3.0 para
-coincidir. El resto del conjunto reveló dos casos más, ambos sin drama: un
-envoltorio que declaraba Apache-2.0 sobre un original MIT, y repositorios cuyo
-README nombraba una licencia sin el archivo correspondiente. Se comprueba, se
-arregla lo que haga falta, y la pregunta interesante sigue abierta.
+Conviene vigilar esa asimetría en general: nadie protesta cuando un port estructural
+de un original LGPL pasa silenciosamente a Apache-2.0 en la traducción. Al revisar
+todo el conjunto aparecieron dos casos así, ambos sin dramatismo: un wrapper que
+declaraba Apache-2.0 cuyo original es MIT, y repositorios cuyo README nombraba una
+licencia sin archivo correspondiente. Compruebas, corriges lo que haya que corregir,
+y la pregunta interesante sigue abierta.
 
-No hace falta resolver la cuestión legal para tomar esta decisión: se toma la
-rama en la que equivocarse es sobrevivible.
+No hace falta resolver el derecho para tomar esta decisión; se toma la rama donde
+equivocarse es sobrevivible.
 
-## La misma pregunta, apuntando en la otra dirección
+## La misma pregunta, apuntando al otro lado
 
-La misma lógica se aplica al código que recibimos: alguien abre una pull
-request escrita por un modelo, y la pregunta es qué nos están concediendo.
+La misma lógica se aplica al código que recibimos: alguien abre un pull request
+escrito por un modelo, y la pregunta es qué nos está concediendo.
 
-La mayoría de los proyectos manejan esto con el
-[Developer Certificate of Origin](https://developercertificate.org/): la
-línea `Signed-off-by:` que certifica que escribiste la contribución, o que
-proviene de una fuente compatible que tienes derecho a someter. Así es como el
-núcleo de Linux y QEMU establecen de dónde viene su código.
+La mayoría de los proyectos lo resuelve con el
+[Developer Certificate of Origin](https://developercertificate.org/): la línea
+`Signed-off-by:` que certifica que escribiste la contribución, o que viene de una
+fuente compatible que tienes derecho a aportar. Así establecen el kernel de Linux y
+QEMU de dónde viene su código.
 
-Para un parche escrito por una máquina, ninguna de las dos ramas es
-directamente cierta: si la salida generada por máquina no lleva derecho de
-autor, el contribuyente no posee derechos sobre ella; si en cambio se trata
-como derivada de sus datos de entrenamiento, los derechos pertenecen a quien
-escribió esos datos. De cualquier forma no pueden conceder lo que no poseen, y
-la firma, aunque no deshonesta, transfiere algo que nunca fue suya para
+Para un parche escrito por una máquina, ninguna de las dos ramas es claramente
+cierta: si la salida de una máquina no tiene derecho de autor, el contribuyente no
+tiene derechos sobre ella; si en cambio deriva de los datos de entrenamiento, los
+derechos son de quien escribió esos datos. En ambos casos no puede conceder lo que no
+tiene, y la firma, aunque no sea deshonesta, transfiere algo que nunca fue suyo para
 transferir.
 
-Las consecuencias difieren notablemente. En la primera rama, material que
-nadie posee puede ser usado por cualquiera, pero el copyleft no puede
-aplicarse a material que no lleva ninguno, así que un proyecto GPL que acepta
-parches escritos por máquina acumula silenciosamente partes que su propia
-licencia puede no alcanzar. La segunda tiene dientes: si un modelo reproduce
-datos de entrenamiento memorizados palabra por palabra — más común con
-modismos que con lógica novedosa — se ha aceptado código con derecho de autor
-de otra persona bajo la garantía de un contribuyente que no tenía forma de
-comprobarlo, y eso golpea con más fuerza a los proyectos con la procedencia
-más cuidada.
+Las consecuencias difieren mucho. En la primera rama, el material que nadie posee
+puede ser usado por cualquiera, pero el copyleft no puede adherirse a material que no
+tiene derechos, así que un proyecto GPL que acepta parches escritos por máquina va
+acumulando discretamente partes que su propia licencia quizá no alcance. La segunda
+tiene dientes: si un modelo reproduce literalmente datos de entrenamiento
+memorizados, más habitual con modismos que con lógica nueva, has aceptado código con
+derechos de autor ajeno por la garantía de un contribuyente que no tenía manera de
+comprobarlo, y eso golpea más a los proyectos con la procedencia más cuidada.
 
-Debian está trabajando en esto. Una
+Debian está trabajando en ello. Una
 [resolución general sobre el uso de LLM](https://www.debian.org/vote/2026/vote_002)
-entró en su período de discusión en julio de 2026, con propuestas que van
-desde prohibir directamente las contribuciones asistidas por LLM hasta
-permitirlas bajo divulgación y responsabilidad, y nada está decidido. Un
-[intento anterior en 2024](https://lwn.net/Articles/972331/) también terminó
-sin resolución: la objeción no fue que la preocupación careciera de
-fundamento, sino que una regla que nadie puede hacer cumplir no vale la pena
-adoptarla.
+llegó a su periodo de discusión en julio de 2026, con opciones que van de prohibir
+por completo las contribuciones asistidas por LLM a permitirlas con divulgación y
+responsabilidad, y nada está decidido. Un
+[intento anterior en 2024](https://lwn.net/Articles/972331/) también terminó sin
+resolución: la objeción no era que la preocupación fuera infundada, sino que una regla
+que nadie puede hacer cumplir no vale la pena adoptarla.
 
-Estamos en mala posición para ser estrictos: distribuimos portes escritos por
-un modelo, y un proyecto que publica código escrito por máquina mientras
-rechaza contribuciones escritas por máquina sostiene dos posiciones
-incompatibles a la vez.
+Estamos mal situados para ser estrictos: distribuimos ports escritos por un modelo, y
+un proyecto que publica código escrito por máquina y rechaza contribuciones escritas
+por máquina sostiene dos posiciones incompatibles a la vez.
 
-La licencia no es el único eje por el que corre este argumento, aunque es el
-que ocupa esta entrada. Codeberg adoptó dos mociones aprobadas por sus
-miembros en julio de 2026 y
-[expuso su razonamiento](https://blog.codeberg.org/protecting-our-floss-commons-from-llms.html)
-casi sin mencionar las licencias: el coste de energía y hardware, el tráfico
-de rastreadores, los proyectos de un solo uso sin mantenimiento, y la carga de
-revisión que los parches de bajo esfuerzo imponen a los mantenedores. Eso es
-independiente de si el código puede licenciarse. Debian vota sobre lo primero
-y no ha concluido; Codeberg actuó sobre lo segundo.
+El licenciamiento no es el único eje por el que corre este argumento, aunque es el de
+esta entrada. Codeberg adoptó dos mociones aprobadas por sus miembros en julio de 2026
+y [expuso sus razones](https://blog.codeberg.org/protecting-our-floss-commons-from-llms.html)
+casi sin mencionar licencias: el coste de energía y hardware, el tráfico de
+rastreadores, los proyectos de un solo uso sin mantenimiento y la carga de revisión
+que los parches de poco esfuerzo imponen a los mantenedores. Eso es independiente de
+si el código puede licenciarse. Debian vota sobre lo primero y no ha concluido;
+Codeberg actuó sobre lo segundo.
 
-## La parte que no vamos a fingir que está zanjada
+## La parte que no vamos a fingir que está resuelta
 
-Puede que no hubiéramos necesitado hacer nada de esto.
+Puede que no hiciera falta hacer nada de eso.
 
-Tómense los tres argumentos juntos. La funcionalidad no está protegida — el
-TJUE lo dijo directamente. La salida puramente generada por máquina puede no
-tener autor humano, así que puede que no haya nuevo derecho de autor de qué
-preocuparse y, incómodamente, tampoco ninguno nuestro. Y un protocolo de dos
-modelos ejecutado con disciplina real podría ser una sala limpia genuina, en
-cuyo caso el porte nunca tocó expresión protegida en absoluto.
+Tomemos los tres argumentos juntos. La funcionalidad no está protegida; el TJUE lo
+dijo directamente. La salida puramente generada por máquina puede no tener autor
+humano, así que puede no haber un derecho de autor nuevo del que preocuparse y,
+incómodamente, ninguno nuestro tampoco. Y un protocolo de dos modelos ejecutado con
+disciplina real podría ser una sala limpia genuina, en cuyo caso el port nunca tocó
+expresión protegida.
 
-Si las tres se sostienen, algunos de estos portes podrían haberse licenciado
-de forma permisiva con la conciencia tranquila. Si ninguna se sostiene,
-nuestra elección conservadora fue simplemente correcta. No sabemos cuál es el
-caso, no lo pusimos a prueba, y no nos interesa ser el caso que lo zanje.
+Si los tres se cumplen, algunos de estos ports podrían haberse licenciado de forma
+permisiva con la conciencia tranquila. Si ninguno se cumple, nuestra elección
+conservadora fue simplemente la correcta. No sabemos cuál, no lo probamos, y no nos
+interesa ser el caso que lo resuelva.
 
-La pregunta no desaparece por ser ignorada. Este tipo de porte se está
-volviendo corriente, y hay una gran cantidad de C sin mantenimiento que merece
-la pena trasladar a algún lugar donde pueda mantenerse. Cada uno de esos
-portes se enfrenta a las mismas dos preguntas, y la mayoría responderá no
-preguntando. Igual que hará cualquier proyecto que fusione un parche que no
-escribió, es decir, todos.
+La pregunta no desaparece por ignorarla. Este tipo de port se está volviendo
+corriente, y hay muchísimo C sin mantenimiento que vale la pena llevar a un lugar
+donde se pueda mantener. Cada uno de esos ports se enfrenta a las mismas dos
+preguntas, y la mayoría responderá no preguntando. Lo mismo hará cada proyecto que
+fusiona un parche que no escribió, es decir, todos.
