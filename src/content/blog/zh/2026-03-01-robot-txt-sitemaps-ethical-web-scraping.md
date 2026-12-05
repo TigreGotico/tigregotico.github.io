@@ -117,8 +117,8 @@ print(graph.summary())
 ## 这个工具
 
 ```bash
-pip install sitemapper
-pip install sitemapper[stealth]   # adds curl_cffi TLS impersonation
+pip install "sitemapper @ git+https://github.com/LeMetadatarr/sitemapper"
+pip install "sitemapper[stealth] @ git+https://github.com/LeMetadatarr/sitemapper"  # adds curl_cffi TLS impersonation
 ```
 
 将它作为库使用，或从命令行使用——`--json FILE` 会把完整的发现结果写入文件以供其他
