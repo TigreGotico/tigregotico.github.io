@@ -69,12 +69,16 @@ Chaque couche au-dessus de celle-ci peut supposer que la conversion de notation 
 
 ### Le moteur : orthography2ipa
 
-[orthography2ipa](https://github.com/TigreGotico/orthography2ipa) est le moteur multilingue. Il prend une spécification de langue, une description déclarative des règles graphème-vers-phonème de cette langue, et un morceau de texte, et produit de l'IPA. Au moment d'écrire ces lignes, il fournit des spécifications couvrant **820 langues** (`available_codes()` sur le paquet installé renvoie une liste de cette longueur ; considérez ce chiffre exact comme une cible mouvante, puisque des spécifications sont ajoutées au fil du temps).
+[orthography2ipa](https://github.com/TigreGotico/orthography2ipa) est le moteur multilingue. Il prend une spécification de langue, une description déclarative des règles graphème-vers-phonème de cette langue, et un morceau de texte, et produit de l'IPA. Il fournit 1 108 spécifications avec règles de transcription, pour **900 langues**. 554 de ces langues disposent de spécifications fondées sur une description citée. `available_codes()` renvoie aussi des codes « stub », qui ont un nom, une famille et une écriture mais aucune règle ; il faut donc ne compter que les spécifications qui ne sont pas des stubs :
 
 ```python
->>> import orthography2ipa as o
->>> len(o.available_codes())
-820
+# orthography2ipa 7.144.1a2
+>>> from orthography2ipa.registry import available_codes, get
+>>> specs = [c for c in available_codes() if get(c).quality.value != "stub"]
+>>> len(specs), len({c.split("-")[0] for c in specs})
+(1108, 900)
+>>> len({c.split("-")[0] for c in available_codes() if get(c).quality.value in ("research","production")})
+554
 ```
 
 Le moteur lui-même n'embarque aucun code spécifique à une langue. Une nouvelle langue est un nouveau fichier de spécification, validé contre le même schéma que toutes les autres spécifications.
@@ -154,7 +158,7 @@ Le portugais possède la pile la plus profonde, parce que la prononciation portu
 - **[tugamorph](https://github.com/TigreGotico/tugamorph)** est un analyseur morphologique fondé sur des règles : il segmente un mot en préfixe, racine, suffixe, flexion et clitique, en n'utilisant que la bibliothèque standard de Python, optionnellement affiné par silabificador et tugatagger.
 - **[bifonia](https://github.com/TigreGotico/bifonia)** résout les homographes hétérophones du portugais européen : des mots comme « sede » (soif, `ˈsedɨ`, contre siège social, `ˈsɛdɨ`) où la prononciation correcte dépend du sens, pas de la grammaire. Voir **[Le dire correctement : désambiguïser les hétérophones portugais pour la TTS](/fr/blog/2026-06-12-disambiguating-portuguese-heterographs-for-tts)** pour la façon dont il a été construit et évalué. C'est le cas concret derrière l'idée de treillis ci-dessus : orthography2ipa peut fournir les deux lectures candidates de « sede », mais seule une couche sensible au sens comme bifonia peut choisir entre elles.
 
-Pour en savoir plus sur la façon dont silabificador et tugaphone fonctionnent ensemble au quotidien, voir **[NLP classique pour le portugais : syllabation et graphème-vers-phonème](/fr/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)**, et pour le moteur plus large sous-jacent à tout cela, **[Graphème-vers-IPA pour 820 langues](/fr/blog/2026-01-15-grapheme-to-ipa-for-350-languages)**.
+Pour en savoir plus sur la façon dont silabificador et tugaphone fonctionnent ensemble au quotidien, voir **[NLP classique pour le portugais : syllabation et graphème-vers-phonème](/fr/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)**, et pour le moteur plus large sous-jacent à tout cela, **[Graphème-vers-IPA pour 900 langues](/fr/blog/2026-01-15-grapheme-to-ipa-for-350-languages)**.
 
 ## Recherche fondée sur le son : phonematcher
 
@@ -174,7 +178,7 @@ Cette métrique de distance est utile dans deux situations concrètes : recherch
 
 ## Limites honnêtes
 
-La couverture à travers 820 spécifications de langue est inégale par construction : les langues disposant d'une littérature phonologique établie et d'un lexique produisent une meilleure sortie que les langues dotées d'une spécification mince, principalement déduite de conventions orthographiques générales. La qualité est systématiquement meilleure là où un lexique curé existe : le portugais, adossé à tugalex, est le cas le plus solide de la pile. Les langues reposant uniquement sur les règles de la spécification sans lexique géreront mal le vocabulaire irrégulier et les emprunts.
+La couverture à travers 1 108 spécifications de langue est inégale par construction : les langues disposant d'une littérature phonologique établie et d'un lexique produisent une meilleure sortie que les langues dotées d'une spécification mince, principalement déduite de conventions orthographiques générales. La qualité est systématiquement meilleure là où un lexique curé existe : le portugais, adossé à tugalex, est le cas le plus solide de la pile. Les langues reposant uniquement sur les règles de la spécification sans lexique géreront mal le vocabulaire irrégulier et les emprunts.
 
 Quelques composants ne sont explicitement pas des références finies et relues par des locuteurs natifs : arbtok est maintenu par un locuteur non natif de l'arabe et devrait être vérifié auprès d'un jugement natif avant utilisation dans quoi que ce soit destiné aux utilisateurs. Les frontends construits sur des spécifications minces héritent de cette minceur. Un frontend ne vaut que ce que valent la spécification et le lexique qui le sous-tendent.
 

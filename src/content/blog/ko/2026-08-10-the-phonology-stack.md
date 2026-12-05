@@ -69,12 +69,16 @@ draft: false
 
 ### 엔진: orthography2ipa
 
-[orthography2ipa](https://github.com/TigreGotico/orthography2ipa)는 언어 간 엔진입니다. 언어 사양 — 그 언어의 자소-음소 규칙에 대한 선언적 기술 — 과 텍스트 조각을 받아 IPA를 만들어냅니다. 이 글을 쓰는 시점에 **820개 언어**를 아우르는 사양을 제공합니다(설치된 패키지의 `available_codes()`는 그 길이의 목록을 반환합니다. 사양이 시간이 지남에 따라 추가되므로 정확한 수치는 계속 변한다고 보십시오).
+[orthography2ipa](https://github.com/TigreGotico/orthography2ipa)는 언어 간 엔진입니다. 언어 사양 — 그 언어의 자소-음소 규칙에 대한 선언적 기술 — 과 텍스트 조각을 받아 IPA를 만들어냅니다. 전사 규칙이 있는 사양 1,108개를 제공하며, **900개 언어**를 아우릅니다. 그중 554개 언어는 출처가 있는 기술을 갖춘 사양을 보유하고 있습니다. `available_codes()`는 이름, 어족, 문자 체계는 있지만 규칙이 없는 스텁 코드도 함께 반환하므로, 스텁이 아닌 사양만 세어야 합니다:
 
 ```python
->>> import orthography2ipa as o
->>> len(o.available_codes())
-820
+# orthography2ipa 7.144.1a2
+>>> from orthography2ipa.registry import available_codes, get
+>>> specs = [c for c in available_codes() if get(c).quality.value != "stub"]
+>>> len(specs), len({c.split("-")[0] for c in specs})
+(1108, 900)
+>>> len({c.split("-")[0] for c in available_codes() if get(c).quality.value in ("research","production")})
+554
 ```
 
 엔진 자체에는 언어별 코드가 내장되어 있지 않습니다. 새 언어는 다른 모든 사양과 동일한 스키마에 맞춰 검증되는 새 사양 파일일 뿐입니다.
@@ -154,7 +158,7 @@ draft: false
 - **[tugamorph](https://github.com/TigreGotico/tugamorph)**는 규칙 기반 형태 분석기입니다: Python 표준 라이브러리만 사용해 단어를 접두사, 어근, 접미사, 활용, 접어로 분절하며, 선택적으로 silabificador와 tugatagger로 정밀도를 높입니다.
 - **[bifonia](https://github.com/TigreGotico/bifonia)**는 유럽 포르투갈어의 이철동음이의어 — "sede"(갈증, `ˈsedɨ` 대 본부, `ˈsɛdɨ`)처럼 올바른 발음이 문법이 아니라 의미에 좌우되는 단어들 — 를 해소합니다. 그것이 어떻게 만들어지고 평가되었는지는 **[제대로 말하기: TTS를 위한 포르투갈어 이철동음이의어 해소](/ko/blog/2026-06-12-disambiguating-portuguese-heterographs-for-tts)**를 참고하세요. 이는 위의 격자 발상 뒤에 있는 구체적인 사례입니다: orthography2ipa는 "sede"의 두 후보 발음을 모두 제공할 수 있지만, bifonia 같은 의미를 아는 계층만이 그중에서 선택할 수 있습니다.
 
-silabificador와 tugaphone이 매일 어떻게 함께 작동하는지에 대해서는 **[포르투갈어를 위한 고전 NLP: 음절 분석과 자소-음소 변환](/ko/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)**을, 그리고 이 모든 것 아래에 있는 더 넓은 엔진에 대해서는 **[820개 언어를 위한 자소-IPA 변환](/ko/blog/2026-01-15-grapheme-to-ipa-for-350-languages)**을 참고하세요.
+silabificador와 tugaphone이 매일 어떻게 함께 작동하는지에 대해서는 **[포르투갈어를 위한 고전 NLP: 음절 분석과 자소-음소 변환](/ko/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)**을, 그리고 이 모든 것 아래에 있는 더 넓은 엔진에 대해서는 **[900개 언어를 위한 자소-IPA 변환](/ko/blog/2026-01-15-grapheme-to-ipa-for-350-languages)**을 참고하세요.
 
 ## 소리 기반 검색: phonematcher
 
@@ -174,7 +178,7 @@ silabificador와 tugaphone이 매일 어떻게 함께 작동하는지에 대해�
 
 ## 정직한 한계
 
-820개 언어 사양에 걸친 커버리지는 구조상 고르지 않습니다: 확립된 음운론 문헌과 사전을 갖춘 언어는 대체로 일반적인 정서법 관례에서 추론한 얕은 사양만 있는 언어보다 더 나은 출력을 냅니다. 품질은 정선된 사전이 존재하는 곳에서 일관되게 가장 좋습니다 — tugalex의 뒷받침을 받는 포르투갈어가 이 스택에서 가장 강한 사례입니다. 사전 없이 순전히 사양 규칙에만 의존하는 언어는 불규칙 어휘와 외래어를 잘못 처리합니다.
+1,108개 언어 사양에 걸친 커버리지는 구조상 고르지 않습니다: 확립된 음운론 문헌과 사전을 갖춘 언어는 대체로 일반적인 정서법 관례에서 추론한 얕은 사양만 있는 언어보다 더 나은 출력을 냅니다. 품질은 정선된 사전이 존재하는 곳에서 일관되게 가장 좋습니다 — tugalex의 뒷받침을 받는 포르투갈어가 이 스택에서 가장 강한 사례입니다. 사전 없이 순전히 사양 규칙에만 의존하는 언어는 불규칙 어휘와 외래어를 잘못 처리합니다.
 
 몇몇 구성 요소는 명시적으로 완성되지 않은, 원어민 검토를 거치지 않은 참조물입니다: arbtok은 아랍어를 모국어로 하지 않는 사람이 유지 관리하므로 사용자에게 노출되는 어떤 것에 쓰기 전에 원어민의 판단에 대해 확인해야 합니다. 얕은 사양 위에 구축된 프론트엔드는 그 얕음을 그대로 물려받습니다 — 프론트엔드는 그 아래의 사양과 사전만큼만 좋습니다.
 

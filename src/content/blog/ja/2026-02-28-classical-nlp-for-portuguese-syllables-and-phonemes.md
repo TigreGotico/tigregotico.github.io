@@ -66,7 +66,7 @@ TugaPhone はその限界について正直です。辞書のカバレッジは�
 
 ### より広い視野: orthography2ipa
 
-ポルトガル語は多くの変種のひとつにすぎず、同じエンジニアリングパターンが一般化します。[orthography2ipa](https://github.com/TigreGotico/orthography2ipa) は、言語学的に動機づけられた書記素→IPAおよび異音のマッピングからなる純粋データのPythonパッケージで、20以上の語族にわたる820の言語を網羅しています。これは、まともなG2Pシステムが必要とする明確な区別を描き出します。**書記素マップ**はある綴りがどの音素を表し*得る*かを示し、**異音マップ**はある音素が特定の文脈で実際にどう*実現される*かを示します。地域変種はそれ自身の仕様としてモデル化され、重み付けされた複数祖先の系統を通じてリンクされているため、方言の木はデータを複製する代わりに親から継承します。
+ポルトガル語は多くの変種のひとつにすぎず、同じエンジニアリングパターンが一般化します。[orthography2ipa](https://github.com/TigreGotico/orthography2ipa) は、言語学的に動機づけられた書記素→IPAおよび異音のマッピングからなる純粋データのPythonパッケージで、20以上の語族にわたる900の言語に対するルールを備えています。これは、まともなG2Pシステムが必要とする明確な区別を描き出します。**書記素マップ**はある綴りがどの音素を表し*得る*かを示し、**異音マップ**はある音素が特定の文脈で実際にどう*実現される*かを示します。地域変種はそれ自身の仕様としてモデル化され、重み付けされた複数祖先の系統を通じてリンクされているため、方言の木はデータを複製する代わりに親から継承します。
 
 これは TugaPhone における `pt-PT`、`pt-BR`、`pt-AO`、`pt-MZ`、`pt-TL` の背後にあるのと同じ発想です。各ルソフォン変種を、単一の正典的なアクセントからの逸脱としてではなく、それ自身のルールを持つ一級の存在として扱うのです。データは宣言的であり、ロジックは薄くプラグ可能です — ルールを読み、その出典を引用し、出力を信頼できます。
 
@@ -81,6 +81,6 @@ pip install git+https://github.com/TigreGotico/silabificador
 
 より広範な多言語マッピングについては、[orthography2ipa](https://github.com/TigreGotico/orthography2ipa) をご覧ください。決定論的で、高速で、オフラインで、ポルトガル語圏の全幅にわたって構築されています。
 
-このポルトガル語音声学スタックは、当社の **[820の言語のための書記素からIPAへの取り組み](/ja/blog/2026-01-15-grapheme-to-ipa-for-350-languages)** の上に築かれており、**[じゃがいもでも動くTTS](/ja/blog/2026-05-10-tts-that-runs-on-a-potato)** と **[Miro & Dii の多言語ボイス](/ja/blog/2026-06-15-two-voices-every-language-miro-and-dii)** の音声学的な背骨を形成しています。
+このポルトガル語音声学スタックは、当社の **[900の言語のための書記素からIPAへの取り組み](/ja/blog/2026-01-15-grapheme-to-ipa-for-350-languages)** の上に築かれており、**[じゃがいもでも動くTTS](/ja/blog/2026-05-10-tts-that-runs-on-a-potato)** と **[Miro & Dii の多言語ボイス](/ja/blog/2026-06-15-two-voices-every-language-miro-and-dii)** の音声学的な背骨を形成しています。
 
 ブラウザで試せます：[tugaphone](https://huggingface.co/spaces/TigreGotico/tugaphone), [silabificador](https://huggingface.co/spaces/TigreGotico/silabificador), [bifonia](https://huggingface.co/spaces/TigreGotico/bifonia), [orthography2ipa](https://huggingface.co/spaces/TigreGotico/orthography2ipa)。
