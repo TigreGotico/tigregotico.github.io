@@ -3,8 +3,9 @@ import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import Icon from '../../components/Icon.astro';
 import { Image } from 'astro:assets';
-import { getCollection, render } from 'astro:content';
-import { blogPath, blogSlug, blogLocales, type Locale } from '../../i18n';
+import { render } from 'astro:content';
+import { publishedPosts } from '../../lib/blogPosts';
+import { blogPath, blogSlug, type Locale } from '../../i18n';
 
 interface Props { locale?: Locale }
 const locale: Locale = Astro.props.locale ?? 'en';
@@ -21,7 +22,6 @@ const S = {
     all: 'All',
     minRead: 'min read',
     readArticle: 'Read article',
-    note: '',
     dateLocale: 'en-US',
     catLabels: {} as Record<string, string>,
   },
@@ -37,7 +37,6 @@ const S = {
     all: 'Todos',
     minRead: 'min de leitura',
     readArticle: 'Ler artigo',
-    note: '',
     dateLocale: 'pt-PT',
     catLabels: {
       'Datasets': 'Conjuntos de Dados',
@@ -62,7 +61,6 @@ const S = {
     "all": "Todos",
     "minRead": "min de lectura",
     "readArticle": "Leer artículo",
-    "note": "Artículos publicados en inglés.",
     "dateLocale": "es-ES",
     "catLabels": {"Datasets": "Conjuntos de Datos", "Voice Tech": "Tecnología de Voz", "NLP & Language": "NLP y Lenguaje", "Infrastructure": "Infraestructura", "Privacy & Security": "Privacidad y Seguridad", "Games & Accessibility": "Juegos y Accesibilidad", "JavaScript": "JavaScript", "Community": "Comunidad", "General": "General"} as Record<string, string>
   },
@@ -77,7 +75,6 @@ const S = {
     "all": "Alle",
     "minRead": "Min. Lesezeit",
     "readArticle": "Artikel lesen",
-    "note": "Artikel werden auf Englisch veröffentlicht.",
     "dateLocale": "de-DE",
     "catLabels": {"Datasets": "Datensätze", "Voice Tech": "Sprachtechnologie", "NLP & Language": "NLP & Sprache", "Infrastructure": "Infrastruktur", "Privacy & Security": "Datenschutz & Sicherheit", "Games & Accessibility": "Spiele & Barrierefreiheit", "JavaScript": "JavaScript", "Community": "Community", "General": "Allgemein"} as Record<string, string>
   },
@@ -92,7 +89,6 @@ const S = {
     "all": "Alle",
     "minRead": "min lezen",
     "readArticle": "Artikel lezen",
-    "note": "Artikelen worden in het Engels gepubliceerd.",
     "dateLocale": "nl-NL",
     "catLabels": {"Datasets": "Datasets", "Voice Tech": "Spraaktechnologie", "NLP & Language": "NLP & Taal", "Infrastructure": "Infrastructuur", "Privacy & Security": "Privacy & Beveiliging", "Games & Accessibility": "Games & Toegankelijkheid", "JavaScript": "JavaScript", "Community": "Community", "General": "Algemeen"} as Record<string, string>
   },
@@ -107,7 +103,6 @@ const S = {
     "all": "Tous",
     "minRead": "min de lecture",
     "readArticle": "Lire l'article",
-    "note": "Les articles sont publiés en anglais.",
     "dateLocale": "fr-FR",
     "catLabels": {"Datasets": "Jeux de données", "Voice Tech": "Technologie vocale", "NLP & Language": "NLP et langue", "Infrastructure": "Infrastructure", "Privacy & Security": "Confidentialité et sécurité", "Games & Accessibility": "Jeux et accessibilité", "JavaScript": "JavaScript", "Community": "Communauté", "General": "Général"} as Record<string, string>
   },
@@ -122,7 +117,6 @@ const S = {
     "all": "Tutti",
     "minRead": "min di lettura",
     "readArticle": "Leggi l'articolo",
-    "note": "",
     "dateLocale": "it-IT",
     "catLabels": {"Datasets": "Dataset", "Voice Tech": "Tecnologia vocale", "NLP & Language": "NLP e Lingua", "Infrastructure": "Infrastruttura", "Privacy & Security": "Privacy e Sicurezza", "Games & Accessibility": "Giochi e Accessibilità", "JavaScript": "JavaScript", "Community": "Comunità", "General": "Generale"} as Record<string, string>
   },
@@ -137,7 +131,6 @@ const S = {
     "all": "Все",
     "minRead": "мин чтения",
     "readArticle": "Читать статью",
-    "note": "",
     "dateLocale": "ru-RU",
     "catLabels": {"Datasets": "Наборы данных", "Voice Tech": "Голосовые технологии", "NLP & Language": "NLP и язык", "Infrastructure": "Инфраструктура", "Privacy & Security": "Конфиденциальность и безопасность", "Games & Accessibility": "Игры и доступность", "JavaScript": "JavaScript", "Community": "Сообщество", "General": "Общее"} as Record<string, string>
   },
@@ -152,7 +145,6 @@ const S = {
     "all": "الكل",
     "minRead": "دقيقة قراءة",
     "readArticle": "اقرأ المقال",
-    "note": "",
     "dateLocale": "ar",
     "catLabels": {"Datasets": "مجموعات البيانات", "Voice Tech": "تقنية الصوت", "NLP & Language": "معالجة اللغة الطبيعية واللغة", "Infrastructure": "البنية التحتية", "Privacy & Security": "الخصوصية والأمان", "Games & Accessibility": "الألعاب وإمكانية الوصول", "JavaScript": "JavaScript", "Community": "المجتمع", "General": "عام"} as Record<string, string>
   },
@@ -167,7 +159,6 @@ const S = {
     "all": "همه",
     "minRead": "دقیقه مطالعه",
     "readArticle": "خواندن مقاله",
-    "note": "",
     "dateLocale": "fa",
     "catLabels": {} as Record<string, string>
   },
@@ -182,7 +173,6 @@ const S = {
     "all": "सभी",
     "minRead": "मिनट का पठन",
     "readArticle": "लेख पढ़ें",
-    "note": "",
     "dateLocale": "hi-IN",
     "catLabels": {} as Record<string, string>
   },
@@ -197,7 +187,6 @@ const S = {
     "all": "全部",
     "minRead": "分钟阅读",
     "readArticle": "阅读文章",
-    "note": "",
     "dateLocale": "zh-CN",
     "catLabels": {} as Record<string, string>
   },
@@ -212,7 +201,6 @@ const S = {
     "all": "전체",
     "minRead": "분 소요",
     "readArticle": "글 읽기",
-    "note": "",
     "dateLocale": "ko-KR",
     "catLabels": {"Datasets": "데이터셋", "Voice Tech": "음성 기술", "NLP & Language": "NLP 및 언어", "Infrastructure": "인프라", "Privacy & Security": "프라이버시 및 보안", "Games & Accessibility": "게임 및 접근성", "JavaScript": "JavaScript", "Community": "커뮤니티", "General": "일반"} as Record<string, string>
   },
@@ -227,7 +215,6 @@ const S = {
     "all": "すべて",
     "minRead": "分で読めます",
     "readArticle": "記事を読む",
-    "note": "",
     "dateLocale": "ja-JP",
     "catLabels": {} as Record<string, string>
   }
@@ -235,7 +222,6 @@ const S = {
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-// Blog category mappings
 const blogCategories: Record<string, string[]> = {
   'Datasets': ['Datasets', 'Dataset', 'Benchmark', 'Training'],
   'Voice Tech': ['TTS', 'Speech', 'Voice', 'Phonetics'],
@@ -247,7 +233,6 @@ const blogCategories: Record<string, string[]> = {
   'Community': ['FOSS', 'Community', 'Industry', 'Partnership'],
 };
 
-// Determine category from tags
 const getCategory = (tags: string[]): string => {
   for (const [category, keywords] of Object.entries(blogCategories)) {
     for (const tag of tags) {
@@ -259,11 +244,7 @@ const getCategory = (tags: string[]): string => {
   return 'General';
 };
 
-// Future-dated posts stay hidden until a (re)build after their date.
-const postLocale = blogLocales.includes(locale) ? locale : 'en';
-const raw = (await getCollection('blog', ({ data }) => data.lang === postLocale && !data.draft && data.date.valueOf() <= Date.now())).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
-);
+const raw = await publishedPosts(locale);
 
 // Resolve a reading-time estimate per post from the rendered word count.
 const posts = await Promise.all(
@@ -276,7 +257,6 @@ const posts = await Promise.all(
   })
 );
 
-// Build category counts
 const categories = new Map<string, number>();
 for (const { category } of posts) {
   categories.set(category, (categories.get(category) ?? 0) + 1);
@@ -285,7 +265,6 @@ for (const { category } of posts) {
 
 <Base title={S.title} description={S.description} locale={locale}>
   <PageHeader eyebrow={S.eyebrow} title={S.header} lead={S.lead} />
-  {postLocale !== locale && S.note && <p class="-mt-4 mb-8 text-sm text-muted">{S.note}</p>}
 
   <div class="mb-8 flex flex-wrap gap-2" role="group" aria-label={S.filterLabel}>
     <button
@@ -318,12 +297,11 @@ for (const { category } of posts) {
   <ul id="blog-grid" class="grid gap-6 sm:grid-cols-2">
     {
       posts.map(({ post, minutes, category }, i) => {
-        const cover = post.data.cover ?? null;
-        const coverExternal = post.data.coverExternal ?? null;
+        const { cover, coverExternal } = post.data;
         return (
           <li class="blog-item reveal" data-reveal data-reveal-delay={(i % 2) * 80} data-category={category}>
             <a
-              href={`${base}${blogPath(postLocale, blogSlug(post.id))}/`}
+              href={`${base}${blogPath(locale, blogSlug(post.id))}/`}
               class="card-hover group flex h-full flex-col overflow-hidden"
             >
               {(cover || coverExternal) && (
@@ -343,7 +321,7 @@ for (const { category } of posts) {
                     />
                   ) : (
                     <img
-                      src={coverExternal!}
+                      src={coverExternal}
                       alt={post.data.title}
                       class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                       loading="lazy"
