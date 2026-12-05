@@ -10,7 +10,7 @@ tags:
   - "Datasets"
   - "Quality"
   - "FOSS"
-draft: false
+draft: true
 ---
 
 ## بررسی تک‌تک نقل‌قول‌ها در یک کتابخانهٔ مقاله‌ها

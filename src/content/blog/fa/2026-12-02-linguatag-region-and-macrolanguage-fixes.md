@@ -10,7 +10,7 @@ tags:
   - "Multilingual"
   - "FOSS"
   - "Python"
-draft: false
+draft: true
 ---
 
 ## یک تگ بیشتر از یک زبان است: منطقه و ماکروزبان در linguatag

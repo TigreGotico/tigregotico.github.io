@@ -10,7 +10,7 @@ tags:
   - "Multilingual"
   - "FOSS"
   - "Python"
-draft: false
+draft: true
 ---
 
 ## Uma etiqueta é mais do que uma língua: regiões e macrolínguas no linguatag

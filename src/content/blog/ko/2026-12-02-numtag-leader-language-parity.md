@@ -11,7 +11,7 @@ tags:
   - "TTS"
   - "Localization"
   - "FOSS"
-draft: false
+draft: true
 ---
 
 ## 숫자 라이브러리에 원어민이 필요한 이유

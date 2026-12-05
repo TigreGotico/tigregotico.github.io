@@ -10,7 +10,7 @@ tags:
   - "Datasets"
   - "Quality"
   - "FOSS"
-draft: false
+draft: true
 ---
 
 ## فحص كل اقتباس في مكتبة الأوراق

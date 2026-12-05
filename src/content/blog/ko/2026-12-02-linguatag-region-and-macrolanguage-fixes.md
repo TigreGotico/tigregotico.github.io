@@ -10,7 +10,7 @@ tags:
   - "Multilingual"
   - "FOSS"
   - "Python"
-draft: false
+draft: true
 ---
 
 ## 태그는 언어 그 이상이다: linguatag의 지역과 대언어 처리

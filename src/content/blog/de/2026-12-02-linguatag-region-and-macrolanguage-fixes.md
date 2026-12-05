@@ -10,7 +10,7 @@ tags:
   - "Multilingual"
   - "FOSS"
   - "Python"
-draft: false
+draft: true
 ---
 
 ## Ein Tag ist mehr als eine Sprache: Regionen und Makrosprachen in linguatag
