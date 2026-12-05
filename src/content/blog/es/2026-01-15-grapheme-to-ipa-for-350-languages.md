@@ -74,7 +74,7 @@ for path in tok.ipa_beam("through", beam_width=8):
 El enrejado es el contrato sobre el que construye toda la familia aguas abajo. Un motor específico de la lengua consume el enrejado compartido y añade solo la fonología que una tabla estática no puede expresar, manteniendo a todos los consumidores sobre el mismo núcleo fundamentado:
 
 - **[arbtok](https://github.com/TigreGotico/arbtok)** construye la fonología de TTS árabe sobre el enrejado, añadiendo la asimilación de letras solares, la elisión de la hamzat al-waṣl, la geminación y el manejo de ligaduras, más una novedosa **fusión rawi-enrejado** que restaura las vocales breves ausentes del texto dialectal sin diacríticos. Lo hace puntuando la distribución por carácter de un ensamble *bajo la licencia del lecto solicitado*, en lugar de confiar en un generador libre.
-- **[TugaPhone](https://github.com/TigreGotico/tugaphone)**, **mwl_phonemizer** (mirandés) y **g2p_barranquenho** consumen todos el mismo lattice-core para sus variedades lusófonas.
+- **[TugaPhone](https://github.com/TigreGotico/tugaphone)**, **mwl_phonemizer** (mirandés, archivado) y **g2p_barranquenho** (archivado) consumen todos el mismo lattice-core para sus variedades lusófonas.
 
 ## Medir la distancia entre lenguas
 
