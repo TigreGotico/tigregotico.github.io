@@ -74,7 +74,7 @@ for path in tok.ipa_beam("through", beam_width=8):
 Le treillis est le contrat sur lequel toute la famille en aval se construit. Un moteur spécifique à une langue consomme le treillis partagé et n'ajoute que la phonologie qu'une table statique ne peut exprimer, maintenant chaque consommateur sur le même noyau ancré :
 
 - **[arbtok](https://github.com/TigreGotico/arbtok)** construit la phonologie du TTS arabe sur le treillis, ajoutant l'assimilation des lettres solaires, l'élision de la hamzat al-waṣl, la gémination et le traitement des ligatures, plus une nouvelle **fusion rawi-treillis** qui restaure les voyelles brèves manquantes du texte dialectal non diacrité. Elle procède en scorant la distribution par caractère d'un ensemble *sous les licences du lecte demandé*, plutôt que de faire confiance à un générateur libre.
-- **[TugaPhone](https://github.com/TigreGotico/tugaphone)**, **mwl_phonemizer** (mirandais) et **[g2p_barranquenho](https://github.com/TigreGotico/g2p_barranquenho)** consomment tous le même lattice-core pour leurs variétés lusophones.
+- **[TugaPhone](https://github.com/TigreGotico/tugaphone)**, **mwl_phonemizer** (mirandais) et **g2p_barranquenho** consomment tous le même lattice-core pour leurs variétés lusophones.
 
 ## Mesurer la distance entre les langues
 

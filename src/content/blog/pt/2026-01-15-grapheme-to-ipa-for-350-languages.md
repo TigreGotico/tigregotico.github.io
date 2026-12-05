@@ -74,7 +74,7 @@ for path in tok.ipa_beam("through", beam_width=8):
 A lattice é o contrato sobre o qual toda a família a jusante assenta. Um motor específico de uma língua consome a lattice partilhada e acrescenta apenas a fonologia que uma tabela estática não consegue exprimir, mantendo cada consumidor sobre o mesmo núcleo fundamentado:
 
 - O **[arbtok](https://github.com/TigreGotico/arbtok)** constrói a fonologia de TTS árabe sobre a lattice, acrescentando a assimilação das letras solares, a elisão da hamzat al-waṣl, a geminação e o tratamento de ligaturas, além de uma nova **fusão rawi-lattice** que restaura as vogais breves em falta do texto dialetal não diacritizado. Fá-lo pontuando a distribuição por carácter de um ensemble *sob o licenciamento do lecto pedido*, em vez de confiar num gerador livre.
-- O **[TugaPhone](https://github.com/TigreGotico/tugaphone)**, o **mwl_phonemizer** (mirandês) e o **[g2p_barranquenho](https://github.com/TigreGotico/g2p_barranquenho)** consomem todos o mesmo lattice-core para as suas variedades lusófonas.
+- O **[TugaPhone](https://github.com/TigreGotico/tugaphone)**, o **mwl_phonemizer** (mirandês) e o **g2p_barranquenho** consomem todos o mesmo lattice-core para as suas variedades lusófonas.
 
 ## Medir a distância entre línguas
 
