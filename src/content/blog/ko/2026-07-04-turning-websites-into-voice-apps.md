@@ -11,7 +11,7 @@ tags:
   - "Web Automation"
   - "CLI"
   - "FOSS"
-draft: false
+draft: true
 ---
 
 지난 15년 사이 어느 시점에, 웹은 조용히 모든 중요한 사이트가 모바일 앱도
