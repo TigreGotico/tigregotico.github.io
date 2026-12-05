@@ -1,5 +1,4 @@
 import { getCollection } from 'astro:content';
-import type { GetStaticPaths } from 'astro';
 import { blogSlug, type Locale } from '../i18n';
 
 /** Published posts of one locale, newest first. Future-dated posts wait for a rebuild after their date. */
@@ -9,7 +8,7 @@ export async function publishedPosts(locale: Locale) {
 }
 
 /** getStaticPaths for the post routes of one locale. */
-export const blogStaticPaths = (locale: Locale): GetStaticPaths => async () => {
+export const blogStaticPaths = (locale: Locale) => async () => {
   const posts = await publishedPosts(locale);
   return posts.map((post, i) => ({
     params: { slug: blogSlug(post.id) },
