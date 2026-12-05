@@ -12,7 +12,7 @@ tags:
   - "LILACS"
   - "Open Source"
   - "Science"
-draft: false
+draft: true
 ---
 
 دو پیام در صف پشتیبانی شما می‌رسد.

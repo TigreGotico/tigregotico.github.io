@@ -11,7 +11,7 @@ tags:
   - "Anti-Bot"
   - "Python"
   - "Open Source"
-draft: false
+draft: true
 ---
 
 Een groot deel van ons werk (clients voor mediametadata, catalogusverrijking,

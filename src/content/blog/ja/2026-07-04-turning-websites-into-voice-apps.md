@@ -11,7 +11,7 @@ tags:
   - "Web Automation"
   - "CLI"
   - "FOSS"
-draft: false
+draft: true
 ---
 
 過去 15 年のどこかで、ウェブはひそかに、すべての重要なサイトにはモバイルアプリも必要だと

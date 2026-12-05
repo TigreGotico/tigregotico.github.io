@@ -10,7 +10,7 @@ tags:
   - "numtag"
   - "chronologia"
   - "orthography2ipa"
-draft: false
+draft: true
 ---
 
 언어 라이브러리의 테스트는 문장 하나와 라이브러리가 내놓아야 하는 답으로 이루어집니다. [numtag](/blog/2026-11-16-numtag-find-every-number-in-a-text)는 "duas dúzias"를 24로 읽어야 합니다. [chronologia](/blog/2026-11-19-chronologia-dates-in-many-languages-and-calendars)는 "next Tuesday"를 정확한 하나의 날짜로 읽어야 합니다. orthography2ipa는 "O peixe está fresco"를 `u ˈpɐjʃɨ ʃˈta ˈfɾɛʃku`로 바꿔야 합니다.

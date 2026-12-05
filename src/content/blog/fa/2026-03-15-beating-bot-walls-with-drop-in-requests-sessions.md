@@ -11,7 +11,7 @@ tags:
   - "Anti-Bot"
   - "Python"
   - "Open Source"
-draft: false
+draft: true
 ---
 
 بخش بزرگی از کار ما — کلاینت‌های فراداده‌ی رسانه، غنی‌سازی فهرست، بایگانی — به

@@ -12,7 +12,7 @@ tags:
   - "Robots.txt"
   - "Data Collection"
   - "FOSS"
-draft: false
+draft: true
 ---
 
 ## 무차별 대입이 아니라 정찰로 시작하세요

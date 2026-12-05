@@ -12,7 +12,7 @@ tags:
   - "LILACS"
   - "Open Source"
   - "Science"
-draft: false
+draft: true
 ---
 
 Chegam duas mensagens à tua fila de apoio ao cliente.

@@ -12,7 +12,7 @@ tags:
   - "Robots.txt"
   - "Data Collection"
   - "FOSS"
-draft: false
+draft: true
 ---
 
 ## क्रूर बल से नहीं, टोह लेने से शुरू करें

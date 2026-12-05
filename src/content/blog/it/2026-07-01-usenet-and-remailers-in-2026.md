@@ -8,7 +8,7 @@ tags:
   - "Usenet"
   - "Datasets"
   - "NLP"
-draft: false
+draft: true
 ---
 
 La maggior parte dei corpora testuali del web aperto è contaminata: il testo generato da LLM è filtrato in Reddit, Stack Overflow, GitHub e blog, così un modello addestrato su di essi impara in parte da altri modelli. Usenet è diversa. È decenni di flame war, Q&A tecnici e discussioni di newsgroup, tutti scritti da esseri umani, precedenti del tutto ai modelli linguistici odierni. Per chiunque addestri o valuti modelli linguistici e vocali, un ampio archivio di testo scritto da esseri umani con provenienza pulita è esattamente il tipo di dato che sta diventando sempre più difficile da trovare.

@@ -11,7 +11,7 @@ tags:
   - "Web Automation"
   - "CLI"
   - "FOSS"
-draft: false
+draft: true
 ---
 
 在过去十五年间的某个时刻，网络悄悄地决定，每一个重要的网站也都需要一个移动 App。

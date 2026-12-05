@@ -11,7 +11,7 @@ tags:
   - "Web Automation"
   - "CLI"
   - "FOSS"
-draft: false
+draft: true
 ---
 
 في وقتٍ ما خلال الأعوام الخمسة عشر الماضية، قرّرت الويب بهدوء أن كل

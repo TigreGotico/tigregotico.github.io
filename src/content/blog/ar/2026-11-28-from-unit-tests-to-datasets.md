@@ -10,7 +10,7 @@ tags:
   - "numtag"
   - "chronologia"
   - "orthography2ipa"
-draft: false
+draft: true
 ---
 
 الاختبار الخاص بمكتبة لغوية هو جملة مع الجواب الذي يجب أن تعطيه المكتبة. يجب أن تقرأ [numtag](/blog/2026-11-16-numtag-find-every-number-in-a-text) عبارة "duas dúzias" على أنها 24. ويجب أن تقرأ [chronologia](/blog/2026-11-19-chronologia-dates-in-many-languages-and-calendars) عبارة "next Tuesday" على أنها تاريخ واحد محدد. ويجب أن تحوّل orthography2ipa عبارة "O peixe está fresco" إلى `u ˈpɐjʃɨ ʃˈta ˈfɾɛʃku`.
