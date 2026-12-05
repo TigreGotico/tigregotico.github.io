@@ -69,7 +69,7 @@ draft: false
 
 ### エンジン: orthography2ipa
 
-[orthography2ipa](https://github.com/TigreGotico/orthography2ipa) は言語間エンジンです。言語仕様 — その言語の書記素から音素への規則の宣言的な記述 — とテキストの断片を受け取り、IPA を生成します。転写規則を持つ 1,108 の仕様を提供しており、**900 の言語**をカバーしています。そのうち 554 の言語には、出典付きの記述とアクセントに基づく仕様があります。`available_codes()` はスタブコード(名前、語族、文字体系はあるが規則を持たないもの)も返すため、スタブではない仕様だけを数えてください。
+[orthography2ipa](https://github.com/TigreGotico/orthography2ipa) は言語間エンジンです。言語仕様 — その言語の書記素から音素への規則の宣言的な記述 — とテキストの断片を受け取り、IPA を生成します。転写規則を持つ 1,108 の仕様を提供しており、**900 の言語**をカバーしています。そのうち 554 の言語には、出典付きの記述に基づく仕様があります。`available_codes()` はスタブコード(名前、語族、文字体系はあるが規則を持たないもの)も返すため、スタブではない仕様だけを数えてください。
 
 ```python
 # orthography2ipa 7.144.1a2
@@ -77,6 +77,8 @@ draft: false
 >>> specs = [c for c in available_codes() if get(c).quality.value != "stub"]
 >>> len(specs), len({c.split("-")[0] for c in specs})
 (1108, 900)
+>>> len({c.split("-")[0] for c in available_codes() if get(c).quality.value in ("research","production")})
+554
 ```
 
 エンジン自体には言語固有のコードは組み込まれていません。新しい言語は、他のすべての仕様と同じスキーマに対して検証される新しい仕様ファイルにすぎません。

@@ -1,6 +1,6 @@
 ---
 title: "Grafema-para-IPA para 900 Línguas"
-description: "O orthography2ipa é um recurso de dados puros, linguisticamente fundamentado, que mapeia a grafia para IPA e modela a realização dos fonemas como alofones, com regras para 900 línguas, 554 delas com uma descrição citada e acento, em mais de 20 famílias linguísticas. Inclui lattice de candidatos e tokenizador maximal-munch, sem pesos treinados e totalmente auto-hospedável."
+description: "O orthography2ipa é um recurso de dados puros, linguisticamente fundamentado, que mapeia a grafia para IPA e modela a realização dos fonemas como alofones, com regras para 900 línguas, 554 delas com uma descrição citada, em mais de 20 famílias linguísticas. Inclui lattice de candidatos e tokenizador maximal-munch, sem pesos treinados e totalmente auto-hospedável."
 date: 2026-01-15
 updated: 2026-08-01
 lang: pt
@@ -17,7 +17,7 @@ tags:
 draft: false
 ---
 
-O **[orthography2ipa](https://github.com/TigreGotico/orthography2ipa)** é um pacote Python de dados puros: JSON declarativo, lógica fina e plugável, sem pesos treinados. Mapeia a grafia para IPA e modela como esses fonemas se realizam em contexto. Traz **1.108 especificações com regras de transcrição para 900 línguas**, e **554 dessas línguas têm uma descrição citada e acento**, ao longo de **mais de 20 famílias linguísticas**. Instale-o, leia os dados, faça fork dos dados. Nada está escondido num checkpoint.
+O **[orthography2ipa](https://github.com/TigreGotico/orthography2ipa)** é um pacote Python de dados puros: JSON declarativo, lógica fina e plugável, sem pesos treinados. Mapeia a grafia para IPA e modela como esses fonemas se realizam em contexto. Traz **1.108 especificações com regras de transcrição para 900 línguas**, e **554 dessas línguas têm uma descrição citada**, ao longo de **mais de 20 famílias linguísticas**. Instale-o, leia os dados, faça fork dos dados. Nada está escondido num checkpoint.
 
 É a camada de fonologia por baixo de tudo o que vem a jusante. A lattice de candidatos que produz alimenta vários projetos: o frontend de TTS árabe [arbtok](https://github.com/TigreGotico/arbtok), as stacks portuguesas [TugaPhone](https://github.com/TigreGotico/tugaphone) e [silabificador](https://github.com/TigreGotico/silabificador) (ver **[NLP clássico para sílabas e fonemas do português](/pt/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)**), o [phonemizer do barranquenho](/pt/blog/2025-12-12-barranquenho), o phonemizer do mirandês, e a fundamentação fonémica do **[TTS que corre numa batata](/pt/blog/2026-05-10-tts-that-runs-on-a-potato)**.
 

@@ -69,7 +69,7 @@ draft: false
 
 ### 엔진: orthography2ipa
 
-[orthography2ipa](https://github.com/TigreGotico/orthography2ipa)는 언어 간 엔진입니다. 언어 사양 — 그 언어의 자소-음소 규칙에 대한 선언적 기술 — 과 텍스트 조각을 받아 IPA를 만들어냅니다. 전사 규칙이 있는 사양 1,108개를 제공하며, **900개 언어**를 아우릅니다. 그중 554개 언어는 출처가 있는 기술과 강세를 갖춘 사양을 보유하고 있습니다. `available_codes()`는 이름, 어족, 문자 체계는 있지만 규칙이 없는 스텁 코드도 함께 반환하므로, 스텁이 아닌 사양만 세어야 합니다:
+[orthography2ipa](https://github.com/TigreGotico/orthography2ipa)는 언어 간 엔진입니다. 언어 사양 — 그 언어의 자소-음소 규칙에 대한 선언적 기술 — 과 텍스트 조각을 받아 IPA를 만들어냅니다. 전사 규칙이 있는 사양 1,108개를 제공하며, **900개 언어**를 아우릅니다. 그중 554개 언어는 출처가 있는 기술을 갖춘 사양을 보유하고 있습니다. `available_codes()`는 이름, 어족, 문자 체계는 있지만 규칙이 없는 스텁 코드도 함께 반환하므로, 스텁이 아닌 사양만 세어야 합니다:
 
 ```python
 # orthography2ipa 7.144.1a2
@@ -77,6 +77,8 @@ draft: false
 >>> specs = [c for c in available_codes() if get(c).quality.value != "stub"]
 >>> len(specs), len({c.split("-")[0] for c in specs})
 (1108, 900)
+>>> len({c.split("-")[0] for c in available_codes() if get(c).quality.value in ("research","production")})
+554
 ```
 
 엔진 자체에는 언어별 코드가 내장되어 있지 않습니다. 새 언어는 다른 모든 사양과 동일한 스키마에 맞춰 검증되는 새 사양 파일일 뿐입니다.

@@ -69,7 +69,7 @@ Chaque couche au-dessus de celle-ci peut supposer que la conversion de notation 
 
 ### Le moteur : orthography2ipa
 
-[orthography2ipa](https://github.com/TigreGotico/orthography2ipa) est le moteur multilingue. Il prend une spécification de langue, une description déclarative des règles graphème-vers-phonème de cette langue, et un morceau de texte, et produit de l'IPA. Il fournit 1 108 spécifications avec règles de transcription, pour **900 langues**. 554 de ces langues disposent de spécifications fondées sur une description citée, avec l'accent. `available_codes()` renvoie aussi des codes « stub », qui ont un nom, une famille et une écriture mais aucune règle ; il faut donc ne compter que les spécifications qui ne sont pas des stubs :
+[orthography2ipa](https://github.com/TigreGotico/orthography2ipa) est le moteur multilingue. Il prend une spécification de langue, une description déclarative des règles graphème-vers-phonème de cette langue, et un morceau de texte, et produit de l'IPA. Il fournit 1 108 spécifications avec règles de transcription, pour **900 langues**. 554 de ces langues disposent de spécifications fondées sur une description citée. `available_codes()` renvoie aussi des codes « stub », qui ont un nom, une famille et une écriture mais aucune règle ; il faut donc ne compter que les spécifications qui ne sont pas des stubs :
 
 ```python
 # orthography2ipa 7.144.1a2
@@ -77,6 +77,8 @@ Chaque couche au-dessus de celle-ci peut supposer que la conversion de notation 
 >>> specs = [c for c in available_codes() if get(c).quality.value != "stub"]
 >>> len(specs), len({c.split("-")[0] for c in specs})
 (1108, 900)
+>>> len({c.split("-")[0] for c in available_codes() if get(c).quality.value in ("research","production")})
+554
 ```
 
 Le moteur lui-même n'embarque aucun code spécifique à une langue. Une nouvelle langue est un nouveau fichier de spécification, validé contre le même schéma que toutes les autres spécifications.

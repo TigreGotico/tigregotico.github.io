@@ -1,6 +1,6 @@
 ---
 title: "Graphème-vers-IPA pour 900 langues"
-description: "orthography2ipa est une ressource de données pures, ancrée linguistiquement, qui associe l'orthographe à l'IPA et modélise la réalisation des phonèmes en allophones, avec des règles pour 900 langues, dont 554 avec une description citée et l'accent, dans plus de 20 familles linguistiques. Spécifications validées par schéma et citées à la littérature dialectologique, sans poids entraînés, entièrement auto-hébergeable."
+description: "orthography2ipa est une ressource de données pures, ancrée linguistiquement, qui associe l'orthographe à l'IPA et modélise la réalisation des phonèmes en allophones, avec des règles pour 900 langues, dont 554 avec une description citée, dans plus de 20 familles linguistiques. Spécifications validées par schéma et citées à la littérature dialectologique, sans poids entraînés, entièrement auto-hébergeable."
 date: 2026-01-15
 updated: 2026-08-01
 lang: fr
@@ -17,7 +17,7 @@ tags:
 draft: false
 ---
 
-**[orthography2ipa](https://github.com/TigreGotico/orthography2ipa)** est un paquet Python en données pures : JSON déclaratif, logique fine et enfichable, sans poids entraînés. Il associe l'orthographe à l'IPA et modélise la façon dont ces phonèmes se réalisent en contexte. Il fournit **1 108 spécifications avec des règles de transcription pour 900 langues**, et **554 de ces langues ont une description citée et l'accent**, à travers **plus de 20 familles linguistiques**. Installez-le, lisez les données, forkez les données. Rien n'est caché dans un checkpoint.
+**[orthography2ipa](https://github.com/TigreGotico/orthography2ipa)** est un paquet Python en données pures : JSON déclaratif, logique fine et enfichable, sans poids entraînés. Il associe l'orthographe à l'IPA et modélise la façon dont ces phonèmes se réalisent en contexte. Il fournit **1 108 spécifications avec des règles de transcription pour 900 langues**, et **554 de ces langues ont une description citée**, à travers **plus de 20 familles linguistiques**. Installez-le, lisez les données, forkez les données. Rien n'est caché dans un checkpoint.
 
 C'est la couche phonologique qui sous-tend tout ce qui vient en aval. Le treillis de candidats qu'il produit alimente plusieurs projets : le frontend TTS arabe [arbtok](https://github.com/TigreGotico/arbtok), les stacks portugais [TugaPhone](https://github.com/TigreGotico/tugaphone) et [silabificador](https://github.com/TigreGotico/silabificador) (voir **[NLP classique pour les syllabes et les phonèmes du portugais](/fr/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)**), le [phonémiseur du barranquenho](/fr/blog/2025-12-12-barranquenho), le phonémiseur du mirandais, et l'ancrage phonémique du **[TTS qui tourne sur une patate](/fr/blog/2026-05-10-tts-that-runs-on-a-potato)**.
 

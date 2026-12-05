@@ -69,7 +69,7 @@ Todas las capas por encima de esta pueden asumir que la conversión de notación
 
 ### El motor: orthography2ipa
 
-[orthography2ipa](https://github.com/TigreGotico/orthography2ipa) es el motor translingüe. Toma una especificación de lengua, una descripción declarativa de las reglas de grafema a fonema de esa lengua, y un fragmento de texto, y produce IPA. Incluye 1.108 especificaciones con reglas de transcripción, para **900 lenguas**. De esas lenguas, 554 tienen especificaciones con una descripción citada, con acento. `available_codes()` también devuelve códigos stub, que tienen nombre, familia y escritura pero no reglas, así que cuenta solo las especificaciones que no son stubs:
+[orthography2ipa](https://github.com/TigreGotico/orthography2ipa) es el motor translingüe. Toma una especificación de lengua, una descripción declarativa de las reglas de grafema a fonema de esa lengua, y un fragmento de texto, y produce IPA. Incluye 1.108 especificaciones con reglas de transcripción, para **900 lenguas**. De esas lenguas, 554 tienen especificaciones con una descripción citada. `available_codes()` también devuelve códigos stub, que tienen nombre, familia y escritura pero no reglas, así que cuenta solo las especificaciones que no son stubs:
 
 ```python
 # orthography2ipa 7.144.1a2
@@ -77,6 +77,8 @@ Todas las capas por encima de esta pueden asumir que la conversión de notación
 >>> specs = [c for c in available_codes() if get(c).quality.value != "stub"]
 >>> len(specs), len({c.split("-")[0] for c in specs})
 (1108, 900)
+>>> len({c.split("-")[0] for c in available_codes() if get(c).quality.value in ("research","production")})
+554
 ```
 
 El propio motor no tiene ningún código específico de lengua incorporado. Una nueva lengua es un nuevo archivo de especificación, comprobado contra el mismo esquema que cualquier otra especificación.

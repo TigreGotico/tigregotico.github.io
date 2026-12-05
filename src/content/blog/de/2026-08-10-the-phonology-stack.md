@@ -127,7 +127,7 @@ sprachübergreifende Engine. Sie nimmt eine Sprachspezifikation, eine
 deklarative Beschreibung der Graphem-zu-Phonem-Regeln dieser Sprache, und ein
 Stück Text und erzeugt IPA. Sie liefert 1.108 Spezifikationen mit
 Transkriptionsregeln aus, für **900 Sprachen**. Für 554 dieser Sprachen gibt
-es Spezifikationen mit einer belegten Beschreibung, mit Betonung.
+es Spezifikationen mit einer belegten Beschreibung.
 `available_codes()` gibt auch Stub-Codes zurück, die einen Namen, eine
 Familie und eine Schrift haben, aber keine Regeln; zählen Sie daher nur die
 Spezifikationen, die keine Stubs sind:
@@ -138,6 +138,8 @@ Spezifikationen, die keine Stubs sind:
 >>> specs = [c for c in available_codes() if get(c).quality.value != "stub"]
 >>> len(specs), len({c.split("-")[0] for c in specs})
 (1108, 900)
+>>> len({c.split("-")[0] for c in available_codes() if get(c).quality.value in ("research","production")})
+554
 ```
 
 Die Engine selbst enthält keinen fest eingebauten sprachspezifischen Code.

@@ -77,6 +77,8 @@ draft: false
 >>> specs = [c for c in available_codes() if get(c).quality.value != "stub"]
 >>> len(specs), len({c.split("-")[0] for c in specs})
 (1108, 900)
+>>> len({c.split("-")[0] for c in available_codes() if get(c).quality.value in ("research","production")})
+554
 ```
 
 خودِ موتور هیچ کد زبان‌ویژه‌ای درونش پخته نشده. یک زبان تازه یک فایل اسپک تازه است، بررسی‌شده در برابر همان اسکیمای هر اسپک دیگر.
