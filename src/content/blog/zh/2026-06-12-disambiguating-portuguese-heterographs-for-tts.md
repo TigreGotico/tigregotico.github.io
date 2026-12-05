@@ -116,4 +116,4 @@ bifonia 小巧、快速、开源。它不需要 GPU，不需要下载模型，�
 
 ### 试一试
 
-用 `pip install bifonia` 安装该库，或在浏览器中使用 [bifonia 演示](https://huggingface.co/spaces/TigreGotico/bifonia)。源代码在 [GitHub](https://github.com/TigreGotico/bifonia) 上。bifonia 是 **[Classical NLP for Portuguese](/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)** 和 **[grapheme-to-IPA stack for 350+ languages](/blog/2026-01-15-grapheme-to-ipa-for-350-languages)** 中葡萄牙语语音工作的一部分。
+用 `pip install --pre bifonia` 安装该库，或在浏览器中使用 [bifonia 演示](https://huggingface.co/spaces/TigreGotico/bifonia)。源代码在 [GitHub](https://github.com/TigreGotico/bifonia) 上。bifonia 是 **[Classical NLP for Portuguese](/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)** 和 **[grapheme-to-IPA stack for 350+ languages](/blog/2026-01-15-grapheme-to-ipa-for-350-languages)** 中葡萄牙语语音工作的一部分。

@@ -115,4 +115,4 @@ bifonia is small, fast and open. It needs no GPU, no model download and no netwo
 
 ### Try it
 
-Install the library with `pip install bifonia`, or use the [bifonia demo](https://huggingface.co/spaces/TigreGotico/bifonia) in your browser. The source is on [GitHub](https://github.com/TigreGotico/bifonia). bifonia is one part of the Portuguese phonetics work in **[Classical NLP for Portuguese](/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)** and the **[grapheme-to-IPA stack for 350+ languages](/blog/2026-01-15-grapheme-to-ipa-for-350-languages)**.
+Install the library with `pip install --pre bifonia`, or use the [bifonia demo](https://huggingface.co/spaces/TigreGotico/bifonia) in your browser. The source is on [GitHub](https://github.com/TigreGotico/bifonia). bifonia is one part of the Portuguese phonetics work in **[Classical NLP for Portuguese](/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)** and the **[grapheme-to-IPA stack for 350+ languages](/blog/2026-01-15-grapheme-to-ipa-for-350-languages)**.

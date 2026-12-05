@@ -129,8 +129,8 @@ estás antes de que inviertas en un parser.
 ## La herramienta
 
 ```bash
-pip install sitemapper
-pip install sitemapper[stealth]   # adds curl_cffi TLS impersonation
+pip install "sitemapper @ git+https://github.com/LeMetadatarr/sitemapper"
+pip install "sitemapper[stealth] @ git+https://github.com/LeMetadatarr/sitemapper"  # adds curl_cffi TLS impersonation
 ```
 
 Úsala como biblioteca, o desde la línea de comandos: `--json FILE` escribe el

@@ -130,8 +130,8 @@ num parser.
 ## A ferramenta
 
 ```bash
-pip install sitemapper
-pip install sitemapper[stealth]   # adds curl_cffi TLS impersonation
+pip install "sitemapper @ git+https://github.com/LeMetadatarr/sitemapper"
+pip install "sitemapper[stealth] @ git+https://github.com/LeMetadatarr/sitemapper"  # adds curl_cffi TLS impersonation
 ```
 
 Use-a como biblioteca, ou a partir da linha de comandos: `--json FILE` escreve a
