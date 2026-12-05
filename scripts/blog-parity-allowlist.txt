@@ -1,0 +1,14 @@
+# Known translation mismatches, one 'lang/slug: reason' per line. Remove a line when the translation is fixed.
+ar/2026-01-15-grapheme-to-ipa-for-350-languages: extra g2p_barranquenho link where the English post has none, see #199
+de/2026-01-15-grapheme-to-ipa-for-350-languages: extra g2p_barranquenho link where the English post has none, see #199
+es/2026-01-15-grapheme-to-ipa-for-350-languages: extra g2p_barranquenho link where the English post has none, see #199
+fa/2026-01-15-grapheme-to-ipa-for-350-languages: extra g2p_barranquenho link where the English post has none, see #199
+fr/2026-01-15-grapheme-to-ipa-for-350-languages: extra g2p_barranquenho link where the English post has none, see #199
+hi/2026-01-15-grapheme-to-ipa-for-350-languages: extra g2p_barranquenho link where the English post has none, see #199
+it/2026-01-15-grapheme-to-ipa-for-350-languages: extra g2p_barranquenho link where the English post has none, see #199
+ja/2026-01-15-grapheme-to-ipa-for-350-languages: extra g2p_barranquenho link where the English post has none, see #199
+ko/2026-01-15-grapheme-to-ipa-for-350-languages: extra g2p_barranquenho link where the English post has none, see #199
+nl/2026-01-15-grapheme-to-ipa-for-350-languages: extra g2p_barranquenho link where the English post has none, see #199
+pt/2026-01-15-grapheme-to-ipa-for-350-languages: extra g2p_barranquenho link where the English post has none, see #199
+ru/2026-01-15-grapheme-to-ipa-for-350-languages: extra g2p_barranquenho link where the English post has none, see #199
+zh/2026-01-15-grapheme-to-ipa-for-350-languages: extra g2p_barranquenho link where the English post has none, see #199
