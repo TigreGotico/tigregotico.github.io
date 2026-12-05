@@ -75,7 +75,7 @@ TugaPhone честен относительно своих пределов: п�
 Всё, что здесь есть, — открытый исходный код, и его можно установить уже сегодня:
 
 ```bash
-pip install tugaphone
+pip install --pre tugaphone
 pip install git+https://github.com/TigreGotico/silabificador
 ```
 

@@ -75,7 +75,7 @@ TugaPhone은 자신의 한계에 대해 정직합니다. 아프리카와 동티�
 여기의 모든 것은 오픈 소스이며 오늘 바로 설치할 수 있습니다.
 
 ```bash
-pip install tugaphone
+pip install --pre tugaphone
 pip install git+https://github.com/TigreGotico/silabificador
 ```
 

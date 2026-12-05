@@ -75,7 +75,7 @@ TugaPhone درباره‌ی لبه‌های خود صادق است: پوشش و�
 هر آنچه اینجاست متن‌باز و همین امروز قابل نصب است:
 
 ```bash
-pip install tugaphone
+pip install --pre tugaphone
 pip install git+https://github.com/TigreGotico/silabificador
 ```
 

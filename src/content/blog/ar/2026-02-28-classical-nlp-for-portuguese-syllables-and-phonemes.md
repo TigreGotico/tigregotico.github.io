@@ -75,7 +75,7 @@ TugaPhone صادق بشأن حدوده: تغطية المعجم أكثر ندر�
 كل ما هنا مفتوح المصدر وقابل للتثبيت اليوم:
 
 ```bash
-pip install tugaphone
+pip install --pre tugaphone
 pip install git+https://github.com/TigreGotico/silabificador
 ```
 

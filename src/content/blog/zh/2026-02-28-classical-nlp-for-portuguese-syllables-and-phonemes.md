@@ -75,7 +75,7 @@ TugaPhone 对自己的短板毫不掩饰：对于非洲和东帝汶方言，词�
 这里的一切都是开源的，今天就可以安装：
 
 ```bash
-pip install tugaphone
+pip install --pre tugaphone
 pip install git+https://github.com/TigreGotico/silabificador
 ```
 
