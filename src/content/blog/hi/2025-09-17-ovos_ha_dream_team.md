@@ -38,7 +38,7 @@ Wyoming प्रोटोकॉल बाहरी ASR, TTS और वेकव
 * **कैटलन के लिए Matxa TTS:** [`ovos-tts-plugin-matxa-multispeaker-cat`](https://github.com/OpenVoiceOS/ovos-tts-plugin-matxa-multispeaker-cat) कैटलन भाषा के लिए मल्टी-स्पीकर टेक्स्ट-टू-स्पीच क्षमताएँ प्रदान करता है।
 * **गैलिशियन के लिए NosTTS:** [`ovos-tts-plugin-nos`](https://github.com/OpenVoiceOS/ovos-tts-plugin-nos) गैलिशियन में मज़बूत टेक्स्ट-टू-स्पीच प्रदान करता है।
 
-![ILENIA logo](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/ilenia.png)
+![ILENIA logo](/blog/ovos-ha-dream-team/ilenia.png)
 
 -----
 
@@ -46,12 +46,12 @@ Wyoming प्रोटोकॉल बाहरी ASR, TTS और वेकव
 
 एक कदम और आगे जाना चाहते हैं? आप **Ollama एकीकरण** का उपयोग करके OVOS को Home Assistant के लिए एक पूर्ण संवादात्मक एजेंट के रूप में सेट अप कर सकते हैं।
 
-![ollama setup in Home Assistant](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/ollama_setup.png)
+![ollama setup in Home Assistant](/blog/ovos-ha-dream-team/ollama_setup.png)
 
 
 इस सेटअप में, Home Assistant उपयोगकर्ता का टेक्स्ट [ovos-persona-server](https://openvoiceos.github.io/ovos-technical-manual/150-personas/) को भेजता है; OVOS इरादे को समझता है और Home Assistant के बोलने के लिए उत्तर लौटाता है। और चूँकि [ovos-persona-server](https://github.com/OpenVoiceOS/ovos-persona-server) Ollama-संगत एंडपॉइंट प्रस्तुत करता है, वही सर्वर किसी भी ऐसे ऐप से जुड़ जाता है जो Ollama या OpenAI APIs बोलता है — न कि केवल Home Assistant से।
 
-![chat with OVOS in Home Assistant](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/agent_chat.png)
+![chat with OVOS in Home Assistant](/blog/ovos-ha-dream-team/agent_chat.png)
 
 -----
 
@@ -60,7 +60,7 @@ Wyoming प्रोटोकॉल बाहरी ASR, TTS और वेकव
 
 [Home Assistant Voice Preview Edition](https://www.home-assistant.io/voice-pe) HA की वॉइस पाइपलाइन के लिए एक समर्पित हार्डवेयर सैटेलाइट है। यह ऊपर वर्णित सभी Wyoming सेवाओं के साथ काम करता है — इसे किसी भी चालू wyoming-ovos-stt, wyoming-ovos-tts, या wyoming-ovos-wakeword इंस्टेंस की ओर इंगित करें।
 
-![Configuring Home Assistant Voice Preview Edition](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/voice_pe_config.png)
+![Configuring Home Assistant Voice Preview Edition](/blog/ovos-ha-dream-team/voice_pe_config.png)
 
 -----
 
@@ -73,7 +73,7 @@ Wyoming प्रोटोकॉल बाहरी ASR, TTS और वेकव
 
 HiveMind के माध्यम से अपने OVOS उपकरणों को एकीकृत करने के लिए, आप आमतौर पर Home Assistant में HiveMind एकीकरण जोड़ेंगे। इसमें कनेक्शन विवरण प्रदान करना शामिल है जैसे एकीकरण के लिए एक `name`, एक `access_key`, `password`, `site_id`, `host` (आपके HiveMind सर्वर का IP पता या होस्टनेम), और `port` (डिफ़ॉल्ट रूप से 5678)। आपके सेटअप के आधार पर आपके पास `allow_self_signed` प्रमाणपत्रों की अनुमति देने या `legacy_audio` सक्षम करने के विकल्प भी हो सकते हैं।
 
-![HiveMind setup in Home Assistant](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/hivemind_setup.png)
+![HiveMind setup in Home Assistant](/blog/ovos-ha-dream-team/hivemind_setup.png)
 
 ### **OVOS उपकरणों के लिए प्रस्तुत नियंत्रण:**
 
@@ -87,22 +87,22 @@ HiveMind के माध्यम से अपने OVOS उपकरणो�
   * मैन्युअल रूप से `Start Listening` या `Stop` करना
   * वॉल्यूम स्तर को नियंत्रित करना
 
-![HiveMind entities in Home Assistant](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/hivemind_entities.png)
+![HiveMind entities in Home Assistant](/blog/ovos-ha-dream-team/hivemind_entities.png)
 
 ### **सूचना एकीकरण:**
 
 HiveMind आपके OVOS उपकरणों को Home Assistant के भीतर सूचना लक्ष्यों के रूप में कार्य करने में भी सक्षम बनाता है। इसका अर्थ है कि आप Home Assistant ऑटोमेशन को अपने OVOS उपकरणों पर सीधे बोली गई सूचनाएँ भेजने के लिए कॉन्फ़िगर कर सकते हैं, जिससे वे अलर्ट, अनुस्मारक, या आपके द्वारा कॉन्फ़िगर की गई कोई भी अन्य जानकारी "बोल" सकें। यह Home Assistant में एक "Speak" नोटिफ़ायर एंटिटी के रूप में प्रस्तुत किया जाता है।
 
-![HiveMind notify service in Home Assistant](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/hivemind_notify.png)
+![HiveMind notify service in Home Assistant](/blog/ovos-ha-dream-team/hivemind_notify.png)
 
 ### **मीडिया प्लेयर और Music Assistant एकीकरण:**
 
 OVOS उपकरण Home Assistant में मानक मीडिया प्लेयर के रूप में भी दिखते हैं, इसलिए आप सामान्य मीडिया-प्लेयर इंटरफ़ेस से प्लेबैक नियंत्रित कर सकते हैं। वही एकीकरण Music Assistant तक विस्तृत होता है: अपने OVOS उपकरणों के माध्यम से संगीत स्ट्रीम करें और वे आपके पूरे-घर के ऑडियो सिस्टम का हिस्सा बन जाते हैं।
 
 
-![HiveMind player in Home Assistant](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/ha_player.png)
+![HiveMind player in Home Assistant](/blog/ovos-ha-dream-team/ha_player.png)
 
-![HiveMind player in Music Assistant](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/ma_player.png)
+![HiveMind player in Music Assistant](/blog/ovos-ha-dream-team/ma_player.png)
 
 -----
 

@@ -38,7 +38,7 @@ draft: false
 * **Matxa TTS للكتالانية:** توفر [`ovos-tts-plugin-matxa-multispeaker-cat`](https://github.com/OpenVoiceOS/ovos-tts-plugin-matxa-multispeaker-cat) إمكانات تحويل النص إلى كلام متعددة المتحدثين للغة الكتالانية.
 * **NosTTS للغاليسية:** تقدم [`ovos-tts-plugin-nos`](https://github.com/OpenVoiceOS/ovos-tts-plugin-nos) تحويلًا قويًا للنص إلى كلام بالغاليسية.
 
-![شعار ILENIA](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/ilenia.png)
+![شعار ILENIA](/blog/ovos-ha-dream-team/ilenia.png)
 
 -----
 
@@ -46,12 +46,12 @@ draft: false
 
 هل تريد الذهاب أبعد من ذلك خطوة؟ يمكنك إعداد OVOS كوكيل محادثة كامل الميزات لـ Home Assistant باستخدام **تكامل Ollama**.
 
-![إعداد ollama في Home Assistant](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/ollama_setup.png)
+![إعداد ollama في Home Assistant](/blog/ovos-ha-dream-team/ollama_setup.png)
 
 
 في هذا الإعداد، يمرر Home Assistant نص المستخدم إلى [ovos-persona-server](https://openvoiceos.github.io/ovos-technical-manual/150-personas/)؛ يستنتج OVOS النية ويعيد الإجابة لينطقها Home Assistant. ولأن [ovos-persona-server](https://github.com/OpenVoiceOS/ovos-persona-server) يكشف نقاط نهاية متوافقة مع Ollama، يمكن توصيل الخادم نفسه بأي تطبيق يتحدث واجهات Ollama أو OpenAI البرمجية — وليس فقط Home Assistant.
 
-![الدردشة مع OVOS في Home Assistant](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/agent_chat.png)
+![الدردشة مع OVOS في Home Assistant](/blog/ovos-ha-dream-team/agent_chat.png)
 
 -----
 
@@ -60,7 +60,7 @@ draft: false
 
 إن [Home Assistant Voice Preview Edition](https://www.home-assistant.io/voice-pe) هو قمر صناعي عتادي مخصص لخط أنابيب الصوت في HA. وهو يعمل مع جميع خدمات Wyoming الموصوفة أعلاه — وجّهه إلى أي مثيل قيد التشغيل من wyoming-ovos-stt أو wyoming-ovos-tts أو wyoming-ovos-wakeword.
 
-![تكوين Home Assistant Voice Preview Edition](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/voice_pe_config.png)
+![تكوين Home Assistant Voice Preview Edition](/blog/ovos-ha-dream-team/voice_pe_config.png)
 
 -----
 
@@ -73,7 +73,7 @@ draft: false
 
 لدمج أجهزة OVOS الخاصة بك عبر HiveMind، ستضيف عادةً تكامل HiveMind في Home Assistant. يتضمن ذلك تقديم تفاصيل الاتصال مثل `name` للتكامل، و `access_key`، و `password`، و `site_id`، و `host` (عنوان IP أو اسم مضيف خادم HiveMind الخاص بك)، و `port` (القيمة الافتراضية 5678). قد تكون لديك أيضًا خيارات لـ `allow_self_signed` للشهادات أو تمكين `legacy_audio` بحسب إعدادك.
 
-![إعداد HiveMind في Home Assistant](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/hivemind_setup.png)
+![إعداد HiveMind في Home Assistant](/blog/ovos-ha-dream-team/hivemind_setup.png)
 
 ### **عناصر التحكم المكشوفة لأجهزة OVOS:**
 
@@ -87,22 +87,22 @@ draft: false
   * `Start Listening` أو `Stop` للاستماع يدويًا
   * التحكم في مستوى الصوت
 
-![كيانات HiveMind في Home Assistant](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/hivemind_entities.png)
+![كيانات HiveMind في Home Assistant](/blog/ovos-ha-dream-team/hivemind_entities.png)
 
 ### **تكامل الإشعارات:**
 
 يتيح HiveMind أيضًا لأجهزة OVOS الخاصة بك العمل كأهداف للإشعارات داخل Home Assistant. هذا يعني أنه يمكنك تكوين أتمتات Home Assistant لإرسال إشعارات منطوقة مباشرةً إلى أجهزة OVOS الخاصة بك، ما يتيح لها "نطق" التنبيهات أو التذكيرات أو أي معلومات أخرى تقوم بتكوينها. يُكشف هذا ككيان مُشعِر "Speak" في Home Assistant.
 
-![خدمة إشعارات HiveMind في Home Assistant](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/hivemind_notify.png)
+![خدمة إشعارات HiveMind في Home Assistant](/blog/ovos-ha-dream-team/hivemind_notify.png)
 
 ### **تكامل مشغّل الوسائط و Music Assistant:**
 
 تظهر أجهزة OVOS أيضًا كمشغّلات وسائط قياسية في Home Assistant، فيمكنك التحكم في التشغيل من واجهة مشغّل الوسائط المعتادة. ويمتد التكامل نفسه إلى Music Assistant: يمكنك بث الموسيقى عبر أجهزة OVOS الخاصة بك فتصبح جزءًا من نظام الصوت المنزلي بأكمله.
 
 
-![مشغّل HiveMind في Home Assistant](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/ha_player.png)
+![مشغّل HiveMind في Home Assistant](/blog/ovos-ha-dream-team/ha_player.png)
 
-![مشغّل HiveMind في Music Assistant](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/ma_player.png)
+![مشغّل HiveMind في Music Assistant](/blog/ovos-ha-dream-team/ma_player.png)
 
 -----
 
