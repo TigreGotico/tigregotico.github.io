@@ -10,7 +10,7 @@ tags:
   - "Datasets"
   - "Quality"
   - "FOSS"
-draft: false
+draft: true
 ---
 
 ## Jedes Zitat in einer Papers-Bibliothek prüfen

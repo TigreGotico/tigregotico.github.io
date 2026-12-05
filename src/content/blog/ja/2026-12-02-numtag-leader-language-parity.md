@@ -11,7 +11,7 @@ tags:
   - "TTS"
   - "Localization"
   - "FOSS"
-draft: false
+draft: true
 ---
 
 ## なぜ数のライブラリにネイティブスピーカーが必要なのか

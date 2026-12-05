@@ -11,7 +11,7 @@ tags:
   - "TTS"
   - "Localization"
   - "FOSS"
-draft: false
+draft: true
 ---
 
 ## چرا کتابخانهٔ اعداد به یک گویشور بومی نیاز دارد

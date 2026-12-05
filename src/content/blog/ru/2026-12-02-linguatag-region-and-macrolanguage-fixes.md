@@ -10,7 +10,7 @@ tags:
   - "Multilingual"
   - "FOSS"
   - "Python"
-draft: false
+draft: true
 ---
 
 ## Тег — это больше, чем язык: регионы и макроязыки в linguatag

@@ -11,7 +11,7 @@ tags:
   - "TTS"
   - "Localization"
   - "FOSS"
-draft: false
+draft: true
 ---
 
 ## Porque é que uma biblioteca de números precisa de um falante nativo

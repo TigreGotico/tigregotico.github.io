@@ -9,7 +9,7 @@ tags:
   - "TTS"
   - "G2P"
   - "GGUF"
-draft: false
+draft: true
 ---
 
 A neural text-to-speech voice does not read letters. It reads phonemes: the sounds

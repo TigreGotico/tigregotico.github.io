@@ -10,7 +10,7 @@ tags:
   - "Multilingual"
   - "FOSS"
   - "Python"
-draft: false
+draft: true
 ---
 
 ## 标签不只是语言：linguatag 中的地区与宏语言

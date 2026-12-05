@@ -10,7 +10,7 @@ tags:
   - "Datasets"
   - "Quality"
   - "FOSS"
-draft: false
+draft: true
 ---
 
 ## 論文ライブラリにあるすべての引用を検証する

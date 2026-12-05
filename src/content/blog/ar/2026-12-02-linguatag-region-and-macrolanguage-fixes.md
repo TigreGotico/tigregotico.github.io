@@ -10,7 +10,7 @@ tags:
   - "Multilingual"
   - "FOSS"
   - "Python"
-draft: false
+draft: true
 ---
 
 ## الوسم أكثر من لغة: المناطق واللغات الكبرى في linguatag

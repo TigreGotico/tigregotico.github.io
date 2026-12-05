@@ -9,7 +9,7 @@ tags:
   - "Multilingual"
   - "FOSS"
   - "Python"
-draft: false
+draft: true
 ---
 
 ## A Tag Is More Than a Language: Regions and Macrolanguages in linguatag

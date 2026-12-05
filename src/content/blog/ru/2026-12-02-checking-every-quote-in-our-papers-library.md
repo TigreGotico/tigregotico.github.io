@@ -10,7 +10,7 @@ tags:
   - "Datasets"
   - "Quality"
   - "FOSS"
-draft: false
+draft: true
 ---
 
 ## Проверка каждой цитаты в библиотеке статей

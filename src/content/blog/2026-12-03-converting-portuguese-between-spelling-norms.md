@@ -9,7 +9,7 @@ tags:
   - "NLP"
   - "TTS"
   - "FOSS"
-draft: false
+draft: true
 ---
 
 ## One Language, Eight Spellings

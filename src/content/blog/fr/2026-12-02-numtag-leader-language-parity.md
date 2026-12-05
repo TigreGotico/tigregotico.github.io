@@ -11,7 +11,7 @@ tags:
   - "TTS"
   - "Localization"
   - "FOSS"
-draft: false
+draft: true
 ---
 
 ## Pourquoi une bibliothèque de nombres a besoin d'un locuteur natif
