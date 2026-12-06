@@ -110,7 +110,7 @@ angry, afraid = affect_from_texts([
 ])
 
 angry.valence,  angry.potency    # -0.43, +0.16   -> 'disgust'
-afraid.valence, afraid.potency   # -0.47, -0.43   -> 'apprehension'
+afraid.valence, afraid.potency   # -0.47, -0.42   -> 'apprehension'
 ```
 
 その数字を見てみよう。**ヴァレンスはほぼ同一**――二つのメッセージは同程度に不快だ。だから従来のセンチメントモデルは一つのことしか見えない。*ポテンシー*だけが正反対。一人は行動できると感じ、もう一人はできない。

@@ -109,7 +109,7 @@ angry, afraid = affect_from_texts([
 ])
 
 angry.valence,  angry.potency    # -0.43, +0.16   -> 'disgust'
-afraid.valence, afraid.potency   # -0.47, -0.43   -> 'apprehension'
+afraid.valence, afraid.potency   # -0.47, -0.42   -> 'apprehension'
 ```
 
 به آن اعداد نگاه کنید. **ارزشمندی تقریباً یکسان است** — هر دو پیام به یک اندازه ناخوشایند هستند، و به همین دلیل یک مدل احساسی معمولی فقط یک چیز می‌بیند. *توانمندی* متضاد است. یکی احساس می‌تواند عمل کند؛ دیگری نه.
