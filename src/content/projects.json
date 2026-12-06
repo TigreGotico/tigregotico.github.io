@@ -125,6 +125,36 @@
     }
   },
   {
+    "id": "o2i-lexicons",
+    "name": "o2i-lexicons",
+    "description": "Pronunciation lexicons for orthography2ipa: word lists with sourced IPA for the words that spelling rules cannot predict.",
+    "url": "https://github.com/TigreGotico/o2i-lexicons",
+    "category": "Phonetics & G2P",
+    "tags": [
+      "lexicons",
+      "IPA",
+      "G2P",
+      "pronunciation"
+    ],
+    "featured": false,
+    "pypi": "o2i-lexicons",
+    "descriptions": {
+      "pt": "Léxicos de pronúncia para o orthography2ipa: listas de palavras com IPA citado de fontes, para as palavras que as regras de ortografia não conseguem prever.",
+      "es": "Léxicos de pronunciación para orthography2ipa: listas de palabras con IPA procedente de fuentes citadas, para las palabras que las reglas de ortografía no pueden predecir.",
+      "de": "Aussprachelexika für orthography2ipa: Wortlisten mit belegtem IPA für die Wörter, die Rechtschreibregeln nicht vorhersagen können.",
+      "nl": "Uitspraaklexicons voor orthography2ipa: woordenlijsten met IPA met bronvermelding voor de woorden die spellingsregels niet kunnen voorspellen.",
+      "fr": "Lexiques de prononciation pour orthography2ipa : des listes de mots avec de l'IPA sourcé pour les mots que les règles d'orthographe ne peuvent pas prédire.",
+      "it": "Lessici di pronuncia per orthography2ipa: elenchi di parole con IPA corredato di fonti, per le parole che le regole ortografiche non riescono a prevedere.",
+      "ru": "Лексиконы произношения для orthography2ipa: списки слов с IPA, подкреплённым источниками, для слов, которые правила орфографии не могут предсказать.",
+      "ar": "معاجم نطق لـ orthography2ipa: قوائم كلمات مع رموز IPA موثّقة بمصادرها للكلمات التي لا تستطيع قواعد الإملاء التنبؤ بها.",
+      "fa": "واژه‌نامه‌های تلفظ برای orthography2ipa: فهرست واژه‌ها با IPA همراه با منبع برای واژه‌هایی که قواعد املایی نمی‌توانند آن‌ها را پیش‌بینی کنند.",
+      "hi": "orthography2ipa के लिए उच्चारण लेक्सिकन: उन शब्दों के लिए स्रोत-सहित IPA वाली शब्द-सूचियाँ, जिनका अनुमान वर्तनी के नियम नहीं लगा सकते।",
+      "zh": "orthography2ipa 的发音词典:为拼写规则无法预测的单词提供带来源的 IPA 的词表。",
+      "ko": "orthography2ipa용 발음 사전: 철자 규칙으로 예측할 수 없는 단어에 대해 출처가 있는 IPA를 담은 단어 목록입니다.",
+      "ja": "orthography2ipa 用の発音辞書: 綴りの規則では予測できない単語について、出典付きの IPA を収めた単語リストです。"
+    }
+  },
+  {
     "id": "phonematcher",
     "name": "phonematcher",
     "description": "Phonetic fuzzy searching and segment-to-segment distance.",
@@ -3812,6 +3842,36 @@
     }
   },
   {
+    "id": "aportuguesador",
+    "name": "aportuguesador",
+    "description": "aportuguesador gives the attested Portuguese spelling of a loanword (uísque, futebol) and a pronunciation respelling for speech engines, each value taken from a cited dictionary source.",
+    "url": "https://github.com/TigreGotico/aportuguesador",
+    "category": "Phonetics & G2P",
+    "tags": [
+      "Portuguese",
+      "loanwords",
+      "spelling",
+      "respelling",
+      "TTS"
+    ],
+    "featured": false,
+    "descriptions": {
+      "pt": "O aportuguesador dá a grafia portuguesa atestada de um estrangeirismo (uísque, futebol) e uma regrafia de pronúncia para motores de fala, com cada valor retirado de uma fonte de dicionário citada.",
+      "es": "aportuguesador proporciona la grafía portuguesa atestiguada de un préstamo (uísque, futebol) y una regrafía de pronunciación para motores de voz, con cada valor tomado de una fuente de diccionario citada.",
+      "de": "aportuguesador liefert die belegte portugiesische Schreibweise eines Lehnworts (uísque, futebol) und eine Aussprache-Umschrift für Sprachengines, wobei jeder Wert aus einer zitierten Wörterbuchquelle stammt.",
+      "nl": "aportuguesador geeft de gedocumenteerde Portugese spelling van een leenwoord (uísque, futebol) en een uitspraakherspelling voor spraakengines, waarbij elke waarde uit een geciteerde woordenboekbron komt.",
+      "fr": "aportuguesador fournit la graphie portugaise attestée d'un emprunt (uísque, futebol) et une réécriture de prononciation pour les moteurs vocaux, chaque valeur provenant d'une source de dictionnaire citée.",
+      "it": "aportuguesador fornisce la grafia portoghese attestata di un prestito (uísque, futebol) e una riscrittura di pronuncia per i motori vocali, con ogni valore tratto da una fonte di dizionario citata.",
+      "ru": "aportuguesador выдаёт засвидетельствованное португальское написание заимствованного слова (uísque, futebol) и перезапись произношения для речевых движков, причём каждое значение взято из цитируемого словарного источника.",
+      "ar": "يقدّم aportuguesador الإملاء البرتغالي الموثّق للكلمة المقترضة (uísque, futebol) وإعادة كتابة للنطق لمحرّكات الكلام، وكل قيمة مأخوذة من مصدر معجمي مذكور.",
+      "fa": "aportuguesador املای پرتغالی تأییدشدهٔ یک وام‌واژه (uísque, futebol) و یک بازنویسی تلفظ برای موتورهای گفتار ارائه می‌دهد و هر مقدار از یک منبع واژه‌نامه‌ای ذکرشده گرفته شده است.",
+      "hi": "aportuguesador किसी आगत शब्द (uísque, futebol) की प्रमाणित पुर्तगाली वर्तनी और वाक् इंजनों के लिए उच्चारण-पुनर्लेखन देता है; हर मान उद्धृत शब्दकोश स्रोत से लिया गया है।",
+      "zh": "aportuguesador 提供外来词的有据可查的葡萄牙语拼写(uísque、futebol)以及供语音引擎使用的读音改写,每个值都取自所引用的词典来源。",
+      "ko": "aportuguesador는 외래어의 문헌에 확인된 포르투갈어 철자(uísque, futebol)와 음성 엔진용 발음 재표기를 제공하며, 각 값은 인용된 사전 출처에서 가져옵니다.",
+      "ja": "aportuguesador は、外来語の文献で確認されたポルトガル語綴り(uísque、futebol)と、音声エンジン向けの発音の書き換えを提供します。各値は引用された辞書の出典から取られています。"
+    }
+  },
+  {
     "id": "ahotts-g2p",
     "name": "ahotts-g2p",
     "description": "Pure-Python, zero-dependency, version-aware grapheme-to-phoneme for Basque and Spanish — faithfully reproducing the AhoTTS front-end and emitting the single-char IPA string used to train StyleTTS2/VITS voices.",
@@ -4133,6 +4193,66 @@
       "zh": "零依赖的文字系统与语音标记工具包：文字检测、IPA ↔ ARPABET/X-SAMPA 转换、罗马化，以及面向多种音素化器的统一注册表。",
       "ko": "의존성이 없는 문자 체계 및 음성 표기 툴킷: 문자 체계 감지, IPA ↔ ARPABET/X-SAMPA, 로마자 표기, 그리고 여러 음소화기를 위한 단일 레지스트리.",
       "ja": "依存関係ゼロの文字体系・音声表記ツールキット：文字体系の判定、IPA ↔ ARPABET/X-SAMPA 変換、ローマ字化、そして多数の音素化器を一元管理する単一のレジストリ。"
+    }
+  },
+  {
+    "id": "scriptconv-copyleft",
+    "name": "scriptconv-copyleft",
+    "description": "Phonemizer backends for scriptconv that carry a copyleft licence, such as espeak-ng, in a separate package so that scriptconv stays permissive.",
+    "url": "https://github.com/TigreGotico/scriptconv-copyleft",
+    "category": "Phonetics & G2P",
+    "tags": [
+      "scriptconv",
+      "phonemizers",
+      "espeak-ng",
+      "copyleft"
+    ],
+    "featured": false,
+    "pypi": "scriptconv-copyleft",
+    "descriptions": {
+      "pt": "Backends de fonemizadores para o scriptconv com licença copyleft, como o espeak-ng, num pacote separado para que o scriptconv continue permissivo.",
+      "es": "Backends de fonemizadores para scriptconv con licencia copyleft, como espeak-ng, en un paquete aparte para que scriptconv siga siendo permisivo.",
+      "de": "Phonemizer-Backends für scriptconv mit Copyleft-Lizenz, etwa espeak-ng, in einem separaten Paket, damit scriptconv permissiv bleibt.",
+      "nl": "Phonemizer-backends voor scriptconv met een copyleft-licentie, zoals espeak-ng, in een apart pakket zodat scriptconv permissief blijft.",
+      "fr": "Backends de phonémiseurs pour scriptconv sous licence copyleft, comme espeak-ng, dans un paquet distinct afin que scriptconv reste permissif.",
+      "it": "Backend di fonemizzatori per scriptconv con licenza copyleft, come espeak-ng, in un pacchetto separato in modo che scriptconv resti permissivo.",
+      "ru": "Бэкенды фонемизаторов для scriptconv с лицензией copyleft, например espeak-ng, в отдельном пакете, чтобы scriptconv оставался под разрешительной лицензией.",
+      "ar": "واجهات خلفية للمُفوّنِمات (phonemizers) في scriptconv تحمل ترخيص copyleft، مثل espeak-ng، في حزمة منفصلة ليبقى scriptconv متساهلًا في الترخيص.",
+      "fa": "بک‌اندهای واج‌نگار (phonemizer) برای scriptconv با مجوز copyleft، مانند espeak-ng، در یک بستهٔ جداگانه تا scriptconv دارای مجوز آزاد (permissive) بماند.",
+      "hi": "scriptconv के लिए copyleft लाइसेंस वाले फ़ोनेमाइज़र बैकएंड, जैसे espeak-ng, एक अलग पैकेज में, ताकि scriptconv अनुमतिपूर्ण (permissive) बना रहे।",
+      "zh": "为 scriptconv 提供的带 copyleft 许可证的音素化器后端(如 espeak-ng),放在单独的包中,使 scriptconv 保持宽松许可。",
+      "ko": "scriptconv용 copyleft 라이선스 음소화기 백엔드(예: espeak-ng)를 별도 패키지에 담아 scriptconv가 허용적 라이선스를 유지하도록 합니다.",
+      "ja": "scriptconv 向けの、espeak-ng のようなコピーレフトライセンスの音素化バックエンドを別パッケージにまとめ、scriptconv が寛容なライセンスのままであるようにします。"
+    }
+  },
+  {
+    "id": "scriptconv-nonfree",
+    "name": "scriptconv-nonfree",
+    "description": "Phonemizer backends for scriptconv whose code or data has a non-commercial or otherwise restricted licence, kept in a separate package that you install only when its terms fit your use.",
+    "url": "https://github.com/TigreGotico/scriptconv-nonfree",
+    "category": "Phonetics & G2P",
+    "tags": [
+      "scriptconv",
+      "phonemizers",
+      "non-commercial",
+      "licensing"
+    ],
+    "featured": false,
+    "pypi": "scriptconv-nonfree",
+    "descriptions": {
+      "pt": "Backends de fonemizadores para o scriptconv cujo código ou dados têm uma licença não comercial ou de outro modo restrita, guardados num pacote separado que só instala quando os termos servem o seu uso.",
+      "es": "Backends de fonemizadores para scriptconv cuyo código o datos tienen una licencia no comercial o restringida de otro modo, en un paquete aparte que instalas solo cuando sus términos se ajustan a tu uso.",
+      "de": "Phonemizer-Backends für scriptconv, deren Code oder Daten eine nichtkommerzielle oder anderweitig eingeschränkte Lizenz haben, in einem separaten Paket, das Sie nur installieren, wenn seine Bedingungen zu Ihrer Nutzung passen.",
+      "nl": "Phonemizer-backends voor scriptconv waarvan de code of data een niet-commerciële of anderszins beperkte licentie heeft, in een apart pakket dat u alleen installeert als de voorwaarden bij uw gebruik passen.",
+      "fr": "Backends de phonémiseurs pour scriptconv dont le code ou les données ont une licence non commerciale ou autrement restreinte, placés dans un paquet distinct que vous n'installez que si ses conditions conviennent à votre usage.",
+      "it": "Backend di fonemizzatori per scriptconv il cui codice o i cui dati hanno una licenza non commerciale o comunque restrittiva, in un pacchetto separato che installi solo quando i suoi termini si adattano al tuo uso.",
+      "ru": "Бэкенды фонемизаторов для scriptconv, код или данные которых имеют некоммерческую или иную ограниченную лицензию, в отдельном пакете, который следует устанавливать, только если его условия подходят для вашего использования.",
+      "ar": "واجهات خلفية للمُفوّنِمات (phonemizers) في scriptconv يخضع كودها أو بياناتها لترخيص غير تجاري أو مقيَّد بطريقة أخرى، في حزمة منفصلة لا تثبّتها إلا إذا كانت شروطها تناسب استخدامك.",
+      "fa": "بک‌اندهای واج‌نگار (phonemizer) برای scriptconv که کد یا داده‌هایشان مجوز غیرتجاری یا محدودکنندهٔ دیگری دارد، در یک بستهٔ جداگانه که فقط وقتی نصب می‌کنید که شرایطش با کاربرد شما سازگار باشد.",
+      "hi": "scriptconv के लिए फ़ोनेमाइज़र बैकएंड, जिनके कोड या डेटा का लाइसेंस गैर-व्यावसायिक या अन्यथा प्रतिबंधित है, एक अलग पैकेज में, जिसे आप तभी इंस्टॉल करें जब उसकी शर्तें आपके उपयोग से मेल खाती हों।",
+      "zh": "为 scriptconv 提供的音素化器后端,其代码或数据采用非商业或其他受限许可证,放在单独的包中,仅当其条款符合您的使用时才安装。",
+      "ko": "코드 또는 데이터가 비상업적이거나 그 밖의 제한적 라이선스인 scriptconv용 음소화기 백엔드를 별도 패키지에 담았으며, 그 조건이 사용 목적에 맞을 때만 설치하면 됩니다.",
+      "ja": "コードまたはデータが非商用などの制限付きライセンスである scriptconv 向けの音素化バックエンドを別パッケージにまとめたもので、その条件が用途に合う場合にのみインストールしてください。"
     }
   },
   {
@@ -4593,6 +4713,35 @@
       "ja": "きわめてシンプルなキーワードベースのインテントパーサー。必須／任意キーワードスロットで発話をマッチングするAdaptの代替品。TigreGóticoで生まれ、OpenVoiceOSに寄贈されました。"
     },
     "pypi": "palavreado"
+  },
+  {
+    "id": "evidencia",
+    "name": "evidencia",
+    "description": "evidencia answers questions in European Portuguese from your documents. It answers only when a decision model says that the evidence supports the answer.",
+    "url": "https://github.com/TigreGotico/evidencia",
+    "category": "NLP & Language",
+    "tags": [
+      "question answering",
+      "European Portuguese",
+      "documents",
+      "RAG"
+    ],
+    "featured": false,
+    "descriptions": {
+      "pt": "O evidencia responde a perguntas em português europeu a partir dos seus documentos. Só responde quando um modelo de decisão diz que as provas sustentam a resposta.",
+      "es": "evidencia responde preguntas en portugués europeo a partir de tus documentos. Solo responde cuando un modelo de decisión indica que las pruebas respaldan la respuesta.",
+      "de": "evidencia beantwortet Fragen auf europäischem Portugiesisch anhand Ihrer Dokumente. Es antwortet nur, wenn ein Entscheidungsmodell feststellt, dass die Belege die Antwort stützen.",
+      "nl": "evidencia beantwoordt vragen in Europees Portugees op basis van uw documenten. Het antwoordt alleen wanneer een beslismodel aangeeft dat het bewijs het antwoord ondersteunt.",
+      "fr": "evidencia répond à des questions en portugais européen à partir de vos documents. Il ne répond que lorsqu'un modèle de décision indique que les preuves étayent la réponse.",
+      "it": "evidencia risponde a domande in portoghese europeo a partire dai tuoi documenti. Risponde solo quando un modello decisionale stabilisce che le prove sostengono la risposta.",
+      "ru": "evidencia отвечает на вопросы на европейском португальском по вашим документам. Он отвечает только тогда, когда модель принятия решений сообщает, что доказательства подтверждают ответ.",
+      "ar": "يجيب evidencia عن الأسئلة بالبرتغالية الأوروبية انطلاقًا من مستنداتك. ولا يجيب إلا عندما يقرّر نموذج القرار أن الأدلة تدعم الإجابة.",
+      "fa": "evidencia به پرسش‌ها به پرتغالی اروپایی از روی اسناد شما پاسخ می‌دهد. فقط وقتی پاسخ می‌دهد که یک مدل تصمیم‌گیر اعلام کند شواهد از پاسخ پشتیبانی می‌کنند.",
+      "hi": "evidencia आपके दस्तावेज़ों से यूरोपीय पुर्तगाली में प्रश्नों के उत्तर देता है। यह तभी उत्तर देता है जब कोई निर्णय मॉडल कहता है कि प्रमाण उत्तर का समर्थन करते हैं।",
+      "zh": "evidencia 根据您的文档用欧洲葡萄牙语回答问题。只有当决策模型判定证据支持答案时,它才会作答。",
+      "ko": "evidencia는 사용자의 문서를 바탕으로 유럽 포르투갈어로 질문에 답합니다. 결정 모델이 증거가 답을 뒷받침한다고 판단할 때에만 답합니다.",
+      "ja": "evidencia は、あなたの文書をもとにヨーロッパ・ポルトガル語で質問に答えます。決定モデルが証拠は答えを裏付けると判断した場合にのみ回答します。"
+    }
   },
   {
     "id": "chronologia",
