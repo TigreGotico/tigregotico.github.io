@@ -52,7 +52,7 @@ Die Modellgröße des Sprachklassifikators von FasterWhisper ist konfigurierbar:
 
 ## Textübersetzung
 
-[No Language Left Behind (NLLB)](https://ai.meta.com/research/no-language-left-behind/) ist Metas quelloffenes Modell für hochwertige direkte Übersetzung zwischen 200 Sprachen, einschließlich ressourcenarmer Sprachen wie Asturisch, Luganda und Urdu. Dieser Name hat diesen Beitrag inspiriert.
+[No Language Left Behind (NLLB)](https://arxiv.org/abs/2207.04672) ist Metas quelloffenes Modell für hochwertige direkte Übersetzung zwischen 200 Sprachen, einschließlich ressourcenarmer Sprachen wie Asturisch, Luganda und Urdu. Dieser Name hat diesen Beitrag inspiriert.
 
 Das [ovos-translate-plugin-nllb](https://github.com/OpenVoiceOS/ovos-translate-plugin-nllb) führt NLLB lokal innerhalb von OVOS aus. Skills gewinnen nur langsam vollständige native Sprachunterstützung. Mit diesem Plugin müssen Nutzer jedoch nicht mehr warten: OVOS übersetzt eingehende Äußerungen und ausgehende Antworten in Echtzeit, sodass jeder Skill in jeder dieser 200 Sprachen funktioniert.
 
