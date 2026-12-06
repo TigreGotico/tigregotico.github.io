@@ -120,7 +120,7 @@ spoken_date("pt-BR", day=27, month=11, year=2026, weekday=4)
 
 ## 他の日付ライブラリとの比較
 
-chronologia 0.48.6a1 を、日付を読み取る3つのPythonパッケージと比較しました。[dateparser](https://pypi.org/project/dateparser/) 1.5.1、[parsedatetime](https://pypi.org/project/parsedatetime/) 2.6、[dateutil](https://pypi.org/project/python-dateutil/) 4.0.0 です。テストセットは12言語の15,145文で、曜日、1日の時間帯、時刻、祝日、2つの部分からなる日付、屈折形、日付に見えるだけの一般的な単語を含みます。各文はモデルが書き、別のモデルが確認しました。正しい日付は、固定したアンカーからPythonが計算しました。これらはchronologia自身の回帰テストなので、このセットはchronologiaに有利です。
+chronologia 0.55.8a1 を、日付を読み取る3つのPythonパッケージと比較しました。[dateparser](https://pypi.org/project/dateparser/) 1.5.1、[parsedatetime](https://pypi.org/project/parsedatetime/) 2.6、[dateutil](https://pypi.org/project/python-dateutil/) 4.0.0 です。テストセットは12言語の15,145文で、曜日、1日の時間帯、時刻、祝日、2つの部分からなる日付、屈折形、日付に見えるだけの一般的な単語を含みます。各文はモデルが書き、別のモデルが確認しました。正しい日付は、固定したアンカーからPythonが計算しました。文は言語モデルが書き、chronologiaはそれらに合わせて調整されているため、これは保持データではなく回帰セットです。このセットはchronologiaに有利です。
 
 各パッケージは同じ仕事をするわけではありません。
 
@@ -135,19 +135,19 @@ dateutilは英語の月名と曜日名しか読めないため、テストでは
 
 <picture>
   <source srcset="/blog/chronologia/thirdparty-sentence-dark.svg" media="(prefers-color-scheme: dark)">
-  <img src="/blog/chronologia/thirdparty-sentence-light.svg" alt="日付を正しく読み取れた文の割合を示す棒グラフ。chronologia: pt-PT 0.97、pt-BR 0.96、es-CO 0.84、fr 0.99、it 0.92、de 0.92、nl 0.97、da 0.84、hi 0.80、bn 0.72、kab 0.51。dateparser: 0.18〜0.36、kabはなし。parsedatetime: pt-PT、pt-BR、es-CO、fr、de、nlで0.11〜0.45。" width="900" loading="lazy">
+  <img src="/blog/chronologia/thirdparty-sentence-light.svg" alt="日付を正しく読み取れた文の割合を示す棒グラフ。chronologia: pt-PT 0.98、pt-BR 0.97、es-CO 0.88、fr 0.99、it 0.92、de 0.92、nl 0.97、da 0.86、hi 0.80、bn 0.80、kab 0.60、mwr 0.49。dateparser: 0.18〜0.36、kabとmwrはなし。parsedatetime: pt-PT、pt-BR、es-CO、fr、de、nlで0.11〜0.45。" width="900" loading="lazy">
 </picture>
 
-8つのヨーロッパ言語では、chronologiaは日付の84〜99 %を読み取り、dateparserは24〜36 %、parsedatetimeは11〜45 %です。ヒンディー語とベンガル語では、chronologiaは約4分の3、dateparserは約5分の1です。カビル語では、chronologiaが唯一のパッケージで、半分を読み取ります。テストにはマールワーリー語も含まれますが、chronologiaにはマールワーリー語のデータがないため、何も読み取れません。
+8つのヨーロッパ言語では、chronologiaは日付の86〜99 %を読み取り、dateparserは24〜36 %、parsedatetimeは11〜45 %です。ヒンディー語とベンガル語では、chronologiaは80 %、dateparserは25 %と18 %です。カビル語とマールワーリー語では、chronologiaが唯一のパッケージです。カビル語の文の60 %、マールワーリー語の文の49 %を読み取ります。
 
 逆の面も重要です。日付読み取り器は、日付がない場所に日付を見つけてはいけません。「Verão」は「夏」ですが、「eles verão o filme」では動詞で、「彼らは映画を見るだろう」という意味です。単独の数は、たいてい日ではありません。
 
 <picture>
   <source srcset="/blog/chronologia/thirdparty-false-dark.svg" media="(prefers-color-scheme: dark)">
-  <img src="/blog/chronologia/thirdparty-false-light.svg" alt="日付のない文のうち、パッケージが日付を返した文の割合を示す棒グラフ(低いほど良い)。chronologia: pt-PT 0.20、pt-BR 0.21、es-CO 0.48、fr 0.34、it 0.12、de 0.22、nl 0.23、da 0.18、hi 0.05、bn 0.01、kab 0.06。dateparser: pt-PT 0.14、pt-BR 0.08、es-CO 0.56、fr 0.60、it 0.00、de 0.69、nl 0.16、da 0.47、hi 0.39、bn 0.24。parsedatetime: pt-PT 0.08、pt-BR 0.03、es-CO 0.26、fr 0.29、de 0.42、nl 0.28。" width="900" loading="lazy">
+  <img src="/blog/chronologia/thirdparty-false-light.svg" alt="日付のない文のうち、パッケージが日付を返した文の割合を示す棒グラフ(低いほど良い)。chronologia: pt-PT 0.05、pt-BR 0.03、es-CO 0.30、fr 0.28、it 0.03、de 0.02、nl 0.06、da 0.15、hi 0.05、bn 0.01、kab 0.03、mwr 0.02。dateparser: pt-PT 0.14、pt-BR 0.08、es-CO 0.56、fr 0.60、it 0.00、de 0.69、nl 0.16、da 0.47、hi 0.39、bn 0.24。parsedatetime: pt-PT 0.08、pt-BR 0.03、es-CO 0.26、fr 0.29、de 0.42、nl 0.28。" width="900" loading="lazy">
 </picture>
 
-ここではchronologiaが最良ではありません。「eles verão o filme」の「verão」を夏と読んでしまいます。ポルトガル語、イタリア語、オランダ語ではdateparserより誤検出が多く、ポルトガル語、スペイン語、フランス語ではparsedatetimeより多くなっています。これらの文の大半は私たちがわざと書いた罠ですが、どれも実際の欠陥です。
+ここではchronologiaは、ほとんどの言語で誤検出が最も少ないものの、すべての言語ではありません。イタリア語ではdateparserの0 %に対して3 %です。スペイン語ではparsedatetimeの26 %に対して30 %です。スペイン語(30 %)とフランス語(28 %)は、chronologia自身の中でも最も高い率です。これらの文の大半は私たちがわざと書いた罠ですが、どれも実際の欠陥です。
 
 chronologiaは最も遅くもあります。ノートPCの1コアで1文あたり約12 msで、dateparserは1.6 ms、parsedatetimeは0.2 msです。chronologiaは、文中のすべての日付を、文法を使って期間として読み取ります。音声コマンドなら12 msは小さな値です。日付形式が固定された数百万行のログなら、より単純なパーサーのほうが速くなります。
 
