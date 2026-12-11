@@ -74,8 +74,30 @@ The full fp32 encoder is too large to ship, so we quantised it to int8, and the 
 
 ## Related work
 
-<!-- TODO: related work (prior Mirandese and Portuguese-Mirandese speech and text resources, cross-lingual transfer for low-resource ASR). A citation search is running and will fill this section. -->
+### Mirandese
+
+We found no published Mirandese ASR model or paper. We checked Meta MMS (mms-1b-all, 1,162 languages), Whisper, Omnilingual ASR, SeamlessM4T v2, the Common Voice language list and Hugging Face. The only Mirandese speech work we found is for synthesis. Ferreira and colleagues describe "the first Text-to-Speech (TTS) system ever built for Mirandese" and its language resources [1]. Trancoso and colleagues ported letter-to-sound rules from Portuguese to Mirandese [2]. We have not read that paper, so we say nothing about its content.
+
+### Transfer from a related language
+
+The idea to use the ASR of a related language is not new. The closest work is Prasad, van Esch, Ritchie and Mortensen [3]. They write: "if two languages are sufficiently similar in terms of their phonological system, an acoustic model should hold up relatively well when used for another language." They reuse the acoustic model of the related language and decode with a lexicon and a language model of the target language. Our pipeline differs. It keeps the full ASR of the related language and converts its text output with rules. We are not aware of a published system with that exact cascade.
+
+Xu, Baevski and Auli [4] reach unseen languages with a phoneme mapping that they build from articulatory features. Plüss, Neukom and Vogel [5] frame the recognition of Swiss German speech as "a Speech Translation problem with similar source and target languages". Their output is Standard German text, so the direction is opposite to ours, and they train on data.
+
+### Language distance
+
+Two recent studies link the result to the distance between languages. Dhasmana, Srivastava and Chiang [6] find that larger distances between the fine-tuning and evaluation languages tend to give higher WER. Mylvaganam and colleagues [7] find that "phoneme inventory and typological similarity better explain zero-shot transfer". This supports the two conditions in the section on assumptions and limits: the sounds and the grammar of Mirandese must stay close to Portuguese.
+
+### References
+
+1. Ferreira, Chesi, Cho, Baldewijns, Braga and Dias (2014). [On Mirandese language resources for text-to-speech](https://www.isca-archive.org/sltu_2014/ferreira14_sltu.pdf). SLTU 2014, pp. 87-91.
+2. Trancoso et al. (2003). From Portuguese to Mirandese: Fast Porting of a Letter-to-Sound Module Using FSTs. PROPOR. [doi:10.1007/3-540-45011-4_7](https://doi.org/10.1007/3-540-45011-4_7).
+3. Prasad, van Esch, Ritchie and Mortensen (2019). [Building Large-Vocabulary ASR Systems for Languages Without Any Audio Training Data](https://www.isca-archive.org/interspeech_2019/prasad19_interspeech.pdf). Interspeech.
+4. Xu, Baevski and Auli (2021). [Simple and Effective Zero-shot Cross-lingual Phoneme Recognition](https://arxiv.org/abs/2109.11680). arXiv:2109.11680.
+5. Plüss, Neukom and Vogel (2020). [Swiss Parliaments Corpus, an Automatically Aligned Swiss German Speech to Standard German Text Corpus](https://arxiv.org/abs/2010.02810). arXiv:2010.02810.
+6. Dhasmana, Srivastava and Chiang (2026). [Dialect Matters: Cross-Lingual ASR Transfer for Low-Resource Indic Language Varieties](https://arxiv.org/abs/2601.04373). arXiv:2601.04373.
+7. Mylvaganam et al. (2026). [Which Languages Transfer Best to Warlpiri? A Similarity-Based Study for Low-Resource ASR](https://arxiv.org/abs/2607.10256). arXiv:2607.10256
 
 ## Future work
 
-A dedicated Mirandese model needs labelled Mirandese speech. A native speaker can correct the output of this pipeline, and correction is faster than transcription from nothing. The corrected data can then train the next model. We also plan to fix the 81 misaligned Terreiro clips at the source and to measure the system on more speakers.
+A dedicated Mirandese model needs labelled Mirandese speech. A native speaker can correct the output of this pipeline, and correction is faster than transcription from nothing. The corrected data can then train the next model. A next experiment follows Prasad et al. [3]: keep the Portuguese acoustic model and decode with a Mirandese lexicon and language model, as a Kaldi graph. We also plan to fix the 81 misaligned Terreiro clips at the source and to measure the system on more speakers.
