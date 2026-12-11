@@ -41,20 +41,16 @@ We measure on Terreiro de la Lhéngua, a set of 737 clips of spontaneous podcast
 
 We tested two Parakeet models: the Portuguese fine-tune (pt) and the multilingual v3 model. WER and CER pool the errors over all clips. Lower is better.
 
-In 81 of the 737 Terreiro clips, the audio and the text cannot match. Either the text is too long for the audio, or the audio is too long for the text. This is an alignment defect in the dataset, and we are fixing it there. We found these clips by counting text characters per second of audio, not by looking at the ASR output. We report both numbers: the 656 clean clips, and all 737.
-
-| ASR model | System | WER, 656 clean clips | CER, 656 clean clips | WER, all 737 | CER, all 737 |
-| :--- | :--- | ---: | ---: | ---: | ---: |
-| Parakeet pt | ASR alone | 77.6 % | 34.4 % | 85.5 % | 45.8 % |
-| Parakeet pt | ASR and pt2mirandese | 53.5 % | 27.7 % | 64.0 % | 39.9 % |
-| Parakeet v3 | ASR alone | 76.5 % | 34.3 % | 84.7 % | 45.7 % |
-| Parakeet v3 | ASR and pt2mirandese | 57.7 % | 29.0 % | 67.9 % | 41.1 % |
-
-The two sets differ because a clip with mismatched text counts as errors no matter what the model hears.
+| ASR model | System | WER, 737 clips | CER, 737 clips |
+| :--- | :--- | ---: | ---: |
+| Parakeet pt | ASR alone | 85.5 % | 45.8 % |
+| Parakeet pt | ASR and pt2mirandese | 64.0 % | 39.9 % |
+| Parakeet v3 | ASR alone | 84.7 % | 45.7 % |
+| Parakeet v3 | ASR and pt2mirandese | 67.9 % | 41.1 % |
 
 On the MdMv test clips, Parakeet pt with pt2mirandese reaches a WER of 44.2 % and a CER of 15.5 %. Parakeet v3 with pt2mirandese reaches 50.0 % and 18.1 %.
 
-The translation step lowers the error on every row. On clean spontaneous speech, about one word in two is still wrong. Clear, read speech gives lower error rates.
+The translation step lowers the error on every row. On spontaneous speech, more than one word in two is still wrong. Clear, read speech gives lower error rates.
 
 ## Experiments that did not improve results
 
