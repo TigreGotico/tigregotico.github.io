@@ -18,7 +18,7 @@ Mirandese is a Romance language of north-east Portugal. It is a low-resource lan
 The pipeline has two steps:
 
 1. A Portuguese speech model hears the audio and writes Portuguese text. We use NVIDIA Parakeet TDT 0.6B, fine-tuned on Portuguese ([OpenVoiceOS/yuriyvnv-parakeet-tdt-0.6b-pt-onnx](https://huggingface.co/OpenVoiceOS/yuriyvnv-parakeet-tdt-0.6b-pt-onnx)), run through onnx-asr.
-2. [pt2mirandese](https://github.com/TigreGotico/pt2mirandese) (version 0.0.10a1) turns that Portuguese text into Mirandese. It is a rule-based translator. It has no training data, so no test set can leak into it.
+2. [pt2mirandese](https://github.com/TigreGotico/pt2mirandese) (version 0.1.3a1) turns that Portuguese text into Mirandese. It is a rule-based translator. It has no training data, so no test set can leak into it.
 
 The Portuguese model writes the Portuguese word that sounds closest to what it heard. When the speaker says a Mirandese word, step 2 often maps that Portuguese word to the right Mirandese word.
 
@@ -35,20 +35,18 @@ The limits follow from these conditions. A word that sounds very different from 
 
 ### Data and metrics
 
-We measure on Terreiro de la Lhéngua, a set of 737 clips of spontaneous podcast speech ([TigreGotico/Terreiro-de-la-Lhengua-splits](https://huggingface.co/datasets/TigreGotico/Terreiro-de-la-Lhengua-splits)). We use it for benchmarking only. We also ran 8 clips of one reader from the MdMv test split. Eight clips from one speaker say little about other speech, so we do not draw conclusions from them.
+We measure on Terreiro de la Lhéngua, a set of 757 clips of spontaneous podcast speech. A native speaker listened to every clip and corrected its text, and the text keeps the speakers' Portuguese slips where the audio has them ([TigreGotico/Terreiro-de-la-Lhengua-splits](https://huggingface.co/datasets/TigreGotico/Terreiro-de-la-Lhengua-splits)). We use it for benchmarking only. We also ran 8 clips of one reader from the MdMv test split. Eight clips from one speaker say little about other speech, so we do not draw conclusions from them.
 
 ### Results
 
-We tested two Parakeet models: the Portuguese fine-tune (pt) and the multilingual v3 model. WER and CER pool the errors over all clips. Lower is better.
+We tested the Portuguese fine-tune of Parakeet (pt). WER and CER pool the errors over all clips. Lower is better. The brackets give the 95 % bootstrap interval over clips.
 
-| ASR model | System | WER, 737 clips | CER, 737 clips |
-| :--- | :--- | ---: | ---: |
-| Parakeet pt | ASR alone | 85.5 % | 45.8 % |
-| Parakeet pt | ASR and pt2mirandese | 64.0 % | 39.9 % |
-| Parakeet v3 | ASR alone | 84.7 % | 45.7 % |
-| Parakeet v3 | ASR and pt2mirandese | 67.9 % | 41.1 % |
+| System | WER, 757 clips | CER, 757 clips |
+| :--- | ---: | ---: |
+| ASR alone | 69.1 % [68.1, 70.2] | 23.9 % [23.3, 24.5] |
+| ASR and pt2mirandese | 42.3 % [40.9, 43.6] | 16.4 % [15.7, 17.0] |
 
-On the MdMv test clips, Parakeet pt with pt2mirandese reaches a WER of 44.2 % and a CER of 15.5 %. Parakeet v3 with pt2mirandese reaches 50.0 % and 18.1 %.
+On the MdMv test clips, Parakeet pt with pt2mirandese reaches a WER of 44.2 % and a CER of 15.5 %.
 
 The translation step lowers the error on every row. On spontaneous speech, more than one word in two is still wrong. Clear, read speech gives lower error rates.
 
