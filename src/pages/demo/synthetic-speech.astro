@@ -1,0 +1,128 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import clips from '../../content/synthetic-speech.json';
+
+const audio = (id: string, step: string) =>
+  `${import.meta.env.BASE_URL.replace(/\/$/, '')}/audio/synthetic-speech/${id}-${step}.mp3`;
+const steps = [
+  { key: 'tts', name: 'One voice', text: 'A text-to-speech voice reads a written sentence.' },
+  { key: 'vc', name: 'Many voices', text: 'Voice conversion gives each sentence a different speaker.' },
+  { key: 'noisy', name: 'Real conditions', text: 'Noise and small changes of speed and level make it less perfect.' },
+];
+const results = [
+  { name: 'Portuguese model', wer: ['68.8', '69.0', '71.7', '74.6'] },
+  { name: 'The same model after training on this speech', wer: ['18.2', '17.3', '19.8', '23.0'], ours: true },
+];
+const hf = 'https://huggingface.co';
+---
+
+<Base
+  title="Synthetic speech for languages with almost no data"
+  description="Hear how we make speech data for a language with almost no public recordings: one synthetic voice, then many voices, then noise. Mirandese clips at each step."
+>
+  <PageHeader
+    title="Speech data for a language that has almost none"
+    lead="Mirandese has almost no public speech data, so we made some: 78,709 sentences in 443 voices, with no recording session. Play a sentence at each step."
+  />
+
+  <div class="mx-auto max-w-5xl">
+    <table class="clips w-full text-left">
+      <thead>
+        <tr>
+          <th scope="col" class="pb-4 pr-4 align-bottom font-semibold">Sentence</th>
+          {
+            steps.map((s) => (
+              <th scope="col" class="w-[24%] pb-4 pr-4 align-bottom font-normal">
+                <span class="block font-semibold">{s.name}</span>
+                <span class="block text-sm text-muted">{s.text}</span>
+              </th>
+            ))
+          }
+        </tr>
+      </thead>
+      <tbody>
+        {
+          clips.map((c) => (
+            <tr class="border-t border-border">
+              <th scope="row" lang="mwl" class="py-3 pr-4 align-middle font-serif text-lg font-normal">
+                {c.text}
+              </th>
+              {steps.map((s) => (
+                <td class="py-3 pr-4 align-middle">
+                  <span class="step-name text-sm text-muted">{s.name}</span>
+                  <audio controls preload="none" src={audio(c.id, s.key)} aria-label={`${s.name}: ${c.text}`} />
+                </td>
+              ))}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+
+    <section class="mt-14 max-w-3xl">
+      <h2 class="display-3">Does it work on real speakers?</h2>
+      <p class="mt-3 text-muted">
+        We trained a Portuguese speech recognition model on the synthetic clips, and then tested it on real
+        Mirandese recordings. No real Mirandese recording is in its training audio. The numbers are the
+        percentage of wrong words, so lower is better.
+      </p>
+      <div class="mt-5 overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead>
+            <tr class="text-muted">
+              <th scope="col" class="py-2 pr-4 font-normal">Word error rate, %</th>
+              {['Stories', 'Lessons', 'Read speech', 'Poetry'].map((h) => (
+                <th scope="col" class="py-2 pl-4 text-right font-normal">{h}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {
+              results.map((r) => (
+                <tr class:list={['border-t border-border', r.ours ? 'font-semibold' : 'font-normal']}>
+                  <th scope="row" class="py-2 pr-4" style="font-weight: inherit">{r.name}</th>
+                  {r.wer.map((w) => <td class="py-2 pl-4 text-right tabular-nums">{w}</td>)}
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-4 text-sm text-muted">
+        About one word in five or six is still wrong. The test has 1,180 clips from four sources:
+        {' '}<a class="text-primary hover:underline" href={`${hf}/datasets/TigreGotico/mwl-asr-benchmark`}>the Mirandese ASR benchmark</a>.
+      </p>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a class="btn-primary" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/demo/mirandese-speech-recognition/`}>Try the speech recognition</a>
+        <a class="btn-ghost" href={`${hf}/datasets/TigreGotico/mirandese-synthetic-speech`}>Get the dataset</a>
+        <a class="btn-ghost" href={`${hf}/TigreGotico/parakeet-tdt-0.6b-mwl-synthetic`}>Get the model</a>
+      </div>
+      <p class="mt-4 text-sm text-muted">
+        The dataset and the model have the licence CC BY-NC-ND 4.0. The voice is
+        {' '}<a class="text-primary hover:underline" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/demo/iberianvits/`}>IberianVITS</a>.
+        The voice conversion is Chatterbox, with target voices from CC0 recordings.
+      </p>
+    </section>
+  </div>
+</Base>
+
+<script>
+  // Starting one clip stops the others.
+  const players = [...document.querySelectorAll<HTMLAudioElement>('.clips audio')];
+  for (const p of players) p.addEventListener('play', () => players.forEach((o) => o !== p && o.pause()));
+</script>
+
+<style>
+  audio { width: 100%; height: 36px; }
+  .step-name { display: none; }
+  @media (max-width: 767px) {
+    .clips thead { display: none; }
+    .clips tr, .clips th, .clips td { display: block; }
+    .clips tr { padding: 0.75rem 0; }
+    .clips th { padding-bottom: 0.25rem; }
+    .clips td { display: grid; grid-template-columns: 7.5rem 1fr; align-items: center; padding: 0.25rem 0; }
+    .step-name { display: inline; }
+  }
+</style>

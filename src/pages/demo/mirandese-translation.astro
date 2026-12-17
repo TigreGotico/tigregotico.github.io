@@ -1,0 +1,62 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+
+const link = 'text-primary hover:underline';
+const engines = [
+  { id: 'rules', name: 'Written rules', note: 'Follows the 1999 spelling convention and word lists. Download: about 10 MB.' },
+  { id: 'neural', name: 'Neural model', note: 'A translation model fine-tuned on Mirandese text. Download: 104 MB for each direction.' },
+];
+---
+
+<Base
+  title="Portuguese and Mirandese translation"
+  description="Translate between Portuguese and Mirandese in your browser, and compare a translator with written rules and a neural model."
+>
+  <PageHeader
+    title="Portuguese and Mirandese translation"
+    lead="Write a sentence, then compare two translators. One follows written rules. The other is a neural model. Both run in your browser."
+  />
+
+  <div class="mx-auto max-w-5xl">
+    <fieldset class="flex flex-wrap gap-x-6 gap-y-2">
+      <legend class="sr-only">Direction</legend>
+      <label class="flex items-center gap-2"><input type="radio" name="target" value="mwl" checked class="accent-primary" /> Portuguese to Mirandese</label>
+      <label class="flex items-center gap-2"><input type="radio" name="target" value="pt" class="accent-primary" /> Mirandese to Portuguese</label>
+    </fieldset>
+
+    <label id="source-label" for="source" class="mt-5 block text-sm font-semibold">Portuguese text</label>
+    <textarea id="source" rows="3" class="mt-1 w-full rounded-lg border border-border bg-elevated px-3 py-2 text-lg text-fg"></textarea>
+    <div id="examples" class="mt-2 flex flex-wrap gap-2"></div>
+
+    <div class="mt-8 grid gap-6 md:grid-cols-2">
+      {
+        engines.map((e) => (
+          <section class="card flex flex-col">
+            <h2 class="text-lg font-semibold">{e.name}</h2>
+            <p class="mt-1 text-sm text-muted">{e.note}</p>
+            <p id={`${e.id}-out`} class="my-4 min-h-14 whitespace-pre-line text-lg" aria-live="polite" />
+            <button id={`${e.id}-go`} type="button" class="btn-primary mt-auto self-start">Translate</button>
+          </section>
+        ))
+      }
+    </div>
+
+    <div class="mt-8 max-w-3xl space-y-3">
+      <p>
+        Both translators make mistakes. A native speaker corrected some of the rules, and nobody has reviewed the
+        rest of the output. Each line is translated on its own.
+      </p>
+      <p class="text-sm text-muted">
+        Code and rules: <a class={link} href="https://github.com/TigreGotico/pt2mirandese" rel="noopener"><span id="rules-version">pt2mirandese</span></a>.
+        Models: <a class={link} href="https://huggingface.co/TigreGotico/opus-mt-pt-mwl" rel="noopener">opus-mt-pt-mwl</a>
+        {' '}and <a class={link} href="https://huggingface.co/TigreGotico/opus-mt-mwl-pt" rel="noopener">opus-mt-mwl-pt</a>.
+        The example sentences come from <a class={link} href="https://tatoeba.org" rel="noopener">Tatoeba</a> (CC BY 2.0 FR).
+      </p>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import '../../lib/demo/translation-page.js';
+</script>

@@ -1,0 +1,27 @@
+[
+  {
+    "page": "iberianvits",
+    "title": "IberianVITS",
+    "text": "Type a sentence and hear it in 13 languages and varieties of Iberia, with the first Mirandese voice that anyone can download."
+  },
+  {
+    "page": "mirandese-translation",
+    "title": "Portuguese and Mirandese translation",
+    "text": "Two translators, one with written rules and one neural, in both directions."
+  },
+  {
+    "page": "mirandese-speech-recognition",
+    "title": "Mirandese speech recognition",
+    "text": "Speak, upload a clip or play an example, and compare what four systems write."
+  },
+  {
+    "page": "synthetic-speech",
+    "title": "How we make speech data",
+    "text": "The same Mirandese sentences in one voice, in many voices, and with noise."
+  },
+  {
+    "page": "dii-miro",
+    "title": "Dii & Miro voice collection",
+    "text": "36 small voices in 20 languages and variants. Many of them work in Home Assistant."
+  }
+]
