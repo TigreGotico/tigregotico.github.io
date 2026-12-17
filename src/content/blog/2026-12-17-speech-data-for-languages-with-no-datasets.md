@@ -20,7 +20,7 @@ So we made the training data. The result is 78,709 sentences in 443 voices, more
 
 ## Most languages have text
 
-A language with no speech datasets often has a surprising amount of writing. People keep blogs in it. They translate stories, write course material and scan old books. For Mirandese, we collected [4.5 million words](https://huggingface.co/datasets/TigreGotico/mwl-text) from more than 50 sources.
+A language with no speech datasets often has a surprising amount of writing. People keep blogs in it. They translate stories, write course material and scan old books. For Mirandese, we collected [4.5 million words](https://huggingface.co/datasets/TigreGotico/mwl-text) from more than 50 sources. The speech set leaves out Wikipedia, and after all the filters it has 1.18 million words.
 
 Raw text is not ready to be spoken. A sentence enters the set only when a voice can read it and the reading has one possible transcript:
 
@@ -103,7 +103,7 @@ The numbers are for the whole recipe. They do not show how much comes from the t
 
 ## What it does not give you
 
-- **A finished transcript.** One word in five or six is still wrong. The output is a good first draft for a person to correct, and correction is much faster than typing from nothing.
+- **A finished transcript.** One word in five or six is still wrong. The output is a first draft for a person to correct.
 - **Conversation.** The test has stories, lessons, reading and poetry. Two people who interrupt each other at a café are a different problem.
 - **Better pronunciation than the voice has.** When the synthetic voice says a word wrong, all 443 speakers say it wrong. Nobody listened to all the clips.
 - **A reason not to record people.** You cannot know that any of this works without real speech to test on. The 100 minutes were the most valuable data we had.
