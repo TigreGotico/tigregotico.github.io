@@ -66,7 +66,7 @@ Real speech comes with a fan in the background, a cheap microphone, or a speaker
   <figcaption>The same clip, with noise.</figcaption>
 </figure>
 
-You can [play more sentences at each step](/synthetic-speech), or [type your own for IberianVITS to read](/demo/#iberianvits). The [dataset](https://huggingface.co/datasets/TigreGotico/mirandese-synthetic-speech) has both versions, `clean` and `noisy`:
+You can [play more sentences at each step](/demo/synthetic-speech), or [type your own for IberianVITS to read](/demo/iberianvits). The [dataset](https://huggingface.co/datasets/TigreGotico/mirandese-synthetic-speech) has both versions, `clean` and `noisy`:
 
 ```python
 from datasets import load_dataset
@@ -119,4 +119,4 @@ You need four things:
 
 The voice is the hard one. When a language has no voice, that is where the work starts, and it is work we like.
 
-You can [try the Mirandese model in your browser](https://huggingface.co/spaces/TigreGotico/parakeet-mwl-demo), with your own voice or with the example clips. The [model](https://huggingface.co/TigreGotico/parakeet-tdt-0.6b-mwl-synthetic), the [training set](https://huggingface.co/datasets/TigreGotico/mirandese-synthetic-speech) and the [benchmark](https://huggingface.co/datasets/TigreGotico/mwl-asr-benchmark) are public. The model and the training set have the licence CC BY-NC-ND 4.0, and the benchmark is for testing only.
+You can [try the Mirandese model in your browser](/demo/mirandese-speech-recognition), with your own voice or with the example clips. The [model](https://huggingface.co/TigreGotico/parakeet-tdt-0.6b-mwl-synthetic), the [training set](https://huggingface.co/datasets/TigreGotico/mirandese-synthetic-speech) and the [benchmark](https://huggingface.co/datasets/TigreGotico/mwl-asr-benchmark) are public. The model and the training set have the licence CC BY-NC-ND 4.0, and the benchmark is for testing only.
