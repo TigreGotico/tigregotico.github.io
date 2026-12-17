@@ -3,35 +3,39 @@ import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import { voices } from 'phoonnx/voices';
 
-// Arabic first, then the other languages.
-const haVoices = voices
-  .filter((v) => v.haCompatible)
-  .sort(
-    (a, b) =>
-      Number(b.lang === 'ar') - Number(a.lang === 'ar') ||
-      a.langLabel.localeCompare(b.langLabel) ||
-      a.voice.localeCompare(b.voice),
-  );
-const languages = [...new Set(haVoices.map((v) => v.langLabel))];
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+// Dii first, then Miro, then the extra voices.
+const VOICE_ORDER: Record<string, number> = { Dii: 0, Miro: 1, 'Voice 3': 2, 'Voice 4': 3 };
+const VOICE_LABELS: Record<string, string> = { Miro: 'Miro (male)', Dii: 'Dii (female)' };
+const sorted = [...voices].sort(
+  (a, b) =>
+    (VOICE_ORDER[a.voice] ?? 9) - (VOICE_ORDER[b.voice] ?? 9) ||
+    a.langLabel.localeCompare(b.langLabel),
+);
+const order: string[] = [];
+const byVoice = new Map<string, typeof sorted>();
+for (const v of sorted) {
+  if (!byVoice.has(v.voice)) {
+    byVoice.set(v.voice, []);
+    order.push(v.voice);
+  }
+  byVoice.get(v.voice)!.push(v);
+}
+const groups = order.map((name) => ({
+  label: VOICE_LABELS[name] || name,
+  items: byVoice.get(name)!,
+}));
 ---
 
 <Base
-  title="Voices for Home Assistant"
-  description="Small text-to-speech voices in the piper format, made for Home Assistant. Try them in your browser, then use the same file at home."
+  title="Dii & Miro voice collection"
+  description="36 small text-to-speech voices by Dii and Miro in 20 languages and variants. They run in your browser, and many of them work in Home Assistant."
 >
   <PageHeader
-    title="Voices for Home Assistant"
-    lead="These voices use the piper format, so the same file works in the Home Assistant piper add-on. They are small and run offline on a Raspberry Pi."
+    title="Dii & Miro voice collection"
+    lead="One small model for each language, with two speakers. The voices run in your browser, on a phone or on a Raspberry Pi. Many of them work in Home Assistant."
   />
 
   <div class="mx-auto max-w-3xl">
-    <p class="mb-6 text-muted">
-      They use eSpeak for pronunciation, because Home Assistant needs it. For Portuguese, Spanish, Galician,
-      Catalan and the other languages of Iberia, our current voice is
-      {' '}<a class="text-primary hover:underline" href={`${base}/demo/#iberianvits`}>IberianVITS</a>.
-    </p>
-
     <div class="card">
       <label class="eyebrow mb-2 block" for="voice">Voice</label>
       <select
@@ -39,10 +43,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         class="w-full rounded-lg border border-border bg-elevated px-3 py-2 text-fg"
       >
         {
-          languages.map((lang) => (
-            <optgroup label={lang}>
-              {haVoices.filter((v) => v.langLabel === lang).map((v) => (
-                <option value={v.id}>{v.langLabel}, {v.voice}</option>
+          groups.map((g) => (
+            <optgroup label={g.label}>
+              {g.items.map((v) => (
+                <option value={v.id} data-ha={v.haCompatible ? '1' : '0'}>
+                  {v.langLabel}{v.haCompatible ? ' (works in Home Assistant)' : ''}
+                </option>
               ))}
             </optgroup>
           ))
@@ -109,9 +115,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
     <p class="mt-6 text-sm text-muted">
       The first use of a voice downloads its model, about 63 MB. The models are on
-      {' '}<a class="text-primary hover:underline" href="https://huggingface.co/collections/TigreGotico/phoonnx-tts-models" rel="noopener">Hugging Face</a>,
-      and the {' '}<a class="text-primary hover:underline" href="https://www.home-assistant.io/voice_control/" rel="noopener">Home Assistant documentation</a>
-      {' '}explains how to add a voice. The page runs on
+      {' '}<a class="text-primary hover:underline" href="https://huggingface.co/collections/TigreGotico/phoonnx-tts-models" rel="noopener">Hugging Face</a>.
+      A voice that works in Home Assistant has the piper format, and the
+      {' '}<a class="text-primary hover:underline" href="https://www.home-assistant.io/voice_control/" rel="noopener">Home Assistant documentation</a>
+      {' '}explains how to add it. The page runs on
       {' '}<a class="text-primary hover:underline" href="https://github.com/TigreGotico/phoonnx.js" rel="noopener">phoonnx.js</a>,
       our open-source library for speech in the browser.
     </p>

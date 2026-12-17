@@ -1,7 +1,7 @@
 ---
-import Base from '../layouts/Base.astro';
-import PageHeader from '../components/PageHeader.astro';
-import clips from '../content/synthetic-speech.json';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import clips from '../../content/synthetic-speech.json';
 
 const audio = (id: string, step: string) =>
   `${import.meta.env.BASE_URL.replace(/\/$/, '')}/audio/synthetic-speech/${id}-${step}.mp3`;
@@ -95,13 +95,13 @@ const hf = 'https://huggingface.co';
       </p>
 
       <div class="mt-8 flex flex-wrap gap-3">
-        <a class="btn-primary" href={`${hf}/spaces/TigreGotico/parakeet-mwl-demo`}>Try the speech recognition</a>
+        <a class="btn-primary" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/demo/mirandese-speech-recognition/`}>Try the speech recognition</a>
         <a class="btn-ghost" href={`${hf}/datasets/TigreGotico/mirandese-synthetic-speech`}>Get the dataset</a>
         <a class="btn-ghost" href={`${hf}/TigreGotico/parakeet-tdt-0.6b-mwl-synthetic`}>Get the model</a>
       </div>
       <p class="mt-4 text-sm text-muted">
         The dataset and the model have the licence CC BY-NC-ND 4.0. The voice is
-        {' '}<a class="text-primary hover:underline" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/demo/#iberianvits`}>IberianVITS</a>.
+        {' '}<a class="text-primary hover:underline" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/demo/iberianvits/`}>IberianVITS</a>.
         The voice conversion is Chatterbox, with target voices from CC0 recordings.
       </p>
     </section>

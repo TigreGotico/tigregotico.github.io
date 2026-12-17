@@ -25,7 +25,7 @@
     "astro": "^7.1.6",
     "espeak-ng": "^1.0.2",
     "onnxruntime-web": "^1.27.0",
-    "phoonnx": "https://github.com/TigreGotico/phoonnx.js/releases/download/v0.1.0-67250c9/phoonnx-0.1.0.tgz",
+    "phoonnx": "https://github.com/TigreGotico/phoonnx.js/releases/download/v0.1.0-ac35859/phoonnx-0.1.0.tgz",
     "tailwindcss": "^4.3.3"
   },
   "devDependencies": {

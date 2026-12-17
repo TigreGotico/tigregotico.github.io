@@ -1,0 +1,255 @@
+[
+ {
+  "source": "terreiro",
+  "file": "examples/terreiro_0.wav",
+  "text": "Tu si m´habies dezido trasdonte isso, mas a mi yá nun me se lembraba.",
+  "output": {
+   "pt": [
+    "Tu sim me havias dizido três donde isso, mas a meia nos me lembrava.",
+    "Tu sim me havias dizido tres dont isso, mas a meia nos me lembrava."
+   ],
+   "rules": [
+    "Tu si me habies dizido trés donde esso, mas la meia ne ls me lhembraba.",
+    "Tu si me habies dizido tres dont esso, mas la meia ne ls me lhembraba."
+   ],
+   "neural": [
+    "Tu si m’habies dezido trés d’adonde esso, mas la meia mos me lhembraba.",
+    "Tu si m’habies dezido tres d’andrento esso, mas la meia mos ls lhembraba."
+   ],
+   "mwl": [
+    "Tu si me habies dezido trasdonte isso, mas a mianas me lembraba.",
+    "Tu si me habies dezido trasdonte isso, mas a mi yá nun se me lembraba."
+   ]
+  }
+ },
+ {
+  "source": "terreiro",
+  "file": "examples/terreiro_1.wav",
+  "text": "Mas anton ténen que mos dar apuis, nun ye berdade?",
+  "output": {
+   "pt": [
+    "Mas não estão tentando ajudar, pois no dia verdadeiro.",
+    "Mas não estão verdadeiros."
+   ],
+   "rules": [
+    "Mas nun stan tentando ajudar, puis ne l die berdadeiro.",
+    "Mas nun stan berdadeiros."
+   ],
+   "neural": [
+    "Mas nun stan tentando ajudar, pus ne l die berdadeiro.",
+    "Mas nun stan berdadeiros."
+   ],
+   "mwl": [
+    "Mas anton ténen que mos dar apuis nun ye berdade.",
+    "Mas anton ténen que mos dar apuis nun ye berdade."
+   ]
+  }
+ },
+ {
+  "source": "terreiro",
+  "file": "examples/terreiro_2.wav",
+  "text": "Staba derramada! Apuis pedi-le un chá a Mónica i quedei melhor.",
+  "output": {
+   "pt": [
+    "Estava derramada, após pedir lunch à Mônica e que dei melhor.",
+    "Estava derramada, após pedi a Mônica e que dei melhor."
+   ],
+   "rules": [
+    "Staba derramada, apuis pedir lunch a la Mónica i que dei melhor.",
+    "Staba derramada, apuis pedi la Mónica i que dei melhor."
+   ],
+   "neural": [
+    "Staba derramada, apuis de pedir lunch á Mónia i que dei melhor.",
+    "Staba derramada, apuis pedi la Mónia i que dei melhor."
+   ],
+   "mwl": [
+    "Staba derramada, apuis pedi-le un chá Mónica i quedei melhor.",
+    "Staba derramada apuis pedi-le un chá Mónica i quedei melhor."
+   ]
+  }
+ },
+ {
+  "source": "mdmv",
+  "file": "examples/mdmv_armana_066.wav",
+  "text": "L mundo global fala ũa lhéngua que nun ye la nuossa",
+  "output": {
+   "pt": [
+    "O mundo global fala uma língua que não é ela no chão.",
+    "O mundo global fala uma língua que nunca nossa."
+   ],
+   "rules": [
+    "L mundo global fala ua lhéngua que nun ye eilha ne l suolo.",
+    "L mundo global fala ua lhéngua que nunca nuossa."
+   ],
+   "neural": [
+    "L mundo global fala ua lhéngua que nun ye eilha ne l suolo.",
+    "L mundo global fala ua lhéngua que nunca nuossa."
+   ],
+   "mwl": [
+    "L mundo global fala ua lhéngua que nun ye la nuossa.",
+    "L mundo global fala ua lhéngua que nun ye la nuossa."
+   ]
+  }
+ },
+ {
+  "source": "mdmv",
+  "file": "examples/mdmv_armana_072.wav",
+  "text": "you sei l que ye ser arresquinada.",
+  "output": {
+   "pt": [
+    "Eu sei que ia ser resquinada.",
+    "Eu sei que ia ser requinada."
+   ],
+   "rules": [
+    "You sei qu'iba ser resquinada.",
+    "You sei qu'iba ser requinada."
+   ],
+   "neural": [
+    "You sei qu'iba a ser resquinada.",
+    "You sei qu'iba a ser requineira."
+   ],
+   "mwl": [
+    "You sei l que ye sierra resquinada",
+    "You sei l que ye sierra resquinada"
+   ]
+  }
+ },
+ {
+  "source": "mdmv",
+  "file": "examples/mdmv_sonidos_002.wav",
+  "text": "Bien, bamos a çcubrir",
+  "output": {
+   "pt": [
+    "Bem, vamos descobrir.",
+    "Bem, vamos descobrir."
+   ],
+   "rules": [
+    "Bien, bamos çcubrir.",
+    "Bien, bamos çcubrir."
+   ],
+   "neural": [
+    "Ben, bamos çcubrir.",
+    "Ben, bamos çcubrir."
+   ],
+   "mwl": [
+    "Bien, bos a çcubrir",
+    "Bien, pus a çcubrir."
+   ]
+  }
+ },
+ {
+  "source": "rtp",
+  "file": "examples/rtp_0.wav",
+  "text": "Cumo bibien ls purmeiros houmanos? Ls purmeiros seres houmanos aparecirun hai arrimado a dous melhones i quenhientos mil anhos, nua era chamada de Paleolítico, ou Eidade de la Piedra Lhascada.",
+  "output": {
+   "pt": [
+    "Como viviam os pormeiros humanos? Os primeiros seres humanos apareceram a arrimada há dois milhões e quinhentos mil anos, numa era chamada de Paleolítico, ou a idade da Piedra de Escada.",
+    "Como viviam os pormeiros humanos, os primeiros seres humanos apareceram a arrimada dos milhões e quinhentos mil anos, numa era chamada Paleolítico, ou a idade da Piedra da escada."
+   ],
+   "rules": [
+    "Cumo bibian ls pormeiros houmanos? Ls purmeiros seres houmanos aparecírun l'arrimada hai dous milhones i quenhientos mil anhos, nua era chamada de Paleolítico, ó l'eidade de la Piedra de Scalada.",
+    "Cumo bibian ls pormeiros houmanos, ls purmeiros seres houmanos aparecírun l'arrimada de ls milhones i quenhientos mil anhos, nua era chamada Paleolítico, ó l'eidade de la Piedra de la scalada."
+   ],
+   "neural": [
+    "Cumo bibien ls pormeiros houmanos, ls purmeiros seres houmanos aparecírun l’arrimada hai dous milhones i quenhientos mil anhos, nua era chamada de Paleolítico, ou l’eidade de la Piedra de Scaleira.",
+    "Cumo bibian ls pormeiros houmanos, ls purmeiros seres houmanos aparecírun l’arrimada de ls milhones i quenhientos mil anhos, nua era chamada Paleolítico, ou l’eidade de la Piedra de la scaleira."
+   ],
+   "mwl": [
+    "Cumo bibien ls purmeiros houmanos, ls purmeiros seres houmanos aparecírun hai arrimado a dous milhones i quinhientos mil anhos, nua era chamada de paleolítico, ou eidade de la piedra de las scada.",
+    "Cumo bibien ls purmeiros houmanos, ls purmeiros seres houmanos aparecírun hai arrimado a dous milhones i quinhientos mil anhos, nua era chamada de paleolítico ou eidade de la piedra de las scada."
+   ]
+  }
+ },
+ {
+  "source": "rtp",
+  "file": "examples/rtp_1.wav",
+  "text": "Estes homes éran caçadores recolhidores, ó seia, bibien de ls animales que acaçában i de las plantas i frutas que achában i recolhien.",
+  "output": {
+   "pt": [
+    "Estes homens eram caçadores e recolhedores, ou seja, bebindo dos animais que a caçavam e das plantas e frutas que achavam e recolhiam.",
+    "Estes homens eram caçadores e recolhedores, ou seja, bebendo dos animais que a caçavam e das plantas e frutas que achavam e recolhia."
+   ],
+   "rules": [
+    "Estes homes éran caçadores i recolhedores, ó seia, bebindo de ls animales que la caçában i de las plantas i fruitas qu'achában i recolhian.",
+    "Estes homes éran caçadores i recolhedores, ó seia, bebendo de ls animales que la caçában i de las plantas i fruitas qu'achában i recolhia."
+   ],
+   "neural": [
+    "Estes homes éran caçadores i recolhedores, ou seia, buindo de ls animales que la caçában i de las plantas i fruitas que achában i arrecolhian.",
+    "Estes homes éran caçadores i recolhedores, ou seia, bubendo de ls animales que la caçában i de las plantas i fruitas que achában i arrecolhie."
+   ],
+   "mwl": [
+    "Estes homes éran caçadores recolhedores, ou seia, bibien de ls animales que a caçában i de las plantas i frutas que achában i recolhien.",
+    "Estes homes éran caçadores i recolhidos, ou seia, bibien de ls animales que acaçában i de las plantas i frutas que achában i recolhien."
+   ]
+  }
+ },
+ {
+  "source": "rtp",
+  "file": "examples/rtp_2.wav",
+  "text": "Todas estas mudanças benirun a apressiar la nuossa maneira de bibir.",
+  "output": {
+   "pt": [
+    "Todas estas mudanças pediram apreciar a nossa maneira de viver.",
+    "Todas estas mudanças pediram apreciar a nossa maneira de viver."
+   ],
+   "rules": [
+    "Todas estas mudanças pedírun apreciar la nuossa maneira de bibir.",
+    "Todas estas mudanças pedírun apreciar la nuossa maneira de bibir."
+   ],
+   "neural": [
+    "Todas estas mudanças pedírun apreciar la nuossa maneira de bibir.",
+    "Todas estas mudanças pedírun apreciar la nuossa maneira de bibir."
+   ],
+   "mwl": [
+    "Todas estas mudanças benirun a apressiar la nuossa maneira de bibir.",
+    "Todas estas mudanças benirun a apressiar la nuossa maneira de bibir."
+   ]
+  }
+ },
+ {
+  "source": "bersos",
+  "file": "examples/bersos_0.wav",
+  "text": "I anton éran serenadas A la lhuz de la candeia, A cuntar lhonas i a rir, A filar i a fazer meia!",
+  "output": {
+   "pt": [
+    "E então eram choranadas à luz da candeia a contar lionas e a rir, a filar e a fazer meia.",
+    "Então eram choranadas à luz da candeia a contar lhonas e a rir, a filar e a fazer meia."
+   ],
+   "rules": [
+    "I anton éran choranadas a la lhuç de la candeie a cuntar lhionas i a rir, a filar i a fazer meia.",
+    "Anton éran choranadas a la lhuç de la candeie a cuntar lhonas i a rir, a filar i a fazer meia."
+   ],
+   "neural": [
+    "I ende éran choradas a la lhuç de la candeia a cuntar lionas i a rir, a filar i a fazer meia.",
+    "Ende éran choradas a la lhuç de la candeia a cuntar lhonas i a rir, a filar i a fazer meia."
+   ],
+   "mwl": [
+    "I anton éran seranadas, a la lhuç de la candeia, a cuntar lhonas i a rir, a filar i a fazer meia.",
+    "I anton éran seranadas, a la lhuç de la candeia, a cuntar lhonas i a rir, a filar i a fazer meia."
+   ]
+  }
+ },
+ {
+  "source": "bersos",
+  "file": "examples/bersos_1.wav",
+  "text": "I era ua música de mil demonhos, sien parar, nien de nuite nien de die",
+  "output": {
+   "pt": [
+    "E era uma música de mil demônios, sem parar, nem de noite nem de dia.",
+    "E era uma música de mil demonhos, sem parar, nem de noite nem de dia."
+   ],
+   "rules": [
+    "I era ua música de mil demónios, sin parar, nin de nuite nin de die.",
+    "I era ua música de mil demonhos, sin parar, nin de nuite nin de die."
+   ],
+   "neural": [
+    "I era ua música de mil demónios, sien parar, nien de nuite nien de die.",
+    "I era ua música de mil demonhos, sien parar, nien de nuite nien de die."
+   ],
+   "mwl": [
+    "I era ua música de mil demonhos, sin parar, nin de nuite, nin de die.",
+    "I era ua música de mil demonhos, sin parar, nin de nuite, nin de die."
+   ]
+  }
+ }
+]
