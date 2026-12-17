@@ -1,0 +1,43 @@
+[
+  {
+    "id": "iberianvits",
+    "title": "Text to speech for Iberia",
+    "model": "IberianVITS",
+    "body": [
+      "One small model speaks 13 varieties: Portuguese from Portugal and Brazil, Galician, Spanish from Spain and Colombia, four kinds of Catalan, Aragonese, Asturian, Mirandese and Basque.",
+      "To our knowledge, it is the first Mirandese voice that anyone can download. A research project described an earlier one in 2014, but the portal in its paper is offline, and we found no model or code."
+    ],
+    "paper": {
+      "label": "The 2014 paper",
+      "url": "https://aclanthology.org/L14-1122/"
+    },
+    "space": "IberianVITS-demo",
+    "height": 640,
+    "size": "about 80 MB, and the Python runtime for the pronunciation",
+    "repo": "https://huggingface.co/TigreGotico/IberianVITS_dii_o2i"
+  },
+  {
+    "id": "translation",
+    "title": "Portuguese and Mirandese translation",
+    "model": "pt2mirandese and opus-mt",
+    "body": [
+      "Two translators side by side. One follows written rules from the 1999 spelling convention. The other is a neural model. Both work in the two directions."
+    ],
+    "space": "pt2mirandese",
+    "height": 900,
+    "size": "about 10 MB for the rules, 104 MB for each neural model",
+    "repo": "https://huggingface.co/TigreGotico/opus-mt-pt-mwl"
+  },
+  {
+    "id": "recognition",
+    "title": "Mirandese speech recognition",
+    "model": "Parakeet, trained on synthetic speech",
+    "body": [
+      "Speak into the microphone or play an example, and compare three ways to write down Mirandese. One of them learned the language from synthetic speech only."
+    ],
+    "space": "parakeet-mwl-demo",
+    "height": 980,
+    "size": "up to 0.9 GB for each model, after you press its button",
+    "repo": "https://huggingface.co/TigreGotico/parakeet-tdt-0.6b-mwl-synthetic"
+  }
+]
