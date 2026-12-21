@@ -2,6 +2,7 @@
 title: "Translating into Barranquenho and Mirandese"
 description: "Two small languages of Portugal have almost no text to train a translation model on. pt2barranquenho and pt2mirandese translate from Portuguese with rules that cite their sources, and they run in a browser with no server."
 date: 2026-11-06
+updated: 2026-12-21
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
   - "Barranquenho"
@@ -37,7 +38,7 @@ they write the text.
 ## What they do
 
 ```bash
-uv pip install pt2barranquenho pt2mirandese
+uv pip install --prerelease=allow pt2barranquenho pt2mirandese
 ```
 
 ```python
@@ -51,8 +52,8 @@ to_mirandese("Ela foi com o irmão para a escola e começou a escrever um poema.
 # 'Eilha fui cul armano pa la scola i ampeçou a screbir un poema.'
 ```
 
-The same Portuguese sentences, in both languages (pt2barranquenho 0.1.1a4,
-pt2mirandese 0.0.1a2):
+The same Portuguese sentences, in both languages (pt2barranquenho 1.0.4a1,
+pt2mirandese 0.5.2a1):
 
 | Portuguese | Barranquenho | Mirandese |
 | :--- | :--- | :--- |
@@ -111,7 +112,7 @@ first layer that has it.
    *brincar* means "to jump". Portuguese *bolo* ("cake") is *bolho*, because Mirandese
    *bolo* means "flight".
 2. **Word lists.** 1,699 words that the 1999 orthographic convention prints, then
-   10,098 words learned from 113,253 parallel rows, mostly from Wikipedia. Where the
+   10,106 words learned from 113,593 parallel rows, mostly from Wikipedia. Where the
    writers disagree (*lhéngua* and *léngua*), the most frequent form wins, but the
    convention's form wins over the corpus.
 3. **Spelling rules** for the rest: *v* → *b*, *-ção* → *-çon*, *es-* → *s-*, and the verb
@@ -130,7 +131,7 @@ For Barranquenho:
 | Test set | Rows | Copy the Portuguese | pt2barranquenho |
 | :--- | ---: | ---: | ---: |
 | The Convenção's own sample text | 8 | 59.1 | 94.8 |
-| The examples in the two books (the rules come from them) | 321 | 40.3 | 85.1 |
+| The examples in the two books (the rules come from them) | 321 | 40.3 | 85.2 |
 | Sentences from other sources, respelled to the 2025 norm | 34 | 34.2 | 61.7 |
 
 The first set is the best test of running text: the rules were not written from it.
@@ -141,13 +142,13 @@ For Mirandese, against MADLAD-400:
 
 | Test set | Rows | Copy the Portuguese | MADLAD-400 3B | Rules alone | pt2mirandese |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| Wikimedia translations (test split) | 1,489 | 62.4 | 89.0 | 87.2 | 94.8 |
-| Tatoeba, everyday sentences | 35 | 35.1 | 48.0 | 49.9 | 63.5 |
+| Wikimedia translations (test split) | 1,489 | 62.4 | 89.0 | 87.2 | 94.7 |
+| Tatoeba, everyday sentences | 35 | 35.1 | 48.0 | 50.1 | 64.3 |
 
 "Rules alone" switches the word lists off. It is the honest score on unseen text,
 because the word lists learn from all the parallel text, test sets included. On
 encyclopaedic text the rules alone come close to a 3-billion-parameter model. On
-everyday sentences they are better. With the lists, pt2mirandese is a 368 KB
+everyday sentences they are better. With the lists, pt2mirandese is a 408 KB
 wheel of Python that runs on any CPU, and MADLAD needs about 5 GB.
 
 ## What you can do with them

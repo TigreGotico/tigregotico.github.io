@@ -2,6 +2,7 @@
 title: "Traduire vers le barranquenho et le mirandais"
 description: "Deux petites langues du Portugal disposent de presque aucun texte pour entraîner un modèle de traduction. pt2barranquenho et pt2mirandese traduisent depuis le portugais avec des règles qui citent leurs sources, et ils fonctionnent dans un navigateur, sans serveur."
 date: 2026-11-06
+updated: 2026-12-21
 lang: fr
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
@@ -40,7 +41,7 @@ ils écrivent le texte.
 ## Ce qu'ils font
 
 ```bash
-uv pip install pt2barranquenho pt2mirandese
+uv pip install --prerelease=allow pt2barranquenho pt2mirandese
 ```
 
 ```python
@@ -54,8 +55,8 @@ to_mirandese("Ela foi com o irmão para a escola e começou a escrever um poema.
 # 'Eilha fui cul armano pa la scola i ampeçou a screbir un poema.'
 ```
 
-Les mêmes phrases portugaises, dans les deux langues (pt2barranquenho 0.1.1a4,
-pt2mirandese 0.0.1a2) :
+Les mêmes phrases portugaises, dans les deux langues (pt2barranquenho 1.0.4a1,
+pt2mirandese 0.5.2a1) :
 
 | Portugais | Barranquenho | Mirandais |
 | :--- | :--- | :--- |
@@ -116,7 +117,7 @@ va à la première couche qui le contient.
    *brincar* mirandais signifie « sauter ». Le portugais *bolo* (« gâteau ») devient
    *bolho*, car le *bolo* mirandais signifie « vol ».
 2. **Les listes de mots.** 1 699 mots que la convention orthographique de 1999 imprime,
-   puis 10 098 mots appris à partir de 113 253 lignes parallèles, surtout issues de
+   puis 10 106 mots appris à partir de 113 593 lignes parallèles, surtout issues de
    Wikipédia. Lorsque les auteurs divergent (*lhéngua* et *léngua*), la forme la plus
    fréquente l'emporte, mais la forme de la convention prime sur celle du corpus.
 3. **Des règles d'orthographe** pour le reste : *v* → *b*, *-ção* → *-çon*, *es-* → *s-*,
@@ -136,7 +137,7 @@ Pour le barranquenho :
 | Jeu de test | Lignes | Copie du portugais | pt2barranquenho |
 | :--- | ---: | ---: | ---: |
 | Le texte d'exemple de la Convenção | 8 | 59,1 | 94,8 |
-| Les exemples des deux livres (les règles en sont tirées) | 321 | 40,3 | 85,1 |
+| Les exemples des deux livres (les règles en sont tirées) | 321 | 40,3 | 85,2 |
 | Phrases d'autres sources, réécrites selon la norme de 2025 | 34 | 34,2 | 61,7 |
 
 Le premier jeu est le meilleur test sur du texte courant : les règles n'ont pas été
@@ -148,14 +149,14 @@ Pour le mirandais, face à MADLAD-400 :
 
 | Jeu de test | Lignes | Copie du portugais | MADLAD-400 3B | Règles seules | pt2mirandese |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| Traductions de Wikimedia (partition de test) | 1 489 | 62,4 | 89,0 | 87,2 | 94,8 |
-| Tatoeba, phrases du quotidien | 35 | 35,1 | 48,0 | 49,9 | 63,5 |
+| Traductions de Wikimedia (partition de test) | 1 489 | 62,4 | 89,0 | 87,2 | 94,7 |
+| Tatoeba, phrases du quotidien | 35 | 35,1 | 48,0 | 50,1 | 64,3 |
 
 « Règles seules » désactive les listes de mots. C'est le score honnête sur du texte
 inédit, car les listes de mots apprennent de tout le texte parallèle, jeux de test
 compris. Sur du texte encyclopédique, les règles seules s'approchent d'un modèle de
 3 milliards de paramètres. Sur les phrases du quotidien, elles font mieux. Avec les
-listes, pt2mirandese est un paquet Python (wheel) de 368 Ko qui fonctionne sur
+listes, pt2mirandese est un paquet Python (wheel) de 408 Ko qui fonctionne sur
 n'importe quel processeur, alors que MADLAD demande environ 5 Go.
 
 ## Ce que vous pouvez en faire

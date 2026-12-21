@@ -2,6 +2,7 @@
 title: "Traducir al barranqueño y al mirandés"
 description: "Dos lenguas pequeñas de Portugal casi no tienen texto con el que entrenar un modelo de traducción. pt2barranquenho y pt2mirandese traducen desde el portugués con reglas que citan sus fuentes, y se ejecutan en el navegador sin servidor."
 date: 2026-11-06
+updated: 2026-12-21
 lang: es
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
@@ -38,7 +39,7 @@ escriben el texto.
 ## Qué hacen
 
 ```bash
-uv pip install pt2barranquenho pt2mirandese
+uv pip install --prerelease=allow pt2barranquenho pt2mirandese
 ```
 
 ```python
@@ -52,8 +53,8 @@ to_mirandese("Ela foi com o irmão para a escola e começou a escrever um poema.
 # 'Eilha fui cul armano pa la scola i ampeçou a screbir un poema.'
 ```
 
-Las mismas frases en portugués, en ambas lenguas (pt2barranquenho 0.1.1a4,
-pt2mirandese 0.0.1a2):
+Las mismas frases en portugués, en ambas lenguas (pt2barranquenho 1.0.4a1,
+pt2mirandese 0.5.2a1):
 
 | Portugués | Barranqueño | Mirandés |
 | :--- | :--- | :--- |
@@ -112,7 +113,7 @@ primera capa que la contiene.
    *brincar* mirandés significa «saltar». El portugués *bolo* («pastel») es *bolho*, porque el
    *bolo* mirandés significa «vuelo».
 2. **Listas de palabras.** 1699 palabras que recoge la convención ortográfica de 1999, y luego
-   10 098 palabras aprendidas de 113 253 filas paralelas, sobre todo de Wikipedia. Cuando los
+   10 106 palabras aprendidas de 113 593 filas paralelas, sobre todo de Wikipedia. Cuando los
    autores discrepan (*lhéngua* y *léngua*), gana la forma más frecuente, pero la forma de la
    convención prevalece sobre la del corpus.
 3. **Reglas de ortografía** para el resto: *v* → *b*, *-ção* → *-çon*, *es-* → *s-* y las terminaciones
@@ -131,7 +132,7 @@ Para el barranqueño:
 | Conjunto de prueba | Filas | Copiar el portugués | pt2barranquenho |
 | :--- | ---: | ---: | ---: |
 | El texto de muestra de la propia Convenção | 8 | 59,1 | 94,8 |
-| Los ejemplos de los dos libros (de ahí salen las reglas) | 321 | 40,3 | 85,1 |
+| Los ejemplos de los dos libros (de ahí salen las reglas) | 321 | 40,3 | 85,2 |
 | Frases de otras fuentes, reescritas según la norma de 2025 | 34 | 34,2 | 61,7 |
 
 El primer conjunto es la mejor prueba con texto continuo: las reglas no se escribieron a partir de él.
@@ -142,13 +143,13 @@ Para el mirandés, frente a MADLAD-400:
 
 | Conjunto de prueba | Filas | Copiar el portugués | MADLAD-400 3B | Solo reglas | pt2mirandese |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| Traducciones de Wikimedia (partición de prueba) | 1489 | 62,4 | 89,0 | 87,2 | 94,8 |
-| Tatoeba, frases cotidianas | 35 | 35,1 | 48,0 | 49,9 | 63,5 |
+| Traducciones de Wikimedia (partición de prueba) | 1489 | 62,4 | 89,0 | 87,2 | 94,7 |
+| Tatoeba, frases cotidianas | 35 | 35,1 | 48,0 | 50,1 | 64,3 |
 
 «Solo reglas» desactiva las listas de palabras. Es la puntuación honesta sobre texto no visto,
 porque las listas de palabras aprenden de todo el texto paralelo, incluidos los conjuntos de prueba. En
 texto enciclopédico, las reglas solas se acercan a un modelo de 3000 millones de parámetros. En
-frases cotidianas lo superan. Con las listas, pt2mirandese es un paquete wheel de Python de 368 KB
+frases cotidianas lo superan. Con las listas, pt2mirandese es un paquete wheel de Python de 408 KB
 que se ejecuta en cualquier CPU, mientras que MADLAD necesita unos 5 GB.
 
 ## Qué puedes hacer con ellos
