@@ -10,9 +10,9 @@ Datenlösungen. Unsere Forschung ist durch Fördermittel finanzierte Arbeit, die
 auf unsere Roadmap abgestimmt ist. Wir bauen datenschutzfreundliche,
 DSGVO-konforme Sprachtechnologie, die Ihre Daten auf Ihrer eigenen Hardware
 belässt, und verwandeln schwer erreichbare öffentliche Daten in saubere APIs
-und kuratierte Datensätze. Wir sind die Entwickler des
-[HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/)-Stacks, ein
-Projekt von TigreGotico.
+und kuratierte Datensätze. TigreGotico baut auf dem
+[HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/)-Stack auf und trägt zu ihm bei. HiveMind ist ein
+eigenständiges Projekt und kein Teil von TigreGotico.
 [OpenVoiceOS](https://openvoiceos.org) ist eine eigenständige gemeinnützige
 Stiftung in den Niederlanden; TigreGotico baut auf ihr auf und trägt zu ihr
 bei.
@@ -33,7 +33,7 @@ klar definiert ist.
 
 Wir schaffen Sprachschnittstellen für alles. Womit auch immer Sie sprechen
 möchten — einem Gerät, einer App, einem Dienst oder einer ganzen Produktlinie —
-wir bauen die Sprachebene dafür und nutzen dabei unseren eigenen, in der Praxis
+wir bauen die Sprachebene dafür und nutzen dabei den in der Praxis
 bewährten
 **[HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/)**-Stack
 sowie die Expertise wieder, die wir auf dem

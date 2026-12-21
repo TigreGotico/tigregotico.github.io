@@ -8,9 +8,9 @@ order: 2
 맞춤형 음성·데이터 솔루션입니다. 저희 연구는 보조금으로 자금이 지원되며 로드맵에 맞춰
 진행됩니다. 저희는 여러분의 데이터를 여러분 자신의 하드웨어에 보관하는 프라이버시
 우선, GDPR 준수 음성 기술을 구축하고, 접근하기 어려운 공개 데이터를 깔끔한 API와
-정제된 데이터셋으로 전환합니다. 저희는
-[HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/) 스택의
-창시자이며, HiveMind는 TigreGotico의 프로젝트입니다.
+정제된 데이터셋으로 전환합니다. TigreGotico는
+[HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/) 스택 위에 구축하고 기여합니다. HiveMind는 독립적인
+프로젝트이며 TigreGotico의 일부가 아닙니다.
 [OpenVoiceOS](https://openvoiceos.org)는 네덜란드에 있는 별도의 비영리
 재단이며, TigreGotico는 그 위에 구축하고 기여합니다.
 
@@ -26,7 +26,7 @@ order: 2
 ## 무엇이든 음성으로 지원합니다
 
 저희는 무엇에든 음성 인터페이스를 만듭니다. 여러분이 대화하고 싶은 것이
-무엇이든 — 기기, 앱, 서비스, 또는 전체 제품 라인 — 저희는 자체적으로 실전에서 검증된
+무엇이든 — 기기, 앱, 서비스, 또는 전체 제품 라인 — 저희는 실전에서 검증된
 **[HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/)** 스택과
 **[Open Voice Operating System](https://openvoiceos.org)** 위에서 구축한 전문성을
 재사용하여 그것을 위한 음성 계층을 구축합니다. 맞춤형 웨이크 워드, 텍스트 음성

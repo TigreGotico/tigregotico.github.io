@@ -9,10 +9,10 @@ di modelli, la ricerca e le soluzioni personalizzate voce e dati. La nostra
 ricerca è lavoro finanziato da sovvenzioni, allineato alla nostra roadmap.
 Costruiamo tecnologia vocale che mette la privacy al primo posto ed è conforme
 al GDPR, che mantiene i tuoi dati sul tuo hardware, e trasformiamo dati
-pubblici difficili da raggiungere in API pulite e dataset curati. Siamo i
-creatori dello stack
-[HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/), un
-progetto di TigreGotico.
+pubblici difficili da raggiungere in API pulite e dataset curati. TigreGotico
+costruisce sullo stack
+[HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/) e vi contribuisce. HiveMind è un progetto
+indipendente, non parte di TigreGotico.
 [OpenVoiceOS](https://openvoiceos.org) è una fondazione separata senza scopo di
 lucro nei Paesi Bassi; TigreGotico ci costruisce sopra e vi contribuisce.
 
@@ -32,7 +32,7 @@ dall'inizio.
 
 Creiamo interfacce vocali per qualsiasi cosa. Qualunque cosa tu voglia far
 parlare — un dispositivo, un'app, un servizio o un'intera linea di prodotti —
-costruiamo il livello vocale per essa, riutilizzando il nostro stack
+costruiamo il livello vocale per essa, riutilizzando lo stack
 **[HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/)**,
 collaudato in produzione, e la competenza che abbiamo costruito su
 **[Open Voice Operating System](https://openvoiceos.org)**. Wake word

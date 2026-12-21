@@ -8,9 +8,9 @@ We are FOSS voice, AI, and data specialists. Our work is model training,
 research, and custom voice and data solutions. Our research is grant-funded
 work aligned with our roadmap. We build privacy-first, GDPR-compliant voice
 technology that keeps your data on your own hardware, and we turn
-hard-to-reach public data into clean APIs and curated datasets. We are the
-creators of the [HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/)
-stack, a TigreGotico project.
+hard-to-reach public data into clean APIs and curated datasets. TigreGotico
+builds on the [HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/) stack and contributes to it. HiveMind is its
+own project, not part of TigreGotico.
 [OpenVoiceOS](https://openvoiceos.org) is a separate non-profit foundation in
 the Netherlands; TigreGotico builds on it and contributes to it.
 
@@ -24,7 +24,7 @@ We also take on standalone project work where the scope is well-defined from the
 
 We create voice interfaces for anything. Whatever you want to talk to — a device,
 an app, a service, or a whole product line — we build the voice layer for it,
-reusing our own battle-tested **[HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/)** stack and the expertise we have built on the
+reusing the battle-tested **[HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/)** stack and the expertise we have built on the
 **[Open Voice Operating System](https://openvoiceos.org)**. Custom wake words, Text-to-Speech (TTS) and
 Speech-to-Text (ASR) wiring, intent handling, and bespoke components — assembled
 from a proven open-source foundation instead of from scratch, and running on your

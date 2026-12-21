@@ -8,9 +8,9 @@ order: 2
 پژوهش و راهکارهای سفارشی صدا و داده است. پژوهش ما کاری با بودجه کمک‌هزینه و
 همسو با نقشه راه ماست. ما فناوری صوتی با اولویت حریم خصوصی و سازگار با GDPR
 می‌سازیم که داده‌های شما را روی سخت‌افزار خودتان نگه می‌دارد، و داده‌های عمومی
-دشوار را به APIهای تمیز و مجموعه‌داده‌های گزیده تبدیل می‌کنیم. ما سازندگان استک
-[HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/) هستیم که
-پروژه‌ای از TigreGotico است.
+دشوار را به APIهای تمیز و مجموعه‌داده‌های گزیده تبدیل می‌کنیم. TigreGotico روی
+استک [HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/) می‌سازد و به آن کمک می‌کند. HiveMind پروژه‌ای
+مستقل است و بخشی از TigreGotico نیست.
 [OpenVoiceOS](https://openvoiceos.org) بنیاد غیرانتفاعی مستقلی در هلند است؛
 TigreGotico روی آن می‌سازد و به آن کمک می‌کند.
 
@@ -24,7 +24,7 @@ TigreGotico روی آن می‌سازد و به آن کمک می‌کند.
 
 ما برای هر چیزی رابط صوتی می‌سازیم. هر چه بخواهید با آن صحبت کنید — یک دستگاه، یک
 اپلیکیشن، یک سرویس یا یک خط تولید کامل — ما لایه صوتی آن را می‌سازیم و از استک
-آزموده‌ی خودمان
+آزموده‌ی
 **[HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/)** و
 تخصصی که روی
 **[سیستم‌عامل صوتی باز (Open Voice Operating System)](https://openvoiceos.org)**

@@ -11,9 +11,9 @@ financé par des subventions, aligné sur notre feuille de route. Nous
 construisons une technologie vocale respectueuse de la vie privée et conforme
 au RGPD, qui garde vos données sur votre propre matériel, et nous transformons
 des données publiques difficiles d'accès en APIs propres et en jeux de données
-organisés. Nous sommes les créateurs de la stack
-[HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/), un projet
-de TigreGotico.
+organisés. TigreGotico s'appuie sur la stack
+[HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/) et y contribue. HiveMind est un projet
+indépendant, qui ne fait pas partie de TigreGotico.
 [OpenVoiceOS](https://openvoiceos.org) est une fondation séparée à but non
 lucratif aux Pays-Bas ; TigreGotico s'appuie dessus et y contribue.
 
@@ -33,7 +33,7 @@ bien défini dès le départ.
 
 Nous créons des interfaces vocales pour n'importe quoi. Quel que soit ce à quoi
 vous voulez parler — un appareil, une application, un service ou toute une gamme de
-produits — nous en construisons la couche vocale, en réutilisant notre propre
+produits — nous en construisons la couche vocale, en réutilisant la
 stack **[HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/)**,
 éprouvée en production, et l'expertise que nous avons bâtie sur
 l'**[Open Voice Operating System](https://openvoiceos.org)**. Mots

@@ -9,9 +9,9 @@ onderzoek en maatwerk-oplossingen voor spraak en data. Ons onderzoek is met
 subsidies gefinancierd werk dat aansluit bij onze roadmap. Wij bouwen
 privacyvriendelijke, AVG-conforme spraaktechnologie die uw gegevens op uw eigen
 hardware houdt, en wij zetten moeilijk bereikbare openbare data om in schone
-API's en samengestelde datasets. Wij zijn de makers van de
-[HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/)-stack, een
-project van TigreGotico.
+API's en samengestelde datasets. TigreGotico bouwt voort op de
+[HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/)-stack en draagt eraan bij. HiveMind is een zelfstandig
+project en geen onderdeel van TigreGotico.
 [OpenVoiceOS](https://openvoiceos.org) is een zelfstandige non-profitstichting
 in Nederland; TigreGotico bouwt voort op haar en draagt eraan bij.
 
@@ -25,7 +25,7 @@ Wij nemen ook losstaand projectwerk aan waar de omvang vanaf het begin duidelijk
 
 Wij creëren spraakinterfaces voor alles. Waarmee u ook wilt praten — een
 apparaat, een app, een dienst of een hele productlijn — wij bouwen de spraaklaag
-ervoor, waarbij wij onze eigen, in de praktijk beproefde
+ervoor, waarbij wij de in de praktijk beproefde
 **[HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/)**-stack
 hergebruiken en de expertise die wij hebben opgebouwd op het
 **[Open Voice Operating System](https://openvoiceos.org)**. Aangepaste wake

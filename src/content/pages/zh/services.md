@@ -7,9 +7,9 @@ order: 2
 我们是 FOSS 语音、AI 与数据专家。我们的工作包括模型训练、研究以及定制的语音与数据
 解决方案。我们的研究由资助资金支持，并与我们的路线图保持一致。我们构建隐私优先、符合
 GDPR 的语音技术，让您的数据留在您自己的硬件上，同时把难以获取的公开数据转化为干净的
-API 和精心整理的数据集。我们是
-[HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/)
-技术栈的创造者，HiveMind 是 TigreGotico 的项目。
+API 和精心整理的数据集。TigreGotico 在
+[HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/) 技术栈的基础上构建并向其贡献。
+HiveMind 是独立项目，不属于 TigreGotico。
 [OpenVoiceOS](https://openvoiceos.org) 是位于荷兰的独立非营利基金会；TigreGotico
 在其基础上构建并向其贡献。
 
@@ -21,7 +21,7 @@ API 和精心整理的数据集。我们是
 
 ## 我们能为任何东西赋予语音
 
-我们为任何事物打造语音界面。无论您想与什么对话——一台设备、一个应用、一项服务，还是一整条产品线——我们都能为它构建语音层，复用我们自己的、经受住实战考验的
+我们为任何事物打造语音界面。无论您想与什么对话——一台设备、一个应用、一项服务，还是一整条产品线——我们都能为它构建语音层，复用经受住实战考验的
 **[HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/)** 技术栈，以及我们在
 **[开放语音操作系统（Open Voice Operating System）](https://openvoiceos.org)** 上积累的专业能力。定制唤醒词、文本转语音（TTS）与语音转文本（ASR）的接线、意图处理，以及量身定制的组件——都基于经过验证的开源基础组装而成，而非从零开始，并运行在您自己的硬件上。
 

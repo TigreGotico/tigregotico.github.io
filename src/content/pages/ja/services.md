@@ -9,9 +9,10 @@ order: 2
 受け、ロードマップに沿った形で進めています。私たちは、お客様のデータをご自身の
 ハードウェア上に保持する、プライバシー最優先で GDPR に準拠した音声技術を構築し、
 手の届きにくい公開データをクリーンな API と厳選されたデータセットへと変換します。
-私たちは
+TigreGotico は
 [HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/)
-スタックの開発元であり、HiveMind は TigreGotico のプロジェクトです。
+スタックの上に構築し、貢献しています。HiveMind は独立したプロジェクトであり、
+TigreGotico の一部ではありません。
 [OpenVoiceOS](https://openvoiceos.org) はオランダにある独立した非営利財団であり、
 TigreGotico はその上に構築し、貢献しています。
 
@@ -28,7 +29,7 @@ TigreGotico はその上に構築し、貢献しています。
 ## あらゆるものを音声対応にします
 
 私たちはあらゆるものに音声インターフェースを作成します。デバイス、アプリ、サービス、
-あるいは製品ライン全体まで、話しかけたいものが何であれ、私たちは自社の、実戦で鍛えられた
+あるいは製品ライン全体まで、話しかけたいものが何であれ、私たちは実戦で鍛えられた
 **[HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/)** スタックと、
 **[Open Voice Operating System](https://openvoiceos.org)** 上で築き上げてきた
 専門知識を再利用して、その音声レイヤーを構築します。カスタムのウェイクワード、Text-to-Speech（TTS）と
