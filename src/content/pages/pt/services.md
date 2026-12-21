@@ -50,7 +50,7 @@ no OpenVoiceOS ou no Home Assistant. O controlo dos dados é sempre seu.
 Curioso sobre como soam as nossas vozes? **[Experimente a Demo de Vozes](/demo)**
 — as vozes Miro e Dii, construídas com
 [phoonnx.js](https://github.com/TigreGotico/phoonnx.js), sintetizam ao vivo no
-seu navegador em 20 locales.
+seu navegador em 20 variantes linguísticas.
 
 ## Reconhecimento de Fala Afinado para a Sua Língua e Domínio
 

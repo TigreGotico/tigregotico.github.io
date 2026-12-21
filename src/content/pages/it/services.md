@@ -53,7 +53,7 @@ controllo dei tuoi dati.
 Curioso di sapere come suonano le nostre voci? **[Prova la demo delle voci](/demo)**
 — le nostre voci Miro e Dii, create con
 [phoonnx.js](https://github.com/TigreGotico/phoonnx.js), sintetizzano dal vivo
-nel tuo browser in 20 locales.
+nel tuo browser in 20 varianti linguistiche.
 
 ## Riconoscimento vocale ottimizzato per la tua lingua e il tuo dominio
 

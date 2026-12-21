@@ -54,7 +54,7 @@ le contrôle total de vos données.
 Curieux de savoir à quoi ressemblent nos voix ? **[Essayez la démo de voix](/demo)**
 — nos voix Miro et Dii, créées avec
 [phoonnx.js](https://github.com/TigreGotico/phoonnx.js), se synthétisent en
-direct dans votre navigateur dans 20 locales.
+direct dans votre navigateur dans 20 variantes linguistiques.
 
 ## Reconnaissance vocale affinée pour votre langue et votre domaine
 

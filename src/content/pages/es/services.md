@@ -54,7 +54,7 @@ suyo.
 ¿Con curiosidad por saber cómo suenan nuestras voces? **[Pruebe la Demo de
 Voces](/demo)** — nuestras voces Miro y Dii, creadas con
 [phoonnx.js](https://github.com/TigreGotico/phoonnx.js), se sintetizan en vivo
-en su navegador en 20 locales.
+en su navegador en 20 variantes lingüísticas.
 
 ## Reconocimiento de Voz Ajustado a Su Lengua y Dominio
 
