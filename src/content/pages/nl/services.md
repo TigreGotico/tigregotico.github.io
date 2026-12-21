@@ -1,14 +1,19 @@
 ---
 title: "Diensten"
-description: "Engineeringopdrachten: data-extractie, schone API's en datasetopbouw; spraakinterfaces; op maat gemaakte offline TTS-stemtraining en fijnafstemming van spraakherkenning (ASR); en spraakgestuurde, toegankelijke websites."
+description: "Modeltraining, onderzoek en maatwerk-oplossingen voor spraak en data: op maat gemaakte offline TTS-stemtraining, fijnafstemming van spraakherkenningsmodellen (ASR), data-extractie, schone API's, datasetopbouw en spraakgestuurde, toegankelijke websites."
 order: 2
 ---
 
-Wij zijn specialisten in FOSS-spraak, AI en data. Als makers van de [HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/)-stack
-en kernbijdragers aan [OpenVoiceOS](https://openvoiceos.org) bouwen wij privacyvriendelijke, AVG-conforme
-spraaktechnologie die uw gegevens op uw eigen hardware houdt — en wij voelen ons
-evenzeer thuis in het omzetten van moeilijk bereikbare openbare data in schone
-API's en samengestelde datasets.
+Wij zijn specialisten in FOSS-spraak, AI en data. Ons werk omvat modeltraining,
+onderzoek en maatwerk-oplossingen voor spraak en data. Ons onderzoek is met
+subsidies gefinancierd werk dat aansluit bij onze roadmap. Wij bouwen
+privacyvriendelijke, AVG-conforme spraaktechnologie die uw gegevens op uw eigen
+hardware houdt, en wij zetten moeilijk bereikbare openbare data om in schone
+API's en samengestelde datasets. Wij zijn de makers van de
+[HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/)-stack, een
+project van TigreGotico.
+[OpenVoiceOS](https://openvoiceos.org) is een zelfstandige non-profitstichting
+in Nederland; TigreGotico bouwt voort op haar en draagt eraan bij.
 
 ## Hoe wij werken
 
@@ -20,8 +25,11 @@ Wij nemen ook losstaand projectwerk aan waar de omvang vanaf het begin duidelijk
 
 Wij creëren spraakinterfaces voor alles. Waarmee u ook wilt praten — een
 apparaat, een app, een dienst of een hele productlijn — wij bouwen de spraaklaag
-ervoor, waarbij wij de expertise en de in de praktijk beproefde stack hergebruiken
-die wij hebben opgebouwd rond het **[Open Voice Operating System](https://openvoiceos.org)** en **[HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/)**. Aangepaste wake words, bedrading voor Text-to-Speech (TTS) en
+ervoor, waarbij wij onze eigen, in de praktijk beproefde
+**[HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/)**-stack
+hergebruiken en de expertise die wij hebben opgebouwd op het
+**[Open Voice Operating System](https://openvoiceos.org)**. Aangepaste wake
+words, bedrading voor Text-to-Speech (TTS) en
 Speech-to-Text (ASR), intentieafhandeling en op maat gemaakte componenten —
 samengesteld uit een bewezen open-source-fundament in plaats van vanaf nul, en
 draaiend op uw eigen hardware.
@@ -35,7 +43,9 @@ TTS-model dat lokaal op uw apparaat draait en naadloos in OpenVoiceOS of Home
 Assistant past. U behoudt de volledige controle over uw gegevens.
 
 Benieuwd hoe onze stemmen klinken? **[Probeer de stemmendemo](/demo)** — onze
-Miro- en Dii-stemmen synthetiseren live in uw browser, in meer dan 20 talen.
+Miro- en Dii-stemmen, gemaakt met
+[phoonnx.js](https://github.com/TigreGotico/phoonnx.js), synthetiseren live in
+uw browser in 20 locales.
 
 ## Fijnafgestemde spraakherkenning voor uw taal en domein
 

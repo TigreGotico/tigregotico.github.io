@@ -1,17 +1,21 @@
 ---
 title: "Leistungen"
-description: "Engineering-Aufträge: Datenextraktion, saubere APIs und Datensatzaufbau; Sprachschnittstellen; Training individueller Offline-TTS-Stimmen und Feinabstimmung von Spracherkennungsmodellen (ASR); sowie sprachfähige, barrierefreie Websites."
+description: "Modelltraining, Forschung und maßgeschneiderte Sprach- und Datenlösungen: Training individueller Offline-TTS-Stimmen, Feinabstimmung von Spracherkennungsmodellen (ASR), Datenextraktion, saubere APIs, Datensatzaufbau sowie sprachfähige, barrierefreie Websites."
 order: 2
 ---
 
-Wir sind Spezialisten für quelloffene Sprach-, KI- und Datentechnologie. Als
-Entwickler des
-[HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/)-Stacks und
-zentrale Beitragende zu [OpenVoiceOS](https://openvoiceos.org) bauen wir
-datenschutzfreundliche, DSGVO-konforme Sprachtechnologie, die Ihre Daten auf
-Ihrer eigenen Hardware belässt — und wir fühlen uns ebenso zu Hause dabei,
-schwer erreichbare öffentliche Daten in saubere APIs und kuratierte Datensätze
-zu verwandeln.
+Wir sind Spezialisten für quelloffene Sprach-, KI- und Datentechnologie. Unsere
+Arbeit umfasst Modelltraining, Forschung und maßgeschneiderte Sprach- und
+Datenlösungen. Unsere Forschung ist durch Fördermittel finanzierte Arbeit, die
+auf unsere Roadmap abgestimmt ist. Wir bauen datenschutzfreundliche,
+DSGVO-konforme Sprachtechnologie, die Ihre Daten auf Ihrer eigenen Hardware
+belässt, und verwandeln schwer erreichbare öffentliche Daten in saubere APIs
+und kuratierte Datensätze. Wir sind die Entwickler des
+[HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/)-Stacks, ein
+Projekt von TigreGotico.
+[OpenVoiceOS](https://openvoiceos.org) ist eine eigenständige gemeinnützige
+Stiftung in den Niederlanden; TigreGotico baut auf ihr auf und trägt zu ihr
+bei.
 
 ## Wie wir arbeiten
 
@@ -29,11 +33,12 @@ klar definiert ist.
 
 Wir schaffen Sprachschnittstellen für alles. Womit auch immer Sie sprechen
 möchten — einem Gerät, einer App, einem Dienst oder einer ganzen Produktlinie —
-wir bauen die Sprachebene dafür und nutzen dabei die Expertise und den in der
-Praxis bewährten Stack wieder, den wir rund um das
-**[Open Voice Operating System](https://openvoiceos.org)** und
-**[HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/)** gebaut
-haben. Individuelle Aktivierungswörter, Verdrahtung von Sprachsynthese (TTS) und
+wir bauen die Sprachebene dafür und nutzen dabei unseren eigenen, in der Praxis
+bewährten
+**[HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/)**-Stack
+sowie die Expertise wieder, die wir auf dem
+**[Open Voice Operating System](https://openvoiceos.org)** aufgebaut haben.
+Individuelle Aktivierungswörter, Verdrahtung von Sprachsynthese (TTS) und
 Spracherkennung (ASR), Intent-Verarbeitung und maßgeschneiderte Komponenten —
 zusammengesetzt aus einer bewährten Open-Source-Grundlage statt von Grund auf
 neu, und laufend auf Ihrer eigenen Hardware.
@@ -48,9 +53,10 @@ privates TTS-Modell, das lokal auf Ihrem Gerät läuft und sich direkt in
 OpenVoiceOS oder Home Assistant einfügt. Die volle Kontrolle über Ihre Daten
 bleibt bei Ihnen.
 
-Neugierig, wie unsere Stimmen klingen? **[Probieren Sie die
-Stimmen-Demo](/demo)** — unsere Stimmen Miro und Dii synthetisieren live in
-Ihrem Browser, in über 20 Sprachen.
+Neugierig, wie unsere Stimmen klingen? **[Probieren Sie die Stimmen-Demo](/demo)**
+— unsere Stimmen Miro und Dii, erstellt mit
+[phoonnx.js](https://github.com/TigreGotico/phoonnx.js), synthetisieren live in
+Ihrem Browser in 20 Locales.
 
 ## Feinabgestimmte Spracherkennung für Ihre Sprache und Ihr Fachgebiet
 

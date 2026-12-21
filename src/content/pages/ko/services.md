@@ -1,15 +1,18 @@
 ---
 title: "서비스"
-description: "엔지니어링 업무: 데이터 추출, 깔끔한 API 및 데이터셋 구축, 음성 인터페이스, 맞춤형 오프라인 TTS 음성 학습 및 음성 인식(ASR) 모델 미세 조정, 그리고 음성 지원 접근성 웹사이트."
+description: "모델 학습, 연구 및 맞춤형 음성·데이터 솔루션: 맞춤형 오프라인 TTS 음성 학습, 음성 인식(ASR) 모델 미세 조정, 데이터 추출, 깔끔한 API, 데이터셋 구축, 그리고 음성 지원 접근성 웹사이트."
 order: 2
 ---
 
-저희는 FOSS 음성, AI, 데이터 전문가입니다.
+저희는 FOSS 음성, AI, 데이터 전문가입니다. 저희의 작업은 모델 학습, 연구, 그리고
+맞춤형 음성·데이터 솔루션입니다. 저희 연구는 보조금으로 자금이 지원되며 로드맵에 맞춰
+진행됩니다. 저희는 여러분의 데이터를 여러분 자신의 하드웨어에 보관하는 프라이버시
+우선, GDPR 준수 음성 기술을 구축하고, 접근하기 어려운 공개 데이터를 깔끔한 API와
+정제된 데이터셋으로 전환합니다. 저희는
 [HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/) 스택의
-창시자이자 [OpenVoiceOS](https://openvoiceos.org)의 핵심 기여자로서, 저희는 여러분의
-데이터를 여러분 자신의 하드웨어에 보관하는 프라이버시 우선, GDPR 준수 음성 기술을
-구축합니다 — 그리고 접근하기 어려운 공개 데이터를 깔끔한 API와 정제된 데이터셋으로
-전환하는 일에도 똑같이 능숙합니다.
+창시자이며, HiveMind는 TigreGotico의 프로젝트입니다.
+[OpenVoiceOS](https://openvoiceos.org)는 네덜란드에 있는 별도의 비영리
+재단이며, TigreGotico는 그 위에 구축하고 기여합니다.
 
 ## 저희의 작업 방식
 
@@ -23,11 +26,11 @@ order: 2
 ## 무엇이든 음성으로 지원합니다
 
 저희는 무엇에든 음성 인터페이스를 만듭니다. 여러분이 대화하고 싶은 것이
-무엇이든 — 기기, 앱, 서비스, 또는 전체 제품 라인 — 저희는 **[Open Voice Operating
-System](https://openvoiceos.org)**과
-**[HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/)** 을 중심으로
-구축한 전문성과 실전에서 검증된 스택을 재사용하여 그것을 위한 음성 계층을
-구축합니다. 맞춤형 웨이크 워드, 텍스트 음성 변환(TTS)과 음성 텍스트 변환(ASR) 연결,
+무엇이든 — 기기, 앱, 서비스, 또는 전체 제품 라인 — 저희는 자체적으로 실전에서 검증된
+**[HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/)** 스택과
+**[Open Voice Operating System](https://openvoiceos.org)** 위에서 구축한 전문성을
+재사용하여 그것을 위한 음성 계층을 구축합니다. 맞춤형 웨이크 워드, 텍스트 음성
+변환(TTS)과 음성 텍스트 변환(ASR) 연결,
 인텐트 처리, 그리고 맞춤형 구성 요소를 — 처음부터가 아니라 검증된 오픈 소스 기반에서
 조립하며, 여러분 자신의 하드웨어에서 실행됩니다.
 
@@ -39,8 +42,9 @@ System](https://openvoiceos.org)**과
 실행되고 OpenVoiceOS나 Home Assistant에 곧바로 통합되는 빠르고 사적인 TTS
 모델입니다. 여러분은 데이터에 대한 완전한 통제권을 유지합니다.
 
-저희 음성이 어떤 소리인지 궁금하십니까? **[음성 데모 체험하기](/demo)** — 저희 Miro와
-Dii 음성이 20개 이상의 언어로 여러분의 브라우저에서 실시간으로 합성됩니다.
+저희 음성이 어떤 소리인지 궁금하십니까? **[음성 데모 체험하기](/demo)** —
+[phoonnx.js](https://github.com/TigreGotico/phoonnx.js)로 만든 저희 Miro와 Dii
+음성이 20개 로케일로 여러분의 브라우저에서 실시간으로 합성됩니다.
 
 ## 여러분의 언어와 도메인을 위한 미세 조정된 음성 인식
 
