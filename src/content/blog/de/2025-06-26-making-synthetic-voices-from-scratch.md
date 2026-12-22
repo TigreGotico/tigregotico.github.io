@@ -19,7 +19,7 @@ Eine gute Offline-TTS-Stimme für europäisches Portugiesisch existierte nicht. 
 
 ### Die dreistufige Pipeline
 
-**1. Synthetische Sprachpaare erzeugen.** Wir verwenden eine vorhandene TTS-Stimme als Geber (jede Quelle, die verständliches Audio erzeugen kann) und lassen sie über ein großes Textkorpus laufen, um Tausende von Audio-/Text-Paaren zu produzieren. Die Geberstimme muss nicht von hoher Qualität sein. Sie muss nur kohärent genug sein, um daraus zu lernen.
+**1. Synthetische Sprachpaare erzeugen.** Wir verwenden eine vorhandene TTS-Stimme als Geber (jede Quelle, die verständliches Audio erzeugen kann) und lassen sie über ein großes Textkorpus laufen, um mehr als tausend Audio-/Text-Paare zu produzieren. Die Geberstimme muss nicht von hoher Qualität sein. Sie muss nur kohärent genug sein, um daraus zu lernen.
 
 **2. Voice Conversion anwenden.** Ein Voice-Conversion-Schritt verwandelt das Timbre des Gebers in eine neue Identität: anderes Geschlecht, Alter oder Charakter. Das resultierende Audio klingt nach der Zielstimme, nicht nach dem Geber.
 

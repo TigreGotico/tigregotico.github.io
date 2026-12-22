@@ -24,7 +24,7 @@ dinamarquês, farsi, inglês, basco, e mais. Cada dataset segue uma convenção 
 consistente: `tts-train-synthetic-miro_pt-PT`, `tts-train-synthetic-dii_pt-BR`,
 `tts-train-synthetic-miro_nl-NL`, e assim por diante para cada par de línguas.
 
-Cada dataset é totalmente sintético: texto gerado emparelhado com áudio sintetizado,
+O áudio de cada dataset é totalmente sintético: texto emparelhado com fala sintetizada,
 organizado no formato LJSpeech habitual para dados de treino de TTS, sem sessões de
 estúdio. Cada um está publicado sob CC BY-NC-ND 4.0: pode usá-lo e partilhá-lo para
 fins não comerciais, com atribuição. A utilização comercial, e os datasets ou vozes

@@ -19,7 +19,7 @@ No existía una buena voz TTS offline para el portugués europeo. La grabación 
 
 ### El pipeline de tres pasos
 
-**1. Generar pares de habla sintéticos.** Usamos una voz TTS existente como donante (cualquier fuente capaz de producir audio inteligible) y la ejecutamos sobre un gran corpus de texto para producir miles de pares de audio/texto. La voz donante no necesita ser de alta calidad. Solo tiene que ser lo bastante coherente como para aprender de ella.
+**1. Generar pares de habla sintéticos.** Usamos una voz TTS existente como donante (cualquier fuente capaz de producir audio inteligible) y la ejecutamos sobre un gran corpus de texto para producir más de mil pares de audio/texto. La voz donante no necesita ser de alta calidad. Solo tiene que ser lo bastante coherente como para aprender de ella.
 
 **2. Aplicar conversión de voz.** Un paso de conversión de voz transforma el timbre de la donante en una nueva identidad: un género, edad o personaje diferentes. El audio resultante suena como la voz objetivo, no como la donante.
 

@@ -19,7 +19,7 @@ Una buona voce TTS offline per il portoghese europeo non esisteva. La registrazi
 
 ### La pipeline in tre passaggi
 
-**1. Generare coppie di parlato sintetico.** Usiamo una voce TTS esistente come donatrice — qualsiasi fonte in grado di produrre audio intelligibile — e la eseguiamo su un ampio corpus di testo per produrre migliaia di coppie audio/testo. La voce donatrice non deve essere di alta qualità. Deve solo essere abbastanza coerente da poter imparare da essa.
+**1. Generare coppie di parlato sintetico.** Usiamo una voce TTS esistente come donatrice — qualsiasi fonte in grado di produrre audio intelligibile — e la eseguiamo su un ampio corpus di testo per produrre più di mille coppie audio/testo. La voce donatrice non deve essere di alta qualità. Deve solo essere abbastanza coerente da poter imparare da essa.
 
 **2. Applicare la conversione vocale.** Un passaggio di conversione vocale trasforma il timbro della donatrice in una nuova identità — genere, età o personaggio diversi. L'audio risultante suona come la voce target, non come la donatrice. È qui che nasce una nuova personalità.
 

@@ -24,7 +24,7 @@ de gravação, sem ator de voz e sem nuvem.
 
 **1. Gerar pares de fala sintéticos.** Usamos uma voz TTS existente como dadora
 (qualquer fonte que consiga produzir áudio inteligível) e corremo-la sobre um
-grande corpus de texto para produzir milhares de pares de áudio/texto. A voz
+grande corpus de texto para produzir mais de mil pares de áudio/texto. A voz
 dadora não precisa de ser de alta qualidade. Só precisa de ser suficientemente
 coerente para se aprender a partir dela.
 

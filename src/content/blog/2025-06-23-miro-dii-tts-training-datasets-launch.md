@@ -17,7 +17,7 @@ draft: false
 
 We are releasing 40 synthetic training datasets for Miro and Dii, the voice identities we developed in partnership with OpenVoiceOS. The collection spans European Portuguese, Brazilian Portuguese, Dutch, German, French, Italian, Japanese, Spanish, Romanian, Polish, Swedish, Hindi, Danish, Farsi, English, Basque, and more. Each dataset follows a consistent naming convention: `tts-train-synthetic-miro_pt-PT`, `tts-train-synthetic-dii_pt-BR`, `tts-train-synthetic-miro_nl-NL`, and so on for each language pair.
 
-Every dataset is fully synthetic: generated text paired with synthesised audio, laid out in the LJSpeech format common for TTS training data, with no studio sessions. Each is published under CC BY-NC-ND 4.0: you can use and share it for non-commercial purposes with attribution. Commercial use, and derivative datasets or voices, need a separate licence from us. The datasets hold plain text. Phonemization happens at training time, with eSpeak for most voices and with our own [G2P research for 900 languages](/blog/2026-01-15-grapheme-to-ipa-for-350-languages) for some newer ones.
+The audio of every dataset is fully synthetic: text paired with synthesised speech, laid out in the LJSpeech format common for TTS training data, with no studio sessions. Each is published under CC BY-NC-ND 4.0: you can use and share it for non-commercial purposes with attribution. Commercial use, and derivative datasets or voices, need a separate licence from us. The datasets hold plain text. Phonemization happens at training time, with eSpeak for most voices and with our own [G2P research for 900 languages](/blog/2026-01-15-grapheme-to-ipa-for-350-languages) for some newer ones.
 
 ## How the voice identity stays consistent across languages
 

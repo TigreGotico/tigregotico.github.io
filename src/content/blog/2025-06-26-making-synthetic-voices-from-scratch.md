@@ -18,7 +18,7 @@ A good offline TTS voice for European Portuguese did not exist. Studio recording
 
 ### The three-step pipeline
 
-**1. Generate synthetic speech pairs.** We use an existing TTS voice as a donor (any source that can produce intelligible audio) and run it over a large text corpus to produce thousands of audio/text pairs. The donor voice does not need to be high quality. It just needs to be coherent enough to learn from.
+**1. Generate synthetic speech pairs.** We use an existing TTS voice as a donor (any source that can produce intelligible audio) and run it over a large text corpus to produce more than a thousand audio/text pairs. The donor voice does not need to be high quality. It just needs to be coherent enough to learn from.
 
 **2. Apply voice conversion.** A voice-conversion step transforms the donor’s timbre into a new identity: a different gender, age, or character. The resulting audio sounds like the target voice, not the donor.
 

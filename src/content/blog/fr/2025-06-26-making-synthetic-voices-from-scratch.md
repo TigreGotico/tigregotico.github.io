@@ -19,7 +19,7 @@ Une bonne voix TTS hors ligne pour le portugais européen n'existait pas. L'enre
 
 ### Le pipeline en trois étapes
 
-**1. Générer des paires de parole synthétiques.** Nous utilisons une voix TTS existante comme donneuse (n'importe quelle source capable de produire un audio intelligible) et nous la faisons tourner sur un large corpus de texte pour produire des milliers de paires audio/texte. La voix donneuse n'a pas besoin d'être de haute qualité. Elle doit juste être suffisamment cohérente pour qu'on puisse en apprendre.
+**1. Générer des paires de parole synthétiques.** Nous utilisons une voix TTS existante comme donneuse (n'importe quelle source capable de produire un audio intelligible) et nous la faisons tourner sur un large corpus de texte pour produire plus d'un millier de paires audio/texte. La voix donneuse n'a pas besoin d'être de haute qualité. Elle doit juste être suffisamment cohérente pour qu'on puisse en apprendre.
 
 **2. Appliquer la conversion de voix.** Une étape de conversion de voix transforme le timbre de la donneuse en une nouvelle identité : un genre, un âge ou un personnage différent. L'audio obtenu ressemble à la voix cible, pas à la donneuse.
 

@@ -19,7 +19,7 @@ Een goede offline TTS-stem voor Europees Portugees bestond niet. Studio-opnames 
 
 ### De pijplijn in drie stappen
 
-**1. Genereer synthetische spraakparen.** We gebruiken een bestaande TTS-stem als donor (elke bron die verstaanbare audio kan produceren) en draaien die over een groot tekstcorpus om duizenden audio-/tekstparen te produceren. De donorstem hoeft niet van hoge kwaliteit te zijn. Hij hoeft alleen coherent genoeg te zijn om ervan te leren.
+**1. Genereer synthetische spraakparen.** We gebruiken een bestaande TTS-stem als donor (elke bron die verstaanbare audio kan produceren) en draaien die over een groot tekstcorpus om meer dan duizend audio-/tekstparen te produceren. De donorstem hoeft niet van hoge kwaliteit te zijn. Hij hoeft alleen coherent genoeg te zijn om ervan te leren.
 
 **2. Pas stemconversie toe.** Een stemconversiestap transformeert het timbre van de donor tot een nieuwe identiteit: een ander geslacht, andere leeftijd of ander personage. De resulterende audio klinkt als de doelstem, niet als de donor.
 
