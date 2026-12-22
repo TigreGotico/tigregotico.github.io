@@ -30,6 +30,13 @@ SKIP_HOSTS = {"localhost", "127.0.0.1", "example.com", "www.example.com"}
 BOT_HOSTS = ("linkedin.com", "twitter.com", "x.com", "facebook.com",
              "instagram.com", "medium.com", "reddit.com", "huggingface.co",
              "openai.com", "crunchbase.com", "t.me", "discord.com")
+# Exact URLs that fail for known, accepted reasons: they warn, not fail.
+WARN_URLS = {
+    # 400 to scripted clients; draft #191 replaces this link with the arXiv paper.
+    "https://ai.meta.com/research/no-language-left-behind/",
+    # 403; the bot-walls post cites this URL on purpose as a bot wall.
+    "https://www.progarchives.com/artist.asp?id=1",
+}
 URL_RE = re.compile(r"https?://[^\s<>\"'`\\)\]]+")
 TRAIL = ".,;:!?*_}"
 
@@ -53,7 +60,7 @@ def visible(node):
 def extract(path):
     text = open(path, encoding="utf-8").read()
     if path.endswith(".json"):
-        text = json.dumps(visible(json.loads(text)))
+        text = json.dumps(visible(json.loads(text)), ensure_ascii=False)
     urls = []
     for match in URL_RE.findall(text):
         url = match.rstrip(TRAIL)
@@ -113,6 +120,8 @@ def probe(url):
 def classify(url, status):
     if status is not None and status < 400:
         return "ok"
+    if status is not None and url in WARN_URLS:
+        return "warn"
     if status in (403, 429) and is_bot_host(host_of(url)):
         return "warn"
     return "fail"

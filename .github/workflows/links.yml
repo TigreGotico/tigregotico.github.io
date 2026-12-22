@@ -10,6 +10,8 @@ on:
       - "src/content/blog/*.md"
       - "src/content/pages/*.md"
       - "src/content/*.json"
+      - ".github/workflows/links.yml"
+      - "scripts/check-links.py"
 
 permissions:
   contents: read
@@ -32,4 +34,4 @@ jobs:
         run: |
           git diff --name-only --diff-filter=AM \
             "origin/${{ github.base_ref }}...HEAD" > changed.txt
-          xargs -a changed.txt python3 -I scripts/check-links.py
+          xargs -r -a changed.txt python3 -I scripts/check-links.py
