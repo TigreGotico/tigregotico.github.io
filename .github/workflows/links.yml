@@ -1,0 +1,41 @@
+name: Link check
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+  pull_request:
+    branches: [dev, master]
+    paths:
+      - "src/content/blog/*.md"
+      - "src/content/pages/*.md"
+      - "src/content/*.json"
+      - ".github/workflows/links.yml"
+      - "scripts/check-links.py"
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Check all links (schedule, manual run)
+        if: github.event_name != 'pull_request'
+        run: python3 -I scripts/check-links.py
+
+      - name: Check links in changed files (pull request)
+        if: github.event_name == 'pull_request'
+        run: |
+          git diff --name-only --diff-filter=AM \
+            "origin/${{ github.base_ref }}...HEAD" > changed.txt
+          # A change of the checker itself gets a real run on one small page.
+          if grep -qxE 'scripts/check-links\.py|\.github/workflows/links\.yml' changed.txt; then
+            echo src/content/pages/contact.md >> changed.txt
+          fi
+          xargs -r -a changed.txt python3 -I scripts/check-links.py
