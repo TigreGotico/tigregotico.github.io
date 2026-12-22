@@ -67,7 +67,7 @@ clean, rate = load_denoise("dpdfnet").denoise("noisy_call.wav")   # remove noise
 wide, _ = load_sr("lavasr").upscale(clean, rate)                  # extend to 48 kHz
 ```
 
-`load_denoise` 目前注册了十个降噪器（`dpdfnet`、`mossformer2`、`frcrn`、`mpsenet`、`gtcrn`、`cmgan`、`metadenoiser`、`mossformergan`、`voicefixer`、`deepfilternet`），模型大小从 0,54 MB 到 415 MB 不等，许可证也各不相同。`load_sr` 注册了七个带宽扩展器（`lavasr`、`novasr`、`flowhigh`、`hifiganbwe`、`apbwe`、`sidon`、`callenhancer`）。
+`load_denoise` 目前注册了十个降噪器（`dpdfnet`、`mossformer2`、`frcrn`、`mpsenet`、`gtcrn`、`cmgan`、`metadenoiser`、`mossformergan`、`voicefixer`、`deepfilternet`），模型大小从 0.54 MB 到 415 MB 不等，许可证也各不相同。`load_sr` 注册了七个带宽扩展器（`lavasr`、`novasr`、`flowhigh`、`hifiganbwe`、`apbwe`、`sidon`、`callenhancer`）。
 
 被全面超越的模型，即在每个测量维度上都被其他引擎击败的模型，仍然保留在注册表中，这样已发布的基准测试结果可以随时复现。
 

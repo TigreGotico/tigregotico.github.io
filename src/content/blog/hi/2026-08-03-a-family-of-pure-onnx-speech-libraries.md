@@ -103,7 +103,7 @@ wide, _ = load_sr("lavasr").upscale(clean, rate)                  # extend to 48
 
 `load_denoise` फ़िलहाल दस डिनॉइज़र रजिस्टर करता है (`dpdfnet`, `mossformer2`, `frcrn`,
 `mpsenet`, `gtcrn`, `cmgan`, `metadenoiser`, `mossformergan`, `voicefixer`,
-`deepfilternet`), जो 0,54 MB के मॉडल से 415 MB तक के हैं और अलग-अलग लाइसेंस के अंतर्गत हैं।
+`deepfilternet`), जो 0.54 MB के मॉडल से 415 MB तक के हैं और अलग-अलग लाइसेंस के अंतर्गत हैं।
 `load_sr` सात बैंडविड्थ एक्सटेंडर रजिस्टर करता है (`lavasr`, `novasr`, `flowhigh`,
 `hifiganbwe`, `apbwe`, `sidon`, `callenhancer`)।
 
