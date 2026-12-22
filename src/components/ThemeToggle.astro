@@ -1,16 +1,11 @@
 ---
-// Theme toggle. The no-flash inline script in Base.astro sets the initial
-// `dark` class before paint; this button flips it and persists the choice.
-//
-// Base.astro doesn't pass a `locale` prop down to this component, so the
-// locale is derived from the URL the same way Base.astro's own language
-// switcher does (matching a leading locale-segment prefix).
-import { ui, type Locale } from '../i18n';
+// Flips the `dark` class that Base.astro sets before paint, and persists the choice.
+// The locale comes from the URL because Base.astro passes no `locale` prop.
+import { ui, localePrefix, type Locale } from '../i18n';
 
 interface Props {
   locale?: Locale;
 }
-const localePrefix = /^\/(pt|es|de|nl|fr|it|ru|ar|fa|hi|zh|ko|ja)(?=\/|$)/;
 const detected = Astro.url.pathname.match(localePrefix)?.[1] as Locale | undefined;
 const { locale = detected ?? 'en' } = Astro.props;
 const t = ui[locale].a11y;
@@ -51,8 +46,7 @@ const t = ui[locale].a11y;
 </button>
 
 <script is:inline>
-  // The layout renders one toggle in the header and one in the mobile menu,
-  // and this script is inlined after each; it binds every toggle exactly once.
+  // Every toggle on the page inlines this script; each button is bound once.
   (function () {
     function sync() {
       var isDark = document.documentElement.classList.contains('dark');
