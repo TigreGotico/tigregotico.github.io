@@ -3,7 +3,7 @@ title: "面向 900 种语言的字素到 IPA 转换"
 description: "orthography2ipa 是一个纯数据、以语言学为根基的资源，它将拼写映射到 IPA，并为 900 种语言建模音素如何以音位变体的形式在语境中显现，其中 554 种有出处明确的描述，涵盖 20+ 个语系。它包含一个候选词格（lattice）、一个最大匹配（maximal-munch）分词器、音系与文字距离度量、方言谱系，以及一套经模式校验、引用至方言学文献的规范集——没有训练权重，完全可自托管。"
 date: 2026-01-15
 lang: zh
-updated: 2026-08-01
+updated: 2026-12-22
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
   - "G2P"
@@ -37,7 +37,7 @@ en.allophones["t"]   # ['t', 'tʰ', 'ʔ', 'ɾ']  — one phoneme, four realisati
 
 ## 每种语言携带的内容
 
-每种语言都是一个冻结的 `LanguageSpec` 数据类，它携带的远不止一份音素列表：字素（包括二合字母和三合字母）、一张音位变体映射、用于语境敏感覆盖（词首、元音间、/i/ 之前）的 **位置字素（positional graphemes）**、带权重的多祖先 **谱系（ancestry）**、跨词的 **连音规则（sandhi rules）**、一份可选的 **声调库存（tone inventory）**，以及来源信息——一个沿 `stub → skeleton → research → production` 递进的 `QualityTier`、一个 `ScriptType`（字母文字、辅音音素文字、元音附标文字，……），以及带页码定位的参考文献来源。
+每种语言都是一个冻结的 `LanguageSpec` 数据类，它携带的远不止一份音素列表：字素（包括二合字母和三合字母）、一张音位变体映射、用于语境敏感覆盖（词首、元音间、/i/ 之前）的 **位置字素（positional graphemes）**、带权重的多祖先 **谱系（ancestry）**、跨词的 **连音规则（sandhi rules）**、一份可选的 **声调库存（tone inventory）**，以及来源信息——一个沿 `stub → skeleton → research → production` 递进的 `QualityTier`、一个 `ScriptType`（字母文字、辅音音素文字、元音附标文字，……），以及参考文献来源，其中许多带有页码。
 
 纳入规则严格，值得直白地说明：**只有以官方正字法和有据可查的语法为根基的映射才会被纳入。任意的子串规则被排除在外。** 葡萄牙语的 ⟨lh⟩、德语的 ⟨sch⟩ 和英语的 ⟨th⟩ 被纳入，是因为它们是标准的正字法单位。方便但杜撰的启发式规则则不然。当某个规范声明了字素却没有明确的音位变体映射时，会推导出一张基线恒等映射——每个音素至少是它自身的表层显现——这样就不会有任何东西悄然消失。
 
@@ -52,7 +52,7 @@ pt_br.graphemes["t"]   # ['t', 't͡ʃ']  — palatalisation before /i/
 
 ## 不只是广，还要深入实地
 
-900 这个数字代表广度；深度才是工作的所在。lect 指某一特定的语言变体，例如一种方言或一种标准语体。规范会在方言学文献深入之处逐个方言（lect）地深入，而每一个都引用至那份文献并带有页码定位，而非从一张音素表中模式匹配得来。
+900 这个数字代表广度；深度才是工作的所在。lect 指某一特定的语言变体，例如一种方言或一种标准语体。规范会在方言学文献深入之处逐个方言（lect）地深入，而每一个都注明其来源，其中许多带有页码，而非从一张音素表中模式匹配得来。
 
 **伊比利亚** 的覆盖是最清晰的例子：为半岛上的语言提供了 **100+ 个规范**。西班牙的每一种罗曼语——卡斯蒂利亚语、加泰罗尼亚语/瓦伦西亚语、加利西亚语（RAG 规范与再融合派规范两者）、阿斯图里亚斯语、阿拉贡语及其河谷变体（Ansotano、Chistabín、Benasqués……）、埃斯特雷马杜拉语——外加巴斯克语、伊比利亚-罗曼克里奥尔语，以及大多数资源完全跳过的历史层次：**安达卢西阿拉伯语（Andalusi Arabic）** 和 **莫扎拉布语（Mozarabic）**。阿拉伯语一侧携带 **34 个方言变体**（从内志语和希贾兹语，到黎凡特语、马格里布语以及半岛各变体），卢西塔诺（葡萄牙语系）一侧则有 **46 个葡萄牙语及葡萄牙境内语言的方言**，细至 Rionorese、Guadramilese，以及米兰达语的各子方言。
 
@@ -96,7 +96,7 @@ d.allophone_sim               # allophone-overlap similarity
 
 可靠的 G2P“黄金标准”几乎不存在——大多数公开数据集是某个音素转换器自身输出被重新拿来当作参照，因此对它们取得低错误率仅意味着“与那个工具一致”，而非“正确”。我们对此直言不讳，并围绕它构建了一套验证方法论，而不是报告一个孤立的、讨好的数字。
 
-对于我们最看重的那些变体，黄金标准是 **人工撰写的，而非抓取的**：每个方言一套引擎锚定（engine-pinned）的句子集，在 **盲配对（blind pairs）** 中评判，对照 **带页码定位的文献** 仲裁，并通过 **修正类（correction classes）** 反馈回一个引擎反馈回路——引擎输出与修正形式之间的一处分歧，就是一条指向真实规范 bug 的线索。在引擎锚定的 TTS 黄金标准与一手文献佐证之间，共有 **数千行经过验证的数据**。这一框定刻意对来源保持诚实：在只有这些的地方是合成与文献仲裁的，而在有真正人工黄金标准的地方就是人工黄金标准——母语者撰写的米兰达语 `mirandese_g2p` 集、带页码定位的一手文献佐证，以及母语者贡献。准确性主张 **只** 对照人工黄金标准做出；对照引擎自身草稿取得的满分毫无意义。
+对于我们最看重的那些变体，黄金标准是 **人工撰写的，而非抓取的**：每个方言一套引擎锚定（engine-pinned）的句子集，在 **盲配对（blind pairs）** 中评判，对照 **每个规范所引用的文献** 仲裁，并通过 **修正类（correction classes）** 反馈回一个引擎反馈回路——引擎输出与修正形式之间的一处分歧，就是一条指向真实规范 bug 的线索。在引擎锚定的 TTS 黄金标准与一手文献佐证之间，共有 **数千行经过验证的数据**。这一框定刻意对来源保持诚实：在只有这些的地方是合成与文献仲裁的，而在有真正人工黄金标准的地方就是人工黄金标准——母语者撰写的米兰达语 `mirandese_g2p` 集、带页码定位的一手文献佐证，以及母语者贡献。准确性主张 **只** 对照人工黄金标准做出；对照引擎自身草稿取得的满分毫无意义。
 
 这些数字，应被当作方向性的，且始终引用至其来源（[`docs/scoreboard.md`](https://github.com/TigreGotico/orthography2ipa/blob/dev/docs/scoreboard.md)、[`docs/benchmarks.md`](https://github.com/TigreGotico/orthography2ipa/blob/dev/docs/benchmarks.md)，以及下游各仓库的基准文档）：
 
@@ -121,6 +121,6 @@ orthography2ipa distance es-ES it-IT --json
 
 整套规范集都经过模式校验——冻结的 pydantic 风格数据类、由一套完整性测试套件扫查，并由 `SCHEMA.md` 记录其结构。在静态表格确实无法表达规则之处，语言专属逻辑会围绕数据插入：音节切分器通过一个入口点（entry-point）组注册，而更重的引擎则在下游基于这套共享词格构建。
 
-没有一个不透明的模型在决定你用户的语言听起来如何。映射是可审计的，来源被引用至页码，而添加一种语言就是编写一个经校验的 JSON 文件——从 [`docs/contributing/spec_authoring.md`](https://github.com/TigreGotico/orthography2ipa/blob/dev/docs/contributing/spec_authoring.md) 和 [快速上手指南](https://github.com/TigreGotico/orthography2ipa/blob/dev/docs/guide/getting_started.md) 开始。对于任何构建 TTS、ASR 或语音 NLP，并拒绝将自己的音系外包给黑箱的人——以及希望它运行在自己硬件上的人——这正是关键所在。它采用 Apache 2.0 许可，可供你检查、扩展和自托管。
+没有一个不透明的模型在决定你用户的语言听起来如何。映射是可审计的，每个规范都注明其来源，而添加一种语言就是编写一个经校验的 JSON 文件——从 [`docs/contributing/spec_authoring.md`](https://github.com/TigreGotico/orthography2ipa/blob/dev/docs/contributing/spec_authoring.md) 和 [快速上手指南](https://github.com/TigreGotico/orthography2ipa/blob/dev/docs/guide/getting_started.md) 开始。对于任何构建 TTS、ASR 或语音 NLP，并拒绝将自己的音系外包给黑箱的人——以及希望它运行在自己硬件上的人——这正是关键所在。它采用 Apache 2.0 许可，可供你检查、扩展和自托管。
 
 在浏览器中试用：[orthography2ipa](https://huggingface.co/spaces/TigreGotico/orthography2ipa), [arbtok](https://huggingface.co/spaces/TigreGotico/arbtok), [tugaphone](https://huggingface.co/spaces/TigreGotico/tugaphone)。

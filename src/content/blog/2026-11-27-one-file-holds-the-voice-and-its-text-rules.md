@@ -200,8 +200,8 @@ output on all 5,000 words.
   symbols that it drops.
 - **No measurement on a small board.** The numbers above are from a laptop and a
   server.
-- **Most language specs are stubs.** o2i has 7,678 spec files. Eight are production
-  quality, and 6,571 are stubs.
+- **Most language specs are stubs.** o2i 10.3.3a2 has 7,672 spec files. Two are
+  production quality, and 6,564 are stubs.
 - **The rules still have defects.** On 7.133.1a3, en-GB "water" gives ˈwætə, not
   ˈwɔːtə. fr-FR "les amis" has no liaison yet. A fix to the data fixes it in Python and in every GGUF at once.
 
