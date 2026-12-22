@@ -32,7 +32,7 @@ Scraping-Code schreiben:
 2. **Wo sind die Daten?** Was legen die Sitemaps offen?
 3. **Wie ist die Website strukturiert?** Wie sieht die Link-Topologie aus?
 
-Genau das tut **[sitemapper](https://github.com/TigreGotico/sitemapper)**.
+Genau das tut **[sitemapper](https://github.com/LeMetadatarr/sitemapper)**.
 
 ## Passive Erkennung: robots.txt + Sitemaps
 

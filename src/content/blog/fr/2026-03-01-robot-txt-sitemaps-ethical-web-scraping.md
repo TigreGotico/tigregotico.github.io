@@ -32,7 +32,7 @@ avant d'écrire une seule ligne de code de scraping :
 2. **Où sont les données ?** Que révèlent les sitemaps ?
 3. **Comment le site est-il structuré ?** À quoi ressemble la topologie des liens ?
 
-C'est ce que fait **[sitemapper](https://github.com/TigreGotico/sitemapper)**.
+C'est ce que fait **[sitemapper](https://github.com/LeMetadatarr/sitemapper)**.
 
 ## Découverte passive : robots.txt + sitemaps
 

@@ -193,4 +193,4 @@ session.get(url)   # spreads load across IPs *and* uses a browser-compatible han
 [`unblock_requests`](https://github.com/TigreGotico/unblock_requests) と
 [`anon_requests`](https://github.com/TigreGotico/anon_requests)。
 
-これらのトランスポートは、私たちの**[音楽データベーススクレイパー](/ja/blog/2026-04-20-music-database-scrapers)**のすべてを支えています。スクレイパーを構築する前のサイト調査については、**[sitemapper](https://github.com/TigreGotico/sitemapper)** と **[robots.txt とサイトマップに関する記事](/ja/blog/2026-03-01-robot-txt-sitemaps-ethical-web-scraping)**をご覧ください。
+これらのトランスポートは、私たちの**[音楽データベーススクレイパー](/ja/blog/2026-04-20-music-database-scrapers)**のすべてを支えています。スクレイパーを構築する前のサイト調査については、**[sitemapper](https://github.com/LeMetadatarr/sitemapper)** と **[robots.txt とサイトマップに関する記事](/ja/blog/2026-03-01-robot-txt-sitemaps-ethical-web-scraping)**をご覧ください。

@@ -32,7 +32,7 @@ scrapingcode schrijft:
 2. **Waar staat de data?** Wat brengen de sitemaps naar boven?
 3. **Hoe is de site gestructureerd?** Hoe ziet de linktopologie eruit?
 
-Dat is wat **[sitemapper](https://github.com/TigreGotico/sitemapper)** doet.
+Dat is wat **[sitemapper](https://github.com/LeMetadatarr/sitemapper)** doet.
 
 ## Passieve ontdekking: robots.txt + sitemaps
 

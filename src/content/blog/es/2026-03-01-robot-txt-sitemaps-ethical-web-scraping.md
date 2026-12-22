@@ -32,7 +32,7 @@ sola línea de código de scraping:
 2. **¿Dónde están los datos?** ¿Qué exponen los sitemaps?
 3. **¿Cómo está estructurado el sitio?** ¿Qué aspecto tiene la topología de enlaces?
 
-Eso es lo que hace **[sitemapper](https://github.com/TigreGotico/sitemapper)**.
+Eso es lo que hace **[sitemapper](https://github.com/LeMetadatarr/sitemapper)**.
 
 ## Descubrimiento pasivo: robots.txt + sitemaps
 

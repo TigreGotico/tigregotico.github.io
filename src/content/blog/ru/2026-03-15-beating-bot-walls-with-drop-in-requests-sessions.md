@@ -192,4 +192,4 @@ TLS, полный стек ротации-плюс-решения или что-
 [`unblock_requests`](https://github.com/TigreGotico/unblock_requests) и
 [`anon_requests`](https://github.com/TigreGotico/anon_requests).
 
-Эти транспорты обеспечивают работу всех наших **[скраперов музыкальных баз данных](/ru/blog/2026-04-20-music-database-scrapers)**. Для разведки сайта перед тем, как строить любой скрапер, см. **[sitemapper](https://github.com/TigreGotico/sitemapper)** и **[статью про robots.txt и sitemaps](/ru/blog/2026-03-01-robot-txt-sitemaps-ethical-web-scraping)**.
+Эти транспорты обеспечивают работу всех наших **[скраперов музыкальных баз данных](/ru/blog/2026-04-20-music-database-scrapers)**. Для разведки сайта перед тем, как строить любой скрапер, см. **[sitemapper](https://github.com/LeMetadatarr/sitemapper)** и **[статью про robots.txt и sitemaps](/ru/blog/2026-03-01-robot-txt-sitemaps-ethical-web-scraping)**.

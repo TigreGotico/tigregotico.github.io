@@ -197,4 +197,4 @@ Toutes deux sont FOSS et auto-hébergeables :
 [`unblock_requests`](https://github.com/TigreGotico/unblock_requests) et
 [`anon_requests`](https://github.com/TigreGotico/anon_requests).
 
-Ces transports alimentent tous nos **[scrapers de bases de données musicales](/fr/blog/2026-04-20-music-database-scrapers)**. Pour la reconnaissance d'un site avant de construire tout scraper, voyez **[sitemapper](https://github.com/TigreGotico/sitemapper)** et l'**[article sur robots.txt et les sitemaps](/fr/blog/2026-03-01-robot-txt-sitemaps-ethical-web-scraping)**.
+Ces transports alimentent tous nos **[scrapers de bases de données musicales](/fr/blog/2026-04-20-music-database-scrapers)**. Pour la reconnaissance d'un site avant de construire tout scraper, voyez **[sitemapper](https://github.com/LeMetadatarr/sitemapper)** et l'**[article sur robots.txt et les sitemaps](/fr/blog/2026-03-01-robot-txt-sitemaps-ethical-web-scraping)**.

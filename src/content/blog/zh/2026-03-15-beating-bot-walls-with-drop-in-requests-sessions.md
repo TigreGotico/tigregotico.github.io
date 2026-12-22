@@ -166,4 +166,4 @@ IP——从头到尾保持一致，这对一个并不试图伪装成多个访客
 [`unblock_requests`](https://github.com/TigreGotico/unblock_requests) 和
 [`anon_requests`](https://github.com/TigreGotico/anon_requests)。
 
-这些传输方式驱动着我们所有的 **[音乐数据库爬虫](/zh/blog/2026-04-20-music-database-scrapers)**。在构建任何爬虫之前进行站点侦察，请参阅 **[sitemapper](https://github.com/TigreGotico/sitemapper)** 以及 **[关于 robots.txt 和 sitemaps 的文章](/zh/blog/2026-03-01-robot-txt-sitemaps-ethical-web-scraping)**。
+这些传输方式驱动着我们所有的 **[音乐数据库爬虫](/zh/blog/2026-04-20-music-database-scrapers)**。在构建任何爬虫之前进行站点侦察，请参阅 **[sitemapper](https://github.com/LeMetadatarr/sitemapper)** 以及 **[关于 robots.txt 和 sitemaps 的文章](/zh/blog/2026-03-01-robot-txt-sitemaps-ethical-web-scraping)**。

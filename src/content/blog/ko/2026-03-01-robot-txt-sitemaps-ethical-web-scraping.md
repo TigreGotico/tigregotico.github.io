@@ -25,7 +25,7 @@ draft: true
 2. **데이터는 어디에 있는가?** sitemap은 무엇을 드러내는가?
 3. **사이트는 어떻게 구성되어 있는가?** 링크 토폴로지는 어떤 모습인가?
 
-바로 이것이 **[sitemapper](https://github.com/TigreGotico/sitemapper)**가 하는 일입니다.
+바로 이것이 **[sitemapper](https://github.com/LeMetadatarr/sitemapper)**가 하는 일입니다.
 
 ## 수동적 발견: robots.txt + sitemap
 

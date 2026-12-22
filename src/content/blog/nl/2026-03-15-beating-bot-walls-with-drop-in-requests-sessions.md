@@ -191,4 +191,4 @@ Beide zijn FOSS en zelf-hostbaar:
 [`unblock_requests`](https://github.com/TigreGotico/unblock_requests) en
 [`anon_requests`](https://github.com/TigreGotico/anon_requests).
 
-Deze transporten drijven al onze **[muziekdatabase-scrapers](/nl/blog/2026-04-20-music-database-scrapers)** aan. Voor siteverkenning voordat je een scraper bouwt, zie **[sitemapper](https://github.com/TigreGotico/sitemapper)** en het **[artikel over robots.txt &amp; sitemaps](/nl/blog/2026-03-01-robot-txt-sitemaps-ethical-web-scraping)**.
+Deze transporten drijven al onze **[muziekdatabase-scrapers](/nl/blog/2026-04-20-music-database-scrapers)** aan. Voor siteverkenning voordat je een scraper bouwt, zie **[sitemapper](https://github.com/LeMetadatarr/sitemapper)** en het **[artikel over robots.txt &amp; sitemaps](/nl/blog/2026-03-01-robot-txt-sitemaps-ethical-web-scraping)**.
