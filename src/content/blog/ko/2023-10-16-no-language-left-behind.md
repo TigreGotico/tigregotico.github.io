@@ -52,7 +52,7 @@ FasterWhisper의 언어 분류 모델 크기는 설정할 수 있습니다:
 
 ## 텍스트 언어 번역
 
-[No Language Left Behind (NLLB)](https://ai.meta.com/research/no-language-left-behind/)는 200개 언어 간의 고품질 직접 번역을 위한 Meta의 오픈 소스 모델로, 아스투리아스어, 루간다어, 우르두어와 같은 저자원 언어도 포함합니다. 이 글의 제목은 그 이름에서 영감을 받았습니다.
+[No Language Left Behind (NLLB)](https://arxiv.org/abs/2207.04672)는 200개 언어 간의 고품질 직접 번역을 위한 Meta의 오픈 소스 모델로, 아스투리아스어, 루간다어, 우르두어와 같은 저자원 언어도 포함합니다. 이 글의 제목은 그 이름에서 영감을 받았습니다.
 
 [ovos-translate-plugin-nllb](https://github.com/OpenVoiceOS/ovos-translate-plugin-nllb)는 OVOS 내부에서 NLLB를 로컬로 실행합니다. Skill이 완전한 기본 언어 지원을 갖추는 데는 시간이 걸리지만, 이 플러그인이 있으면 사용자는 더 이상 기다릴 필요가 없습니다 — OVOS가 들어오는 발화와 나가는 응답을 실시간으로 번역하므로, 어떤 skill이든 그 200개 언어 중 어느 것으로든 작동합니다.
 
