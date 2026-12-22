@@ -118,10 +118,31 @@ const groups = order.map((name) => ({
       {' '}<a class="text-primary hover:underline" href="https://huggingface.co/collections/TigreGotico/phoonnx-tts-models" rel="noopener">Hugging Face</a>.
       A voice that works in Home Assistant has the piper format, and the
       {' '}<a class="text-primary hover:underline" href="https://www.home-assistant.io/voice_control/" rel="noopener">Home Assistant documentation</a>
-      {' '}explains how to add it. The page runs on
-      {' '}<a class="text-primary hover:underline" href="https://github.com/TigreGotico/phoonnx.js" rel="noopener">phoonnx.js</a>,
-      our open-source library for speech in the browser.
+      {' '}explains how to add it.
     </p>
+
+    <div class="card mt-6 text-sm">
+      <p class="display-3 text-base">Want to use phoonnx voices in your browser?</p>
+      <p class="mt-2 text-muted">
+        This whole demo is powered by
+        <a class="text-primary hover:underline" href="https://github.com/TigreGotico/phoonnx.js" rel="noopener"
+          ><code>phoonnx.js</code></a
+        >, our open-source library for in-browser VITS TTS with onnxruntime-web —
+        Unicode and espeak phonemizer paths, no server. The package is not on the npm
+        registry; each build is a prerelease on the
+        <a class="text-primary hover:underline" href="https://github.com/TigreGotico/phoonnx.js/releases" rel="noopener"
+          >releases page</a
+        >. Download the tarball into the <code>vendor</code> folder of your project,
+        then install it with <code>onnxruntime-web</code>:
+      </p>
+      <pre class="mt-3 overflow-x-auto rounded-lg border border-border bg-elevated p-3"><code>npm install ./vendor/phoonnx-&lt;version&gt;.tgz onnxruntime-web</code></pre>
+      <p class="mt-2 text-muted">
+        Source &amp; docs, with the full install steps:
+        <a class="text-primary hover:underline" href="https://github.com/TigreGotico/phoonnx.js/blob/dev/README.md#install" rel="noopener"
+          >README</a
+        >.
+      </p>
+    </div>
   </div>
 
   <script>
