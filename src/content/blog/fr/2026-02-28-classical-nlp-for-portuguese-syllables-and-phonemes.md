@@ -68,7 +68,7 @@ TugaPhone est honnête quant à ses limites : la couverture du lexique est plus 
 
 ### Le tableau plus large : orthography2ipa
 
-Le portugais n'est qu'une variété parmi bien d'autres, et le même patron d'ingénierie se généralise. [orthography2ipa](https://github.com/TigreGotico/orthography2ipa) est un paquet Python de données pures comportant des correspondances graphème→IPA et d'allophones linguistiquement motivées, couvrant 820 langues à travers plus de 20 familles linguistiques. Il trace une distinction nette dont tout système de G2P sérieux a besoin : une **carte de graphèmes** indique quels phonèmes une graphie *peut* représenter, tandis qu'une **carte d'allophones** indique comment un phonème *se réalise* effectivement dans un contexte donné. Les variétés régionales sont modélisées comme leurs propres spécifications, reliées par une filiation pondérée à ancêtres multiples, de sorte que les arbres dialectaux héritent de leurs parents au lieu de dupliquer les données.
+Le portugais n'est qu'une variété parmi bien d'autres, et le même patron d'ingénierie se généralise. [orthography2ipa](https://github.com/TigreGotico/orthography2ipa) est un paquet Python de données pures comportant des correspondances graphème→IPA et d'allophones linguistiquement motivées, avec des règles pour 900 langues à travers plus de 20 familles linguistiques. Il trace une distinction nette dont tout système de G2P sérieux a besoin : une **carte de graphèmes** indique quels phonèmes une graphie *peut* représenter, tandis qu'une **carte d'allophones** indique comment un phonème *se réalise* effectivement dans un contexte donné. Les variétés régionales sont modélisées comme leurs propres spécifications, reliées par une filiation pondérée à ancêtres multiples, de sorte que les arbres dialectaux héritent de leurs parents au lieu de dupliquer les données.
 
 C'est le même instinct qui sous-tend `pt-PT`, `pt-BR`, `pt-AO`, `pt-MZ` et `pt-TL` dans TugaPhone : traiter chaque variété lusophone sur ses propres termes, avec ses propres règles, et non comme une déviation d'un unique accent canonique. Les données sont déclaratives et la logique est mince et enfichable, si bien que vous pouvez lire les règles, citer leurs sources et faire confiance au résultat.
 
@@ -77,12 +77,12 @@ C'est le même instinct qui sous-tend `pt-PT`, `pt-BR`, `pt-AO`, `pt-MZ` et `pt-
 Tout ce qui figure ici est open source et installable dès aujourd'hui :
 
 ```bash
-pip install tugaphone
+pip install --pre tugaphone
 pip install git+https://github.com/TigreGotico/silabificador
 ```
 
 Pour les correspondances multilingues plus larges, voyez [orthography2ipa](https://github.com/TigreGotico/orthography2ipa). Déterministe, rapide, hors ligne et conçu pour toute l'ampleur du monde lusophone.
 
-Cette stack de phonétique portugaise s'appuie sur notre **[travail de graphème-vers-IPA pour 820 langues](/fr/blog/2026-01-15-grapheme-to-ipa-for-350-languages)**, formant l'épine dorsale phonétique du **[TTS qui tourne sur une patate](/fr/blog/2026-05-10-tts-that-runs-on-a-potato)** et des **[voix multilingues Miro & Dii](/fr/blog/2026-06-15-two-voices-every-language-miro-and-dii)**.
+Cette stack de phonétique portugaise s'appuie sur notre **[travail de graphème-vers-IPA pour 900 langues](/fr/blog/2026-01-15-grapheme-to-ipa-for-350-languages)**, formant l'épine dorsale phonétique du **[TTS qui tourne sur une patate](/fr/blog/2026-05-10-tts-that-runs-on-a-potato)** et des **[voix multilingues Miro & Dii](/fr/blog/2026-06-15-two-voices-every-language-miro-and-dii)**.
 
 Essayez-le dans le navigateur : [tugaphone](https://huggingface.co/spaces/TigreGotico/tugaphone), [silabificador](https://huggingface.co/spaces/TigreGotico/silabificador), [bifonia](https://huggingface.co/spaces/TigreGotico/bifonia), [orthography2ipa](https://huggingface.co/spaces/TigreGotico/orthography2ipa).

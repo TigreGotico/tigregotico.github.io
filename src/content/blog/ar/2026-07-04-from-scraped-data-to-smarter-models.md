@@ -12,7 +12,7 @@ tags:
   - "TTS"
   - "LLM"
   - "FOSS"
-draft: false
+draft: true
 ---
 
 نكتب كثيرًا عن *كيفية* استخراج البيانات — من

@@ -12,7 +12,7 @@ tags:
   - "LILACS"
   - "Open Source"
   - "Science"
-draft: false
+draft: true
 ---
 
 दो मैसेज आपके सपोर्�्ट क्यू में आते हैं।
