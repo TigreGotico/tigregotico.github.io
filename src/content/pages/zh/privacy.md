@@ -22,12 +22,15 @@ order: 7
 主机一样，GitHub 可能会记录标准的技术数据（IP 地址、用户代理）以运营和保护服务；详情请参阅
 [GitHub 隐私声明](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)。我们无法访问这些日志，也不保留任何副本。
 
-## 语音演示
+## 演示
 
-这个交互式[文本转语音演示](/demo)**完全在您的浏览器中运行**。您输入的任何内容都不会发送给我们。当您选择一个语音时，您的浏览器会从
-[Hugging Face](https://huggingface.co) 下载开放的模型文件，这受
-[Hugging Face 隐私政策](https://huggingface.co/privacy)约束。合成本身发生在您的设备上。
-演示还会从 jsDelivr CDN 加载 ONNX Runtime 引擎，受 [jsDelivr 隐私政策](https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net)约束。
+[语音和翻译演示](/demo)**完全在您的浏览器中运行**。您输入、说出或上传的任何内容都不会发送给我们或其他任何人。在您启动演示或播放示例音频之前，演示页面不会向其他网站请求任何内容。
+
+之后，您的浏览器会下载演示所需的文件。与任何网络服务器一样，以下服务会收到您的 IP 地址：
+
+- [Hugging Face](https://huggingface.co)：模型和部分示例音频。请参阅其[隐私政策](https://huggingface.co/privacy)。
+- jsDelivr：运行模型的软件。请参阅其[隐私政策](https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net)。
+- Python Package Index（pypi.org 和 files.pythonhosted.org）：部分演示的语言包。请参阅其[隐私声明](https://policies.python.org/pypi.org/Privacy-Notice/)。
 
 ## 电子邮件
 

@@ -29,14 +29,19 @@ secure the service; see the
 [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
 for details. We have no access to, and keep no copy of, those logs.
 
-## The voices demo
+## The demos
 
-The interactive [text-to-speech demo](/demo) runs **entirely in your browser**.
-Nothing you type is sent to us. When you pick a voice, your browser downloads
-the open model files from [Hugging Face](https://huggingface.co), which is
-subject to the [Hugging Face privacy policy](https://huggingface.co/privacy).
-Synthesis itself happens on your device.
-The demo also loads the ONNX Runtime engine from the jsDelivr CDN, which is subject to the [jsDelivr privacy policy](https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net).
+The [speech and translation demos](/demo) run **entirely in your browser**.
+Nothing you type, say or upload is sent to us or to anyone else. A demo page
+asks nothing from other sites until you start the demo or play an example clip.
+
+Your browser then downloads the files that the demo needs. These services
+receive your IP address, as any web server does:
+
+- [Hugging Face](https://huggingface.co): the models and some example clips. See its [privacy policy](https://huggingface.co/privacy).
+- jsDelivr: the software that runs the models. See its [privacy policy](https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net).
+- The Python Package Index (pypi.org and files.pythonhosted.org): the language
+  packages of some demos. See its [privacy notice](https://policies.python.org/pypi.org/Privacy-Notice/).
 
 ## Email
 

@@ -29,14 +29,18 @@ GitHub はサービスの運用と保護のために標準的な技術データ�
 [GitHub プライバシーステートメント](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
 をご覧ください。私たちはこれらのログにアクセスすることも、そのコピーを保持することもありません。
 
-## 音声デモ
+## デモ
 
-インタラクティブな[音声合成デモ](/demo)は、**完全にあなたのブラウザ内で**動作します。
-あなたが入力した内容が私たちに送信されることはありません。音声を選択すると、あなたのブラウザは
-[Hugging Face](https://huggingface.co) からオープンなモデルファイルをダウンロードします。これは
-[Hugging Face のプライバシーポリシー](https://huggingface.co/privacy)の対象となります。
-合成自体はあなたのデバイス上で行われます。
-デモは ONNX Runtime エンジンを jsDelivr CDN からも読み込みます。これには [jsDelivr のプライバシーポリシー](https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net) が適用されます。
+[音声と翻訳のデモ](/demo)は、**完全にあなたのブラウザ内で**動作します。
+あなたが入力、発話、アップロードした内容が、私たちや他の誰かに送信されることはありません。
+デモを開始するか例の音声を再生するまで、デモのページが他のサイトに何かを要求することはありません。
+
+その後、あなたのブラウザはデモに必要なファイルをダウンロードします。
+一般のウェブサーバーと同じように、次のサービスはあなたの IP アドレスを受け取ります。
+
+- [Hugging Face](https://huggingface.co): モデルと一部の例の音声。[プライバシーポリシー](https://huggingface.co/privacy)をご覧ください。
+- jsDelivr: モデルを実行するソフトウェア。[プライバシーポリシー](https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net)をご覧ください。
+- Python Package Index(pypi.org と files.pythonhosted.org): 一部のデモの言語パッケージ。[プライバシー通知](https://policies.python.org/pypi.org/Privacy-Notice/)をご覧ください。
 
 ## メール
 
