@@ -155,10 +155,10 @@ const palettes = [
 <script is:inline>
   (function () {
     // Both instances (desktop + mobile) emit this script; wire up once.
+    // The first run is before the mobile instance is parsed, so apply() queries again.
     if (window.__paletteSelectorInit) return;
     window.__paletteSelectorInit = true;
     var VALID = ['tiger', 'hivemind', 'noir', 'slop'];
-    var selectors = document.querySelectorAll('[data-palette-selector]');
 
     function current() {
       var p = document.documentElement.dataset.theme;
@@ -171,7 +171,7 @@ const palettes = [
       try {
         localStorage.setItem('palette', value);
       } catch (e) {}
-      selectors.forEach(function (root) {
+      document.querySelectorAll('[data-palette-selector]').forEach(function (root) {
         syncMarks(root, value);
       });
     }
@@ -268,6 +268,6 @@ const palettes = [
       syncMarks(root, current());
     }
 
-    selectors.forEach(init);
+    document.querySelectorAll('[data-palette-selector]').forEach(init);
   })();
 </script>
