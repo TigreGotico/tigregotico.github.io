@@ -74,7 +74,7 @@ for path in tok.ipa_beam("through", beam_width=8):
 このラティスは、下流のファミリー全体が構築の土台とする契約です。言語固有のエンジンは共有ラティスを消費し、静的なテーブルでは表現できない音韻論だけを追加することで、すべての消費者を同じ地に足のついたコアの上に保ちます。
 
 - **[arbtok](https://github.com/TigreGotico/arbtok)** は、ラティスの上にアラビア語 TTS の音韻論を構築し、太陽文字の同化、hamzat al-waṣl の脱落、重子音化、合字の処理を追加します — そして、無母音符号の方言テキストに欠けている短母音を復元する新規の **rawi-ラティス融合** を追加します。これは、自由な生成器を信頼するのではなく、要求された方言の許容に基づいて*アンサンブルの文字ごとの分布をスコアリング*します。
-- **[TugaPhone](https://github.com/TigreGotico/tugaphone)**、**mwl_phonemizer**（ミランダ語）、および **g2p_barranquenho** は、いずれもそのルゾフォニア変種のために同じ lattice-core を消費します。
+- **[TugaPhone](https://github.com/TigreGotico/tugaphone)**、**mwl_phonemizer**（ミランダ語、アーカイブ済み）、および **g2p_barranquenho**（アーカイブ済み）は、いずれもそのルゾフォニア変種のために同じ lattice-core を消費します。
 
 ## 言語間の距離を測定する
 

@@ -74,7 +74,7 @@ for path in tok.ipa_beam("through", beam_width=8):
 这个词格是整个下游家族赖以构建的契约。一个语言专属的引擎消费这套共享词格，只添加静态表格无法表达的音系，从而让每个消费者都停留在同一套有根基的核心之上：
 
 - **[arbtok](https://github.com/TigreGotico/arbtok)** 在这套词格之上构建阿拉伯语 TTS 音系，添加太阳字母同化、hamzat al-waṣl 的省略、gemination（重叠辅音）与连字处理——以及一种新颖的 **rawi-词格融合（rawi-lattice fusion）**，它通过 *在所请求方言的许可（licensing）下* 对一个集成模型的逐字符分布进行评分，来还原未标注元音符号的方言文本中缺失的短元音，而不是信任一个自由生成器。
-- **[TugaPhone](https://github.com/TigreGotico/tugaphone)**、**mwl_phonemizer**（米兰达语）和 **g2p_barranquenho** 都为其卢西塔诺变体消费同一套 lattice-core。
+- **[TugaPhone](https://github.com/TigreGotico/tugaphone)**、**mwl_phonemizer**（米兰达语，已归档）和 **g2p_barranquenho**（已归档） 都为其卢西塔诺变体消费同一套 lattice-core。
 
 ## 度量语言之间的距离
 
