@@ -15,7 +15,7 @@ draft: false
 
 > Questo articolo è stato originariamente pubblicato sul [blog di OpenVoiceOS](https://blog.openvoiceos.org/posts/2025-09-17-ovos_ha_dream_team)
 
-Home Assistant si occupa dell'automazione; OVOS si occupa della voce. Nessuno dei due cerca di essere l'altro. È questa divisione delle responsabilità a far funzionare la combinazione: le integrazioni dei dispositivi e il motore di automazione di HA in coppia con lo stack vocale flessibile e completamente locale di OVOS.
+Home Assistant si occupa dell'automazione; OVOS si occupa della voce. Nessuno dei due cerca di essere l'altro. È questa divisione delle responsabilità a far funzionare la combinazione: le integrazioni dei dispositivi e il motore di automazione di HA in coppia con lo stack vocale flessibile di OVOS, che può funzionare completamente in locale.
 
 Questo articolo illustra i tre livelli di integrazione: i ponti Wyoming per la pipeline vocale di HA, ovos-persona-server come agente conversazionale e HiveMind per esporre i dispositivi OVOS come entità native di HA.
 
@@ -30,7 +30,7 @@ Il protocollo Wyoming è l'interfaccia standard di HA per i servizi esterni di A
 * [Wyoming OVOS TTS](https://github.com/OpenVoiceOS/wyoming-ovos-tts): Consente a Home Assistant di pronunciare le risposte utilizzando le diverse opzioni vocali di OVOS.
 * [Wyoming OVOS Wakeword](https://github.com/OpenVoiceOS/wyoming-ovos-wakeword): Integra parole di attivazione personalizzate, permettendo al tuo Home Assistant di rispondere solo quando sente la frase di attivazione che hai scelto.
 
-Il progetto [OVOS Wyoming Docker](https://github.com/OpenVoiceOS/ovos-wyoming-docker) impacchetta questi servizi in modo che siano a un solo `docker compose up` di distanza.
+Il progetto [OVOS Wyoming Docker](https://github.com/OpenVoiceOS/ovos-wyoming-docker) contiene i Dockerfile e un file compose per questi servizi: crea le immagini con `./build.sh`, lascia in `docker-compose.yml` i servizi che ti servono, poi esegui `docker compose up`.
 
 ### TTS multilingue da progetti linguistici a finanziamento pubblico
 
@@ -59,7 +59,7 @@ In questa configurazione, Home Assistant passa il testo dell'utente a [ovos-pers
 
 ## OVOS con la Voice PE
 
-La [Home Assistant Voice Preview Edition](https://www.home-assistant.io/voice-pe) è un satellite hardware dedicato alla pipeline vocale di HA. Funziona con tutti i servizi Wyoming descritti sopra: basta puntarla verso una qualsiasi istanza attiva di wyoming-ovos-stt, wyoming-ovos-tts o wyoming-ovos-wakeword.
+La [Home Assistant Voice Preview Edition](https://www.home-assistant.io/voice-pe) è un satellite hardware dedicato alla pipeline vocale di HA. Funziona con i servizi di riconoscimento e sintesi vocale descritti sopra: basta puntarla verso una qualsiasi istanza attiva di wyoming-ovos-stt o wyoming-ovos-tts. Il suo firmware di serie rileva la wake word sul dispositivo, quindi non usa wyoming-ovos-wakeword.
 
 ![Configurazione della Home Assistant Voice Preview Edition](/blog/ovos-ha-dream-team/voice_pe_config.png)
 
@@ -109,7 +109,7 @@ I dispositivi OVOS compaiono anche come normali lettori multimediali in Home Ass
 
 ## Controllare le entità di Home Assistant da OVOS
 
-La skill [skill-homeassistant](https://github.com/OscillateLabsLLC/skill-homeassistant), mantenuta dalla comunità, dà a OVOS il controllo diretto sulle entità di Home Assistant tramite l'API REST di HA. Installala sul tuo dispositivo OVOS e potrai dire "accendi le luci del soggiorno" o "di' a Home Assistant di impostare il termostato a 21 gradi", tutto in locale, senza cloud.
+La skill [skill-homeassistant](https://github.com/OscillateLabsLLC/skill-homeassistant), mantenuta dalla comunità, dà a OVOS il controllo diretto sulle entità di Home Assistant tramite l'API REST di HA. Installala sul tuo dispositivo OVOS e potrai dire "accendi le luci del soggiorno" o "di' a Home Assistant di impostare il termostato a 21 gradi". Tutto resta in locale quando OVOS usa plugin vocali locali.
 
 -----
 

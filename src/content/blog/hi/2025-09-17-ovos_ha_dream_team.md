@@ -15,7 +15,7 @@ draft: false
 
 > यह ब्लॉग मूल रूप से [OpenVoiceOS blog](https://blog.openvoiceos.org/posts/2025-09-17-ovos_ha_dream_team) पर प्रकाशित हुआ था
 
-Home Assistant ऑटोमेशन संभालता है; OVOS आवाज़ संभालता है। न तो कोई दूसरे बनने की कोशिश करता है। जिम्मेदारियों का यही विभाजन इस संयोजन को कारगर बनाता है: HA के डिवाइस एकीकरण और ऑटोमेशन इंजन के साथ OVOS की लचीली, पूरी तरह लोकल वॉइस स्टैक।
+Home Assistant ऑटोमेशन संभालता है; OVOS आवाज़ संभालता है। न तो कोई दूसरे बनने की कोशिश करता है। जिम्मेदारियों का यही विभाजन इस संयोजन को कारगर बनाता है: HA के डिवाइस एकीकरण और ऑटोमेशन इंजन के साथ OVOS की लचीली वॉइस स्टैक, जो पूरी तरह लोकल चल सकती है।
 
 यह पोस्ट तीन एकीकरण परतों को कवर करती है: HA की वॉइस पाइपलाइन के लिए Wyoming ब्रिज, संवादात्मक एजेंट के रूप में ovos-persona-server, और OVOS उपकरणों को HA की नेटिव एंटिटी के रूप में प्रस्तुत करने के लिए HiveMind।
 
@@ -30,14 +30,14 @@ Wyoming प्रोटोकॉल बाहरी ASR, TTS और वेकव
 * [Wyoming OVOS TTS](https://github.com/OpenVoiceOS/wyoming-ovos-tts): Home Assistant को OVOS के विविध वॉइस विकल्पों का उपयोग करके प्रतिक्रियाएँ बोलने में सक्षम बनाएँ।
 * [Wyoming OVOS Wakeword](https://github.com/OpenVoiceOS/wyoming-ovos-wakeword): कस्टम वेकवर्ड एकीकृत करें, जिससे आपका Home Assistant सेटअप केवल तभी प्रतिक्रिया दे जब वह आपके चुने हुए ट्रिगर वाक्यांश को सुने।
 
-[OVOS Wyoming Docker](https://github.com/OpenVoiceOS/ovos-wyoming-docker) प्रोजेक्ट इन सेवाओं को इस तरह पैकेज करता है कि वे मात्र एक `docker compose up` की दूरी पर हों।
+[OVOS Wyoming Docker](https://github.com/OpenVoiceOS/ovos-wyoming-docker) प्रोजेक्ट में इन सेवाओं के लिए Dockerfile और एक compose फ़ाइल है: `./build.sh` से इमेज बनाएँ, `docker-compose.yml` में केवल अपनी ज़रूरत की सेवाएँ रखें, फिर `docker compose up` चलाएँ।
 
 ### सार्वजनिक रूप से वित्तपोषित भाषा परियोजनाओं से बहुभाषी TTS
 
 सुलभता में भाषाई सुलभता भी शामिल है। यह एकीकरण [**ILENIA**](https://proyectoilenia.es/demostradores-2025/prototipo-ovos/) जैसी परियोजनाओं से उच्च गुणवत्ता वाली, सार्वजनिक रूप से वित्तपोषित आवाज़ें व्यापक दर्शकों तक पहुँचाता है। Home Assistant उपयोगकर्ताओं को कैटलन और गैलिशियन जैसी भाषाओं के लिए स्वाभाविक-ध्वनि वाली आवाज़ें मिलती हैं, सीधे उन परियोजनाओं से जिन्होंने उन्हें बनाया।
 
 * **कैटलन के लिए Matxa TTS:** मल्टी-स्पीकर कैटलन आवाज़ें, जो [phoonnx](https://github.com/TigreGotico/phoonnx) प्लगइन के माध्यम से चलती हैं; यह संग्रहीत (archived) [`ovos-tts-plugin-matxa-multispeaker-cat`](https://github.com/OpenVoiceOS/ovos-tts-plugin-matxa-multispeaker-cat) की जगह लेता है।
-* **गैलिशियन के लिए NosTTS:** गैलिशियन आवाज़ें, जो भी phoonnx के माध्यम से चलती हैं; यह संग्रहीत (archived) [`ovos-tts-plugin-nos`](https://github.com/OpenVoiceOS/ovos-tts-plugin-nos) की जगह लेता है।
+* **गैलिशियन के लिए NosTTS:** गैलिशियन आवाज़ें; ये भी phoonnx के माध्यम से चलती हैं; यह संग्रहीत (archived) [`ovos-tts-plugin-nos`](https://github.com/OpenVoiceOS/ovos-tts-plugin-nos) की जगह लेता है।
 
 ![ILENIA logo](/blog/ovos-ha-dream-team/ilenia.png)
 
@@ -59,7 +59,7 @@ Wyoming प्रोटोकॉल बाहरी ASR, TTS और वेकव
 
 ## OVOS के साथ Voice PE
 
-[Home Assistant Voice Preview Edition](https://www.home-assistant.io/voice-pe) HA की वॉइस पाइपलाइन के लिए एक समर्पित हार्डवेयर सैटेलाइट है। यह ऊपर वर्णित सभी Wyoming सेवाओं के साथ काम करता है — इसे किसी भी चालू wyoming-ovos-stt, wyoming-ovos-tts, या wyoming-ovos-wakeword इंस्टेंस की ओर इंगित करें।
+[Home Assistant Voice Preview Edition](https://www.home-assistant.io/voice-pe) HA की वॉइस पाइपलाइन के लिए एक समर्पित हार्डवेयर सैटेलाइट है। यह ऊपर वर्णित स्पीच-टू-टेक्स्ट और टेक्स्ट-टू-स्पीच सेवाओं के साथ काम करता है — इसे किसी भी चालू wyoming-ovos-stt या wyoming-ovos-tts इंस्टेंस की ओर इंगित करें। इसका मूल फ़र्मवेयर वेकवर्ड को डिवाइस पर ही पहचानता है, इसलिए यह wyoming-ovos-wakeword का उपयोग नहीं करता।
 
 ![Configuring Home Assistant Voice Preview Edition](/blog/ovos-ha-dream-team/voice_pe_config.png)
 
@@ -109,7 +109,7 @@ OVOS उपकरण Home Assistant में मानक मीडिया �
 
 ## OVOS से Home Assistant एंटिटीज़ को नियंत्रित करना
 
-समुदाय द्वारा अनुरक्षित [skill-homeassistant](https://github.com/OscillateLabsLLC/skill-homeassistant) OVOS को HA REST API के माध्यम से Home Assistant एंटिटीज़ पर सीधा नियंत्रण देता है। इसे अपने OVOS उपकरण पर इंस्टॉल करें और आप कह सकते हैं "turn on the living room lights" या "tell Home Assistant to set the thermostat to 21 degrees" — पूरी तरह लोकल, कोई क्लाउड नहीं।
+समुदाय द्वारा अनुरक्षित [skill-homeassistant](https://github.com/OscillateLabsLLC/skill-homeassistant) OVOS को HA REST API के माध्यम से Home Assistant एंटिटीज़ पर सीधा नियंत्रण देता है। इसे अपने OVOS उपकरण पर इंस्टॉल करें और आप कह सकते हैं "turn on the living room lights" या "tell Home Assistant to set the thermostat to 21 degrees" — यह तब पूरी तरह लोकल रहता है जब OVOS लोकल स्पीच प्लगइन का उपयोग करता है।
 
 -----
 

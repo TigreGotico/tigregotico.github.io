@@ -15,7 +15,7 @@ draft: false
 
 > Dieser Blogbeitrag wurde ursprünglich im [OpenVoiceOS-Blog](https://blog.openvoiceos.org/posts/2025-09-17-ovos_ha_dream_team) veröffentlicht
 
-Home Assistant übernimmt die Automatisierung. OVOS übernimmt die Sprache. Keines versucht, das andere zu sein. Genau diese Aufteilung der Zuständigkeiten lässt die Kombination funktionieren: die Geräteintegrationen und die Automatisierungs-Engine von HA zusammen mit dem flexiblen, vollständig lokalen Sprach-Stack von OVOS.
+Home Assistant übernimmt die Automatisierung. OVOS übernimmt die Sprache. Keines versucht, das andere zu sein. Genau diese Aufteilung der Zuständigkeiten lässt die Kombination funktionieren: die Geräteintegrationen und die Automatisierungs-Engine von HA zusammen mit dem flexiblen Sprach-Stack von OVOS, der vollständig lokal laufen kann.
 
 Dieser Beitrag behandelt die drei Integrationsebenen: Wyoming-Brücken für die Sprachpipeline von HA, ovos-persona-server als Konversationsagent und HiveMind, um OVOS-Geräte als native HA-Entitäten sichtbar zu machen.
 
@@ -30,7 +30,7 @@ Das Wyoming-Protokoll ist die Standardschnittstelle von HA für externe ASR-, TT
 * [Wyoming OVOS TTS](https://github.com/OpenVoiceOS/wyoming-ovos-tts): Ermöglicht es Home Assistant, Antworten mit den vielfältigen Stimmoptionen von OVOS zu sprechen.
 * [Wyoming OVOS Wakeword](https://github.com/OpenVoiceOS/wyoming-ovos-wakeword): Integriert benutzerdefinierte Wakewords, sodass Ihre Home-Assistant-Installation nur reagiert, wenn sie die von Ihnen gewählte Auslösephrase hört.
 
-Das Projekt [OVOS Wyoming Docker](https://github.com/OpenVoiceOS/ovos-wyoming-docker) paketiert diese Dienste, sodass sie nur ein `docker compose up` entfernt sind.
+Das Projekt [OVOS Wyoming Docker](https://github.com/OpenVoiceOS/ovos-wyoming-docker) enthält die Dockerfiles und eine Compose-Datei für diese Dienste: Bauen Sie die Images mit `./build.sh`, behalten Sie in `docker-compose.yml` die Dienste, die Sie brauchen, und führen Sie dann `docker compose up` aus.
 
 ### Mehrsprachige TTS aus öffentlich finanzierten Sprachprojekten
 
@@ -59,7 +59,7 @@ In dieser Konfiguration übergibt Home Assistant den Text des Nutzers an den [ov
 
 ## OVOS mit der Voice PE
 
-Die [Home Assistant Voice Preview Edition](https://www.home-assistant.io/voice-pe) ist ein dedizierter Hardware-Satellit für die Sprachpipeline von HA. Sie funktioniert mit allen oben beschriebenen Wyoming-Diensten: Richten Sie sie einfach auf eine beliebige laufende Instanz von wyoming-ovos-stt, wyoming-ovos-tts oder wyoming-ovos-wakeword.
+Die [Home Assistant Voice Preview Edition](https://www.home-assistant.io/voice-pe) ist ein dedizierter Hardware-Satellit für die Sprachpipeline von HA. Sie funktioniert mit den oben beschriebenen Diensten für Spracherkennung und Sprachsynthese: Richten Sie sie auf eine beliebige laufende Instanz von wyoming-ovos-stt oder wyoming-ovos-tts. Ihre Standard-Firmware erkennt das Wakeword auf dem Gerät, deshalb verwendet sie wyoming-ovos-wakeword nicht.
 
 ![Konfiguration der Home Assistant Voice Preview Edition](/blog/ovos-ha-dream-team/voice_pe_config.png)
 
@@ -109,7 +109,7 @@ OVOS-Geräte erscheinen auch als normale Media Player in Home Assistant, sodass 
 
 ## Home-Assistant-Entitäten von OVOS aus steuern
 
-Der von der Gemeinschaft gepflegte [skill-homeassistant](https://github.com/OscillateLabsLLC/skill-homeassistant) gibt OVOS über die HA-REST-API direkte Kontrolle über Home-Assistant-Entitäten. Installieren Sie ihn auf Ihrem OVOS-Gerät, und Sie können sagen "schalte das Wohnzimmerlicht ein" oder "sag Home Assistant, es soll das Thermostat auf 21 Grad stellen", vollständig lokal und ohne Cloud.
+Der von der Gemeinschaft gepflegte [skill-homeassistant](https://github.com/OscillateLabsLLC/skill-homeassistant) gibt OVOS über die HA-REST-API direkte Kontrolle über Home-Assistant-Entitäten. Installieren Sie ihn auf Ihrem OVOS-Gerät, und Sie können sagen "schalte das Wohnzimmerlicht ein" oder "sag Home Assistant, es soll das Thermostat auf 21 Grad stellen". Das läuft vollständig lokal, wenn OVOS lokale Sprach-Plugins verwendet.
 
 -----
 

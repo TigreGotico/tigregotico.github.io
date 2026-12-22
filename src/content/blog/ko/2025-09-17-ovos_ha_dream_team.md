@@ -15,7 +15,7 @@ draft: false
 
 > 이 글은 원래 [OpenVoiceOS 블로그](https://blog.openvoiceos.org/posts/2025-09-17-ovos_ha_dream_team)에 게시되었습니다
 
-Home Assistant는 자동화를 담당하고, OVOS는 음성을 담당합니다. 어느 쪽도 상대방이 되려고 하지 않습니다. 이러한 책임의 분담이 바로 이 조합이 작동하는 이유입니다: HA의 기기 통합 및 자동화 엔진이 OVOS의 유연하고 완전히 로컬인 음성 스택과 짝을 이룹니다.
+Home Assistant는 자동화를 담당하고, OVOS는 음성을 담당합니다. 어느 쪽도 상대방이 되려고 하지 않습니다. 이러한 책임의 분담이 바로 이 조합이 작동하는 이유입니다: HA의 기기 통합 및 자동화 엔진이 완전히 로컬로 실행할 수 있는 OVOS의 유연한 음성 스택과 짝을 이룹니다.
 
 이 글에서는 세 가지 통합 계층을 다룹니다: HA의 음성 파이프라인을 위한 Wyoming 브리지, 대화형 에이전트로서의 ovos-persona-server, 그리고 OVOS 기기를 네이티브 HA 엔티티로 노출하는 HiveMind입니다.
 
@@ -30,7 +30,7 @@ Wyoming 프로토콜은 외부 ASR, TTS, 웨이크워드 서비스를 위한 HA�
 * [Wyoming OVOS TTS](https://github.com/OpenVoiceOS/wyoming-ovos-tts): Home Assistant가 OVOS의 다양한 음성 옵션을 사용하여 응답을 말할 수 있게 합니다.
 * [Wyoming OVOS Wakeword](https://github.com/OpenVoiceOS/wyoming-ovos-wakeword): 사용자 지정 웨이크워드를 통합하여, Home Assistant 설정이 선택한 트리거 문구를 들었을 때만 응답하도록 합니다.
 
-[OVOS Wyoming Docker](https://github.com/OpenVoiceOS/ovos-wyoming-docker) 프로젝트는 이러한 서비스를 패키징하여 `docker compose up` 한 번으로 사용할 수 있게 합니다.
+[OVOS Wyoming Docker](https://github.com/OpenVoiceOS/ovos-wyoming-docker) 프로젝트에는 이러한 서비스를 위한 Dockerfile과 compose 파일이 있습니다. `./build.sh`로 이미지를 빌드하고, `docker-compose.yml`에 필요한 서비스만 남긴 다음 `docker compose up`을 실행하세요.
 
 ### 공적 자금 지원 언어 프로젝트의 다국어 TTS
 
@@ -59,7 +59,7 @@ Wyoming 프로토콜은 외부 ASR, TTS, 웨이크워드 서비스를 위한 HA�
 
 ## Voice PE와 함께하는 OVOS
 
-[Home Assistant Voice Preview Edition](https://www.home-assistant.io/voice-pe)은 HA의 음성 파이프라인을 위한 전용 하드웨어 새틀라이트입니다. 위에서 설명한 모든 Wyoming 서비스와 함께 작동합니다 — 실행 중인 wyoming-ovos-stt, wyoming-ovos-tts, wyoming-ovos-wakeword 인스턴스 중 아무 것이나 가리키면 됩니다.
+[Home Assistant Voice Preview Edition](https://www.home-assistant.io/voice-pe)은 HA의 음성 파이프라인을 위한 전용 하드웨어 새틀라이트입니다. 위에서 설명한 음성 인식 및 음성 합성 서비스와 함께 작동합니다 — 실행 중인 wyoming-ovos-stt 또는 wyoming-ovos-tts 인스턴스를 가리키면 됩니다. 기본 펌웨어가 기기에서 직접 호출어를 감지하므로 wyoming-ovos-wakeword는 사용하지 않습니다.
 
 ![Home Assistant Voice Preview Edition 구성](/blog/ovos-ha-dream-team/voice_pe_config.png)
 
@@ -109,7 +109,7 @@ OVOS 기기는 또한 Home Assistant에서 표준 미디어 플레이어로 표�
 
 ## OVOS에서 Home Assistant 엔티티 제어하기
 
-커뮤니티가 유지 관리하는 [skill-homeassistant](https://github.com/OscillateLabsLLC/skill-homeassistant)는 HA REST API를 통해 OVOS에 Home Assistant 엔티티에 대한 직접 제어 권한을 부여합니다. OVOS 기기에 설치하면 "거실 조명 켜줘" 또는 "Home Assistant에게 온도 조절기를 21도로 설정하라고 해"라고 말할 수 있습니다 — 완전히 로컬이며 클라우드가 없습니다.
+커뮤니티가 유지 관리하는 [skill-homeassistant](https://github.com/OscillateLabsLLC/skill-homeassistant)는 HA REST API를 통해 OVOS에 Home Assistant 엔티티에 대한 직접 제어 권한을 부여합니다. OVOS 기기에 설치하면 "거실 조명 켜줘" 또는 "Home Assistant에게 온도 조절기를 21도로 설정하라고 해"라고 말할 수 있습니다 — OVOS가 로컬 음성 플러그인을 사용하면 완전히 로컬로 작동합니다.
 
 -----
 

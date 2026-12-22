@@ -15,7 +15,7 @@ draft: false
 
 > Эта статья была первоначально опубликована в [блоге OpenVoiceOS](https://blog.openvoiceos.org/posts/2025-09-17-ovos_ha_dream_team)
 
-Home Assistant отвечает за автоматизацию; OVOS отвечает за голос. Ни один из них не пытается быть другим. Именно это разделение обязанностей и делает связку работоспособной: интеграции устройств и движок автоматизации HA в паре с гибким, полностью локальным голосовым стеком OVOS.
+Home Assistant отвечает за автоматизацию; OVOS отвечает за голос. Ни один из них не пытается быть другим. Именно это разделение обязанностей и делает связку работоспособной: интеграции устройств и движок автоматизации HA в паре с гибким голосовым стеком OVOS, который может работать полностью локально.
 
 В этой статье рассматриваются три слоя интеграции: мосты Wyoming для голосового конвейера HA, ovos-persona-server в роли разговорного агента и HiveMind для отображения устройств OVOS как нативных сущностей HA.
 
@@ -30,7 +30,7 @@ Home Assistant отвечает за автоматизацию; OVOS отвеч
 * [Wyoming OVOS TTS](https://github.com/OpenVoiceOS/wyoming-ovos-tts): позволяет Home Assistant озвучивать ответы, используя разнообразные голосовые варианты OVOS.
 * [Wyoming OVOS Wakeword](https://github.com/OpenVoiceOS/wyoming-ovos-wakeword): интегрирует пользовательские слова активации, позволяя вашей установке Home Assistant реагировать только когда она слышит выбранную вами триггерную фразу.
 
-Проект [OVOS Wyoming Docker](https://github.com/OpenVoiceOS/ovos-wyoming-docker) упаковывает эти сервисы так, что до них — один `docker compose up`.
+В проекте [OVOS Wyoming Docker](https://github.com/OpenVoiceOS/ovos-wyoming-docker) есть файлы Dockerfile и compose-файл для этих сервисов: соберите образы командой `./build.sh`, оставьте в `docker-compose.yml` нужные сервисы и выполните `docker compose up`.
 
 ### Многоязычный TTS из публично финансируемых языковых проектов
 
@@ -59,7 +59,7 @@ Home Assistant отвечает за автоматизацию; OVOS отвеч
 
 ## OVOS с Voice PE
 
-[Home Assistant Voice Preview Edition](https://www.home-assistant.io/voice-pe) — это выделенный аппаратный сателлит для голосового конвейера HA. Он работает со всеми описанными выше сервисами Wyoming — направьте его на любой запущенный экземпляр wyoming-ovos-stt, wyoming-ovos-tts или wyoming-ovos-wakeword.
+[Home Assistant Voice Preview Edition](https://www.home-assistant.io/voice-pe) — это выделенный аппаратный сателлит для голосового конвейера HA. Он работает с описанными выше сервисами распознавания и синтеза речи — направьте его на любой запущенный экземпляр wyoming-ovos-stt или wyoming-ovos-tts. Его штатная прошивка распознаёт слово активации на самом устройстве, поэтому wyoming-ovos-wakeword он не использует.
 
 ![Настройка Home Assistant Voice Preview Edition](/blog/ovos-ha-dream-team/voice_pe_config.png)
 
@@ -109,7 +109,7 @@ HiveMind также позволяет вашим устройствам OVOS в
 
 ## Управление сущностями Home Assistant из OVOS
 
-Поддерживаемый сообществом [skill-homeassistant](https://github.com/OscillateLabsLLC/skill-homeassistant) даёт OVOS прямое управление сущностями Home Assistant через REST API HA. Установите его на ваше устройство OVOS, и вы сможете сказать «включи свет в гостиной» или «скажи Home Assistant установить термостат на 21 градус» — полностью локально, без облака.
+Поддерживаемый сообществом [skill-homeassistant](https://github.com/OscillateLabsLLC/skill-homeassistant) даёт OVOS прямое управление сущностями Home Assistant через REST API HA. Установите его на ваше устройство OVOS, и вы сможете сказать «включи свет в гостиной» или «скажи Home Assistant установить термостат на 21 градус» — полностью локально, если OVOS использует локальные речевые плагины.
 
 -----
 

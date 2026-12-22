@@ -53,7 +53,7 @@ FasterWhisper's language classifier model size is configurable:
 
 [No Language Left Behind (NLLB)](https://arxiv.org/abs/2207.04672) is Meta's model for high-quality direct translation between 200 languages, including low-resource languages like Asturian, Luganda, and Urdu. Its code is open source. Its weights are under CC BY-NC 4.0, which does not allow commercial use. That name inspired this post.
 
-The [ovos-translate-plugin-nllb](https://github.com/OpenVoiceOS/ovos-translate-plugin-nllb) runs NLLB locally inside OVOS. Skills are slow to gain full native-language support. With this plugin, users don't have to wait: OVOS translates incoming utterances and outgoing responses on the fly, so any skill works in any of those 200 languages.
+The [ovos-translate-plugin-nllb](https://github.com/OpenVoiceOS/ovos-translate-plugin-nllb) runs NLLB locally inside OVOS. Skills are slow to gain full native-language support. Together with the bidirectional translation plugin described below, users don't have to wait: OVOS translates incoming utterances and outgoing responses on the fly, so skills work in most of those 200 languages.
 
 For lower-powered hardware, [ovos-translate-server-plugin](https://github.com/OpenVoiceOS/ovos-translate-server-plugin) offloads translation to a remote server. Public servers are listed out of the box, but self-hosting is strongly recommended for privacy. Using a public server means trusting its operator with all your utterances.
 
@@ -77,7 +77,7 @@ Translation plugins of note:
 
 The [OVOS Bidirectional Translation plugin](https://github.com/OpenVoiceOS/ovos-bidirectional-translation-plugin/tree/dev) ties detection and translation together with two pipeline stages: an **Utterance Transformer** (translates incoming text into OVOS's configured language) and a **Dialog Transformer** (translates the response back into the user's original language).
 
-Optional `verify_lang` mode cross-checks the detected text language against the session language. This is useful on chat platforms where a single OVOS instance serves multilingual users. It requires a [language detection module](https://openvoiceos.github.io/ovos-technical-manual/lang_support/) configured in `language.detection_module` and a translation plugin (`ovos-translate-plugin-nllb` for local or `ovos-translate-plugin-server` for remote).
+Optional `verify_lang` mode cross-checks the detected text language against the session language. This is useful on chat platforms where a single OVOS instance serves multilingual users. It requires a [language detection module](https://openvoiceos.github.io/ovos-technical-manual/350-translation_plugins/) configured in `language.detection_module` and a translation plugin (`ovos-translate-plugin-nllb` for local or `ovos-translate-plugin-server` for remote).
 
 ### Configuration
 
@@ -103,6 +103,6 @@ Each component is independently useful, but they compose cleanly:
 2. Utterance translation converts non-native utterances into the assistant's configured language before skill matching.
 3. Dialog translation translates the assistant's response back to the user's language before TTS.
 
-The result: OVOS can take a text request in any of NLLB's 200 languages and answer in the same language, without the skills themselves needing translations. A spoken request also needs an ASR plugin and a TTS voice for that language.
+The result: OVOS can take a text request in most of NLLB's 200 languages and answer in the same language, without the skills themselves needing translations. A spoken request also needs an ASR plugin and a TTS voice for that language.
 
 Contributions and skill translations are welcome at [OpenVoiceOS on GitHub](https://github.com/OpenVoiceOS).

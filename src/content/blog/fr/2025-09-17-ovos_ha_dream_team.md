@@ -15,7 +15,7 @@ draft: false
 
 > Cet article a été initialement publié sur le [blog d'OpenVoiceOS](https://blog.openvoiceos.org/posts/2025-09-17-ovos_ha_dream_team)
 
-Home Assistant gère l'automatisation. OVOS gère la voix. Aucun ne cherche à être l'autre. C'est cette répartition des responsabilités qui fait fonctionner la combinaison : les intégrations d'appareils et le moteur d'automatisation de HA associés à la stack vocale flexible et entièrement locale d'OVOS.
+Home Assistant gère l'automatisation. OVOS gère la voix. Aucun ne cherche à être l'autre. C'est cette répartition des responsabilités qui fait fonctionner la combinaison : les intégrations d'appareils et le moteur d'automatisation de HA associés à la stack vocale flexible d'OVOS, qui peut fonctionner entièrement en local.
 
 Cet article couvre les trois couches d'intégration : les ponts Wyoming pour le pipeline vocal de HA, ovos-persona-server comme agent conversationnel, et HiveMind pour exposer les appareils OVOS en tant qu'entités natives de HA.
 
@@ -30,7 +30,7 @@ Le protocole Wyoming est l'interface standard de HA pour les services externes d
 * [Wyoming OVOS TTS](https://github.com/OpenVoiceOS/wyoming-ovos-tts) : permet à Home Assistant d'énoncer les réponses en utilisant les diverses options de voix d'OVOS.
 * [Wyoming OVOS Wakeword](https://github.com/OpenVoiceOS/wyoming-ovos-wakeword) : intègre des mots d'activation personnalisés, permettant à votre configuration Home Assistant de répondre uniquement lorsqu'elle entend la phrase de déclenchement que vous avez choisie.
 
-Le projet [OVOS Wyoming Docker](https://github.com/OpenVoiceOS/ovos-wyoming-docker) empaquette ces services de sorte qu'ils ne soient qu'à un `docker compose up` de distance.
+Le projet [OVOS Wyoming Docker](https://github.com/OpenVoiceOS/ovos-wyoming-docker) contient les Dockerfiles et un fichier compose pour ces services : construisez les images avec `./build.sh`, gardez dans `docker-compose.yml` les services dont vous avez besoin, puis lancez `docker compose up`.
 
 ### TTS multilingue issu de projets linguistiques financés publiquement
 
@@ -59,7 +59,7 @@ Dans cette configuration, Home Assistant transmet le texte de l'utilisateur au [
 
 ## OVOS avec le Voice PE
 
-La [Home Assistant Voice Preview Edition](https://www.home-assistant.io/voice-pe) est un satellite matériel dédié au pipeline vocal de HA. Elle fonctionne avec tous les services Wyoming décrits ci-dessus : pointez-la vers n'importe quelle instance en cours d'exécution de wyoming-ovos-stt, wyoming-ovos-tts ou wyoming-ovos-wakeword.
+La [Home Assistant Voice Preview Edition](https://www.home-assistant.io/voice-pe) est un satellite matériel dédié au pipeline vocal de HA. Elle fonctionne avec les services de reconnaissance et de synthèse vocales décrits ci-dessus : pointez-la vers n'importe quelle instance en cours d'exécution de wyoming-ovos-stt ou wyoming-ovos-tts. Son firmware d'origine détecte le mot d'activation sur l'appareil, elle n'utilise donc pas wyoming-ovos-wakeword.
 
 ![Configuration de la Home Assistant Voice Preview Edition](/blog/ovos-ha-dream-team/voice_pe_config.png)
 
@@ -109,7 +109,7 @@ Les appareils OVOS apparaissent également comme des lecteurs multimédias stand
 
 ## Contrôler les entités Home Assistant depuis OVOS
 
-La skill [skill-homeassistant](https://github.com/OscillateLabsLLC/skill-homeassistant), maintenue par la communauté, donne à OVOS un contrôle direct sur les entités de Home Assistant via l'API REST de HA. Installez-la sur votre appareil OVOS et vous pourrez dire « allume les lumières du salon » ou « dis à Home Assistant de régler le thermostat à 21 degrés », entièrement en local, sans aucun cloud impliqué.
+La skill [skill-homeassistant](https://github.com/OscillateLabsLLC/skill-homeassistant), maintenue par la communauté, donne à OVOS un contrôle direct sur les entités de Home Assistant via l'API REST de HA. Installez-la sur votre appareil OVOS et vous pourrez dire « allume les lumières du salon » ou « dis à Home Assistant de régler le thermostat à 21 degrés ». Tout reste en local lorsque OVOS utilise des plugins vocaux locaux.
 
 -----
 

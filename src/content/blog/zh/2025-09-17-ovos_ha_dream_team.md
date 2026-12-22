@@ -15,7 +15,7 @@ draft: false
 
 > 本博客最初发表于 [OpenVoiceOS 博客](https://blog.openvoiceos.org/posts/2025-09-17-ovos_ha_dream_team)
 
-Home Assistant 负责自动化，OVOS 负责语音。两者都不试图成为对方。正是这种职责划分让这一组合得以运转：HA 的设备集成和自动化引擎，搭配 OVOS 灵活、完全本地的语音栈。
+Home Assistant 负责自动化，OVOS 负责语音。两者都不试图成为对方。正是这种职责划分让这一组合得以运转：HA 的设备集成和自动化引擎，搭配 OVOS 灵活且可完全本地运行的语音栈。
 
 本文介绍三个集成层：面向 HA 语音流水线的 Wyoming 桥接、作为对话代理的 ovos-persona-server，以及将 OVOS 设备呈现为原生 HA 实体的 HiveMind。
 
@@ -30,7 +30,7 @@ Wyoming 协议是 HA 用于对接外部 ASR、TTS 和唤醒词服务的标准接
 * [Wyoming OVOS TTS](https://github.com/OpenVoiceOS/wyoming-ovos-tts)：让 Home Assistant 使用 OVOS 丰富多样的语音选项来朗读响应。
 * [Wyoming OVOS Wakeword](https://github.com/OpenVoiceOS/wyoming-ovos-wakeword)：集成自定义唤醒词，让你的 Home Assistant 配置仅在听到你所选择的触发短语时才响应。
 
-[OVOS Wyoming Docker](https://github.com/OpenVoiceOS/ovos-wyoming-docker) 项目将这些服务打包，因此只需一条 `docker compose up` 即可运行。
+[OVOS Wyoming Docker](https://github.com/OpenVoiceOS/ovos-wyoming-docker) 项目提供了这些服务的 Dockerfile 和一个 compose 文件：用 `./build.sh` 构建镜像，在 `docker-compose.yml` 中保留你需要的服务，然后运行 `docker compose up`。
 
 ### 来自公共资助语言项目的多语言 TTS
 
@@ -59,7 +59,7 @@ Wyoming 协议是 HA 用于对接外部 ASR、TTS 和唤醒词服务的标准接
 
 ## OVOS 搭配 Voice PE
 
-[Home Assistant Voice Preview Edition](https://www.home-assistant.io/voice-pe) 是一款面向 HA 语音流水线的专用硬件卫星设备。它可与上文所述的所有 Wyoming 服务配合使用——将其指向任何正在运行的 wyoming-ovos-stt、wyoming-ovos-tts 或 wyoming-ovos-wakeword 实例即可。
+[Home Assistant Voice Preview Edition](https://www.home-assistant.io/voice-pe) 是一款面向 HA 语音流水线的专用硬件卫星设备。它可与上文所述的语音转文本和文本转语音服务配合使用——将其指向任何正在运行的 wyoming-ovos-stt 或 wyoming-ovos-tts 实例即可。其出厂固件在设备上检测唤醒词，因此不使用 wyoming-ovos-wakeword。
 
 ![Configuring Home Assistant Voice Preview Edition](/blog/ovos-ha-dream-team/voice_pe_config.png)
 
@@ -109,7 +109,7 @@ OVOS 设备在 Home Assistant 中也会显示为标准媒体播放器，因此�
 
 ## 从 OVOS 控制 Home Assistant 实体
 
-由社区维护的 [skill-homeassistant](https://github.com/OscillateLabsLLC/skill-homeassistant) 让 OVOS 能够通过 HA REST API 直接控制 Home Assistant 实体。将它安装到你的 OVOS 设备上，你就可以说"打开客厅的灯"或"告诉 Home Assistant 把恒温器设为 21 度"——完全本地，无需云。
+由社区维护的 [skill-homeassistant](https://github.com/OscillateLabsLLC/skill-homeassistant) 让 OVOS 能够通过 HA REST API 直接控制 Home Assistant 实体。将它安装到你的 OVOS 设备上，你就可以说"打开客厅的灯"或"告诉 Home Assistant 把恒温器设为 21 度"——当 OVOS 使用本地语音插件时，这一切完全在本地进行。
 
 -----
 

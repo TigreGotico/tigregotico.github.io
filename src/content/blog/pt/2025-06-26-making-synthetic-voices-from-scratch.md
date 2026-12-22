@@ -34,7 +34,8 @@ resultante soa como a voz alvo, não como a dadora.
 
 **3. Treinar um modelo VITS compacto.** VITS é uma arquitetura neuronal de
 texto-para-fala. O áudio convertido torna-se o conjunto de treino para um
-pequeno modelo VITS via [phoonnx_train](https://github.com/TigreGotico/phoonnx).
+pequeno modelo VITS. Treinámos estas quatro vozes com o Piper e agora usamos o
+[phoonnx_train](https://github.com/TigreGotico/phoonnx).
 O modelo terminado é exportado para ONNX (um formato portátil para correr
 modelos treinados) e corre inteiramente offline, num Raspberry Pi se for
 necessário.
@@ -55,7 +56,8 @@ Produzimos quatro vozes com exatamente esta pipeline, incluindo as identidades M
 e Dii que a configuração offline do OVOS recomenda para `pt-PT`. Correm
 confortavelmente em hardware modesto e não exigem ligação à internet. As vozes e os
 seus dados de treino são [públicos](https://huggingface.co/OpenVoiceOS) para
-utilização não comercial: Miro e Dii sob CC BY-NC-ND 4.0, as outras duas sob
+utilização não comercial: Miro e Dii sob CC BY-NC-ND 4.0, [as outras
+duas](https://huggingface.co/TigreGotico) sob
 CC BY-NC 4.0.
 
 Todos os modelos e datasets vivem em

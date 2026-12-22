@@ -23,7 +23,7 @@ Una buona voce TTS offline per il portoghese europeo non esisteva. La registrazi
 
 **2. Applicare la conversione vocale.** Un passaggio di conversione vocale trasforma il timbro della donatrice in una nuova identità — genere, età o personaggio diversi. L'audio risultante suona come la voce target, non come la donatrice. È qui che nasce una nuova personalità.
 
-**3. Addestrare un modello VITS compatto.** L'audio convertito diventa il set di addestramento per un piccolo modello ad architettura VITS tramite [phoonnx_train](https://github.com/TigreGotico/phoonnx). Il modello finito viene esportato in ONNX e funziona interamente offline — su un Raspberry Pi se necessario.
+**3. Addestrare un modello VITS compatto.** L'audio convertito diventa il set di addestramento per un piccolo modello ad architettura VITS. Abbiamo addestrato queste quattro voci con Piper e ora usiamo [phoonnx_train](https://github.com/TigreGotico/phoonnx). Il modello finito viene esportato in ONNX e funziona interamente offline — su un Raspberry Pi se necessario.
 
 ### Salvaguardie etiche
 
@@ -31,6 +31,6 @@ Se la donatrice è la voce di una persona reale, otteniamo prima il permesso esp
 
 ### Applicato al portoghese europeo
 
-Il portoghese europeo non aveva alcuna voce offline aperta di alta qualità. Abbiamo prodotto quattro voci con esattamente questa pipeline, comprese le identità Miro e Dii che la configurazione offline di OVOS consiglia per `pt-PT`. Funzionano comodamente su hardware modesto e non richiedono alcuna connessione a internet. Le voci e i loro dati di addestramento sono [pubblici](https://huggingface.co/OpenVoiceOS) per uso non commerciale: Miro e Dii sotto CC BY-NC-ND 4.0, le altre due sotto CC BY-NC 4.0.
+Il portoghese europeo non aveva alcuna voce offline aperta di alta qualità. Abbiamo prodotto quattro voci con esattamente questa pipeline, comprese le identità Miro e Dii che la configurazione offline di OVOS consiglia per `pt-PT`. Funzionano comodamente su hardware modesto e non richiedono alcuna connessione a internet. Le voci e i loro dati di addestramento sono [pubblici](https://huggingface.co/OpenVoiceOS) per uso non commerciale: Miro e Dii sotto CC BY-NC-ND 4.0, [le altre due](https://huggingface.co/TigreGotico) sotto CC BY-NC 4.0.
 
 Tutti i modelli e i dataset risiedono su [huggingface.co/OpenVoiceOS](https://huggingface.co/OpenVoiceOS) e [huggingface.co/TigreGotico](https://huggingface.co/TigreGotico).

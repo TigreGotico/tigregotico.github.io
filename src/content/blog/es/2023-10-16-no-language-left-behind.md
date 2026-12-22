@@ -54,7 +54,7 @@ El tamaño del modelo clasificador de idioma de FasterWhisper es configurable:
 
 [No Language Left Behind (NLLB)](https://arxiv.org/abs/2207.04672) es el modelo de Meta para la traducción directa de alta calidad entre 200 idiomas, incluyendo idiomas de pocos recursos como el asturiano, el luganda y el urdu. Su código es abierto. Sus pesos tienen licencia CC BY-NC 4.0, que no permite el uso comercial. Fue ese nombre el que inspiró esta publicación.
 
-El [ovos-translate-plugin-nllb](https://github.com/OpenVoiceOS/ovos-translate-plugin-nllb) ejecuta NLLB localmente dentro de OVOS. Las skills tardan en obtener soporte nativo completo de idioma. Con este plugin, los usuarios no tienen que esperar: OVOS traduce los enunciados entrantes y las respuestas salientes en tiempo real, para que cualquier skill funcione en cualquiera de esos 200 idiomas.
+El [ovos-translate-plugin-nllb](https://github.com/OpenVoiceOS/ovos-translate-plugin-nllb) ejecuta NLLB localmente dentro de OVOS. Las skills tardan en obtener soporte nativo completo de idioma. Junto con el plugin de traducción bidireccional descrito más abajo, los usuarios no tienen que esperar: OVOS traduce los enunciados entrantes y las respuestas salientes en tiempo real, para que las skills funcionen en la mayoría de esos 200 idiomas.
 
 Para hardware de menor potencia, el [ovos-translate-server-plugin](https://github.com/OpenVoiceOS/ovos-translate-server-plugin) delega la traducción a un servidor remoto. Hay servidores públicos listados de serie, pero el alojamiento propio se recomienda encarecidamente por motivos de privacidad. Usar un servidor público significa confiar todos tus enunciados a su operador.
 
@@ -78,7 +78,7 @@ Plugins de traducción destacados:
 
 El [plugin de Traducción Bidireccional de OVOS](https://github.com/OpenVoiceOS/ovos-bidirectional-translation-plugin/tree/dev) une la detección y la traducción con dos etapas de pipeline: un **Utterance Transformer** (traduce el texto entrante al idioma configurado de OVOS) y un **Dialog Transformer** (traduce la respuesta de vuelta al idioma original del usuario).
 
-El modo opcional `verify_lang` verifica de forma cruzada el idioma detectado del texto frente al idioma de la sesión. Esto es útil en plataformas de chat donde una única instancia de OVOS sirve a usuarios multilingües. Requiere un [módulo de detección de idioma](https://openvoiceos.github.io/ovos-technical-manual/lang_support/) configurado en `language.detection_module` y un plugin de traducción (`ovos-translate-plugin-nllb` para local o `ovos-translate-plugin-server` para remoto).
+El modo opcional `verify_lang` verifica de forma cruzada el idioma detectado del texto frente al idioma de la sesión. Esto es útil en plataformas de chat donde una única instancia de OVOS sirve a usuarios multilingües. Requiere un [módulo de detección de idioma](https://openvoiceos.github.io/ovos-technical-manual/350-translation_plugins/) configurado en `language.detection_module` y un plugin de traducción (`ovos-translate-plugin-nllb` para local o `ovos-translate-plugin-server` para remoto).
 
 ### Configuración
 
@@ -104,6 +104,6 @@ Cada componente es útil de forma independiente, pero se componen de forma limpi
 2. La traducción del enunciado convierte los enunciados no nativos al idioma configurado del asistente antes de la correspondencia de skills.
 3. La traducción del diálogo traduce la respuesta del asistente de vuelta al idioma del usuario antes del TTS.
 
-El resultado: OVOS puede recibir una petición de texto en cualquiera de los 200 idiomas de NLLB y responder en el mismo idioma, sin que las propias skills necesiten traducciones. Una petición hablada necesita además un plugin de ASR y una voz TTS para ese idioma.
+El resultado: OVOS puede recibir una petición de texto en la mayoría de los 200 idiomas de NLLB y responder en el mismo idioma, sin que las propias skills necesiten traducciones. Una petición hablada necesita además un plugin de ASR y una voz TTS para ese idioma.
 
 Las contribuciones y traducciones de skills son bienvenidas en [OpenVoiceOS en GitHub](https://github.com/OpenVoiceOS).

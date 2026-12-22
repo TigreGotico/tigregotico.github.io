@@ -54,7 +54,7 @@ De modelgrootte van de taalclassificator van FasterWhisper is configureerbaar:
 
 [No Language Left Behind (NLLB)](https://arxiv.org/abs/2207.04672) is Meta's model voor directe vertaling van hoge kwaliteit tussen 200 talen, inclusief talen met weinig hulpbronnen zoals het Asturisch, Luganda en Urdu. De code is open source. De gewichten vallen onder CC BY-NC 4.0, dat geen commercieel gebruik toestaat. Die naam inspireerde dit artikel.
 
-De [ovos-translate-plugin-nllb](https://github.com/OpenVoiceOS/ovos-translate-plugin-nllb) voert NLLB lokaal uit binnen OVOS. Skills zijn traag om volledige native taalondersteuning te verwerven. Met deze plugin hoeven gebruikers niet langer te wachten: OVOS vertaalt inkomende uitingen en uitgaande antwoorden in realtime, zodat elke skill werkt in elk van die 200 talen.
+De [ovos-translate-plugin-nllb](https://github.com/OpenVoiceOS/ovos-translate-plugin-nllb) voert NLLB lokaal uit binnen OVOS. Skills zijn traag om volledige native taalondersteuning te verwerven. Samen met de hieronder beschreven plugin voor tweerichtingsvertaling hoeven gebruikers niet langer te wachten: OVOS vertaalt inkomende uitingen en uitgaande antwoorden in realtime, zodat skills in de meeste van die 200 talen werken.
 
 Voor hardware met minder vermogen delegeert de [ovos-translate-server-plugin](https://github.com/OpenVoiceOS/ovos-translate-server-plugin) de vertaling naar een externe server. Publieke servers zijn standaard opgenomen, maar zelf hosten wordt sterk aanbevolen voor de privacy. Een publieke server gebruiken betekent dat u de beheerder ervan al uw uitingen toevertrouwt.
 
@@ -78,7 +78,7 @@ Noemenswaardige vertaalplugins:
 
 De [OVOS-plugin voor bidirectionele vertaling](https://github.com/OpenVoiceOS/ovos-bidirectional-translation-plugin/tree/dev) verbindt detectie en vertaling met twee pipeline-stappen: een **Utterance Transformer** (vertaalt inkomende tekst naar de geconfigureerde taal van OVOS) en een **Dialog Transformer** (vertaalt het antwoord terug naar de oorspronkelijke taal van de gebruiker).
 
-De optionele modus `verify_lang` controleert de gedetecteerde taal van de tekst kruislings tegen de taal van de sessie. Dit is nuttig op chatplatforms waar één enkele OVOS-instantie meertalige gebruikers bedient. Het vereist een [taaldetectiemodule](https://openvoiceos.github.io/ovos-technical-manual/lang_support/) geconfigureerd in `language.detection_module` en een vertaalplugin (`ovos-translate-plugin-nllb` voor lokaal of `ovos-translate-plugin-server` voor extern).
+De optionele modus `verify_lang` controleert de gedetecteerde taal van de tekst kruislings tegen de taal van de sessie. Dit is nuttig op chatplatforms waar één enkele OVOS-instantie meertalige gebruikers bedient. Het vereist een [taaldetectiemodule](https://openvoiceos.github.io/ovos-technical-manual/350-translation_plugins/) geconfigureerd in `language.detection_module` en een vertaalplugin (`ovos-translate-plugin-nllb` voor lokaal of `ovos-translate-plugin-server` voor extern).
 
 ### Configuratie
 
@@ -104,6 +104,6 @@ Elke component is op zichzelf nuttig, maar ze laten zich schoon samenstellen:
 2. Uitingsvertaling zet niet-native uitingen om naar de geconfigureerde taal van de assistent vóór de skill-matching.
 3. Dialoogvertaling vertaalt het antwoord van de assistent terug naar de taal van de gebruiker vóór de TTS.
 
-Het resultaat: OVOS kan een tekstverzoek in elk van de 200 talen van NLLB aannemen en in dezelfde taal antwoorden, zonder dat de skills zelf vertalingen nodig hebben. Een gesproken verzoek vereist ook een ASR-plugin en een TTS-stem voor die taal.
+Het resultaat: OVOS kan een tekstverzoek in de meeste van de 200 talen van NLLB aannemen en in dezelfde taal antwoorden, zonder dat de skills zelf vertalingen nodig hebben. Een gesproken verzoek vereist ook een ASR-plugin en een TTS-stem voor die taal.
 
 Bijdragen en skill-vertalingen zijn welkom bij [OpenVoiceOS op GitHub](https://github.com/OpenVoiceOS).

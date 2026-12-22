@@ -22,7 +22,7 @@ A good offline TTS voice for European Portuguese did not exist. Studio recording
 
 **2. Apply voice conversion.** A voice-conversion step transforms the donor’s timbre into a new identity: a different gender, age, or character. The resulting audio sounds like the target voice, not the donor.
 
-**3. Train a compact VITS model.** VITS is a neural text-to-speech architecture. The converted audio becomes the training set for a small VITS model via [phoonnx_train](https://github.com/TigreGotico/phoonnx). The finished model is exported to ONNX (a portable format for running trained models) and runs entirely offline, on a Raspberry Pi if needed.
+**3. Train a compact VITS model.** VITS is a neural text-to-speech architecture. The converted audio becomes the training set for a small VITS model. We trained these four voices with Piper, and now use [phoonnx_train](https://github.com/TigreGotico/phoonnx). The finished model is exported to ONNX (a portable format for running trained models) and runs entirely offline, on a Raspberry Pi if needed.
 
 ### Ethical guardrails
 
@@ -30,7 +30,7 @@ If the donor is a real person’s voice, we obtain explicit permission first. Wh
 
 ### Applied to European Portuguese
 
-European Portuguese had no high-quality open offline voice. We produced four voices with exactly this pipeline, including the Miro and Dii identities that the offline OVOS configuration for `pt-PT` recommends. They run comfortably on modest hardware and require no internet connection. The voices and their training data are [public](https://huggingface.co/OpenVoiceOS) for non-commercial use: Miro and Dii under CC BY-NC-ND 4.0, the other two under CC BY-NC 4.0.
+European Portuguese had no high-quality open offline voice. We produced four voices with exactly this pipeline, including the Miro and Dii identities that the offline OVOS configuration for `pt-PT` recommends. They run comfortably on modest hardware and require no internet connection. The voices and their training data are [public](https://huggingface.co/OpenVoiceOS) for non-commercial use: Miro and Dii under CC BY-NC-ND 4.0, [the other two](https://huggingface.co/TigreGotico) under CC BY-NC 4.0.
 
 All models and datasets live at [huggingface.co/OpenVoiceOS](https://huggingface.co/OpenVoiceOS) and [huggingface.co/TigreGotico](https://huggingface.co/TigreGotico).
 

@@ -54,7 +54,7 @@ La taille du modèle de classification de langue de FasterWhisper est configurab
 
 [No Language Left Behind (NLLB)](https://arxiv.org/abs/2207.04672) est le modèle de Meta pour une traduction directe de haute qualité entre 200 langues, y compris des langues à faibles ressources comme l'asturien, le luganda et l'ourdou. Son code est open source. Ses poids sont sous licence CC BY-NC 4.0, qui n'autorise pas l'usage commercial. C'est ce nom qui a inspiré cet article.
 
-Le [ovos-translate-plugin-nllb](https://github.com/OpenVoiceOS/ovos-translate-plugin-nllb) exécute NLLB localement au sein d'OVOS. Les skills sont lentes à acquérir une prise en charge native complète des langues. Avec ce plugin, les utilisateurs n'ont pas à attendre : OVOS traduit à la volée les énoncés entrants et les réponses sortantes, de sorte que n'importe quelle skill fonctionne dans n'importe laquelle de ces 200 langues.
+Le [ovos-translate-plugin-nllb](https://github.com/OpenVoiceOS/ovos-translate-plugin-nllb) exécute NLLB localement au sein d'OVOS. Les skills sont lentes à acquérir une prise en charge native complète des langues. Associé au plugin de traduction bidirectionnelle décrit plus bas, il évite aux utilisateurs d'attendre : OVOS traduit à la volée les énoncés entrants et les réponses sortantes, de sorte que les skills fonctionnent dans la plupart de ces 200 langues.
 
 Pour du matériel moins puissant, le [ovos-translate-server-plugin](https://github.com/OpenVoiceOS/ovos-translate-server-plugin) délègue la traduction à un serveur distant. Des serveurs publics sont répertoriés d'origine, mais l'auto-hébergement est fortement recommandé pour des raisons de confidentialité. Utiliser un serveur public signifie confier tous vos énoncés à son opérateur.
 
@@ -78,7 +78,7 @@ Plugins de traduction à retenir :
 
 Le [plugin de traduction bidirectionnelle d'OVOS](https://github.com/OpenVoiceOS/ovos-bidirectional-translation-plugin/tree/dev) relie la détection et la traduction avec deux étapes de pipeline : un **Utterance Transformer** (traduit le texte entrant vers la langue configurée d'OVOS) et un **Dialog Transformer** (traduit la réponse dans la langue d'origine de l'utilisateur).
 
-Le mode optionnel `verify_lang` recoupe la langue détectée du texte avec la langue de la session. Ceci est utile sur les plateformes de chat où une seule instance OVOS sert des utilisateurs multilingues. Il requiert un [module de détection de langue](https://openvoiceos.github.io/ovos-technical-manual/lang_support/) configuré dans `language.detection_module` ainsi qu'un plugin de traduction (`ovos-translate-plugin-nllb` pour le local ou `ovos-translate-plugin-server` pour le distant).
+Le mode optionnel `verify_lang` recoupe la langue détectée du texte avec la langue de la session. Ceci est utile sur les plateformes de chat où une seule instance OVOS sert des utilisateurs multilingues. Il requiert un [module de détection de langue](https://openvoiceos.github.io/ovos-technical-manual/350-translation_plugins/) configuré dans `language.detection_module` ainsi qu'un plugin de traduction (`ovos-translate-plugin-nllb` pour le local ou `ovos-translate-plugin-server` pour le distant).
 
 ### Configuration
 
@@ -104,6 +104,6 @@ Chaque composant est utile de façon indépendante, mais ils se composent propre
 2. La traduction de l'énoncé convertit les énoncés non natifs vers la langue configurée de l'assistant avant la correspondance des skills.
 3. La traduction du dialogue traduit la réponse de l'assistant dans la langue de l'utilisateur avant le TTS.
 
-Résultat : OVOS peut recevoir une requête textuelle dans n'importe laquelle des 200 langues de NLLB et répondre dans la même langue, sans que les skills elles-mêmes aient besoin de traductions. Une requête orale demande en plus un plugin ASR et une voix TTS pour cette langue.
+Résultat : OVOS peut recevoir une requête textuelle dans la plupart des 200 langues de NLLB et répondre dans la même langue, sans que les skills elles-mêmes aient besoin de traductions. Une requête orale demande en plus un plugin ASR et une voix TTS pour cette langue.
 
 Les contributions et les traductions de skills sont les bienvenues sur [OpenVoiceOS sur GitHub](https://github.com/OpenVoiceOS).

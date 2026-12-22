@@ -15,7 +15,7 @@ draft: false
 
 > نُشرت هذه التدوينة في الأصل على [مدونة OpenVoiceOS](https://blog.openvoiceos.org/posts/2025-09-17-ovos_ha_dream_team)
 
-يتولى Home Assistant الأتمتة، ويتولى OVOS الصوت. ولا يحاول أيٌّ منهما أن يكون الآخر. هذا التقسيم في المسؤوليات هو سبب نجاح هذا الاقتران: تكاملات الأجهزة ومحرك الأتمتة في HA مقترنَين بحزمة OVOS الصوتية المرنة والمحلية بالكامل.
+يتولى Home Assistant الأتمتة، ويتولى OVOS الصوت. ولا يحاول أيٌّ منهما أن يكون الآخر. هذا التقسيم في المسؤوليات هو سبب نجاح هذا الاقتران: تكاملات الأجهزة ومحرك الأتمتة في HA مقترنَين بحزمة OVOS الصوتية المرنة التي يمكن أن تعمل محليًا بالكامل.
 
 تتناول هذه التدوينة طبقات التكامل الثلاث: جسور Wyoming لخط أنابيب الصوت في HA، و ovos-persona-server كوكيل محادثة، و HiveMind لإظهار أجهزة OVOS ككيانات أصلية في HA.
 
@@ -30,7 +30,7 @@ draft: false
 * [Wyoming OVOS TTS](https://github.com/OpenVoiceOS/wyoming-ovos-tts): تمكين Home Assistant من نطق الردود باستخدام خيارات الصوت المتنوعة في OVOS.
 * [Wyoming OVOS Wakeword](https://github.com/OpenVoiceOS/wyoming-ovos-wakeword): دمج كلمات تنبيه مخصصة، ما يتيح لإعداد Home Assistant الخاص بك الاستجابة فقط عندما يسمع عبارة التنبيه التي اخترتها.
 
-يقوم مشروع [OVOS Wyoming Docker](https://github.com/OpenVoiceOS/ovos-wyoming-docker) بتحزيم هذه الخدمات بحيث تصبح على بُعد أمر `docker compose up` واحد.
+يوفر مشروع [OVOS Wyoming Docker](https://github.com/OpenVoiceOS/ovos-wyoming-docker) ملفات Dockerfile وملف compose لهذه الخدمات: ابنِ الصور باستخدام `./build.sh`، واحتفظ بالخدمات التي تحتاجها في `docker-compose.yml`، ثم شغّل `docker compose up`.
 
 ### TTS متعدد اللغات من مشاريع لغوية مموَّلة عامًا
 
@@ -59,7 +59,7 @@ draft: false
 
 ## OVOS مع Voice PE
 
-إن [Home Assistant Voice Preview Edition](https://www.home-assistant.io/voice-pe) هو قمر صناعي عتادي مخصص لخط أنابيب الصوت في HA. وهو يعمل مع جميع خدمات Wyoming الموصوفة أعلاه — وجّهه إلى أي مثيل قيد التشغيل من wyoming-ovos-stt أو wyoming-ovos-tts أو wyoming-ovos-wakeword.
+إن [Home Assistant Voice Preview Edition](https://www.home-assistant.io/voice-pe) هو جهاز طرفي (satellite) مخصص لخط أنابيب الصوت في HA. وهو يعمل مع خدمتَي تحويل الكلام إلى نص وتحويل النص إلى كلام الموصوفتين أعلاه — وجّهه إلى أي مثيل قيد التشغيل من wyoming-ovos-stt أو wyoming-ovos-tts. تكتشف برمجيته الثابتة الأصلية كلمة الإيقاظ على الجهاز نفسه، لذا فهو لا يستخدم wyoming-ovos-wakeword.
 
 ![تكوين Home Assistant Voice Preview Edition](/blog/ovos-ha-dream-team/voice_pe_config.png)
 
@@ -109,7 +109,7 @@ draft: false
 
 ## التحكم في كيانات Home Assistant من OVOS
 
-تمنح [skill-homeassistant](https://github.com/OscillateLabsLLC/skill-homeassistant) التي تصونها المجتمع OVOS تحكمًا مباشرًا في كيانات Home Assistant عبر واجهة HA REST البرمجية. ثبّتها على جهاز OVOS الخاص بك ويمكنك أن تقول "أشعل أضواء غرفة المعيشة" أو "اطلب من Home Assistant ضبط منظّم الحرارة على 21 درجة" — محليًا بالكامل، دون سحابة.
+تمنح [skill-homeassistant](https://github.com/OscillateLabsLLC/skill-homeassistant) التي يصونها المجتمع OVOS تحكمًا مباشرًا في كيانات Home Assistant عبر واجهة HA REST البرمجية. ثبّتها على جهاز OVOS الخاص بك ويمكنك أن تقول "أشعل أضواء غرفة المعيشة" أو "اطلب من Home Assistant ضبط منظّم الحرارة على 21 درجة" — ويكون ذلك محليًا بالكامل عندما يستخدم OVOS إضافات كلام محلية.
 
 -----
 

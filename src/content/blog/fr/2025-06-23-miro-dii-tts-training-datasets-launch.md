@@ -11,30 +11,29 @@ tags:
   - "Datasets"
   - "Miro & Dii"
   - "Multilingual"
-  - "FOSS"
 draft: false
 ---
 
 ## Ce que nous publions
 
-Nous publions l'ensemble des 40 datasets d'entraînement synthétiques utilisés pour construire Miro et Dii, les identités vocales que nous avons développées en partenariat avec OpenVoiceOS. La collection couvre le portugais européen, le portugais du Brésil, le néerlandais, l'allemand, le français, l'italien, le japonais, l'espagnol, le roumain, le polonais, le suédois, le hindi, le danois, le farsi, l'anglais, le basque, et bien plus encore. Chaque dataset suit une convention de nommage cohérente : `tts-train-synthetic-miro_pt-PT`, `tts-train-synthetic-dii_pt-BR`, `tts-train-synthetic-miro_nl-NL`, et ainsi de suite pour chaque paire de langues.
+Nous publions 40 datasets d'entraînement synthétiques pour Miro et Dii, les identités vocales que nous avons développées en partenariat avec OpenVoiceOS. La collection couvre le portugais européen, le portugais du Brésil, le néerlandais, l'allemand, le français, l'italien, le japonais, l'espagnol, le roumain, le polonais, le suédois, le hindi, le danois, le farsi, l'anglais, le basque, et bien plus encore. Chaque dataset suit une convention de nommage cohérente : `tts-train-synthetic-miro_pt-PT`, `tts-train-synthetic-dii_pt-BR`, `tts-train-synthetic-miro_nl-NL`, et ainsi de suite pour chaque paire de langues.
 
-Chaque dataset est entièrement synthétique : du texte généré associé à de l'audio synthétisé, disposé selon le format LJSpeech courant pour les données d'entraînement TTS, sans session en studio. Chacun est publié sous CC BY-NC-ND 4.0 : vous pouvez l'utiliser et le partager à des fins non commerciales, avec attribution. L'usage commercial, ainsi que les datasets ou voix dérivés, demandent une licence distincte de notre part. La phonémisation a lieu au moment de l'entraînement dans phoonnx, en s'appuyant sur nos [recherches G2P pour 900 langues](/fr/blog/2026-01-15-grapheme-to-ipa-for-350-languages).
+Chaque dataset est entièrement synthétique : du texte généré associé à de l'audio synthétisé, disposé selon le format LJSpeech courant pour les données d'entraînement TTS, sans session en studio. Chacun est publié sous CC BY-NC-ND 4.0 : vous pouvez l'utiliser et le partager à des fins non commerciales, avec attribution. L'usage commercial, ainsi que les datasets ou voix dérivés, demandent une licence distincte de notre part. Les datasets contiennent du texte brut. La phonémisation a lieu au moment de l'entraînement, avec eSpeak pour la plupart des voix et avec nos propres [recherches G2P pour 900 langues](/fr/blog/2026-01-15-grapheme-to-ipa-for-350-languages) pour certaines voix plus récentes.
 
 ## Comment l'identité vocale reste cohérente d'une langue à l'autre
 
-Nous n'entraînons pas un unique bloc multilingue en espérant que l'accent se règle de lui-même. Chaque modèle est monolingue, entraîné pour sonner comme un locuteur natif de sa langue. L'identité partagée entre les modèles provient du clonage vocal : chaque modèle Miro et chaque modèle Dii est cloné à partir de la même voix source avant d'être adapté à une nouvelle langue. Le timbre et le caractère de la voix se transfèrent. L'accent, non, délibérément.
+Nous n'entraînons pas un unique bloc multilingue en espérant que l'accent se règle de lui-même. Presque chaque modèle est monolingue, entraîné pour sonner comme un locuteur natif de sa langue. L'identité partagée entre les modèles provient du clonage vocal : chaque modèle Miro et chaque modèle Dii est cloné à partir de la même voix source avant d'être adapté à une nouvelle langue. Le timbre et le caractère de la voix se transfèrent. L'accent, non, délibérément.
 
 Le résultat pratique est qu'un locuteur portugais, un locuteur néerlandais et un locuteur basque sonnent tous incontestablement comme la même personne, chacun parlant nativement.
 
 ## Pourquoi publier les données d'entraînement
 
-Un checkpoint sans ses données d'entraînement est une boîte noire. Publier les données permet à quiconque de voir exactement ce dont le modèle a appris et d'exécuter `phoonnx_train` sur les mêmes données pour vérifier le résultat. La licence n'autorise pas les œuvres dérivées : il faut donc notre autorisation pour étendre les données, les affiner pour un dialecte ou construire un nouveau locuteur par-dessus.
+Un checkpoint sans ses données d'entraînement est une boîte noire. Publier les données permet à quiconque de voir exactement ce dont le modèle a appris. Les conditions des datasets n'autorisent pas les datasets ou voix dérivés : il faut donc notre autorisation pour étendre les données, faire un fine-tuning pour un dialecte ou construire un nouveau locuteur par-dessus.
 
 Cela importe surtout pour les langues à faibles ressources de cette liste. Lorsque les données d'entraînement sont publiques, la communauté qui parle une langue peut examiner à partir de quoi sa voix a été construite.
 
 ## Où tout trouver
 
-Les 40 datasets et la plupart des modèles Miro et Dii se trouvent sous [OpenVoiceOS sur HuggingFace](https://huggingface.co/OpenVoiceOS). Quelques modèles se trouvent sous [TigreGotico](https://huggingface.co/TigreGotico). Le japonais, le roumain, le polonais, le farsi et le hindi ont un dataset, mais aucune voix Miro ou Dii publiée.
+Les 40 datasets et la plupart des modèles Miro et Dii se trouvent sous [OpenVoiceOS sur HuggingFace](https://huggingface.co/OpenVoiceOS). Quelques modèles se trouvent sous [TigreGotico](https://huggingface.co/TigreGotico). Le japonais, le roumain, le polonais, le farsi et le hindi ont un dataset, mais aucune voix Miro ou Dii publiée. Certaines voix ultérieures, comme celles en galicien, en catalan et en frison, ont été entraînées sur d'autres datasets, à voix converties.
 
 Pour le framework d'inférence et d'entraînement qui consomme ces datasets, voir [phoonnx](https://github.com/TigreGotico/phoonnx).

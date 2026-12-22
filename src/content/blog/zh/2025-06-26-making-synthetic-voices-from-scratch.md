@@ -23,7 +23,7 @@ draft: false
 
 **2. 应用语音转换。** 一个语音转换步骤会将供体的音色转换为一个新的身份——不同的性别、年龄或性格。生成的音频听起来像目标语音，而不是供体。这就是一个新个性诞生的地方。
 
-**3. 训练一个紧凑的 VITS 模型。** 转换后的音频通过 [phoonnx_train](https://github.com/TigreGotico/phoonnx) 成为一个小型 VITS 架构模型的训练集。完成的模型被导出为 ONNX，并完全离线运行——必要时甚至能在树莓派上运行。
+**3. 训练一个紧凑的 VITS 模型。** 转换后的音频成为一个小型 VITS 架构模型的训练集。这四个语音是我们用 Piper 训练的，现在我们使用 [phoonnx_train](https://github.com/TigreGotico/phoonnx)。完成的模型被导出为 ONNX，并完全离线运行——必要时甚至能在树莓派上运行。
 
 ### 伦理护栏
 
@@ -31,6 +31,6 @@ draft: false
 
 ### 应用于欧洲葡萄牙语
 
-欧洲葡萄牙语此前没有高质量的开放离线语音。我们正是用这条流水线制作了四个语音，包括 OVOS 离线配置为 `pt-PT` 推荐的 Miro 和 Dii 身份。它们能在普通硬件上流畅运行，无需网络连接。这些语音及其训练数据已[公开](https://huggingface.co/OpenVoiceOS)，可用于非商业用途：Miro 和 Dii 采用 CC BY-NC-ND 4.0，另外两个采用 CC BY-NC 4.0。
+欧洲葡萄牙语此前没有高质量的开放离线语音。我们正是用这条流水线制作了四个语音，包括 OVOS 离线配置为 `pt-PT` 推荐的 Miro 和 Dii 身份。它们能在普通硬件上流畅运行，无需网络连接。这些语音及其训练数据已[公开](https://huggingface.co/OpenVoiceOS)，可用于非商业用途：Miro 和 Dii 采用 CC BY-NC-ND 4.0，[另外两个](https://huggingface.co/TigreGotico)采用 CC BY-NC 4.0。
 
 所有模型和数据集都存放在 [huggingface.co/OpenVoiceOS](https://huggingface.co/OpenVoiceOS) 和 [huggingface.co/TigreGotico](https://huggingface.co/TigreGotico)。

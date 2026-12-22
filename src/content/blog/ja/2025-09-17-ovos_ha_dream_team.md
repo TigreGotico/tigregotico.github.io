@@ -15,7 +15,7 @@ draft: false
 
 > このブログはもともと [OpenVoiceOS ブログ](https://blog.openvoiceos.org/posts/2025-09-17-ovos_ha_dream_team)に掲載されたものです。
 
-Home Assistant はオートメーションを担い、OVOS は音声を担います。どちらも相手になろうとはしません。この責任分担こそが、この組み合わせが機能する理由です。HA のデバイス統合とオートメーションエンジンに、OVOS の柔軟で完全にローカルな音声スタックを組み合わせるのです。
+Home Assistant はオートメーションを担い、OVOS は音声を担います。どちらも相手になろうとはしません。この責任分担こそが、この組み合わせが機能する理由です。HA のデバイス統合とオートメーションエンジンに、完全にローカルでも動作する OVOS の柔軟な音声スタックを組み合わせるのです。
 
 本記事では、3 つの統合レイヤーを取り上げます。HA の音声パイプライン向けの Wyoming ブリッジ、会話エージェントとしての ovos-persona-server、そして OVOS デバイスを HA のネイティブエンティティとして表示する HiveMind です。
 
@@ -30,7 +30,7 @@ Wyoming プロトコルは、外部の ASR、TTS、ウェイクワードサー�
 * [Wyoming OVOS TTS](https://github.com/OpenVoiceOS/wyoming-ovos-tts): OVOS の多彩な音声オプションを用いて、Home Assistant が応答を発話できるようにします。
 * [Wyoming OVOS Wakeword](https://github.com/OpenVoiceOS/wyoming-ovos-wakeword): カスタムウェイクワードを統合し、選択したトリガーフレーズを聞いたときにのみ Home Assistant のセットアップが応答するようにします。
 
-[OVOS Wyoming Docker](https://github.com/OpenVoiceOS/ovos-wyoming-docker) プロジェクトは、これらのサービスをパッケージ化し、`docker compose up` 一発で使えるようにします。
+[OVOS Wyoming Docker](https://github.com/OpenVoiceOS/ovos-wyoming-docker) プロジェクトには、これらのサービス用の Dockerfile と compose ファイルがあります。`./build.sh` でイメージをビルドし、`docker-compose.yml` に必要なサービスだけを残してから、`docker compose up` を実行します。
 
 ### 公的資金による言語プロジェクト発の多言語 TTS
 
@@ -59,7 +59,7 @@ Wyoming プロトコルは、外部の ASR、TTS、ウェイクワードサー�
 
 ## Voice PE で OVOS を使う
 
-[Home Assistant Voice Preview Edition](https://www.home-assistant.io/voice-pe) は、HA の音声パイプライン専用のハードウェアサテライトです。上記のすべての Wyoming サービスと連携します。実行中の任意の wyoming-ovos-stt、wyoming-ovos-tts、または wyoming-ovos-wakeword インスタンスに向けるだけです。
+[Home Assistant Voice Preview Edition](https://www.home-assistant.io/voice-pe) は、HA の音声パイプライン専用のハードウェアサテライトです。上記の音声認識サービスと音声合成サービスに対応しており、実行中の任意の wyoming-ovos-stt または wyoming-ovos-tts インスタンスに向けるだけです。標準ファームウェアはウェイクワードをデバイス上で検出するため、wyoming-ovos-wakeword は使用しません。
 
 ![Home Assistant Voice Preview Edition の設定](/blog/ovos-ha-dream-team/voice_pe_config.png)
 
@@ -109,7 +109,7 @@ OVOS デバイスは、Home Assistant では標準的なメディアプレーヤ
 
 ## OVOS から Home Assistant のエンティティを制御する
 
-コミュニティが保守する [skill-homeassistant](https://github.com/OscillateLabsLLC/skill-homeassistant) は、HA REST API を介して OVOS に Home Assistant エンティティの直接制御を与えます。OVOS デバイスにインストールすれば、「リビングの照明をつけて」や「Home Assistant にサーモスタットを 21 度に設定するよう伝えて」と話しかけられます。完全にローカルで、クラウドは不要です。
+コミュニティが保守する [skill-homeassistant](https://github.com/OscillateLabsLLC/skill-homeassistant) は、HA REST API を介して OVOS に Home Assistant エンティティの直接制御を与えます。OVOS デバイスにインストールすれば、「リビングの照明をつけて」や「Home Assistant にサーモスタットを 21 度に設定するよう伝えて」と話しかけられます。OVOS がローカルの音声プラグインを使っていれば、すべてローカルで完結します。
 
 -----
 

@@ -54,7 +54,7 @@ O tamanho do modelo classificador de língua do FasterWhisper é configurável:
 
 O [No Language Left Behind (NLLB)](https://arxiv.org/abs/2207.04672) é o modelo da Meta para tradução direta de alta qualidade entre 200 línguas, incluindo línguas de poucos recursos como o asturiano, o luganda e o urdu. O código é aberto. Os pesos têm a licença CC BY-NC 4.0, que não permite a utilização comercial. Foi esse nome que inspirou este artigo.
 
-O [ovos-translate-plugin-nllb](https://github.com/OpenVoiceOS/ovos-translate-plugin-nllb) executa o NLLB localmente dentro do OVOS. As skills são lentas a ganhar suporte nativo completo de língua. Com este plugin, os utilizadores não precisam de esperar: o OVOS traduz os enunciados recebidos e as respostas enviadas em tempo real, para que qualquer skill funcione em qualquer uma dessas 200 línguas.
+O [ovos-translate-plugin-nllb](https://github.com/OpenVoiceOS/ovos-translate-plugin-nllb) executa o NLLB localmente dentro do OVOS. As skills são lentas a ganhar suporte nativo completo de língua. Em conjunto com o plugin de tradução bidirecional descrito mais abaixo, os utilizadores não precisam de esperar: o OVOS traduz os enunciados recebidos e as respostas enviadas em tempo real, para que as skills funcionem na maioria dessas 200 línguas.
 
 Para hardware de menor potência, o [ovos-translate-server-plugin](https://github.com/OpenVoiceOS/ovos-translate-server-plugin) delega a tradução num servidor remoto. Há servidores públicos listados de origem, mas o alojamento próprio é fortemente recomendado por questões de privacidade. Usar um servidor público significa confiar todos os seus enunciados ao seu operador.
 
@@ -78,7 +78,7 @@ Plugins de tradução de destaque:
 
 O [plugin de Tradução Bidirecional do OVOS](https://github.com/OpenVoiceOS/ovos-bidirectional-translation-plugin/tree/dev) liga a deteção e a tradução com duas etapas de pipeline: um **Utterance Transformer** (traduz o texto recebido para a língua configurada do OVOS) e um **Dialog Transformer** (traduz a resposta de volta para a língua original do utilizador).
 
-O modo opcional `verify_lang` verifica de forma cruzada a língua detetada do texto face à língua da sessão. Isto é útil em plataformas de chat onde uma única instância do OVOS serve utilizadores multilingues. Requer um [módulo de deteção de língua](https://openvoiceos.github.io/ovos-technical-manual/lang_support/) configurado em `language.detection_module` e um plugin de tradução (`ovos-translate-plugin-nllb` para local ou `ovos-translate-plugin-server` para remoto).
+O modo opcional `verify_lang` verifica de forma cruzada a língua detetada do texto face à língua da sessão. Isto é útil em plataformas de chat onde uma única instância do OVOS serve utilizadores multilingues. Requer um [módulo de deteção de língua](https://openvoiceos.github.io/ovos-technical-manual/350-translation_plugins/) configurado em `language.detection_module` e um plugin de tradução (`ovos-translate-plugin-nllb` para local ou `ovos-translate-plugin-server` para remoto).
 
 ### Configuração
 
@@ -104,6 +104,6 @@ Cada componente é útil de forma independente, mas compõem-se de forma limpa:
 2. A tradução do enunciado converte enunciados não nativos para a língua configurada do assistente antes da correspondência de skills.
 3. A tradução do diálogo traduz a resposta do assistente de volta para a língua do utilizador antes do TTS.
 
-O resultado: o OVOS consegue receber um pedido de texto em qualquer uma das 200 línguas do NLLB e responder na mesma língua, sem que as próprias skills precisem de traduções. Um pedido falado precisa também de um plugin de ASR e de uma voz TTS para essa língua.
+O resultado: o OVOS consegue receber um pedido de texto na maioria das 200 línguas do NLLB e responder na mesma língua, sem que as próprias skills precisem de traduções. Um pedido falado precisa também de um plugin de ASR e de uma voz TTS para essa língua.
 
 Contribuições e traduções de skills são bem-vindas no [OpenVoiceOS no GitHub](https://github.com/OpenVoiceOS).

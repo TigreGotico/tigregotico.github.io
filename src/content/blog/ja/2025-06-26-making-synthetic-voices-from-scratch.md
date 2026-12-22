@@ -23,7 +23,7 @@ draft: false
 
 **2. 音声変換を適用する。** 音声変換の段階で、ドナーの音色を新しいアイデンティティ（異なる性別、年齢、キャラクター）へと変換します。結果として得られる音声は、ドナーではなくターゲットの音声のように聞こえます。ここで新しい人格が誕生します。
 
-**3. コンパクトな VITS モデルを学習する。** 変換された音声が、[phoonnx_train](https://github.com/TigreGotico/phoonnx) を介した小規模な VITS アーキテクチャモデルの学習セットとなります。完成したモデルは ONNX にエクスポートされ、完全にオフラインで動作します。必要であれば Raspberry Pi 上でも動きます。
+**3. コンパクトな VITS モデルを学習する。** 変換された音声が、小規模な VITS アーキテクチャモデルの学習セットとなります。この 4 つの音声は Piper で学習しましたが、現在は [phoonnx_train](https://github.com/TigreGotico/phoonnx) を使っています。完成したモデルは ONNX にエクスポートされ、完全にオフラインで動作します。必要であれば Raspberry Pi 上でも動きます。
 
 ### 倫理的なガードレール
 
@@ -31,6 +31,6 @@ draft: false
 
 ### 欧州ポルトガル語への適用
 
-欧州ポルトガル語には、高品質でオープンなオフライン音声がありませんでした。私たちはまさにこのパイプラインを用いて 4 つの音声を制作しました。その中には、OVOS のオフライン設定が `pt-PT` 向けに推奨する Miro と Dii のアイデンティティも含まれます。これらは控えめなハードウェアでも快適に動作し、インターネット接続を必要としません。音声と学習データは非商用利用向けに[公開されています](https://huggingface.co/OpenVoiceOS)。Miro と Dii は CC BY-NC-ND 4.0、ほかの 2 つは CC BY-NC 4.0 です。
+欧州ポルトガル語には、高品質でオープンなオフライン音声がありませんでした。私たちはまさにこのパイプラインを用いて 4 つの音声を制作しました。その中には、OVOS のオフライン設定が `pt-PT` 向けに推奨する Miro と Dii のアイデンティティも含まれます。これらは控えめなハードウェアでも快適に動作し、インターネット接続を必要としません。音声と学習データは非商用利用向けに[公開されています](https://huggingface.co/OpenVoiceOS)。Miro と Dii は CC BY-NC-ND 4.0、[ほかの 2 つ](https://huggingface.co/TigreGotico)は CC BY-NC 4.0 です。
 
 すべてのモデルとデータセットは [huggingface.co/OpenVoiceOS](https://huggingface.co/OpenVoiceOS) と [huggingface.co/TigreGotico](https://huggingface.co/TigreGotico) にあります。

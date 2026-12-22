@@ -23,7 +23,7 @@ draft: false
 
 **2. 음성 변환 적용.** 음성 변환 단계는 도너의 음색을 새로운 정체성 — 다른 성별, 나이, 또는 특성 — 으로 변형합니다. 결과 오디오는 도너가 아니라 대상 음성처럼 들립니다. 여기서 새로운 개성이 탄생합니다.
 
-**3. 컴팩트한 VITS 모델 학습.** 변환된 오디오는 [phoonnx_train](https://github.com/TigreGotico/phoonnx)을 통해 작은 VITS 아키텍처 모델의 학습 세트가 됩니다. 완성된 모델은 ONNX로 내보내지며 완전히 오프라인으로 실행됩니다 — 필요하다면 Raspberry Pi에서도.
+**3. 컴팩트한 VITS 모델 학습.** 변환된 오디오는 작은 VITS 아키텍처 모델의 학습 세트가 됩니다. 이 네 음성은 Piper로 학습했으며, 지금은 [phoonnx_train](https://github.com/TigreGotico/phoonnx)을 사용합니다. 완성된 모델은 ONNX로 내보내지며 완전히 오프라인으로 실행됩니다 — 필요하다면 Raspberry Pi에서도.
 
 ### 윤리적 가드레일
 
@@ -31,6 +31,6 @@ draft: false
 
 ### 유럽 포르투갈어에 적용
 
-유럽 포르투갈어에는 고품질 오픈 오프라인 음성이 없었습니다. 저희는 정확히 이 파이프라인으로 네 개의 음성을 만들었으며, 여기에는 OVOS 오프라인 설정이 `pt-PT`에 권장하는 Miro와 Dii 정체성이 포함됩니다. 이들은 보통 수준의 하드웨어에서 무리 없이 실행되고 인터넷 연결이 필요 없습니다. 음성과 학습 데이터는 비상업적 사용을 위해 [공개](https://huggingface.co/OpenVoiceOS)되어 있습니다. Miro와 Dii는 CC BY-NC-ND 4.0, 나머지 두 음성은 CC BY-NC 4.0입니다.
+유럽 포르투갈어에는 고품질 오픈 오프라인 음성이 없었습니다. 저희는 정확히 이 파이프라인으로 네 개의 음성을 만들었으며, 여기에는 OVOS 오프라인 설정이 `pt-PT`에 권장하는 Miro와 Dii 정체성이 포함됩니다. 이들은 보통 수준의 하드웨어에서 무리 없이 실행되고 인터넷 연결이 필요 없습니다. 음성과 학습 데이터는 비상업적 사용을 위해 [공개](https://huggingface.co/OpenVoiceOS)되어 있습니다. Miro와 Dii는 CC BY-NC-ND 4.0, [나머지 두 음성](https://huggingface.co/TigreGotico)은 CC BY-NC 4.0입니다.
 
 모든 모델과 데이터셋은 [huggingface.co/OpenVoiceOS](https://huggingface.co/OpenVoiceOS)와 [huggingface.co/TigreGotico](https://huggingface.co/TigreGotico)에 있습니다.
