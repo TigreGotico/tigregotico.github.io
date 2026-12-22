@@ -2,7 +2,7 @@
 title: "900 भाषाओं के लिए ग्रैफ़ीम-टू-IPA"
 description: "orthography2ipa एक शुद्ध-डेटा, भाषाई रूप से आधारित संसाधन है जो वर्तनी को IPA में मैप करता है और मॉडल करता है कि फ़ोनीम एलोफ़ोन के रूप में कैसे सतह पर आते हैं। इसमें 900 भाषाओं के नियम हैं, जिनमें से 554 के पास उद्धृत विवरण है, 20+ भाषा परिवारों में। कोई प्रशिक्षित वेट्स नहीं, पूरी तरह स्व-होस्ट करने योग्य।"
 date: 2026-01-15
-updated: 2026-08-01
+updated: 2026-12-22
 lang: hi
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
@@ -18,6 +18,16 @@ draft: false
 ---
 
 **[orthography2ipa](https://github.com/TigreGotico/orthography2ipa)** एक शुद्ध-डेटा Python पैकेज है — घोषणात्मक JSON, पतला प्लगेबल लॉजिक, कोई प्रशिक्षित वेट्स नहीं — जो वर्तनी को IPA में मैप करता है और मॉडल करता है कि वे फ़ोनीम संदर्भ में कैसे सतह पर आते हैं। यह **900 भाषाओं के लिए ट्रांसक्रिप्शन नियमों के साथ 1,108 स्पेक्स** भेजता है, और **उन भाषाओं में से 554 के पास उद्धृत विवरण है**, **20+ भाषा परिवारों** में। इसे इंस्टॉल करें, डेटा पढ़ें, डेटा फ़ोर्क करें। किसी चेकपॉइंट में कुछ भी छिपा नहीं है।
+
+संस्करण 10.3.3a2 ये संख्याएँ प्रिंट करता है:
+
+```python
+# orthography2ipa 10.3.3a2
+from orthography2ipa.registry import available_codes, get
+specs = [c for c in available_codes() if get(c).quality.value != "stub"]
+print((len(specs), len({c.split("-")[0] for c in specs})))  # (1108, 900)
+print(len({c.split("-")[0] for c in available_codes() if get(c).quality.value in ("research", "production")}))  # 554
+```
 
 यह डाउनस्ट्रीम हर चीज़ के नीचे की ध्वनिविज्ञान परत है: जो उम्मीदवार लैटिस यह उत्पन्न करता है उसका उपभोग अरबी TTS फ्रंटएंड [arbtok](https://github.com/TigreGotico/arbtok), पुर्तगाली [TugaPhone](https://github.com/TigreGotico/tugaphone) और [silabificador](https://github.com/TigreGotico/silabificador) स्टैक्स (देखें **[पुर्तगाली अक्षरों और फ़ोनीम्स के लिए क्लासिकल NLP](/hi/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)**), [बारांकेन्यो फ़ोनीमाइज़र](/hi/blog/2025-12-12-barranquenho), मिरांडीज़ फ़ोनीमाइज़र, और **[TTS जो आलू पर चलता है](/hi/blog/2026-05-10-tts-that-runs-on-a-potato)** के लिए फ़ोनीम ग्राउंडिंग द्वारा किया जाता है।
 

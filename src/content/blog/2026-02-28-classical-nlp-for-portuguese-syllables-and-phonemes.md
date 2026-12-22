@@ -2,7 +2,7 @@
 title: "Classical NLP for Portuguese: Syllabification and Grapheme-to-Phoneme"
 description: "A look at our rule-based, fully offline Portuguese NLP stack: silabificador for syllabification and TugaPhone for dialect-aware grapheme-to-phoneme, and how they connect to the broader orthography2ipa work for Lusophone varieties. No deep-learning black boxes: deterministic, fast, and dependency-light."
 date: 2026-02-28
-updated: 2026-08-01
+updated: 2026-12-22
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
   - "NLP"
@@ -68,6 +68,18 @@ TugaPhone is honest about its edges: lexicon coverage is sparser for the African
 ### The broader picture: orthography2ipa
 
 Portuguese is one variety among many, and the same engineering pattern generalizes. [orthography2ipa](https://github.com/TigreGotico/orthography2ipa) is a pure-data Python package of linguistically motivated grapheme→IPA and allophone mappings with rules for 900 languages across 20+ language families. It draws a sharp distinction that any serious G2P system needs: a **grapheme map** says which phonemes a spelling *can* represent, while an **allophone map** says how a phoneme actually *surfaces* in a given context. Regional varieties are modeled as their own specifications linked through weighted multi-ancestor lineage, so dialect trees inherit from their parents instead of duplicating data.
+
+The package ships 1,108 specs with transcription rules for 900 languages, and 554 of those languages have specs built from a cited description.
+
+Version 10.3.3a2 prints these counts:
+
+```python
+# orthography2ipa 10.3.3a2
+from orthography2ipa.registry import available_codes, get
+specs = [c for c in available_codes() if get(c).quality.value != "stub"]
+print((len(specs), len({c.split("-")[0] for c in specs})))  # (1108, 900)
+print(len({c.split("-")[0] for c in available_codes() if get(c).quality.value in ("research", "production")}))  # 554
+```
 
 That is the same instinct behind `pt-PT`, `pt-BR`, `pt-AO`, `pt-MZ`, and `pt-TL` in TugaPhone: treat each Lusophone variety on its own terms, with its own rules, not as a deviation from a single canonical accent. The data is declarative and the logic is thin and pluggable, so you can read the rules, cite their sources, and trust the output.
 

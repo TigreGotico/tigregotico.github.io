@@ -2,6 +2,7 @@
 title: "Wie der Phonologie-Stack zusammenpasst"
 description: "Eine Architektur-Führung durch unseren Text-zu-Aussprache-Stack: scriptconv für Notation, orthography2ipa als sprachübergreifende Graphem-zu-IPA-Engine, sprachspezifische Frontends darauf aufbauend für Portugiesisch, Baskisch, Mirandesisch, Barranquenho und Arabisch, sowie phonematcher für klangbasierte Suche. Zeigt, warum die Ebenen existieren, was ein Kandidatengitter ist, und echte Dialekt-Ausgaben."
 date: 2026-08-10
+updated: 2026-12-22
 lang: de
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
@@ -128,12 +129,13 @@ deklarative Beschreibung der Graphem-zu-Phonem-Regeln dieser Sprache, und ein
 Stück Text und erzeugt IPA. Sie liefert 1.108 Spezifikationen mit
 Transkriptionsregeln aus, für **900 Sprachen**. Für 554 dieser Sprachen gibt
 es Spezifikationen mit einer belegten Beschreibung.
-`available_codes()` gibt auch Stub-Codes zurück, die einen Namen, eine
-Familie und eine Schrift haben, aber keine Regeln; zählen Sie daher nur die
-Spezifikationen, die keine Stubs sind:
+`available_codes()` lässt Stub-Codes weg, die einen Namen, eine
+Familie und eine Schrift haben, aber keine Regeln. Die stabile Version 7.123.9
+gibt sie noch zurück, und der Filter unten entfernt sie. Die Ausgabe stammt von
+Version 10.3.3a2. Version 7.123.9 gibt `(1106, 903)` und `556` aus:
 
 ```python
-# orthography2ipa 7.144.1a2
+# orthography2ipa 10.3.3a2
 >>> from orthography2ipa.registry import available_codes, get
 >>> specs = [c for c in available_codes() if get(c).quality.value != "stub"]
 >>> len(specs), len({c.split("-")[0] for c in specs})

@@ -2,7 +2,7 @@
 title: "Графема-в-IPA для 900 языков"
 description: "orthography2ipa — лингвистически обоснованный ресурс на чистых данных, который отображает написание в IPA и моделирует то, как фонемы проявляются в виде аллофонов, с правилами для 900 языков, 554 из которых имеют цитируемое описание, охватывая более 20 языковых семей. Решётка кандидатов, диалектная родословная и спецификации с проверкой по схеме и ссылками на литературу — без обученных весов, для самостоятельного размещения."
 date: 2026-01-15
-updated: 2026-08-01
+updated: 2026-12-22
 lang: ru
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
@@ -18,6 +18,16 @@ draft: false
 ---
 
 **[orthography2ipa](https://github.com/TigreGotico/orthography2ipa)** — это Python-пакет на чистых данных — декларативный JSON, тонкая подключаемая логика, без обученных весов, — который отображает написание в IPA и моделирует то, как эти фонемы проявляются в контексте. Он поставляется с **1 108 спецификациями с правилами транскрипции для 900 языков**, причём **554 из этих языков имеют цитируемое описание**, по **более чем 20 языковым семьям**. Установите его, читайте данные, форкайте данные. Ничего не спрятано в чекпойнте.
+
+Версия 10.3.3a2 выводит эти числа:
+
+```python
+# orthography2ipa 10.3.3a2
+from orthography2ipa.registry import available_codes, get
+specs = [c for c in available_codes() if get(c).quality.value != "stub"]
+print((len(specs), len({c.split("-")[0] for c in specs})))  # (1108, 900)
+print(len({c.split("-")[0] for c in available_codes() if get(c).quality.value in ("research", "production")}))  # 554
+```
 
 Он является фонологическим слоем под всем, что находится ниже по цепочке: производимая им решётка кандидатов потребляется арабским TTS-фронтендом [arbtok](https://github.com/TigreGotico/arbtok), португальскими стеками [TugaPhone](https://github.com/TigreGotico/tugaphone) и [silabificador](https://github.com/TigreGotico/silabificador) (см. **[классический NLP для португальских слогов и фонем](/ru/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)**), [фонемизатором барранкеньу](/ru/blog/2025-12-12-barranquenho), фонемизатором мирандского языка и фонемным основанием для **[TTS, который работает на картошке](/ru/blog/2026-05-10-tts-that-runs-on-a-potato)**.
 
