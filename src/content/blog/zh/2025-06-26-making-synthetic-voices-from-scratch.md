@@ -2,6 +2,7 @@
 title: "从零开始制作合成语音"
 description: "为文本转语音系统创建一个语音通常需要一个真人花费数小时来录制音频。这既昂贵又耗时，而且在许多语言或口音中，这些语音根本就不存在"
 date: 2025-06-26
+updated: 2026-12-22
 lang: zh
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
@@ -30,6 +31,6 @@ draft: false
 
 ### 应用于欧洲葡萄牙语
 
-欧洲葡萄牙语此前没有高质量的开放离线语音。我们使用的正是这条流水线，制作了四个语音——包括如今成为 OVOS `pt-PT` 默认语音的 Miro 和 Dii 身份。它们能在普通硬件上流畅运行，无需网络连接，而且训练数据已[公开发布](https://huggingface.co/TigreGotico)，因此任何人都可以复现或扩展它们。
+欧洲葡萄牙语此前没有高质量的开放离线语音。我们正是用这条流水线制作了四个语音，包括 OVOS 离线配置为 `pt-PT` 推荐的 Miro 和 Dii 身份。它们能在普通硬件上流畅运行，无需网络连接。这些语音及其训练数据已[公开](https://huggingface.co/OpenVoiceOS)，可用于非商业用途：Miro 和 Dii 采用 CC BY-NC-ND 4.0，另外两个采用 CC BY-NC 4.0。
 
 所有模型和数据集都存放在 [huggingface.co/OpenVoiceOS](https://huggingface.co/OpenVoiceOS) 和 [huggingface.co/TigreGotico](https://huggingface.co/TigreGotico)。

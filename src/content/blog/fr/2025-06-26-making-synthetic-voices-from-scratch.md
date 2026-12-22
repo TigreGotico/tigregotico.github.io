@@ -2,6 +2,7 @@
 title: "Créer des voix synthétiques de toutes pièces"
 description: "Créer une voix pour un système de synthèse vocale exige normalement qu'une personne réelle passe des heures à enregistrer de l'audio. C'est coûteux, long, et dans de nombreuses langues ou accents les voix n'existent tout simplement pas"
 date: 2025-06-26
+updated: 2026-12-22
 lang: fr
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
@@ -30,6 +31,6 @@ Si la donneuse est la voix d'une personne réelle, nous obtenons d'abord une per
 
 ### Appliqué au portugais européen
 
-Le portugais européen n'avait aucune voix hors ligne ouverte de haute qualité. Nous avons produit quatre voix, dont les identités Miro et Dii qui sont désormais les voix OVOS par défaut pour `pt-PT`, en utilisant exactement ce pipeline. Elles fonctionnent confortablement sur du matériel modeste, ne nécessitent aucune connexion internet, et les données d'entraînement sont [publiées ouvertement](https://huggingface.co/TigreGotico) afin que chacun puisse les reproduire ou les étendre.
+Le portugais européen n'avait aucune voix hors ligne ouverte de haute qualité. Nous avons produit quatre voix avec exactement ce pipeline, dont les identités Miro et Dii que la configuration hors ligne d'OVOS recommande pour `pt-PT`. Elles fonctionnent confortablement sur du matériel modeste et ne nécessitent aucune connexion internet. Les voix et leurs données d'entraînement sont [publiques](https://huggingface.co/OpenVoiceOS) pour un usage non commercial : Miro et Dii sous CC BY-NC-ND 4.0, les deux autres sous CC BY-NC 4.0.
 
 Tous les modèles et jeux de données se trouvent sur [huggingface.co/OpenVoiceOS](https://huggingface.co/OpenVoiceOS) et [huggingface.co/TigreGotico](https://huggingface.co/TigreGotico).

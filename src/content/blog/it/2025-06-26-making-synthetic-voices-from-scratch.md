@@ -2,6 +2,7 @@
 title: "Creare Voci Sintetiche da Zero"
 description: "Creare una voce per un sistema di sintesi vocale richiede di solito che una persona reale trascorra ore a registrare audio. È costoso, richiede tempo e, in molte lingue o accenti, le voci semplicemente non esistono affatto"
 date: 2025-06-26
+updated: 2026-12-22
 lang: it
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
@@ -30,6 +31,6 @@ Se la donatrice è la voce di una persona reale, otteniamo prima il permesso esp
 
 ### Applicato al portoghese europeo
 
-Il portoghese europeo non aveva alcuna voce offline aperta di alta qualità. Abbiamo prodotto quattro voci — comprese le identità Miro e Dii che ora sono le voci OVOS predefinite per `pt-PT` — usando esattamente questa pipeline. Funzionano comodamente su hardware modesto, non richiedono alcuna connessione a internet e i dati di addestramento sono [pubblicati apertamente](https://huggingface.co/TigreGotico) affinché chiunque possa riprodurle o estenderle.
+Il portoghese europeo non aveva alcuna voce offline aperta di alta qualità. Abbiamo prodotto quattro voci con esattamente questa pipeline, comprese le identità Miro e Dii che la configurazione offline di OVOS consiglia per `pt-PT`. Funzionano comodamente su hardware modesto e non richiedono alcuna connessione a internet. Le voci e i loro dati di addestramento sono [pubblici](https://huggingface.co/OpenVoiceOS) per uso non commerciale: Miro e Dii sotto CC BY-NC-ND 4.0, le altre due sotto CC BY-NC 4.0.
 
 Tutti i modelli e i dataset risiedono su [huggingface.co/OpenVoiceOS](https://huggingface.co/OpenVoiceOS) e [huggingface.co/TigreGotico](https://huggingface.co/TigreGotico).

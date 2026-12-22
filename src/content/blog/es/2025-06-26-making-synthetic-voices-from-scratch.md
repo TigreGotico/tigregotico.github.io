@@ -2,6 +2,7 @@
 title: "Crear Voces Sintéticas desde Cero"
 description: "Crear una voz para un sistema de texto a voz normalmente exige que una persona real dedique horas a grabar audio. Eso es caro, lento y, en muchos idiomas o acentos, las voces sencillamente no existen"
 date: 2025-06-26
+updated: 2026-12-22
 lang: es
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
@@ -30,6 +31,6 @@ Si la donante es la voz de una persona real, obtenemos primero su permiso explí
 
 ### Aplicado al portugués europeo
 
-El portugués europeo no tenía ninguna voz offline abierta de alta calidad. Producimos cuatro voces, incluidas las identidades Miro y Dii, que son ahora las voces OVOS por defecto para `pt-PT`, usando exactamente este pipeline. Se ejecutan cómodamente en hardware modesto, no requieren conexión a internet, y los datos de entrenamiento están [publicados abiertamente](https://huggingface.co/TigreGotico) para que cualquiera pueda reproducirlos o ampliarlos.
+El portugués europeo no tenía ninguna voz offline abierta de alta calidad. Producimos cuatro voces con exactamente este pipeline, incluidas las identidades Miro y Dii, que la configuración offline de OVOS recomienda para `pt-PT`. Se ejecutan cómodamente en hardware modesto y no requieren conexión a internet. Las voces y sus datos de entrenamiento son [públicos](https://huggingface.co/OpenVoiceOS) para uso no comercial: Miro y Dii bajo CC BY-NC-ND 4.0, y las otras dos bajo CC BY-NC 4.0.
 
 Todos los modelos y datasets están en [huggingface.co/OpenVoiceOS](https://huggingface.co/OpenVoiceOS) y [huggingface.co/TigreGotico](https://huggingface.co/TigreGotico).

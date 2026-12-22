@@ -2,6 +2,7 @@
 title: "OpenVoiceOS و Home Assistant: تیم رؤیایی خودکارسازی صوتی"
 description: "‏Home Assistant خودکارسازی را به عهده می‌گیرد؛ OVOS صدا را. سه لایهٔ یکپارچه‌سازی این ترکیب را کارآمد می‌کنند: پل‌های Wyoming برای خط‌لولهٔ صوتی HA، ovos-persona-server به‌عنوان یک عامل گفت‌وگویی، و HiveMind برای نمایش دستگاه‌های OVOS به‌عنوان موجودیت‌های بومی HA."
 date: 2025-09-17
+updated: 2026-12-22
 lang: fa
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
@@ -25,18 +26,18 @@ draft: false
 پروتکل Wyoming رابط استاندارد HA برای سرویس‌های خارجی ASR، TTS و wakeword است. ما پل‌های Wyoming ساختیم که هر افزونهٔ OVOS را روی آن پروتکل در دسترس می‌گذارند — یعنی HA به هر افزونه در بوم‌سازگان OVOS دسترسی پیدا می‌کند، نه فقط یک فهرست کوتاه گزیده.
 
 
-* [Wyoming OVOS ASR](https://github.com/TigreGotico/wyoming-ovos-stt): فرمان‌های گفتاری را به متن تبدیل می‌کند تا Home Assistant آن‌ها را بفهمد.
-* [Wyoming OVOS TTS](https://github.com/TigreGotico/wyoming-ovos-tts): به Home Assistant امکان می‌دهد پاسخ‌ها را با گزینه‌های صوتی متنوع OVOS بیان کند.
-* [Wyoming OVOS Wakeword](https://github.com/TigreGotico/wyoming-ovos-wakeword): wakeword های سفارشی را یکپارچه می‌کند و به راه‌اندازی Home Assistant شما اجازه می‌دهد فقط زمانی پاسخ دهد که عبارت راه‌اندازِ انتخابی شما را بشنود.
+* [Wyoming OVOS ASR](https://github.com/OpenVoiceOS/wyoming-ovos-stt): فرمان‌های گفتاری را به متن تبدیل می‌کند تا Home Assistant آن‌ها را بفهمد.
+* [Wyoming OVOS TTS](https://github.com/OpenVoiceOS/wyoming-ovos-tts): به Home Assistant امکان می‌دهد پاسخ‌ها را با گزینه‌های صوتی متنوع OVOS بیان کند.
+* [Wyoming OVOS Wakeword](https://github.com/OpenVoiceOS/wyoming-ovos-wakeword): wakeword های سفارشی را یکپارچه می‌کند و به راه‌اندازی Home Assistant شما اجازه می‌دهد فقط زمانی پاسخ دهد که عبارت راه‌اندازِ انتخابی شما را بشنود.
 
-پروژهٔ [OVOS Wyoming Docker](https://github.com/TigreGotico/ovos-wyoming-docker) این سرویس‌ها را بسته‌بندی می‌کند تا با یک `docker compose up` در دسترس باشند.
+پروژهٔ [OVOS Wyoming Docker](https://github.com/OpenVoiceOS/ovos-wyoming-docker) این سرویس‌ها را بسته‌بندی می‌کند تا با یک `docker compose up` در دسترس باشند.
 
 ### TTS چندزبانه از پروژه‌های زبانیِ با بودجهٔ عمومی
 
 دسترس‌پذیری زبانی هم بخشی از دسترس‌پذیری است. این یکپارچه‌سازی صداهای باکیفیت و بودجهٔ عمومی از پروژه‌هایی مانند **[ILENIA](https://proyectoilenia.es/demostradores-2025/prototipo-ovos/)** را به مخاطبان گسترده‌تری می‌رساند. کاربران Home Assistant صداهایی طبیعی برای زبان‌هایی مانند کاتالان و گالیسیایی، مستقیماً از پروژه‌هایی که آن‌ها را ساخته‌اند، به دست می‌آورند.
 
-* **Matxa TTS برای کاتالان:** افزونهٔ [`ovos-tts-plugin-matxa-multispeaker-cat`](https://github.com/OpenVoiceOS/ovos-tts-plugin-matxa-multispeaker-cat) قابلیت تبدیل متن به گفتار چندگوینده را برای زبان کاتالان فراهم می‌کند.
-* **NosTTS برای گالیسیایی:** افزونهٔ [`ovos-tts-plugin-nos`](https://github.com/OpenVoiceOS/ovos-tts-plugin-nos) تبدیل متن به گفتار استوار را در زبان گالیسیایی ارائه می‌دهد.
+* **Matxa TTS برای کاتالان:** صداهای چندگویندهٔ کاتالان که از طریق افزونهٔ [phoonnx](https://github.com/TigreGotico/phoonnx) اجرا می‌شوند؛ این افزونه جایگزین [`ovos-tts-plugin-matxa-multispeaker-cat`](https://github.com/OpenVoiceOS/ovos-tts-plugin-matxa-multispeaker-cat) بایگانی‌شده است.
+* **NosTTS برای گالیسیایی:** صداهای گالیسیایی که آن‌ها هم از طریق phoonnx اجرا می‌شوند؛ phoonnx جایگزین [`ovos-tts-plugin-nos`](https://github.com/OpenVoiceOS/ovos-tts-plugin-nos) بایگانی‌شده است.
 
 ![لوگوی ILENIA](/blog/ovos-ha-dream-team/ilenia.png)
 
@@ -71,7 +72,7 @@ draft: false
 
 ### **راه‌اندازی یکپارچه‌سازی HiveMind:**
 
-برای یکپارچه‌سازی دستگاه‌های OVOS از طریق HiveMind، معمولاً یکپارچه‌سازی HiveMind را در Home Assistant اضافه می‌کنید. این کار شامل ارائهٔ جزئیات اتصال مانند یک `name` برای یکپارچه‌سازی، یک `access_key`، `password`، `site_id`، `host` (نشانی IP یا نام میزبانِ سرور HiveMind شما) و `port` (که به‌طور پیش‌فرض 5678 است) می‌شود. بسته به راه‌اندازی‌تان ممکن است گزینه‌هایی نیز برای `allow_self_signed` گواهی‌ها یا فعال‌سازی `legacy_audio` داشته باشید.
+برای یکپارچه‌سازی دستگاه‌های OVOS از طریق HiveMind، معمولاً یکپارچه‌سازی HiveMind را در Home Assistant اضافه می‌کنید. این کار شامل ارائهٔ جزئیات اتصال مانند یک `name` برای یکپارچه‌سازی، یک `access_key`، `password`، `site_id`، `host` (نشانی IP یا نام میزبانِ سرور HiveMind شما) و `port` (که به‌طور پیش‌فرض 5678 است) می‌شود. همچنین یک `device_type` (`agent`، `media_player` یا `voice_assistant`) انتخاب می‌کنید و می‌توانید `allow_self_signed` را برای پذیرفتن گواهی‌های خودامضا فعال کنید.
 
 ![راه‌اندازی HiveMind در Home Assistant](/blog/ovos-ha-dream-team/hivemind_setup.png)
 
@@ -108,7 +109,7 @@ draft: false
 
 ## کنترل موجودیت‌های Home Assistant از OVOS
 
-‏[skill-homeassistant](https://github.com/OscillateLabsLLC/skill-homeassistant) که توسط جامعه نگهداری می‌شود، به OVOS کنترل مستقیم بر موجودیت‌های Home Assistant از طریق HA REST API می‌دهد. آن را روی دستگاه OVOS خود نصب کنید و می‌توانید بگویید «چراغ‌های اتاق نشیمن را روشن کن» یا «ترموستات را روی ۲۱ درجه تنظیم کن» — کاملاً محلی، بدون ابر.
+‏[skill-homeassistant](https://github.com/OscillateLabsLLC/skill-homeassistant) که توسط جامعه نگهداری می‌شود، به OVOS کنترل مستقیم بر موجودیت‌های Home Assistant از طریق HA REST API می‌دهد. آن را روی دستگاه OVOS خود نصب کنید و می‌توانید بگویید «چراغ‌های اتاق نشیمن را روشن کن» یا «به Home Assistant بگو ترموستات را روی ۲۱ درجه تنظیم کند» — کاملاً محلی، بدون ابر.
 
 -----
 

@@ -2,6 +2,7 @@
 title: "Making Synthetic Voices From Scratch"
 description: "Creating a voice for a text-to-speech system usually requires a real person to spend hours recording audio. That’s expensive, time-consuming, and in many languages or accents, the voices just don’t exist at all"
 date: 2025-06-26
+updated: 2026-12-22
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
   - "TTS"
@@ -29,7 +30,7 @@ If the donor is a real person’s voice, we obtain explicit permission first. Wh
 
 ### Applied to European Portuguese
 
-European Portuguese had no high-quality open offline voice. We produced four voices, including the Miro and Dii identities that are now the default OVOS voices for `pt-PT`, using exactly this pipeline. They run comfortably on modest hardware, require no internet connection, and the training data is [published openly](https://huggingface.co/TigreGotico) so anyone can reproduce or extend them.
+European Portuguese had no high-quality open offline voice. We produced four voices with exactly this pipeline, including the Miro and Dii identities that the offline OVOS configuration for `pt-PT` recommends. They run comfortably on modest hardware and require no internet connection. The voices and their training data are [public](https://huggingface.co/OpenVoiceOS) for non-commercial use: Miro and Dii under CC BY-NC-ND 4.0, the other two under CC BY-NC 4.0.
 
 All models and datasets live at [huggingface.co/OpenVoiceOS](https://huggingface.co/OpenVoiceOS) and [huggingface.co/TigreGotico](https://huggingface.co/TigreGotico).
 

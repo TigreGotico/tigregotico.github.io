@@ -2,6 +2,7 @@
 title: "Synthetische Stimmen von Grund auf erstellen"
 description: "Eine Stimme für ein Text-to-Speech-System zu erstellen erfordert normalerweise, dass eine reale Person stundenlang Audio aufnimmt. Das ist teuer, zeitaufwendig, und in vielen Sprachen oder Akzenten existieren die Stimmen schlicht gar nicht"
 date: 2025-06-26
+updated: 2026-12-22
 lang: de
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
@@ -30,6 +31,6 @@ Wenn der Geber die Stimme einer realen Person ist, holen wir zuerst eine ausdrü
 
 ### Angewendet auf europäisches Portugiesisch
 
-Europäisches Portugiesisch hatte keine hochwertige offene Offline-Stimme. Wir haben vier Stimmen produziert, einschließlich der Identitäten Miro und Dii, die nun die Standard-OVOS-Stimmen für `pt-PT` sind, und zwar mit genau dieser Pipeline. Sie laufen problemlos auf bescheidener Hardware, benötigen keine Internetverbindung, und die Trainingsdaten sind [offen veröffentlicht](https://huggingface.co/TigreGotico), sodass jeder sie reproduzieren oder erweitern kann.
+Europäisches Portugiesisch hatte keine hochwertige offene Offline-Stimme. Wir haben mit genau dieser Pipeline vier Stimmen produziert, einschließlich der Identitäten Miro und Dii, die die Offline-Konfiguration von OVOS für `pt-PT` empfiehlt. Sie laufen problemlos auf bescheidener Hardware und benötigen keine Internetverbindung. Die Stimmen und ihre Trainingsdaten sind [öffentlich](https://huggingface.co/OpenVoiceOS) und für nicht-kommerzielle Nutzung freigegeben: Miro und Dii unter CC BY-NC-ND 4.0, die beiden anderen unter CC BY-NC 4.0.
 
 Alle Modelle und Datensätze liegen unter [huggingface.co/OpenVoiceOS](https://huggingface.co/OpenVoiceOS) und [huggingface.co/TigreGotico](https://huggingface.co/TigreGotico).

@@ -2,6 +2,7 @@
 title: "Synthetische stemmen vanaf nul maken"
 description: "Een stem creëren voor een tekst-naar-spraaksysteem vereist normaal gesproken dat een echte persoon urenlang audio opneemt. Dat is duur, tijdrovend, en in veel talen of accenten bestaan de stemmen simpelweg helemaal niet"
 date: 2025-06-26
+updated: 2026-12-22
 lang: nl
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
@@ -30,6 +31,6 @@ Als de donor de stem van een echte persoon is, verkrijgen we eerst uitdrukkelijk
 
 ### Toegepast op Europees Portugees
 
-Europees Portugees had geen hoogwaardige, open offline stem. We produceerden vier stemmen, waaronder de identiteiten Miro en Dii die nu de standaard-OVOS-stemmen voor `pt-PT` zijn, met precies deze pijplijn. Ze draaien comfortabel op bescheiden hardware, vereisen geen internetverbinding, en de trainingsdata is [openlijk gepubliceerd](https://huggingface.co/TigreGotico) zodat iedereen ze kan reproduceren of uitbreiden.
+Europees Portugees had geen hoogwaardige, open offline stem. We produceerden met precies deze pijplijn vier stemmen, waaronder de identiteiten Miro en Dii die de offlineconfiguratie van OVOS voor `pt-PT` aanbeveelt. Ze draaien comfortabel op bescheiden hardware en vereisen geen internetverbinding. De stemmen en hun trainingsdata zijn [openbaar](https://huggingface.co/OpenVoiceOS) voor niet-commercieel gebruik: Miro en Dii onder CC BY-NC-ND 4.0, de andere twee onder CC BY-NC 4.0.
 
 Alle modellen en datasets bevinden zich op [huggingface.co/OpenVoiceOS](https://huggingface.co/OpenVoiceOS) en [huggingface.co/TigreGotico](https://huggingface.co/TigreGotico).

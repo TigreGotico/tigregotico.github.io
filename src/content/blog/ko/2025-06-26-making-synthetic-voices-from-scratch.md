@@ -2,6 +2,7 @@
 title: "처음부터 합성 음성 만들기"
 description: "음성 합성 시스템을 위한 음성을 만들려면 보통 실제 사람이 몇 시간 동안 오디오를 녹음해야 합니다. 이는 비용이 많이 들고 시간이 오래 걸리며, 많은 언어나 억양에서는 음성 자체가 아예 존재하지 않습니다"
 date: 2025-06-26
+updated: 2026-12-22
 lang: ko
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
@@ -30,6 +31,6 @@ draft: false
 
 ### 유럽 포르투갈어에 적용
 
-유럽 포르투갈어에는 고품질 오픈 오프라인 음성이 없었습니다. 저희는 정확히 이 파이프라인을 사용하여 네 개의 음성을 — 현재 `pt-PT`의 기본 OVOS 음성인 Miro와 Dii 정체성을 포함하여 — 만들었습니다. 이들은 보통 수준의 하드웨어에서 무리 없이 실행되고, 인터넷 연결이 필요 없으며, 학습 데이터는 [공개적으로 게시](https://huggingface.co/TigreGotico)되어 누구나 재현하거나 확장할 수 있습니다.
+유럽 포르투갈어에는 고품질 오픈 오프라인 음성이 없었습니다. 저희는 정확히 이 파이프라인으로 네 개의 음성을 만들었으며, 여기에는 OVOS 오프라인 설정이 `pt-PT`에 권장하는 Miro와 Dii 정체성이 포함됩니다. 이들은 보통 수준의 하드웨어에서 무리 없이 실행되고 인터넷 연결이 필요 없습니다. 음성과 학습 데이터는 비상업적 사용을 위해 [공개](https://huggingface.co/OpenVoiceOS)되어 있습니다. Miro와 Dii는 CC BY-NC-ND 4.0, 나머지 두 음성은 CC BY-NC 4.0입니다.
 
 모든 모델과 데이터셋은 [huggingface.co/OpenVoiceOS](https://huggingface.co/OpenVoiceOS)와 [huggingface.co/TigreGotico](https://huggingface.co/TigreGotico)에 있습니다.

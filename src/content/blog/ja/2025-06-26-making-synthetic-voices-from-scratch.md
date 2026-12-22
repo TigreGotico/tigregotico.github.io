@@ -2,6 +2,7 @@
 title: "合成音声をゼロから作る"
 description: "テキスト読み上げシステムの音声を作成するには通常、実在の人物が何時間もかけて音声を収録する必要があります。これはコストがかかり、時間を要し、多くの言語やアクセントではそもそも音声がまったく存在しません。"
 date: 2025-06-26
+updated: 2026-12-22
 lang: ja
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
@@ -30,6 +31,6 @@ draft: false
 
 ### 欧州ポルトガル語への適用
 
-欧州ポルトガル語には、高品質でオープンなオフライン音声がありませんでした。私たちはこのパイプラインをまさにそのまま用いて、4 つの音声を制作しました。その中には、現在 `pt-PT` の OVOS のデフォルト音声となっている Miro と Dii のアイデンティティも含まれます。これらは控えめなハードウェアでも快適に動作し、インターネット接続を必要とせず、学習データは[オープンに公開されている](https://huggingface.co/TigreGotico)ため、誰でも再現したり拡張したりできます。
+欧州ポルトガル語には、高品質でオープンなオフライン音声がありませんでした。私たちはまさにこのパイプラインを用いて 4 つの音声を制作しました。その中には、OVOS のオフライン設定が `pt-PT` 向けに推奨する Miro と Dii のアイデンティティも含まれます。これらは控えめなハードウェアでも快適に動作し、インターネット接続を必要としません。音声と学習データは非商用利用向けに[公開されています](https://huggingface.co/OpenVoiceOS)。Miro と Dii は CC BY-NC-ND 4.0、ほかの 2 つは CC BY-NC 4.0 です。
 
 すべてのモデルとデータセットは [huggingface.co/OpenVoiceOS](https://huggingface.co/OpenVoiceOS) と [huggingface.co/TigreGotico](https://huggingface.co/TigreGotico) にあります。

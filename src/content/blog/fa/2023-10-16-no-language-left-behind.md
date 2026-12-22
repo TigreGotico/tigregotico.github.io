@@ -2,7 +2,7 @@
 title: "هیچ زبانی جا نمی‌ماند"
 description: "از میان برداشتن موانع زبانی در OpenVoiceOS از طریق تشخیص زبان، افزونه‌های ترجمه و قابلیت‌های ترجمهٔ دوسویه."
 date: 2023-10-16
-updated: 2026-08-01
+updated: 2026-12-22
 lang: fa
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
@@ -24,7 +24,7 @@ draft: false
 ‏OVOS زبانِ گفته‌شده در صدا را پیش از رسیدن به مرحلهٔ رونویسی ASR شناسایی می‌کند و این امکان را می‌دهد که افزونهٔ ASR به‌جای حدس زدن، با دقت رونویسی کند. من چند افزونه برای این کار ساختم:
 
 - [ovos-audio-transformer-plugin-speechbrain-langdetect](https://github.com/OpenVoiceOS/ovos-audio-transformer-plugin-speechbrain-langdetect)
-- [ovos-audio-transformer-plugin-speechflow-langdetect](https://github.com/OpenVoiceOS/ovos-audio-transformer-plugin-speechflow-langdetect)
+- [ovos-audio-transformer-plugin-speechflow-langdetect](https://github.com/OVOSHatchery/ovos-audio-transformer-plugin-speechflow-langdetect)
 - [ovos-stt-plugin-fasterwhisper](https://github.com/OpenVoiceOS/ovos-stt-plugin-fasterwhisper)
 
 تشخیص زبان به زبان‌های فهرست‌شده در پیکربندی OVOS شما محدود است — طبقه‌بندی‌های خارج از این مجموعه رد می‌شوند تا به‌طور تصادفی به زبانی که هیچ‌کس در خانهٔ شما صحبت نمی‌کند سوئیچ نکنید.
@@ -52,7 +52,7 @@ draft: false
 
 ## ترجمهٔ زبانِ متن
 
-‏[No Language Left Behind (NLLB)](https://arxiv.org/abs/2207.04672) مدل متن‌باز Meta برای ترجمهٔ مستقیم و باکیفیت میان ۲۰۰ زبان است — از جمله زبان‌های کم‌منبع مانند آستوریایی، لوگاندایی و اردو. همین نام الهام‌بخش این نوشته بود.
+‏[No Language Left Behind (NLLB)](https://arxiv.org/abs/2207.04672) مدل Meta برای ترجمهٔ مستقیم و باکیفیت میان ۲۰۰ زبان است — از جمله زبان‌های کم‌منبع مانند آستوریایی، لوگاندایی و اردو. کد آن متن‌باز است، اما وزن‌هایش تحت مجوز CC BY-NC 4.0 است که استفادهٔ تجاری را مجاز نمی‌کند. همین نام الهام‌بخش این نوشته بود.
 
 ‏[ovos-translate-plugin-nllb](https://github.com/OpenVoiceOS/ovos-translate-plugin-nllb) مدل NLLB را به‌صورت محلی درون OVOS اجرا می‌کند. skill ها به‌کندی پشتیبانی کامل بومی از زبان‌ها را به دست می‌آورند، اما با این افزونه کاربران دیگر نیازی به انتظار ندارند — OVOS گفته‌های ورودی و پاسخ‌های خروجی را در لحظه ترجمه می‌کند، تا هر skill در هر یک از آن ۲۰۰ زبان کار کند.
 
@@ -78,7 +78,7 @@ draft: false
 
 ‏[افزونهٔ ترجمهٔ دوسویهٔ OVOS](https://github.com/OpenVoiceOS/ovos-bidirectional-translation-plugin/tree/dev) تشخیص و ترجمه را با دو مرحلهٔ pipeline به هم پیوند می‌دهد: یک **Utterance Transformer** (متن ورودی را به زبان پیکربندی‌شدهٔ OVOS ترجمه می‌کند) و یک **Dialog Transformer** (پاسخ را دوباره به زبان اصلی کاربر ترجمه می‌کند).
 
-حالت اختیاری `verify_lang` زبانِ متنِ تشخیص‌داده‌شده را با زبان جلسه به‌صورت متقابل بررسی می‌کند — که در بسترهای چت که یک نمونهٔ واحد OVOS به کاربران چندزبانه خدمت می‌رساند مفید است. به یک [ماژول تشخیص زبان](https://openvoiceos.github.io/ovos-technical-manual/lang_support/) پیکربندی‌شده در `language.detection_module` و یک افزونهٔ ترجمه (`ovos-translate-plugin-nllb` برای محلی یا `ovos-translate-server-plugin` برای راه دور) نیاز دارد.
+حالت اختیاری `verify_lang` زبانِ متنِ تشخیص‌داده‌شده را با زبان جلسه به‌صورت متقابل بررسی می‌کند — که در بسترهای چت که یک نمونهٔ واحد OVOS به کاربران چندزبانه خدمت می‌رساند مفید است. به یک [ماژول تشخیص زبان](https://openvoiceos.github.io/ovos-technical-manual/lang_support/) پیکربندی‌شده در `language.detection_module` و یک افزونهٔ ترجمه (`ovos-translate-plugin-nllb` برای محلی یا `ovos-translate-plugin-server` برای راه دور) نیاز دارد.
 
 ### پیکربندی
 
@@ -104,6 +104,6 @@ draft: false
 2. **ترجمهٔ گفته** — گفته‌های غیربومی را پیش از تطبیق با skill ها به زبان پیکربندی‌شدهٔ دستیار تبدیل می‌کند.
 3. **ترجمهٔ گفت‌وگو** — پاسخ دستیار را پیش از TTS دوباره به زبان کاربر ترجمه می‌کند.
 
-نتیجه: OVOS می‌تواند هر یک از ۲۰۰ زبان NLLB را به‌صورت سرتاسری پردازش کند، بدون آنکه خودِ skill ها به ترجمه نیاز داشته باشند.
+نتیجه: OVOS می‌تواند یک درخواست متنی را به هر یک از ۲۰۰ زبان NLLB بپذیرد و به همان زبان پاسخ دهد، بدون آنکه خودِ skill ها به ترجمه نیاز داشته باشند. درخواست گفتاری علاوه بر این به یک افزونهٔ ASR و یک صدای TTS برای آن زبان نیاز دارد.
 
 مشارکت‌ها و ترجمهٔ skill ها در [OpenVoiceOS در GitHub](https://github.com/OpenVoiceOS) خوش‌آمد است.

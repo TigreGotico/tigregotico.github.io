@@ -2,6 +2,7 @@
 title: "OpenVoiceOS와 Home Assistant: 음성 자동화 드림팀"
 description: "Home Assistant는 자동화를 담당하고, OVOS는 음성을 담당합니다. 세 가지 통합 계층이 이 조합을 작동하게 합니다: HA의 음성 파이프라인을 위한 Wyoming 브리지, 대화형 에이전트로서의 ovos-persona-server, 그리고 OVOS 기기를 네이티브 HA 엔티티로 노출하는 HiveMind."
 date: 2025-09-17
+updated: 2026-12-22
 lang: ko
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
@@ -25,18 +26,18 @@ Home Assistant는 자동화를 담당하고, OVOS는 음성을 담당합니다. 
 Wyoming 프로토콜은 외부 ASR, TTS, 웨이크워드 서비스를 위한 HA의 표준 인터페이스입니다. 저희는 이 프로토콜을 통해 모든 OVOS 플러그인을 노출하는 Wyoming 브리지를 만들었습니다 — 즉, HA는 엄선된 짧은 목록뿐 아니라 OVOS 생태계의 모든 플러그인에 접근할 수 있게 됩니다.
 
 
-* [Wyoming OVOS ASR](https://github.com/TigreGotico/wyoming-ovos-stt): 음성 명령을 Home Assistant가 이해할 수 있도록 텍스트로 변환합니다.
-* [Wyoming OVOS TTS](https://github.com/TigreGotico/wyoming-ovos-tts): Home Assistant가 OVOS의 다양한 음성 옵션을 사용하여 응답을 말할 수 있게 합니다.
-* [Wyoming OVOS Wakeword](https://github.com/TigreGotico/wyoming-ovos-wakeword): 사용자 지정 웨이크워드를 통합하여, Home Assistant 설정이 선택한 트리거 문구를 들었을 때만 응답하도록 합니다.
+* [Wyoming OVOS ASR](https://github.com/OpenVoiceOS/wyoming-ovos-stt): 음성 명령을 Home Assistant가 이해할 수 있도록 텍스트로 변환합니다.
+* [Wyoming OVOS TTS](https://github.com/OpenVoiceOS/wyoming-ovos-tts): Home Assistant가 OVOS의 다양한 음성 옵션을 사용하여 응답을 말할 수 있게 합니다.
+* [Wyoming OVOS Wakeword](https://github.com/OpenVoiceOS/wyoming-ovos-wakeword): 사용자 지정 웨이크워드를 통합하여, Home Assistant 설정이 선택한 트리거 문구를 들었을 때만 응답하도록 합니다.
 
-[OVOS Wyoming Docker](https://github.com/TigreGotico/ovos-wyoming-docker) 프로젝트는 이러한 서비스를 패키징하여 `docker compose up` 한 번으로 사용할 수 있게 합니다.
+[OVOS Wyoming Docker](https://github.com/OpenVoiceOS/ovos-wyoming-docker) 프로젝트는 이러한 서비스를 패키징하여 `docker compose up` 한 번으로 사용할 수 있게 합니다.
 
 ### 공적 자금 지원 언어 프로젝트의 다국어 TTS
 
 접근성에는 언어 접근성도 포함됩니다. 이 통합을 통해 [**ILENIA**](https://proyectoilenia.es/demostradores-2025/prototipo-ovos/)와 같은 프로젝트의 고품질 공적 자금 지원 음성을 더 많은 사용자에게 제공할 수 있습니다. Home Assistant 사용자는 카탈루냐어와 갈리시아어 같은 언어에 대해 자연스러운 음성을, 그것을 만든 프로젝트로부터 바로 얻을 수 있습니다.
 
-* **카탈루냐어용 Matxa TTS:** [`ovos-tts-plugin-matxa-multispeaker-cat`](https://github.com/OpenVoiceOS/ovos-tts-plugin-matxa-multispeaker-cat)는 카탈루냐어를 위한 다중 화자 음성 합성 기능을 제공합니다.
-* **갈리시아어용 NosTTS:** [`ovos-tts-plugin-nos`](https://github.com/OpenVoiceOS/ovos-tts-plugin-nos)는 갈리시아어로 견고한 음성 합성을 제공합니다.
+* **카탈루냐어용 Matxa TTS:** [phoonnx](https://github.com/TigreGotico/phoonnx) 플러그인으로 실행되는 다중 화자 카탈루냐어 음성입니다. phoonnx는 보관 처리된 [`ovos-tts-plugin-matxa-multispeaker-cat`](https://github.com/OpenVoiceOS/ovos-tts-plugin-matxa-multispeaker-cat)를 대체합니다.
+* **갈리시아어용 NosTTS:** 역시 phoonnx로 실행되는 갈리시아어 음성입니다. phoonnx는 보관 처리된 [`ovos-tts-plugin-nos`](https://github.com/OpenVoiceOS/ovos-tts-plugin-nos)를 대체합니다.
 
 ![ILENIA 로고](/blog/ovos-ha-dream-team/ilenia.png)
 
@@ -71,7 +72,7 @@ Wyoming 프로토콜은 외부 ASR, TTS, 웨이크워드 서비스를 위한 HA�
 
 ### **HiveMind 통합 설정하기:**
 
-HiveMind를 통해 OVOS 기기를 통합하려면 일반적으로 Home Assistant에서 HiveMind 통합을 추가합니다. 여기에는 통합을 위한 `name`, `access_key`, `password`, `site_id`, `host`(HiveMind 서버의 IP 주소 또는 호스트명), 그리고 `port`(기본값 5678)와 같은 연결 정보를 제공하는 것이 포함됩니다. 설정에 따라 `allow_self_signed` 인증서를 허용하거나 `legacy_audio`를 활성화하는 옵션도 있을 수 있습니다.
+HiveMind를 통해 OVOS 기기를 통합하려면 일반적으로 Home Assistant에서 HiveMind 통합을 추가합니다. 여기에는 통합을 위한 `name`, `access_key`, `password`, `site_id`, `host`(HiveMind 서버의 IP 주소 또는 호스트명), 그리고 `port`(기본값 5678)와 같은 연결 정보를 제공하는 것이 포함됩니다. 또한 `device_type`(`agent`, `media_player`, `voice_assistant` 중 하나)을 선택하며, 자체 서명 인증서를 허용하려면 `allow_self_signed`를 활성화할 수 있습니다.
 
 ![Home Assistant의 HiveMind 설정](/blog/ovos-ha-dream-team/hivemind_setup.png)
 
@@ -108,7 +109,7 @@ OVOS 기기는 또한 Home Assistant에서 표준 미디어 플레이어로 표�
 
 ## OVOS에서 Home Assistant 엔티티 제어하기
 
-커뮤니티가 유지 관리하는 [skill-homeassistant](https://github.com/OscillateLabsLLC/skill-homeassistant)는 HA REST API를 통해 OVOS에 Home Assistant 엔티티에 대한 직접 제어 권한을 부여합니다. OVOS 기기에 설치하면 "거실 조명 켜줘" 또는 "온도 조절기를 21도로 설정해"라고 말할 수 있습니다 — 완전히 로컬이며 클라우드가 없습니다.
+커뮤니티가 유지 관리하는 [skill-homeassistant](https://github.com/OscillateLabsLLC/skill-homeassistant)는 HA REST API를 통해 OVOS에 Home Assistant 엔티티에 대한 직접 제어 권한을 부여합니다. OVOS 기기에 설치하면 "거실 조명 켜줘" 또는 "Home Assistant에게 온도 조절기를 21도로 설정하라고 해"라고 말할 수 있습니다 — 완전히 로컬이며 클라우드가 없습니다.
 
 -----
 
