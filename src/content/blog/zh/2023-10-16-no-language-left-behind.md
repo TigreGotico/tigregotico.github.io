@@ -52,7 +52,7 @@ FasterWhisper 的语言分类器模型大小是可配置的：
 
 ## 文本语言翻译
 
-[No Language Left Behind（NLLB）](https://ai.meta.com/research/no-language-left-behind/)是 Meta 的开源模型，可在 200 种语言之间进行高质量的直接翻译——包括阿斯图里亚斯语、卢干达语和乌尔都语等低资源语言。正是这个名字启发了本文。
+[No Language Left Behind（NLLB）](https://arxiv.org/abs/2207.04672)是 Meta 的开源模型，可在 200 种语言之间进行高质量的直接翻译——包括阿斯图里亚斯语、卢干达语和乌尔都语等低资源语言。正是这个名字启发了本文。
 
 [ovos-translate-plugin-nllb](https://github.com/OpenVoiceOS/ovos-translate-plugin-nllb) 在 OVOS 内部本地运行 NLLB。Skill 获得完整的原生语言支持进展缓慢，但有了这个插件，用户不再需要等待——OVOS 会实时翻译传入的话语和传出的响应，因此任何 skill 都能在这 200 种语言中的任意一种下工作。
 
