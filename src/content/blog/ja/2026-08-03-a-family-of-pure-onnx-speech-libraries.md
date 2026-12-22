@@ -84,7 +84,7 @@ out = cloner.clone_voice("source.wav", "reference.wav", "out.wav")
 
 どのエンジンにも、公開された明瞭度と話者類似度の数値が付いているため、エンジン選びはコイン投げではなく比較になります。
 
-`vadonnx`は、音声区間検出(音声ストームのどの部分が音声を含んでいるかを判定する処理)にこのパターンを適用しています。
+`vadonnx`は、音声区間検出(音声ストリームのどの部分が音声を含んでいるかを判定する処理)にこのパターンを適用しています。
 
 ```python
 from vadonnx import load_vad

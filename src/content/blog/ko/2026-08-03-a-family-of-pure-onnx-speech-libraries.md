@@ -67,7 +67,7 @@ clean, rate = load_denoise("dpdfnet").denoise("noisy_call.wav")   # remove noise
 wide, _ = load_sr("lavasr").upscale(clean, rate)                  # extend to 48 kHz
 ```
 
-`load_denoise`는 현재 10개의 잡음 제거 모델(`dpdfnet`, `mossformer2`, `frcrn`, `mpsenet`, `gtcrn`, `cmgan`, `metadenoiser`, `mossformergan`, `voicefixer`, `deepfilternet`)을 등록하고 있으며, 크기는 0,54 MB부터 415 MB까지, 라이선스도 다양합니다. `load_sr`은 7개의 대역폭 확장 모델(`lavasr`, `novasr`, `flowhigh`, `hifiganbwe`, `apbwe`, `sidon`, `callenhancer`)을 등록합니다.
+`load_denoise`는 현재 10개의 잡음 제거 모델(`dpdfnet`, `mossformer2`, `frcrn`, `mpsenet`, `gtcrn`, `cmgan`, `metadenoiser`, `mossformergan`, `voicefixer`, `deepfilternet`)을 등록하고 있으며, 크기는 0.54 MB부터 415 MB까지, 라이선스도 다양합니다. `load_sr`은 7개의 대역폭 확장 모델(`lavasr`, `novasr`, `flowhigh`, `hifiganbwe`, `apbwe`, `sidon`, `callenhancer`)을 등록합니다.
 
 측정한 모든 항목에서 다른 엔진에 뒤지는 모델도 레지스트리에 그대로 남겨 두므로, 공개된 벤치마크 결과를 언제든 재현할 수 있습니다.
 
