@@ -2,7 +2,7 @@
 title: "Grapheme-to-IPA for 900 Languages"
 description: "orthography2ipa is a pure-data, linguistically grounded resource that maps spelling to IPA and models how phonemes surface as allophones with rules for 900 languages, 554 of them with a cited description, across 20+ language families. A candidate lattice, a maximal-munch tokenizer, phonological and script distance metrics, dialect lineage, and a schema-validated spec set cited to the dialectological literature — no trained weights, fully self-hostable."
 date: 2026-01-15
-updated: 2026-08-01
+updated: 2026-12-22
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
   - "G2P"
@@ -36,7 +36,7 @@ English ⟨th⟩ is genuinely ambiguous between /θ/ and /ð/. That is a spellin
 
 ## What every language carries
 
-Each language is a frozen `LanguageSpec` dataclass. It carries far more than a phoneme list: graphemes (including digraphs and trigraphs), an allophone map, positional graphemes for context-sensitive overrides (word-initial, intervocalic, before /i/), weighted multi-ancestor ancestry, cross-word sandhi rules, an optional tone inventory, and provenance. Provenance means a `QualityTier` running `stub → skeleton → research → production`, a `ScriptType` (alphabet, abjad, abugida, …), and bibliographic sources with page pins.
+Each language is a frozen `LanguageSpec` dataclass. It carries far more than a phoneme list: graphemes (including digraphs and trigraphs), an allophone map, positional graphemes for context-sensitive overrides (word-initial, intervocalic, before /i/), weighted multi-ancestor ancestry, cross-word sandhi rules, an optional tone inventory, and provenance. Provenance means a `QualityTier` running `stub → skeleton → research → production`, a `ScriptType` (alphabet, abjad, abugida, …), and bibliographic sources, many with page references.
 
 The inclusion rule is strict: **only mappings grounded in official orthography and documented grammar make it in. Arbitrary substring rules are excluded.** Portuguese ⟨lh⟩, German ⟨sch⟩, and English ⟨th⟩ are in because they are standard orthographic units. Convenient-but-invented heuristics are not. When a spec declares graphemes but no explicit allophone map, a baseline identity map is derived: every phoneme is at minimum its own surface realisation, so nothing silently disappears.
 
@@ -51,7 +51,7 @@ Dialect trees stay maintainable because JSON files support `graphemes_base` / `a
 
 ## Deep on the ground, not just wide
 
-The 900 figure is breadth. The depth is where the work is. A lect is a specific language variety, such as a dialect or a standard register. The specs go lect by lect where the dialectological literature does, and each one is cited to that literature with page pins rather than pattern-matched from a phoneme chart.
+The 900 figure is breadth. The depth is where the work is. A lect is a specific language variety, such as a dialect or a standard register. The specs go lect by lect where the dialectological literature does, and each one names its sources, many with page references, rather than being pattern-matched from a phoneme chart.
 
 The **Iberian** coverage is the clearest example: **100+ specs** for the languages of the peninsula. This covers every Romance language of Spain: Castilian, Catalan/Valencian, Galician (both the RAG and reintegrationist norms), Asturian, Aragonese and its valley varieties (Ansotano, Chistabín, Benasqués…), and Extremaduran. It also covers Basque, the Ibero-Romance creoles, and the historical layers most resources skip entirely: **Andalusi Arabic** and **Mozarabic**. The Arabic side carries **34 dialect lects** (from Najdi and Hejazi through Levantine, Maghrebi and the peninsular varieties). The Lusophone side carries **46 Portuguese-and-Portugal-language lects**, down to Rionorese, Guadramilese, and the Mirandese sub-dialects.
 
@@ -95,7 +95,7 @@ Feature vectors are exposed too, so a near-identical pair like the two Portugues
 
 Reliable G2P "gold" barely exists. Most public datasets are a phonemizer's own output reused as a reference, so a low error rate against them means "agrees with that tool", not "correct". We are explicit about this and built a verification methodology around it rather than reporting a single flattering number.
 
-For the varieties we care most about, gold is **authored, not scraped**: an engine-pinned sentence set per lect, judged in **blind pairs**, arbitrated against **page-pinned literature**, and folded back through **correction classes** into an engine feedback loop. A disagreement between the engine's output and the corrected form is a lead on an actual spec bug. Across the engine-pinned TTS gold and the primary-source attestations there are **several thousand verified rows**. The framing is honest about provenance: synthetic and literature-arbitrated where that is all that exists, and genuine human gold where it does. That human gold includes the native-speaker Mirandese `mirandese_g2p` set, page-pinned primary-source attestations, and native contributions. Accuracy claims are made **only** against human gold. A perfect score against the engine's own draft would mean nothing.
+For the varieties we care most about, gold is **authored, not scraped**: an engine-pinned sentence set per lect, judged in **blind pairs**, arbitrated against **the literature that each spec cites**, and folded back through **correction classes** into an engine feedback loop. A disagreement between the engine's output and the corrected form is a lead on an actual spec bug. Across the engine-pinned TTS gold and the primary-source attestations there are **several thousand verified rows**. The framing is honest about provenance: synthetic and literature-arbitrated where that is all that exists, and genuine human gold where it does. That human gold includes the native-speaker Mirandese `mirandese_g2p` set, page-pinned primary-source attestations, and native contributions. Accuracy claims are made **only** against human gold. A perfect score against the engine's own draft would mean nothing.
 
 The numbers, read as directional and always cited to their source ([`docs/scoreboard.md`](https://github.com/TigreGotico/orthography2ipa/blob/dev/docs/scoreboard.md), [`docs/benchmarks.md`](https://github.com/TigreGotico/orthography2ipa/blob/dev/docs/benchmarks.md), and the downstream repos' benchmark docs):
 
@@ -120,6 +120,6 @@ orthography2ipa distance es-ES it-IT --json
 
 The whole spec set is schema-validated: frozen pydantic-style dataclasses swept by an integrity test suite, with `SCHEMA.md` documenting the shape. Where a static table genuinely cannot express the rules, language-specific logic plugs in around the data. Syllabifiers register through an entry-point group, and the heavier engines build on the shared lattice downstream.
 
-There is no opaque model deciding how your users' languages sound. The mappings are auditable, the sources are cited to the page, and adding a language means writing one validated JSON file. Start from [`docs/contributing/spec_authoring.md`](https://github.com/TigreGotico/orthography2ipa/blob/dev/docs/contributing/spec_authoring.md) and the [getting-started guide](https://github.com/TigreGotico/orthography2ipa/blob/dev/docs/guide/getting_started.md). For anyone building TTS, ASR, or phonetic NLP who refuses to outsource their phonology to a black box, and who wants it running on their own hardware, that is the point. It is Apache 2.0, and it is yours to inspect, extend, and self-host.
+There is no opaque model deciding how your users' languages sound. The mappings are auditable, every spec names its sources, and adding a language means writing one validated JSON file. Start from [`docs/contributing/spec_authoring.md`](https://github.com/TigreGotico/orthography2ipa/blob/dev/docs/contributing/spec_authoring.md) and the [getting-started guide](https://github.com/TigreGotico/orthography2ipa/blob/dev/docs/guide/getting_started.md). For anyone building TTS, ASR, or phonetic NLP who refuses to outsource their phonology to a black box, and who wants it running on their own hardware, that is the point. It is Apache 2.0, and it is yours to inspect, extend, and self-host.
 
 Try it in your browser: [orthography2ipa](https://huggingface.co/spaces/TigreGotico/orthography2ipa), [arbtok](https://huggingface.co/spaces/TigreGotico/arbtok), [tugaphone](https://huggingface.co/spaces/TigreGotico/tugaphone).
