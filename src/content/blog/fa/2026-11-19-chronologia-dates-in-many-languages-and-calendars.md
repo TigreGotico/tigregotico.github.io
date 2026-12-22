@@ -120,7 +120,7 @@ spoken_date("pt-BR", day=27, month=11, year=2026, weekday=4)
 
 ## در مقایسه با کتابخانه‌های دیگر تاریخ
 
-chronologia 0.48.6a1 را با سه بستهٔ پایتون که تاریخ می‌خوانند مقایسه کردیم: [dateparser](https://pypi.org/project/dateparser/) 1.5.1، [parsedatetime](https://pypi.org/project/parsedatetime/) 2.6 و [dateutil](https://pypi.org/project/python-dateutil/) 4.0.0. مجموعهٔ آزمون 15٬145 جمله در 12 زبان دارد. جمله‌ها روزهای هفته، بخش‌های روز، ساعت، تعطیلات، تاریخ‌های دوبخشی، صورت‌های صرف‌شده و واژه‌های رایجی را پوشش می‌دهند که فقط شبیه تاریخ‌اند. یک مدل هر جمله را نوشت و مدل دومی آن را بررسی کرد. پایتون تاریخ درست هر جمله را از یک لنگر ثابت محاسبه کرد. این‌ها آزمون‌های رگرسیون خود chronologia هستند، پس مجموعه به نفع آن است.
+chronologia 0.55.8a1 را با سه بستهٔ پایتون که تاریخ می‌خوانند مقایسه کردیم: [dateparser](https://pypi.org/project/dateparser/) 1.5.1، [parsedatetime](https://pypi.org/project/parsedatetime/) 2.6 و [dateutil](https://pypi.org/project/python-dateutil/) 4.0.0. مجموعهٔ آزمون 15٬145 جمله در 12 زبان دارد. جمله‌ها روزهای هفته، بخش‌های روز، ساعت، تعطیلات، تاریخ‌های دوبخشی، صورت‌های صرف‌شده و واژه‌های رایجی را پوشش می‌دهند که فقط شبیه تاریخ‌اند. یک مدل هر جمله را نوشت و مدل دومی آن را بررسی کرد. پایتون تاریخ درست هر جمله را از یک لنگر ثابت محاسبه کرد. یک مدل زبانی جمله‌ها را نوشت و chronologia روی آن‌ها تنظیم شده است، پس این یک مجموعهٔ رگرسیون است و داده‌ای کنارگذاشته‌شده نیست. مجموعه به نفع chronologia است.
 
 این بسته‌ها کار یکسانی انجام نمی‌دهند:
 
@@ -135,19 +135,19 @@ dateutil فقط نام ماه‌ها و روزهای هفتهٔ انگلیسی �
 
 <picture>
   <source srcset="/blog/chronologia/thirdparty-sentence-dark.svg" media="(prefers-color-scheme: dark)">
-  <img src="/blog/chronologia/thirdparty-sentence-light.svg" alt="نمودار میله‌ای سهم جمله‌هایی که تاریخشان درست خوانده شده است. chronologia: pt-PT 0٫97، pt-BR 0٫96، es-CO 0٫84، fr 0٫99، it 0٫92، de 0٫92، nl 0٫97، da 0٫84، hi 0٫80، bn 0٫72، kab 0٫51. dateparser: 0٫18 تا 0٫36، بدون kab. parsedatetime: 0٫11 تا 0٫45 در pt-PT، pt-BR، es-CO، fr، de و nl." width="900" loading="lazy">
+  <img src="/blog/chronologia/thirdparty-sentence-light.svg" alt="نمودار میله‌ای سهم جمله‌هایی که تاریخشان درست خوانده شده است. chronologia: pt-PT 0٫98، pt-BR 0٫97، es-CO 0٫88، fr 0٫99، it 0٫92، de 0٫92، nl 0٫97، da 0٫86، hi 0٫80، bn 0٫80، kab 0٫60، mwr 0٫49. dateparser: 0٫18 تا 0٫36، بدون kab و mwr. parsedatetime: 0٫11 تا 0٫45 در pt-PT، pt-BR، es-CO، fr، de و nl." width="900" loading="lazy">
 </picture>
 
-در هشت زبان اروپایی، chronologia بین 84 تا 99 درصد تاریخ‌ها را می‌خواند، dateparser بین 24 تا 36 درصد و parsedatetime بین 11 تا 45 درصد. در هندی و بنگالی، chronologia حدود سه‌چهارم را می‌خواند و dateparser حدود یک‌پنجم. برای قبایلی، chronologia تنها بسته است و نیمی را می‌خواند. آزمون مارواری هم دارد و در آن chronologia هیچ چیز نمی‌خواند، چون داده‌ای برای مارواری ندارد.
+در هشت زبان اروپایی، chronologia بین 86 تا 99 درصد تاریخ‌ها را می‌خواند، dateparser بین 24 تا 36 درصد و parsedatetime بین 11 تا 45 درصد. در هندی و بنگالی، chronologia 80 درصد را می‌خواند و dateparser 25 درصد و 18 درصد. برای قبایلی و مارواری، chronologia تنها بسته است. 60 درصد جمله‌های قبایلی و 49 درصد جمله‌های مارواری را می‌خواند.
 
 طرف دیگر هم اهمیت دارد: یک تاریخ‌خوان نباید جایی که تاریخ نیست تاریخ پیدا کند. «Verão» یعنی «تابستان»، اما در «eles verão o filme» فعل است: «آن‌ها فیلم را خواهند دید». یک عدد تنها معمولاً یک روز نیست.
 
 <picture>
   <source srcset="/blog/chronologia/thirdparty-false-dark.svg" media="(prefers-color-scheme: dark)">
-  <img src="/blog/chronologia/thirdparty-false-light.svg" alt="نمودار میله‌ای سهم جمله‌های بدون تاریخ که یک بسته برایشان تاریخ می‌دهد؛ کمتر بهتر است. chronologia: pt-PT 0٫20، pt-BR 0٫21، es-CO 0٫48، fr 0٫34، it 0٫12، de 0٫22، nl 0٫23، da 0٫18، hi 0٫05، bn 0٫01، kab 0٫06. dateparser: pt-PT 0٫14، pt-BR 0٫08، es-CO 0٫56، fr 0٫60، it 0٫00، de 0٫69، nl 0٫16، da 0٫47، hi 0٫39، bn 0٫24. parsedatetime: pt-PT 0٫08، pt-BR 0٫03، es-CO 0٫26، fr 0٫29، de 0٫42، nl 0٫28." width="900" loading="lazy">
+  <img src="/blog/chronologia/thirdparty-false-light.svg" alt="نمودار میله‌ای سهم جمله‌های بدون تاریخ که یک بسته برایشان تاریخ می‌دهد؛ کمتر بهتر است. chronologia: pt-PT 0٫05، pt-BR 0٫03، es-CO 0٫30، fr 0٫28، it 0٫03، de 0٫02، nl 0٫06، da 0٫15، hi 0٫05، bn 0٫01، kab 0٫03، mwr 0٫02. dateparser: pt-PT 0٫14، pt-BR 0٫08، es-CO 0٫56، fr 0٫60، it 0٫00، de 0٫69، nl 0٫16، da 0٫47، hi 0٫39، bn 0٫24. parsedatetime: pt-PT 0٫08، pt-BR 0٫03، es-CO 0٫26، fr 0٫29، de 0٫42، nl 0٫28." width="900" loading="lazy">
 </picture>
 
-اینجا chronologia بهترین نیست. «verão» را در «eles verão o filme» به‌عنوان تابستان می‌خواند. در پرتغالی، ایتالیایی و هلندی تاریخ کاذب بیشتری از dateparser می‌دهد، و در پرتغالی، اسپانیایی و فرانسوی بیشتر از parsedatetime. بیشتر این جمله‌ها تله‌هایی هستند که عمداً نوشته‌ایم، اما هر یک یک نقص واقعی است.
+اینجا chronologia در بیشتر زبان‌ها کمترین تاریخ کاذب را می‌دهد، اما نه در همهٔ آن‌ها. در ایتالیایی 3 درصد می‌دهد، در برابر 0 درصد برای dateparser. در اسپانیایی 30 درصد می‌دهد، در برابر 26 درصد برای parsedatetime. اسپانیایی (30 درصد) و فرانسوی (28 درصد) بالاترین نرخ‌های آن هم هستند. بیشتر این جمله‌ها تله‌هایی هستند که عمداً نوشته‌ایم، اما هر یک یک نقص واقعی است.
 
 chronologia همچنین کندترین است: حدود 12 میلی‌ثانیه برای هر جمله روی یک هستهٔ لپ‌تاپ، در برابر 1٫6 میلی‌ثانیه برای dateparser و 0٫2 میلی‌ثانیه برای parsedatetime. این بسته هر تاریخ یک جمله را به‌صورت بازه و با دستور زبانش می‌خواند. برای یک فرمان صوتی، 12 میلی‌ثانیه ناچیز است. برای میلیون‌ها خط گزارش با قالب‌های ثابت تاریخ، یک تجزیه‌گر ساده‌تر سریع‌تر است.
 

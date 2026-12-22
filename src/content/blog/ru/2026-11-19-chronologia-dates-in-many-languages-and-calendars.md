@@ -160,15 +160,16 @@ spoken_date("pt-BR", day=27, month=11, year=2026, weekday=4)
 
 ## Сравнение с другими библиотеками дат
 
-Мы сравнили chronologia 0.48.6a1 с тремя Python-пакетами, которые читают даты:
+Мы сравнили chronologia 0.55.8a1 с тремя Python-пакетами, которые читают даты:
 [dateparser](https://pypi.org/project/dateparser/) 1.5.1,
 [parsedatetime](https://pypi.org/project/parsedatetime/) 2.6 и
 [dateutil](https://pypi.org/project/python-dateutil/) 4.0.0. Тестовый набор содержит
 15 145 предложений на 12 языках. Они охватывают дни недели, части дня, время на часах,
 праздники, составные даты, flexия слов и обычные слова, которые лишь похожи на даты.
 Каждое предложение написала одна модель, а вторая проверила. Правильную дату для каждого
-предложения вычислил Python от фиксированной опорной даты. Это собственные регрессионные
-тесты chronologia, так что набор в её пользу.
+предложения вычислил Python от фиксированной опорной даты. Предложения написала языковая
+модель, и chronologia настроена на них, так что это регрессионный набор, а не отложенные
+данные. Набор в пользу chronologia.
 
 Пакеты решают не одну и ту же задачу:
 
@@ -184,14 +185,13 @@ dateutil читает только английские названия мес�
 
 <picture>
   <source srcset="/blog/chronologia/thirdparty-sentence-dark.svg" media="(prefers-color-scheme: dark)">
-  <img src="/blog/chronologia/thirdparty-sentence-light.svg" alt="Столбчатая диаграмма доли предложений, в которых дата прочитана верно. chronologia: pt-PT 0,97, pt-BR 0,96, es-CO 0,84, fr 0,99, it 0,92, de 0,92, nl 0,97, da 0,84, hi 0,80, bn 0,72, kab 0,51. dateparser: от 0,18 до 0,36, нет kab. parsedatetime: от 0,11 до 0,45 для pt-PT, pt-BR, es-CO, fr, de и nl." width="900" loading="lazy">
+  <img src="/blog/chronologia/thirdparty-sentence-light.svg" alt="Столбчатая диаграмма доли предложений, в которых дата прочитана верно. chronologia: pt-PT 0,98, pt-BR 0,97, es-CO 0,88, fr 0,99, it 0,92, de 0,92, nl 0,97, da 0,86, hi 0,80, bn 0,80, kab 0,60, mwr 0,49. dateparser: от 0,18 до 0,36, нет kab и mwr. parsedatetime: от 0,11 до 0,45 для pt-PT, pt-BR, es-CO, fr, de и nl." width="900" loading="lazy">
 </picture>
 
-В восьми европейских языках chronologia читает от 84 до 99 % дат, dateparser — от 24 до
-36 %, parsedatetime — от 11 до 45 %. В хинди и бенгальском chronologia читает около трёх
-четвертей, а dateparser — около пятой части. Для кабильского chronologia — единственный
-пакет, и она читает половину. В тесте есть и марвари, и там chronologia не читает ничего:
-данных для марвари у неё нет.
+В восьми европейских языках chronologia читает от 86 до 99 % дат, dateparser — от 24 до
+36 %, parsedatetime — от 11 до 45 %. В хинди и бенгальском chronologia читает 80 %,
+а dateparser — 25 % и 18 %. Для кабильского и марвари chronologia — единственный пакет.
+Она читает 60 % кабильских предложений и 49 % предложений на марвари.
 
 Важна и другая сторона: анализатор дат не должен находить даты там, где их нет. «Verão» —
 это «лето», но в «eles verão o filme» это глагол: «они увидят». Голое число обычно не
@@ -199,13 +199,14 @@ dateutil читает только английские названия мес�
 
 <picture>
   <source srcset="/blog/chronologia/thirdparty-false-dark.svg" media="(prefers-color-scheme: dark)">
-  <img src="/blog/chronologia/thirdparty-false-light.svg" alt="Столбчатая диаграмма доли предложений без даты, для которых пакет всё же выдаёт дату; чем ниже, тем лучше. chronologia: pt-PT 0,20, pt-BR 0,21, es-CO 0,48, fr 0,34, it 0,12, de 0,22, nl 0,23, da 0,18, hi 0,05, bn 0,01, kab 0,06. dateparser: pt-PT 0,14, pt-BR 0,08, es-CO 0,56, fr 0,60, it 0,00, de 0,69, nl 0,16, da 0,47, hi 0,39, bn 0,24. parsedatetime: pt-PT 0,08, pt-BR 0,03, es-CO 0,26, fr 0,29, de 0,42, nl 0,28." width="900" loading="lazy">
+  <img src="/blog/chronologia/thirdparty-false-light.svg" alt="Столбчатая диаграмма доли предложений без даты, для которых пакет всё же выдаёт дату; чем ниже, тем лучше. chronologia: pt-PT 0,05, pt-BR 0,03, es-CO 0,30, fr 0,28, it 0,03, de 0,02, nl 0,06, da 0,15, hi 0,05, bn 0,01, kab 0,03, mwr 0,02. dateparser: pt-PT 0,14, pt-BR 0,08, es-CO 0,56, fr 0,60, it 0,00, de 0,69, nl 0,16, da 0,47, hi 0,39, bn 0,24. parsedatetime: pt-PT 0,08, pt-BR 0,03, es-CO 0,26, fr 0,29, de 0,42, nl 0,28." width="900" loading="lazy">
 </picture>
 
-Здесь chronologia не лучшая. Она читает «verão» в «eles verão o filme» как лето. Она даёт
-больше ложных дат, чем dateparser, в португальском, итальянском и нидерландском, и больше,
-чем parsedatetime, в португальском, испанском и французском. Большинство этих предложений —
-ловушки, которые мы написали нарочно, но каждая из них — реальный дефект.
+Здесь chronologia даёт меньше всего ложных дат в большинстве языков, но не во всех. В
+итальянском у неё 3 % против 0 % у dateparser. В испанском у неё 30 % против 26 % у
+parsedatetime. Испанский (30 %) и французский (28 %) — также её самые высокие показатели.
+Большинство этих предложений — ловушки, которые мы написали нарочно, но каждая из них —
+реальный дефект.
 
 chronologia также самая медленная: около 12 мс на предложение на одном ядре ноутбука
 против 1,6 мс у dateparser и 0,2 мс у parsedatetime. Она читает каждую дату в предложении

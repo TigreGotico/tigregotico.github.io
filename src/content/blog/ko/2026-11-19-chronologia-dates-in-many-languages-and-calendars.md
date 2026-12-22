@@ -120,7 +120,7 @@ spoken_date("pt-BR", day=27, month=11, year=2026, weekday=4)
 
 ## 다른 날짜 라이브러리와 비교
 
-chronologia 0.48.6a1을 날짜를 읽는 Python 패키지 세 가지와 비교했습니다. [dateparser](https://pypi.org/project/dateparser/) 1.5.1, [parsedatetime](https://pypi.org/project/parsedatetime/) 2.6, [dateutil](https://pypi.org/project/python-dateutil/) 4.0.0입니다. 테스트 세트는 12개 언어의 15,145개 문장으로 이루어져 있습니다. 요일, 하루의 시간대, 시각, 공휴일, 두 부분으로 된 날짜, 굴절형, 그리고 날짜처럼 보이기만 하는 흔한 단어를 다룹니다. 한 모델이 각 문장을 쓰고 두 번째 모델이 검증했습니다. 정답 날짜는 고정된 기준 시각에서 Python으로 계산했습니다. 이 세트는 chronologia 자체의 회귀 테스트이므로 chronologia에 유리합니다.
+chronologia 0.55.8a1을 날짜를 읽는 Python 패키지 세 가지와 비교했습니다. [dateparser](https://pypi.org/project/dateparser/) 1.5.1, [parsedatetime](https://pypi.org/project/parsedatetime/) 2.6, [dateutil](https://pypi.org/project/python-dateutil/) 4.0.0입니다. 테스트 세트는 12개 언어의 15,145개 문장으로 이루어져 있습니다. 요일, 하루의 시간대, 시각, 공휴일, 두 부분으로 된 날짜, 굴절형, 그리고 날짜처럼 보이기만 하는 흔한 단어를 다룹니다. 한 모델이 각 문장을 쓰고 두 번째 모델이 검증했습니다. 정답 날짜는 고정된 기준 시각에서 Python으로 계산했습니다. 언어 모델이 문장을 썼고 chronologia는 그 문장들로 조정되었으므로, 이것은 회귀 테스트 세트이지 따로 떼어 둔 데이터가 아닙니다. 이 세트는 chronologia에 유리합니다.
 
 패키지들은 같은 일을 하지 않습니다.
 
@@ -135,19 +135,19 @@ dateutil은 영어 월 이름과 요일 이름만 읽기 때문에 테스트에�
 
 <picture>
   <source srcset="/blog/chronologia/thirdparty-sentence-dark.svg" media="(prefers-color-scheme: dark)">
-  <img src="/blog/chronologia/thirdparty-sentence-light.svg" alt="날짜를 올바르게 읽은 문장의 비율을 보여 주는 막대 그래프. chronologia: pt-PT 0.97, pt-BR 0.96, es-CO 0.84, fr 0.99, it 0.92, de 0.92, nl 0.97, da 0.84, hi 0.80, bn 0.72, kab 0.51. dateparser: 0.18에서 0.36, kab 없음. parsedatetime: pt-PT, pt-BR, es-CO, fr, de, nl에서 0.11에서 0.45." width="900" loading="lazy">
+  <img src="/blog/chronologia/thirdparty-sentence-light.svg" alt="날짜를 올바르게 읽은 문장의 비율을 보여 주는 막대 그래프. chronologia: pt-PT 0.98, pt-BR 0.97, es-CO 0.88, fr 0.99, it 0.92, de 0.92, nl 0.97, da 0.86, hi 0.80, bn 0.80, kab 0.60, mwr 0.49. dateparser: 0.18에서 0.36, kab와 mwr 없음. parsedatetime: pt-PT, pt-BR, es-CO, fr, de, nl에서 0.11에서 0.45." width="900" loading="lazy">
 </picture>
 
-유럽 언어 8개에서 chronologia는 날짜의 84~99%를 읽었고, dateparser는 24~36%, parsedatetime은 11~45%를 읽었습니다. 힌디어와 벵골어에서 chronologia는 약 4분의 3을 읽었고 dateparser는 약 5분의 1을 읽었습니다. 카빌어는 chronologia가 유일한 패키지이며 절반을 읽습니다. 테스트에는 마르와리어도 있는데, chronologia는 마르와리어 데이터가 없어서 아무것도 읽지 못합니다.
+유럽 언어 8개에서 chronologia는 날짜의 86~99%를 읽었고, dateparser는 24~36%, parsedatetime은 11~45%를 읽었습니다. 힌디어와 벵골어에서 chronologia는 80%를 읽었고, dateparser는 25%와 18%를 읽었습니다. 카빌어와 마르와리어에서는 chronologia가 유일한 패키지입니다. 카빌어 문장의 60%, 마르와리어 문장의 49%를 읽습니다.
 
 반대쪽도 중요합니다. 날짜 읽기 도구는 날짜가 없는 곳에서 날짜를 찾아서는 안 됩니다. "Verão"는 "여름"이지만 "eles verão o filme"에서는 동사로 "그들은 영화를 볼 것이다"라는 뜻입니다. 숫자 하나만 있는 경우는 대개 일(day)이 아닙니다.
 
 <picture>
   <source srcset="/blog/chronologia/thirdparty-false-dark.svg" media="(prefers-color-scheme: dark)">
-  <img src="/blog/chronologia/thirdparty-false-light.svg" alt="날짜가 없는 문장에서 패키지가 날짜를 내놓은 비율을 보여 주는 막대 그래프. 낮을수록 좋음. chronologia: pt-PT 0.20, pt-BR 0.21, es-CO 0.48, fr 0.34, it 0.12, de 0.22, nl 0.23, da 0.18, hi 0.05, bn 0.01, kab 0.06. dateparser: pt-PT 0.14, pt-BR 0.08, es-CO 0.56, fr 0.60, it 0.00, de 0.69, nl 0.16, da 0.47, hi 0.39, bn 0.24. parsedatetime: pt-PT 0.08, pt-BR 0.03, es-CO 0.26, fr 0.29, de 0.42, nl 0.28." width="900" loading="lazy">
+  <img src="/blog/chronologia/thirdparty-false-light.svg" alt="날짜가 없는 문장에서 패키지가 날짜를 내놓은 비율을 보여 주는 막대 그래프. 낮을수록 좋음. chronologia: pt-PT 0.05, pt-BR 0.03, es-CO 0.30, fr 0.28, it 0.03, de 0.02, nl 0.06, da 0.15, hi 0.05, bn 0.01, kab 0.03, mwr 0.02. dateparser: pt-PT 0.14, pt-BR 0.08, es-CO 0.56, fr 0.60, it 0.00, de 0.69, nl 0.16, da 0.47, hi 0.39, bn 0.24. parsedatetime: pt-PT 0.08, pt-BR 0.03, es-CO 0.26, fr 0.29, de 0.42, nl 0.28." width="900" loading="lazy">
 </picture>
 
-여기서 chronologia는 최고가 아닙니다. "eles verão o filme"의 "verão"를 여름으로 읽습니다. 포르투갈어, 이탈리아어, 네덜란드어에서는 dateparser보다, 포르투갈어, 스페인어, 프랑스어에서는 parsedatetime보다 잘못된 날짜를 더 많이 냅니다. 이 문장들 대부분은 우리가 일부러 만든 함정이지만, 각각은 실제 결함입니다.
+여기서 chronologia는 대부분의 언어에서 잘못된 날짜를 가장 적게 내지만, 모든 언어에서 그런 것은 아닙니다. 이탈리아어에서는 3%로, dateparser의 0%보다 높습니다. 스페인어에서는 30%로, parsedatetime의 26%보다 높습니다. 스페인어(30%)와 프랑스어(28%)는 chronologia의 가장 높은 비율이기도 합니다. 이 문장들 대부분은 우리가 일부러 만든 함정이지만, 각각은 실제 결함입니다.
 
 chronologia는 가장 느리기도 합니다. 노트북 코어 하나에서 문장당 약 12ms이며, dateparser는 1.6ms, parsedatetime은 0.2ms입니다. chronologia는 문장 속 모든 날짜를 문법과 함께 구간으로 읽기 때문입니다. 음성 명령에는 12ms면 충분히 작습니다. 날짜 형식이 정해진 수백만 줄의 로그에는 더 단순한 파서가 빠릅니다.
 

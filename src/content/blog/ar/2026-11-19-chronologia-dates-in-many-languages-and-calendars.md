@@ -153,14 +153,15 @@ spoken_date("pt-BR", day=27, month=11, year=2026, weekday=4)
 
 ## مقارنة بمكتبات التواريخ الأخرى
 
-قارنّا chronologia 0.48.6a1 بثلاث حزم Python تقرأ التواريخ:
+قارنّا chronologia 0.55.8a1 بثلاث حزم Python تقرأ التواريخ:
 [dateparser](https://pypi.org/project/dateparser/) 1.5.1 و
 [parsedatetime](https://pypi.org/project/parsedatetime/) 2.6 و
 [dateutil](https://pypi.org/project/python-dateutil/) 4.0.0. تضم مجموعة الاختبار 15٬145
 جملة بـ12 لغة. وهي تغطي أيام الأسبوع وأجزاء اليوم والأوقات على الساعة والأعياد
 والتواريخ المركبة من جزأين والصيغ المصرّفة والكلمات الشائعة التي تشبه التواريخ فقط. كتب نموذجٌ
 كل جملة وراجعها نموذج ثانٍ. وحسبت Python التاريخ الصحيح لكل جملة من نقطة ارتكاز ثابتة.
-وهذه اختبارات الانحدار الخاصة بـ chronologia، فالمجموعة تنحاز لها.
+كتب نموذج لغوي الجمل وضُبطت chronologia عليها، فهذه مجموعة انحدار وليست بيانات محجوبة.
+والمجموعة تنحاز لـ chronologia.
 
 الحزم لا تؤدي العمل نفسه:
 
@@ -176,27 +177,26 @@ spoken_date("pt-BR", day=27, month=11, year=2026, weekday=4)
 
 <picture>
   <source srcset="/blog/chronologia/thirdparty-sentence-dark.svg" media="(prefers-color-scheme: dark)">
-  <img src="/blog/chronologia/thirdparty-sentence-light.svg" alt="مخطط أعمدة لنسبة الجمل التي قُرئ تاريخها قراءة صحيحة. chronologia: pt-PT 0٫97، pt-BR 0٫96، es-CO 0٫84، fr 0٫99، it 0٫92، de 0٫92، nl 0٫97، da 0٫84، hi 0٫80، bn 0٫72، kab 0٫51. dateparser: من 0٫18 إلى 0٫36، ولا نتيجة لـ kab. parsedatetime: من 0٫11 إلى 0٫45 في pt-PT وpt-BR وes-CO وfr وde وnl." width="900" loading="lazy">
+  <img src="/blog/chronologia/thirdparty-sentence-light.svg" alt="مخطط أعمدة لنسبة الجمل التي قُرئ تاريخها قراءة صحيحة. chronologia: pt-PT 0٫98، pt-BR 0٫97، es-CO 0٫88، fr 0٫99، it 0٫92، de 0٫92، nl 0٫97، da 0٫86، hi 0٫80، bn 0٫80، kab 0٫60، mwr 0٫49. dateparser: من 0٫18 إلى 0٫36، ولا نتيجة لـ kab وmwr. parsedatetime: من 0٫11 إلى 0٫45 في pt-PT وpt-BR وes-CO وfr وde وnl." width="900" loading="lazy">
 </picture>
 
-في اللغات الأوروبية الثماني، تقرأ chronologia من 84 إلى 99 % من التواريخ، وdateparser من
-24 إلى 36 %، وparsedatetime من 11 إلى 45 %. وفي الهندية والبنغالية، تقرأ chronologia نحو
-ثلاثة أرباع التواريخ، وdateparser نحو الخمس. أما في القبائلية فchronologia هي الحزمة الوحيدة،
-وتقرأ النصف. ويضم الاختبار المارواري أيضًا، وفيه لا تقرأ chronologia شيئًا: ليست لديها
-بيانات للمارواري.
+في اللغات الأوروبية الثماني، تقرأ chronologia من 86 إلى 99 % من التواريخ، وdateparser من
+24 إلى 36 %، وparsedatetime من 11 إلى 45 %. وفي الهندية والبنغالية، تقرأ chronologia 80 %،
+وdateparser 25 % و18 %. أما في القبائلية والمارواري فchronologia هي الحزمة الوحيدة.
+وهي تقرأ 60 % من جمل القبائلية و49 % من جمل المارواري.
 
 والجانب الآخر مهم أيضًا: على قارئ التواريخ ألا يجد تواريخ حيث لا توجد. "Verão" تعني
 "صيف"، لكنها في "eles verão o filme" فعل: "سيشاهدون". والعدد المجرد في الغالب ليس يومًا.
 
 <picture>
   <source srcset="/blog/chronologia/thirdparty-false-dark.svg" media="(prefers-color-scheme: dark)">
-  <img src="/blog/chronologia/thirdparty-false-light.svg" alt="مخطط أعمدة لنسبة الجمل الخالية من التواريخ التي تعيد فيها الحزمة تاريخًا، والأقل أفضل. chronologia: pt-PT 0٫20، pt-BR 0٫21، es-CO 0٫48، fr 0٫34، it 0٫12، de 0٫22، nl 0٫23، da 0٫18، hi 0٫05، bn 0٫01، kab 0٫06. dateparser: pt-PT 0٫14، pt-BR 0٫08، es-CO 0٫56، fr 0٫60، it 0٫00، de 0٫69، nl 0٫16، da 0٫47، hi 0٫39، bn 0٫24. parsedatetime: pt-PT 0٫08، pt-BR 0٫03، es-CO 0٫26، fr 0٫29، de 0٫42، nl 0٫28." width="900" loading="lazy">
+  <img src="/blog/chronologia/thirdparty-false-light.svg" alt="مخطط أعمدة لنسبة الجمل الخالية من التواريخ التي تعيد فيها الحزمة تاريخًا، والأقل أفضل. chronologia: pt-PT 0٫05، pt-BR 0٫03، es-CO 0٫30، fr 0٫28، it 0٫03، de 0٫02، nl 0٫06، da 0٫15، hi 0٫05، bn 0٫01، kab 0٫03، mwr 0٫02. dateparser: pt-PT 0٫14، pt-BR 0٫08، es-CO 0٫56، fr 0٫60، it 0٫00، de 0٫69، nl 0٫16، da 0٫47، hi 0٫39، bn 0٫24. parsedatetime: pt-PT 0٫08، pt-BR 0٫03، es-CO 0٫26، fr 0٫29، de 0٫42، nl 0٫28." width="900" loading="lazy">
 </picture>
 
-هنا ليست chronologia الأفضل. فهي تقرأ "verão" في "eles verão o filme" على أنها الصيف.
-وتعطي تواريخ كاذبة أكثر من dateparser في البرتغالية والإيطالية والهولندية، وأكثر من
-parsedatetime في البرتغالية والإسبانية والفرنسية. معظم هذه الجمل فخاخ كتبناها عمدًا،
-لكن كل واحدة منها عيب حقيقي.
+هنا تعطي chronologia أقل عدد من التواريخ الكاذبة في معظم اللغات، لكن ليس في كلها. ففي
+الإيطالية تعطي 3 % مقابل 0 % لـ dateparser. وفي الإسبانية تعطي 30 % مقابل 26 %
+لـ parsedatetime. والإسبانية (30 %) والفرنسية (28 %) هما أيضًا أعلى نسبتين لديها. معظم
+هذه الجمل فخاخ كتبناها عمدًا، لكن كل واحدة منها عيب حقيقي.
 
 وchronologia أيضًا الأبطأ: نحو 12 ms للجملة على نواة واحدة من حاسوب محمول، مقابل 1٫6 ms
 لـ dateparser و0٫2 ms لـ parsedatetime. فهي تقرأ كل تاريخ في الجملة على شكل فترة،

@@ -159,14 +159,15 @@ una fecha en portugués.
 
 ## Frente a otras bibliotecas de fechas
 
-Comparamos chronologia 0.48.6a1 con tres paquetes de Python que leen fechas:
+Comparamos chronologia 0.55.8a1 con tres paquetes de Python que leen fechas:
 [dateparser](https://pypi.org/project/dateparser/) 1.5.1,
 [parsedatetime](https://pypi.org/project/parsedatetime/) 2.6 y
 [dateutil](https://pypi.org/project/python-dateutil/) 4.0.0. El conjunto de pruebas tiene 15 145
 frases en 12 idiomas. Cubren días de la semana, partes del día, horas, festivos, fechas de dos
 partes, formas flexionadas y palabras comunes que solo parecen fechas. Un modelo escribió cada
 frase y un segundo modelo la revisó. Python calculó cada fecha correcta a partir de un ancla
-fija. Son las pruebas de regresión propias de chronologia, así que el conjunto la favorece.
+fija. Un modelo de lenguaje escribió las frases y chronologia está ajustada con ellas, así que
+es un conjunto de regresión y no datos reservados. El conjunto favorece a chronologia.
 
 Los paquetes no hacen el mismo trabajo:
 
@@ -182,14 +183,13 @@ ejecutó. La prueba da a cada paquete la frase entera y comprueba su primera fec
 
 <picture>
   <source srcset="/blog/chronologia/thirdparty-sentence-dark.svg" media="(prefers-color-scheme: dark)">
-  <img src="/blog/chronologia/thirdparty-sentence-light.svg" alt="Gráfico de barras de la proporción de frases con la fecha leída correctamente. chronologia: pt-PT 0,97, pt-BR 0,96, es-CO 0,84, fr 0,99, it 0,92, de 0,92, nl 0,97, da 0,84, hi 0,80, bn 0,72, kab 0,51. dateparser: de 0,18 a 0,36, sin kab. parsedatetime: de 0,11 a 0,45 en pt-PT, pt-BR, es-CO, fr, de y nl." width="900" loading="lazy">
+  <img src="/blog/chronologia/thirdparty-sentence-light.svg" alt="Gráfico de barras de la proporción de frases con la fecha leída correctamente. chronologia: pt-PT 0,98, pt-BR 0,97, es-CO 0,88, fr 0,99, it 0,92, de 0,92, nl 0,97, da 0,86, hi 0,80, bn 0,80, kab 0,60, mwr 0,49. dateparser: de 0,18 a 0,36, sin kab ni mwr. parsedatetime: de 0,11 a 0,45 en pt-PT, pt-BR, es-CO, fr, de y nl." width="900" loading="lazy">
 </picture>
 
-En los ocho idiomas europeos, chronologia lee del 84 al 99 % de las fechas, dateparser del 24 al
-36 % y parsedatetime del 11 al 45 %. En hindi y bengalí, chronologia lee cerca de tres cuartos y
-dateparser cerca de una quinta parte. Para el cabilio, chronologia es el único paquete, y lee la
-mitad. La prueba incluye también el marwari, y allí chronologia no lee nada: no tiene datos de
-marwari.
+En los ocho idiomas europeos, chronologia lee del 86 al 99 % de las fechas, dateparser del 24 al
+36 % y parsedatetime del 11 al 45 %. En hindi y bengalí, chronologia lee el 80 % y dateparser el
+25 % y el 18 %. Para el cabilio y el marwari, chronologia es el único paquete. Lee el 60 % de las
+frases en cabilio y el 49 % de las frases en marwari.
 
 El otro lado también importa: un lector de fechas no debe encontrar fechas donde no las hay.
 «Verão» significa «verano», pero en «eles verão o filme» es un verbo: «ellos verán». Un número
@@ -197,13 +197,13 @@ suelto casi nunca es un día.
 
 <picture>
   <source srcset="/blog/chronologia/thirdparty-false-dark.svg" media="(prefers-color-scheme: dark)">
-  <img src="/blog/chronologia/thirdparty-false-light.svg" alt="Gráfico de barras de la proporción de frases sin fecha en las que un paquete da una fecha; cuanto menos, mejor. chronologia: pt-PT 0,20, pt-BR 0,21, es-CO 0,48, fr 0,34, it 0,12, de 0,22, nl 0,23, da 0,18, hi 0,05, bn 0,01, kab 0,06. dateparser: pt-PT 0,14, pt-BR 0,08, es-CO 0,56, fr 0,60, it 0,00, de 0,69, nl 0,16, da 0,47, hi 0,39, bn 0,24. parsedatetime: pt-PT 0,08, pt-BR 0,03, es-CO 0,26, fr 0,29, de 0,42, nl 0,28." width="900" loading="lazy">
+  <img src="/blog/chronologia/thirdparty-false-light.svg" alt="Gráfico de barras de la proporción de frases sin fecha en las que un paquete da una fecha; cuanto menos, mejor. chronologia: pt-PT 0,05, pt-BR 0,03, es-CO 0,30, fr 0,28, it 0,03, de 0,02, nl 0,06, da 0,15, hi 0,05, bn 0,01, kab 0,03, mwr 0,02. dateparser: pt-PT 0,14, pt-BR 0,08, es-CO 0,56, fr 0,60, it 0,00, de 0,69, nl 0,16, da 0,47, hi 0,39, bn 0,24. parsedatetime: pt-PT 0,08, pt-BR 0,03, es-CO 0,26, fr 0,29, de 0,42, nl 0,28." width="900" loading="lazy">
 </picture>
 
-Aquí chronologia no es la mejor. Lee «verão» en «eles verão o filme» como verano. Da más fechas
-falsas que dateparser en portugués, italiano y neerlandés, y más que parsedatetime en portugués,
-español y francés. La mayoría de estas frases son trampas que escribimos a propósito, pero cada
-una es un defecto real.
+Aquí chronologia da menos fechas falsas en la mayoría de los idiomas, pero no en todos. En
+italiano da un 3 % frente al 0 % de dateparser. En español da un 30 % frente al 26 % de
+parsedatetime. El español (30 %) y el francés (28 %) son también sus tasas más altas. La mayoría
+de estas frases son trampas que escribimos a propósito, pero cada una es un defecto real.
 
 chronologia es también la más lenta: unos 12 ms por frase en un núcleo de portátil, frente a
 1,6 ms de dateparser y 0,2 ms de parsedatetime. Lee cada fecha de una frase como intervalo, con

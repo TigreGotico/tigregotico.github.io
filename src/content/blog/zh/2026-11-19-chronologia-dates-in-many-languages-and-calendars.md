@@ -120,10 +120,10 @@ spoken_date("pt-BR", day=27, month=11, year=2026, weekday=4)
 
 ## 与其他日期库对比
 
-我们把 chronologia 0.48.6a1 与三个读取日期的 Python 包做了比较：
+我们把 chronologia 0.55.8a1 与三个读取日期的 Python 包做了比较：
 [dateparser](https://pypi.org/project/dateparser/) 1.5.1、
 [parsedatetime](https://pypi.org/project/parsedatetime/) 2.6 和
-[dateutil](https://pypi.org/project/python-dateutil/) 4.0.0。测试集包含 12 种语言的 15,145 个句子，涵盖星期、一天中的时段、钟点、节日、两段式日期、屈折变化的形式，以及只是看起来像日期的常见词。每个句子由一个模型编写，再由另一个模型检查。正确的日期由 Python 根据固定的锚点计算得出。这些是 chronologia 自己的回归测试，所以测试集对它有利。
+[dateutil](https://pypi.org/project/python-dateutil/) 4.0.0。测试集包含 12 种语言的 15,145 个句子，涵盖星期、一天中的时段、钟点、节日、两段式日期、屈折变化的形式，以及只是看起来像日期的常见词。每个句子由一个模型编写，再由另一个模型检查。正确的日期由 Python 根据固定的锚点计算得出。句子由语言模型编写，而 chronologia 又是在这些句子上调优的，所以这是一个回归测试集，不是留出数据。测试集对 chronologia 有利。
 
 这几个包做的事情并不相同：
 
@@ -138,19 +138,19 @@ dateutil 只能读取英文的月份和星期名称，所以测试没有运行�
 
 <picture>
   <source srcset="/blog/chronologia/thirdparty-sentence-dark.svg" media="(prefers-color-scheme: dark)">
-  <img src="/blog/chronologia/thirdparty-sentence-light.svg" alt="柱状图：正确读出日期的句子所占比例。chronologia：pt-PT 0.97，pt-BR 0.96，es-CO 0.84，fr 0.99，it 0.92，de 0.92，nl 0.97，da 0.84，hi 0.80，bn 0.72，kab 0.51。dateparser：0.18 到 0.36，不支持 kab。parsedatetime：在 pt-PT、pt-BR、es-CO、fr、de 和 nl 中为 0.11 到 0.45。" width="900" loading="lazy">
+  <img src="/blog/chronologia/thirdparty-sentence-light.svg" alt="柱状图：正确读出日期的句子所占比例。chronologia：pt-PT 0.98，pt-BR 0.97，es-CO 0.88，fr 0.99，it 0.92，de 0.92，nl 0.97，da 0.86，hi 0.80，bn 0.80，kab 0.60，mwr 0.49。dateparser：0.18 到 0.36，不支持 kab 和 mwr。parsedatetime：在 pt-PT、pt-BR、es-CO、fr、de 和 nl 中为 0.11 到 0.45。" width="900" loading="lazy">
 </picture>
 
-在八种欧洲语言中，chronologia 能正确读出 84% 到 99% 的日期，dateparser 为 24% 到 36%，parsedatetime 为 11% 到 45%。在印地语和孟加拉语中，chronologia 约读对四分之三，dateparser 约五分之一。对于卡拜尔语，chronologia 是唯一支持的包，读对了一半。测试中还有马尔瓦里语，chronologia 在这里什么也读不出来，因为它没有马尔瓦里语的数据。
+在八种欧洲语言中，chronologia 能正确读出 86% 到 99% 的日期，dateparser 为 24% 到 36%，parsedatetime 为 11% 到 45%。在印地语和孟加拉语中，chronologia 读对 80%，dateparser 分别为 25% 和 18%。对于卡拜尔语和马尔瓦里语，chronologia 是唯一支持的包。它读对了 60% 的卡拜尔语句子和 49% 的马尔瓦里语句子。
 
 另一面同样重要：日期读取器不能在没有日期的地方找出日期。“Verão”是“夏天”，但在“eles verão o filme”中它是动词，意思是“他们将看”。单独的一个数字通常也不是日期中的“日”。
 
 <picture>
   <source srcset="/blog/chronologia/thirdparty-false-dark.svg" media="(prefers-color-scheme: dark)">
-  <img src="/blog/chronologia/thirdparty-false-light.svg" alt="柱状图：在没有日期的句子中，包给出了日期的句子所占比例，越低越好。chronologia：pt-PT 0.20，pt-BR 0.21，es-CO 0.48，fr 0.34，it 0.12，de 0.22，nl 0.23，da 0.18，hi 0.05，bn 0.01，kab 0.06。dateparser：pt-PT 0.14，pt-BR 0.08，es-CO 0.56，fr 0.60，it 0.00，de 0.69，nl 0.16，da 0.47，hi 0.39，bn 0.24。parsedatetime：pt-PT 0.08，pt-BR 0.03，es-CO 0.26，fr 0.29，de 0.42，nl 0.28。" width="900" loading="lazy">
+  <img src="/blog/chronologia/thirdparty-false-light.svg" alt="柱状图：在没有日期的句子中，包给出了日期的句子所占比例，越低越好。chronologia：pt-PT 0.05，pt-BR 0.03，es-CO 0.30，fr 0.28，it 0.03，de 0.02，nl 0.06，da 0.15，hi 0.05，bn 0.01，kab 0.03，mwr 0.02。dateparser：pt-PT 0.14，pt-BR 0.08，es-CO 0.56，fr 0.60，it 0.00，de 0.69，nl 0.16，da 0.47，hi 0.39，bn 0.24。parsedatetime：pt-PT 0.08，pt-BR 0.03，es-CO 0.26，fr 0.29，de 0.42，nl 0.28。" width="900" loading="lazy">
 </picture>
 
-在这一项上，chronologia 并不是最好的。它会把“eles verão o filme”中的“verão”读成夏天。在葡萄牙语、意大利语和荷兰语中，它给出的错误日期比 dateparser 多；在葡萄牙语、西班牙语和法语中，比 parsedatetime 多。这些句子大多是我们故意设置的陷阱，但每一个都是真实的缺陷。
+在这一项上，chronologia 在大多数语言中给出的错误日期最少，但并非在所有语言中都是如此。在意大利语中它是 3%，dateparser 是 0%。在西班牙语中它是 30%，parsedatetime 是 26%。西班牙语（30%）和法语（28%）也是它错误率最高的两种语言。这些句子大多是我们故意设置的陷阱，但每一个都是真实的缺陷。
 
 chronologia 也是最慢的：在笔记本电脑的单个核心上，每个句子约 12 毫秒，而 dateparser 是 1.6 毫秒，parsedatetime 是 0.2 毫秒。它按语法把句子中的每个日期都读成区间。对于语音命令，12 毫秒很小。但如果要处理数百万行日期格式固定的日志，更简单的解析器会更快。
 
