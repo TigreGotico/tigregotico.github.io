@@ -34,4 +34,8 @@ jobs:
         run: |
           git diff --name-only --diff-filter=AM \
             "origin/${{ github.base_ref }}...HEAD" > changed.txt
+          # A change of the checker itself gets a real run on one small page.
+          if grep -qxE 'scripts/check-links\.py|\.github/workflows/links\.yml' changed.txt; then
+            echo src/content/pages/contact.md >> changed.txt
+          fi
           xargs -r -a changed.txt python3 -I scripts/check-links.py

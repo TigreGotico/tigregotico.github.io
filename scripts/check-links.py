@@ -29,10 +29,10 @@ SKIP_HOSTS = {"localhost", "127.0.0.1", "example.com", "www.example.com"}
 # Hosts that block scripted clients: 403 and 429 are warnings there.
 BOT_HOSTS = ("linkedin.com", "twitter.com", "x.com", "facebook.com",
              "instagram.com", "medium.com", "reddit.com", "huggingface.co",
-             "openai.com", "crunchbase.com", "t.me", "discord.com")
+             "openai.com", "crunchbase.com", "t.me", "discord.com", "zenodo.org")
 # Exact URLs that fail for known, accepted reasons: they warn, not fail.
 WARN_URLS = {
-    # 400 to scripted clients; draft #191 replaces this link with the arXiv paper.
+    # 400 to scripted clients; the page opens in a browser.
     "https://ai.meta.com/research/no-language-left-behind/",
     # 403; the bot-walls post cites this URL on purpose as a bot wall.
     "https://www.progarchives.com/artist.asp?id=1",
