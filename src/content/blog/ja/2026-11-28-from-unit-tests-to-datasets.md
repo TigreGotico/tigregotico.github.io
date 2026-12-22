@@ -10,7 +10,7 @@ tags:
   - "numtag"
   - "chronologia"
   - "orthography2ipa"
-draft: false
+draft: true
 ---
 
 言語ライブラリのテストは、1つの文と、ライブラリが返すべき答えでできています。[numtag](/blog/2026-11-16-numtag-find-every-number-in-a-text) は「duas dúzias」を 24 と読まなければなりません。[chronologia](/blog/2026-11-19-chronologia-dates-in-many-languages-and-calendars) は「next Tuesday」を正確な1つの日付として読まなければなりません。orthography2ipa は「O peixe está fresco」を `u ˈpɐjʃɨ ʃˈta ˈfɾɛʃku` に変換しなければなりません。

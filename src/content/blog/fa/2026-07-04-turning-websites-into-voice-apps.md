@@ -11,7 +11,7 @@ tags:
   - "Web Automation"
   - "CLI"
   - "FOSS"
-draft: false
+draft: true
 ---
 
 جایی در پانزده سال گذشته، وب بی‌سروصدا تصمیم گرفت که هر سایت مهمی به یک اپلیکیشن

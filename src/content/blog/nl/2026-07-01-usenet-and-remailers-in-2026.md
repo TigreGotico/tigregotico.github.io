@@ -8,7 +8,7 @@ tags:
   - "Usenet"
   - "Datasets"
   - "NLP"
-draft: false
+draft: true
 ---
 
 De meeste open-web-tekstcorpora zijn besmet: LLM-gegenereerde tekst is doorgelekt naar Reddit, Stack Overflow, GitHub en blogs, dus een model dat erop wordt getraind, leert deels van andere modellen. Usenet is anders. Het zijn decennia aan flame wars, technische vraag-en-antwoord en nieuwsgroepdiscussies, allemaal door mensen geschreven, van vóór de huidige taalmodellen. Voor iedereen die taal- en spraakmodellen traint of evalueert, is een groot archief van door mensen geschreven tekst met een schone herkomst precies het soort data dat steeds moeilijker te vinden is.

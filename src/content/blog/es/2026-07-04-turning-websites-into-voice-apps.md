@@ -11,7 +11,7 @@ tags:
   - "Web Automation"
   - "CLI"
   - "FOSS"
-draft: false
+draft: true
 ---
 
 En algún momento de los últimos quince años, la web decidió calladamente que todo

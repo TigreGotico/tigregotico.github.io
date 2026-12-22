@@ -11,7 +11,7 @@ tags:
   - "Web Automation"
   - "CLI"
   - "FOSS"
-draft: false
+draft: true
 ---
 
 Ergens in de afgelopen vijftien jaar besloot het web stilletjes dat elke

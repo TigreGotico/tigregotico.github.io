@@ -45,7 +45,7 @@ Het resultaat is een spraakassistent die blijft praten wanneer je internet uitva
 
 Een klein akoestisch model kan zich veroorloven klein te zijn omdat phoonnx het zware linguïstische werk *vooraf* doet, in de fonemizer. Een fonemizer (grafeem-naar-foneem, of G2P) zet geschreven tekst om in de reeks klankeenheden die het model daadwerkelijk uitspreekt, zodat het VITS-netwerk nooit spelling hoeft te leren, alleen klank.
 
-Ons foneemwerk is geworteld in **[grafeem-naar-IPA voor 350+ talen](/nl/blog/2026-01-15-grapheme-to-ipa-for-350-languages)** en **[klassieke Portugese fonetiek](/nl/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)**, die het mogelijk maken stemmen te trainen voor talen met weinig hulpbronnen zonder wekenlange annotatie door experts.
+Ons foneemwerk is geworteld in **[grafeem-naar-IPA voor 900 talen](/nl/blog/2026-01-15-grapheme-to-ipa-for-350-languages)** en **[klassieke Portugese fonetiek](/nl/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)**, die het mogelijk maken stemmen te trainen voor talen met weinig hulpbronnen zonder wekenlange annotatie door experts.
 
 phoonnx is bewust fonemizer-agnostisch en levert een klein legioen ervan mee: `espeak-ng`, [gruut](https://github.com/rhasspy/gruut), [epitran](https://github.com/dmort27/epitran), [misaki](https://github.com/hexgrad/misaki), [transphone](https://github.com/xinjli/transphone) (dat reikt in de duizenden talen gecatalogiseerd in Glottolog), plus specialisten zoals [mantoq](https://github.com/mush42/mantoq) voor Arabisch, **[cotovia](https://github.com/TigreGotico/pycotovia)** voor Galicisch, OpenJTalk voor Japans, en KoG2P voor Koreaans.
 

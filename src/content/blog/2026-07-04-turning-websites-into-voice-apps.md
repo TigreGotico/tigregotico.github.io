@@ -10,7 +10,7 @@ tags:
   - "Web Automation"
   - "CLI"
   - "FOSS"
-draft: false
+draft: true
 ---
 
 Sometime in the last fifteen years, the web quietly decided that every

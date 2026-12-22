@@ -11,7 +11,7 @@ tags:
   - "Anti-Bot"
   - "Python"
   - "Open Source"
-draft: false
+draft: true
 ---
 
 يعتمد جزء كبير من عملنا — عملاء بيانات الوسائط الوصفية، وإثراء الفهارس،

@@ -12,7 +12,7 @@ tags:
   - "LILACS"
   - "Open Source"
   - "Science"
-draft: false
+draft: true
 ---
 
 Два сообщения попадают в вашу очередь поддержки.
