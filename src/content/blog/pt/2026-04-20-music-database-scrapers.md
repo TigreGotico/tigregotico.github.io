@@ -34,7 +34,7 @@ Eis a visita guiada.
 
 ## Streaming e rádio
 
-**[py_bandcamp](https://github.com/TigreGotico/py_bandcamp)** faz scraping do
+**[py_bandcamp](https://github.com/LeMetadatarr/py_bandcamp)** faz scraping do
 Bandcamp. Procura faixas, álbuns, artistas e editoras, navega por etiqueta de
 género, obtém recomendações e artistas relacionados a partir de uma semente, e
 extrai um URL de MP3 transmissível. As procuras devolvem objetos `Release`
@@ -43,7 +43,7 @@ ao estilo SPDX com uma verificação `is_open()`, para que possas distinguir um
 lançamento Creative Commons de um com todos os direitos reservados. Uma
 conversão de álbum de fidelidade total preenche a tracklist ordenada a pedido.
 
-**[nuvem_de_som](https://github.com/TigreGotico/nuvem_de_som)** é o nosso cliente
+**[nuvem_de_som](https://github.com/LeMetadatarr/nuvem_de_som)** é o nosso cliente
 de SoundCloud. Três backends independentes, um backend de API rico em metadados,
 um scraper de HTML sem dependências, e um backend yt-dlp, assentam por trás de
 um orquestrador que recua de um para o seguinte. Procura faixas e pessoas,
@@ -53,7 +53,7 @@ reproduzir a partir da linha de comandos. Os lançamentos vêm de volta com
 codec, taxa de bits, géneros, país, licença SPDX e tracklists completas dos
 sets.
 
-**[radiosoma](https://github.com/TigreGotico/radiosoma)** envolve a API pública de
+**[radiosoma](https://github.com/LeMetadatarr/radiosoma)** envolve a API pública de
 canais da SomaFM. A SomaFM tem uma API aberta, e o cliente modela-a
 diretamente: cada canal é uma obra, e cada codificação de stream (AAC a 130
 kbps, MP3 a 256 kbps, HE-AAC a 64 e 32 kbps) torna-se o seu próprio `Release`
@@ -61,7 +61,7 @@ desse canal, para que um consumidor possa escolher o melhor ajuste e
 desduplicar por identidade. O feed de faixas recentes mostra um horário do que
 tem estado a tocar.
 
-**[tunein](https://github.com/TigreGotico/tunein)** é um cliente TuneIn não
+**[tunein](https://github.com/LeMetadatarr/tunein)** é um cliente TuneIn não
 oficial para as estações de rádio linear e IPTV do mundo. Um caminho rápido
 devolve apenas o payload da procura. Uma chamada de enriquecimento opcional
 preenche género, língua, país, indicativo e slogan. O TuneIn devolve múltiplos
@@ -70,7 +70,7 @@ por isso cada um torna-se o seu próprio `Release`, deixando o consumidor
 escolher no momento da reprodução. Uma pequena CLI dá-te saída em tabela ou
 JSON.
 
-**[pyheartradio](https://github.com/TigreGotico/pyheartradio)** fala com a API
+**[pyheartradio](https://github.com/LeMetadatarr/pyheartradio)** fala com a API
 pública do iHeartRadio, sem precisar de chave nem de conta. Procura estações,
 podcasts, artistas, faixas e playlists, obtém episódios de podcast com URLs de
 stream de áudio diretos, e corre as pesquisas de estação e artista
@@ -82,10 +82,10 @@ pipeline de metadados tipada.
 
 A segunda metade da família visa os grandes catálogos comunitários.
 
-**[pyprogarchives](https://github.com/TigreGotico/pyprogarchives)** (Prog
-Archives), **[pyjazzmusicarchives](https://github.com/TigreGotico/pyjazzmusicarchives)**
+**[pyprogarchives](https://github.com/LeMetadatarr/pyprogarchives)** (Prog
+Archives), **[pyjazzmusicarchives](https://github.com/LeMetadatarr/pyjazzmusicarchives)**
 (Jazz Music Archives), e
-**[pyclassicalarchives](https://github.com/TigreGotico/pyclassicalarchives)**
+**[pyclassicalarchives](https://github.com/LeMetadatarr/pyclassicalarchives)**
 (Classical Archives) partilham uma forma quase idêntica. Tanto o pyprogarchives
 como o pyjazzmusicarchives instalam-se diretamente a partir dos respetivos
 repositórios GitHub em vez do PyPI. Os três navegam o índice A–Z, procuram por
@@ -96,7 +96,7 @@ os álbuns de um compositor *e* uma árvore de obras achatada recursivamente.
 Cada modelo transporta o id canónico estável do site via
 `to_external_ids_dict()`, útil para cruzar um catálogo com outro.
 
-**[pymetal](https://github.com/TigreGotico/pymetal)** é o nosso cliente para a
+**[pymetal](https://github.com/LeMetadatarr/pymetal)** é o nosso cliente para a
 Encyclopaedia Metallum, os Metal Archives, e o mais ambicioso do conjunto. A
 maioria dos scrapers achata uma faixa para `(id, title, band, album)`. O
 pymetal mantém aquilo que os Metal Archives mantêm separado: uma faixa pode
@@ -110,9 +110,9 @@ particionadas por estado com intervalos de datas de função, críticas,
 recomendações, ligações externas e letras, tudo como modelos Pydantic v2 que
 fazem round-trip através de JSON.
 
-Para além da música, **[tutubo](https://github.com/TigreGotico/tutubo)** faz
+Para além da música, **[tutubo](https://github.com/LeMetadatarr/tutubo)** faz
 scraping do YouTube e do YouTube Music, e
-**[pymal](https://github.com/TigreGotico/pymal)** cobre o MyAnimeList,
+**[pymal](https://github.com/LeMetadatarr/pymal)** cobre o MyAnimeList,
 estendendo os mesmos padrões de metadados tipados a categorias de media mais
 amplas. Todos emitem o mesmo vocabulário, para que um único consumidor a
 jusante lide com tudo de forma uniforme.
@@ -145,12 +145,12 @@ servidor de media, ou um dataset de investigação.
 
 Cada um destes clientes é software livre, auto-alojável, e corre no teu próprio
 hardware, sem necessidade de chave de API. Escolhe a fonte que te interessa: faz
-`pip install` se estiver no PyPI, ou `pip install git+https://github.com/TigreGotico/<repo>` para o pyprogarchives e o pyjazzmusicarchives, que são apenas GitHub. Depois começa a construir.
+`pip install` se estiver no PyPI, ou `pip install git+https://github.com/LeMetadatarr/<repo>` para o pyprogarchives e o pyjazzmusicarchives, que são apenas GitHub. Depois começa a construir.
 
 Todos os scrapers andam sobre as nossas
 **[sessões requests componíveis e prontas a usar](/pt/blog/2026-03-15-beating-bot-walls-with-drop-in-requests-sessions)**.
 Os clientes de streaming e rádio emitem o esquema
 **[mediavocab](https://github.com/TigreGotico/mediavocab)** diretamente, e cada
 cliente expõe ids externos canónicos, para que os metadados de música se integrem
-com o **[media-archivist](https://github.com/TigreGotico/media-archivist)**, o
+com o **[media-archivist](https://github.com/LeMetadatarr/media-archivist)**, o
 nosso indexador multi-fonte e servidor de metadados desduplicador.
