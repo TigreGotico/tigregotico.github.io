@@ -2,6 +2,7 @@
 title: "音韻論スタックはどう組み合わさっているか"
 description: "私たちのテキストから発音へのスタックのアーキテクチャ案内: 表記法のための scriptconv、言語間の書記素から IPA へのエンジンである orthography2ipa、ポルトガル語・バスク語・ミランダ語・バランケーニョ語・アラビア語のためにその上に構築された言語固有のフロントエンド、そして音に基づく検索のための phonematcher。各レイヤーがなぜ存在するのか、候補ラティスとは何か、そして実際の方言出力を示します。"
 date: 2026-08-10
+updated: 2026-12-22
 lang: ja
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
@@ -69,10 +70,10 @@ draft: false
 
 ### エンジン: orthography2ipa
 
-[orthography2ipa](https://github.com/TigreGotico/orthography2ipa) は言語間エンジンです。言語仕様 — その言語の書記素から音素への規則の宣言的な記述 — とテキストの断片を受け取り、IPA を生成します。転写規則を持つ 1,108 の仕様を提供しており、**900 の言語**をカバーしています。そのうち 554 の言語には、出典付きの記述に基づく仕様があります。`available_codes()` はスタブコード(名前、語族、文字体系はあるが規則を持たないもの)も返すため、スタブではない仕様だけを数えてください。
+[orthography2ipa](https://github.com/TigreGotico/orthography2ipa) は言語間エンジンです。言語仕様 — その言語の書記素から音素への規則の宣言的な記述 — とテキストの断片を受け取り、IPA を生成します。転写規則を持つ 1,108 の仕様を提供しており、**900 の言語**をカバーしています。そのうち 554 の言語には、出典付きの記述に基づく仕様があります。`available_codes()` はスタブコード(名前、語族、文字体系はあるが規則を持たないもの)を除外します。安定版の 7.123.9 はまだそれらを返すため、以下のフィルターによりどちらのバージョンでもカウントが正しく保たれます：
 
 ```python
-# orthography2ipa 7.144.1a2
+# orthography2ipa 10.3.3a2
 >>> from orthography2ipa.registry import available_codes, get
 >>> specs = [c for c in available_codes() if get(c).quality.value != "stub"]
 >>> len(specs), len({c.split("-")[0] for c in specs})

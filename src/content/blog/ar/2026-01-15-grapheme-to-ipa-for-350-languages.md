@@ -2,7 +2,7 @@
 title: "تحويل الحروف الكتابية إلى IPA لـ 900 لغة"
 description: "orthography2ipa هو مورد قائم على البيانات الصرفة، ومؤسَّس لغويًا، يربط الكتابة الإملائية بأبجدية IPA ويُنمذج ظهور الفونيمات بوصفها تنويعات صوتية (allophones) مع قواعد لـ 900 لغة، منها 554 لغة لها وصف موثّق بمصدر، وعبر أكثر من 20 عائلة لغوية. يضم شبكة مرشّحين (lattice)، ومُقطِّعًا بأسلوب maximal-munch، ومقاييس للمسافة الفونولوجية ومسافة نظام الكتابة — دون أوزان مُدرَّبة، وقابلًا للاستضافة الذاتية بالكامل."
 date: 2026-01-15
-updated: 2026-08-01
+updated: 2026-12-22
 lang: ar
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
@@ -18,6 +18,16 @@ draft: false
 ---
 
 إن **[orthography2ipa](https://github.com/TigreGotico/orthography2ipa)** هو حزمة Python قائمة على البيانات الصرفة — JSON تصريحي، ومنطق رفيع قابل للتوصيل، دون أوزان مُدرَّبة — يربط الكتابة الإملائية بأبجدية IPA ويُنمذج كيفية ظهور تلك الفونيمات في السياق. يأتي مزوَّدًا بـ**1,108 مواصفة مع قواعد نسخ صوتي لـ 900 لغة**، و**554 من هذه اللغات لها وصف موثّق بمصدر**، عبر **أكثر من 20 عائلة لغوية**. ثبّتها، واقرأ البيانات، واعمل fork للبيانات. لا شيء مخفيّ في checkpoint.
+
+الحزمة المثبّتة تطبع هذه الأعداد:
+
+```python
+# orthography2ipa 10.3.3a2
+from orthography2ipa.registry import available_codes, get
+specs = [c for c in available_codes() if get(c).quality.value != "stub"]
+print((len(specs), len({c.split("-")[0] for c in specs})))  # (1108, 900)
+print(len({c.split("-")[0] for c in available_codes() if get(c).quality.value in ("research", "production")}))  # 554
+```
 
 إنه طبقة الفونولوجيا الكامنة تحت كل ما يأتي في المراحل اللاحقة: شبكة المرشّحين (lattice) التي يُنتجها يستهلكها واجهة TTS العربية [arbtok](https://github.com/TigreGotico/arbtok)، ومجموعتا البرتغالية [TugaPhone](https://github.com/TigreGotico/tugaphone) و[silabificador](https://github.com/TigreGotico/silabificador) (انظر **[معالجة اللغة الطبيعية الكلاسيكية لمقاطع وفونيمات البرتغالية](/ar/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)**)، و[مُحوِّل البرانكينهو الفونيمي](/ar/blog/2025-12-12-barranquenho)، ومُحوِّل الميرانديزية الفونيمي، والأساس الفونيمي لـ**[TTS الذي يعمل على بطاطس](/ar/blog/2026-05-10-tts-that-runs-on-a-potato)**.
 

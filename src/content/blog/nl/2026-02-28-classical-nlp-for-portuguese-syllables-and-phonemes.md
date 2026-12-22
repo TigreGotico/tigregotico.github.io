@@ -3,7 +3,7 @@ title: "Klassieke NLP voor het Portugees: lettergreepverdeling en grafeem-naar-f
 description: "Een blik op onze op regels gebaseerde, volledig offline Portugese NLP-stack: silabificador voor lettergreepverdeling en TugaPhone voor dialectbewuste grafeem-naar-foneem, en hoe deze aansluiten op het bredere orthography2ipa-werk voor Lusofone variëteiten. Geen deep-learning-blackboxes: deterministisch, snel en met weinig afhankelijkheden."
 date: 2026-02-28
 lang: nl
-updated: 2026-08-01
+updated: 2026-12-22
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
   - "NLP"
@@ -69,6 +69,18 @@ TugaPhone is eerlijk over zijn grenzen: de lexicondekking is schaarser voor de A
 ### Het bredere plaatje: orthography2ipa
 
 Het Portugees is één variëteit onder vele, en hetzelfde engineeringpatroon generaliseert. [orthography2ipa](https://github.com/TigreGotico/orthography2ipa) is een puur op data gebaseerd Python-pakket met linguïstisch gemotiveerde grafeem→IPA- en allofoonafbeeldingen, met regels voor 900 talen over meer dan 20 taalfamilies. Het maakt een scherp onderscheid dat elk serieus G2P-systeem nodig heeft: een **grafeemkaart** zegt welke fonemen een spelling *kan* vertegenwoordigen, terwijl een **allofoonkaart** zegt hoe een foneem zich daadwerkelijk *manifesteert* in een gegeven context. Regionale variëteiten worden gemodelleerd als hun eigen specificaties, verbonden via gewogen afstamming met meerdere voorouders, zodat dialectbomen erven van hun ouders in plaats van data te dupliceren.
+
+Het pakket levert 1.108 specificaties met transcriptieregels voor 900 talen, en 554 van die talen hebben specificaties met een geciteerde beschrijving.
+
+Het geïnstalleerde pakket print deze aantallen:
+
+```python
+# orthography2ipa 10.3.3a2
+from orthography2ipa.registry import available_codes, get
+specs = [c for c in available_codes() if get(c).quality.value != "stub"]
+print((len(specs), len({c.split("-")[0] for c in specs})))  # (1108, 900)
+print(len({c.split("-")[0] for c in available_codes() if get(c).quality.value in ("research", "production")}))  # 554
+```
 
 Dat is hetzelfde instinct achter `pt-PT`, `pt-BR`, `pt-AO`, `pt-MZ` en `pt-TL` in TugaPhone: behandel elke Lusofone variëteit op zijn eigen voorwaarden, met zijn eigen regels, en niet als een afwijking van één canoniek accent. De data is declaratief en de logica is dun en pluggable, dus je kunt de regels lezen, hun bronnen citeren en de uitvoer vertrouwen.
 

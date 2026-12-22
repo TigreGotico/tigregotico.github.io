@@ -2,6 +2,7 @@
 title: "Comment s'articule notre pile de phonologie"
 description: "Une visite architecturale de notre pile texte-vers-prononciation : scriptconv pour la notation, orthography2ipa comme moteur graphème-vers-IPA multilingue, des frontends spécifiques à chaque langue construits par-dessus pour le portugais, le basque, le mirandais, le barranquenho et l'arabe, et phonematcher pour la recherche fondée sur le son. Explique pourquoi ces couches existent, ce qu'est un treillis de candidats, et donne des sorties dialectales réelles."
 date: 2026-08-10
+updated: 2026-12-22
 lang: fr
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
@@ -69,10 +70,10 @@ Chaque couche au-dessus de celle-ci peut supposer que la conversion de notation 
 
 ### Le moteur : orthography2ipa
 
-[orthography2ipa](https://github.com/TigreGotico/orthography2ipa) est le moteur multilingue. Il prend une spécification de langue, une description déclarative des règles graphème-vers-phonème de cette langue, et un morceau de texte, et produit de l'IPA. Il fournit 1 108 spécifications avec règles de transcription, pour **900 langues**. 554 de ces langues disposent de spécifications fondées sur une description citée. `available_codes()` renvoie aussi des codes « stub », qui ont un nom, une famille et une écriture mais aucune règle ; il faut donc ne compter que les spécifications qui ne sont pas des stubs :
+[orthography2ipa](https://github.com/TigreGotico/orthography2ipa) est le moteur multilingue. Il prend une spécification de langue, une description déclarative des règles graphème-vers-phonème de cette langue, et un morceau de texte, et produit de l'IPA. Il fournit 1 108 spécifications avec règles de transcription, pour **900 langues**. 554 de ces langues disposent de spécifications fondées sur une description citée. `available_codes()` laisse de côté les codes « stub », qui ont un nom, une famille et une écriture mais aucune règle. La version stable 7.123.9 les renvoie encore, donc le filtre ci-dessous garde le compte correct dans les deux cas :
 
 ```python
-# orthography2ipa 7.144.1a2
+# orthography2ipa 10.3.3a2
 >>> from orthography2ipa.registry import available_codes, get
 >>> specs = [c for c in available_codes() if get(c).quality.value != "stub"]
 >>> len(specs), len({c.split("-")[0] for c in specs})

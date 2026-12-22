@@ -2,6 +2,7 @@
 title: "Como a Stack de Fonologia se Encaixa"
 description: "Uma visita à arquitetura da nossa stack de texto-para-pronúncia: o scriptconv para notação, o orthography2ipa como motor interlinguístico de grafema-para-IPA, frontends específicos de língua construídos sobre ele para português, basco, mirandês, barranquenho e árabe, e o phonematcher para pesquisa baseada em som. Mostra porque existem as camadas, o que é uma lattice de candidatos, e resultados reais por dialeto."
 date: 2026-08-10
+updated: 2026-12-22
 lang: pt
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
@@ -69,10 +70,10 @@ Todas as camadas acima desta podem assumir que a conversão de notação já est
 
 ### O motor: orthography2ipa
 
-O [orthography2ipa](https://github.com/TigreGotico/orthography2ipa) é o motor interlinguístico. Recebe uma spec de língua, uma descrição declarativa das regras de grafema-para-fonema dessa língua, e um trecho de texto, e produz IPA. Traz 1.108 specs com regras de transcrição, para **900 línguas**. 554 dessas línguas têm specs baseadas numa descrição citada. `available_codes()` devolve também códigos stub, que têm um nome, uma família e uma escrita mas não têm regras, por isso conte apenas as specs que não são stubs:
+O [orthography2ipa](https://github.com/TigreGotico/orthography2ipa) é o motor interlinguístico. Recebe uma spec de língua, uma descrição declarativa das regras de grafema-para-fonema dessa língua, e um trecho de texto, e produz IPA. Traz 1.108 specs com regras de transcrição, para **900 línguas**. 554 dessas línguas têm specs baseadas numa descrição citada. `available_codes()` deixa de fora códigos stub, que têm um nome, uma família e uma escrita mas não têm regras. A versão estável 7.123.9 ainda os devolve, por isso o filtro abaixo mantém a contagem correta em ambas:
 
 ```python
-# orthography2ipa 7.144.1a2
+# orthography2ipa 10.3.3a2
 >>> from orthography2ipa.registry import available_codes, get
 >>> specs = [c for c in available_codes() if get(c).quality.value != "stub"]
 >>> len(specs), len({c.split("-")[0] for c in specs})

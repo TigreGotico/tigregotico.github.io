@@ -2,7 +2,7 @@
 title: "Grapheme-to-IPA for 900 Languages"
 description: "orthography2ipa is a pure-data, linguistically grounded resource that maps spelling to IPA and models how phonemes surface as allophones with rules for 900 languages, 554 of them with a cited description, across 20+ language families. A candidate lattice, a maximal-munch tokenizer, phonological and script distance metrics, dialect lineage, and a schema-validated spec set cited to the dialectological literature — no trained weights, fully self-hostable."
 date: 2026-01-15
-updated: 2026-08-01
+updated: 2026-12-22
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
   - "G2P"
@@ -17,6 +17,16 @@ draft: false
 ---
 
 **[orthography2ipa](https://github.com/TigreGotico/orthography2ipa)** is a pure-data Python package: declarative JSON, thin pluggable logic, no trained weights. It maps spelling to IPA and models how those phonemes surface in context. It ships **1,108 specs with transcription rules for 900 languages**, and **554 of those languages have a cited description**, across **20+ language families**. Install it, read the data, fork the data. Nothing is hidden in a checkpoint.
+
+The installed package prints these counts:
+
+```python
+# orthography2ipa 10.3.3a2
+from orthography2ipa.registry import available_codes, get
+specs = [c for c in available_codes() if get(c).quality.value != "stub"]
+print((len(specs), len({c.split("-")[0] for c in specs})))  # (1108, 900)
+print(len({c.split("-")[0] for c in available_codes() if get(c).quality.value in ("research", "production")}))  # 554
+```
 
 It is the phonology layer beneath everything downstream. The candidate lattice it produces feeds several projects: the Arabic TTS frontend [arbtok](https://github.com/TigreGotico/arbtok), the Portuguese [TugaPhone](https://github.com/TigreGotico/tugaphone) and [silabificador](https://github.com/TigreGotico/silabificador) stacks (see **[classical NLP for Portuguese syllables and phonemes](/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)**), the [Barranquenho phonemizer](/blog/2025-12-12-barranquenho), the Mirandese phonemizer, and the phoneme grounding for **[TTS that runs on a potato](/blog/2026-05-10-tts-that-runs-on-a-potato)**.
 

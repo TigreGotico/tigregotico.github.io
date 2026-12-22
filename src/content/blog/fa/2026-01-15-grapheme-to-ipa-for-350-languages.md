@@ -2,7 +2,7 @@
 title: "گرافم به IPA برای ۹۰۰ زبان"
 description: "orthography2ipa یک منبع مبتنی بر داده‌ی خالص و از نظر زبان‌شناختی مستند است که املا را به IPA نگاشت می‌کند و نشان می‌دهد واج‌ها چگونه در قالب واج‌گونه‌ها نمود پیدا می‌کنند. این منبع قواعدی برای ۹۰۰ زبان دارد که ۵۵۴ مورد از آن‌ها توصیفی مستند به منبع دارند و بیش از ۲۰ خانواده‌ی زبانی را پوشش می‌دهد. بدون هیچ وزن آموزش‌دیده و کاملاً قابل میزبانی روی زیرساخت خودتان."
 date: 2026-01-15
-updated: 2026-08-01
+updated: 2026-12-22
 lang: fa
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
@@ -18,6 +18,16 @@ draft: false
 ---
 
 **[orthography2ipa](https://github.com/TigreGotico/orthography2ipa)** یک بسته‌ی Python مبتنی بر داده‌ی خالص است — JSON اعلانی، منطقی نازک و قابل‌افزونه، بدون هیچ وزن آموزش‌دیده — که املا را به IPA نگاشت می‌کند و مدل می‌کند که این واج‌ها چگونه در بستر خود نمود پیدا می‌کنند. این بسته **۱٬۱۰۸ مشخصه با قواعد رونویسی برای ۹۰۰ زبان** عرضه می‌کند، و **۵۵۴ مورد از این زبان‌ها توصیفی مستند به منبع دارند**، در سراسر **بیش از ۲۰ خانواده‌ی زبانی**. آن را نصب کنید، داده‌ها را بخوانید، از داده‌ها fork بگیرید. هیچ چیز در یک checkpoint پنهان نشده است.
+
+بسته‌ی نصب‌شده این اعداد را چاپ می‌کند:
+
+```python
+# orthography2ipa 10.3.3a2
+from orthography2ipa.registry import available_codes, get
+specs = [c for c in available_codes() if get(c).quality.value != "stub"]
+print((len(specs), len({c.split("-")[0] for c in specs})))  # (1108, 900)
+print(len({c.split("-")[0] for c in available_codes() if get(c).quality.value in ("research", "production")}))  # 554
+```
 
 این بسته لایه‌ی واج‌شناسی زیرِ همه‌ی چیزهای پایین‌دستی است: شبکه‌ی نامزدی که تولید می‌کند توسط فرانت‌اند TTS عربی [arbtok](https://github.com/TigreGotico/arbtok)، پشته‌های پرتغالی [TugaPhone](https://github.com/TigreGotico/tugaphone) و [silabificador](https://github.com/TigreGotico/silabificador) (نگاه کنید به **[NLP کلاسیک برای هجاها و واج‌های پرتغالی](/fa/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)**)، [واج‌ساز بارانکنیو](/fa/blog/2025-12-12-barranquenho)، واج‌ساز میراندایی، و بنیان واجی برای **[TTS که روی یک سیب‌زمینی اجرا می‌شود](/fa/blog/2026-05-10-tts-that-runs-on-a-potato)** مصرف می‌شود.
 

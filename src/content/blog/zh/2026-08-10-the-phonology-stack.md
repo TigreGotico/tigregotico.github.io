@@ -2,6 +2,7 @@
 title: "音系技术栈是如何拼接在一起的"
 description: "一次架构导览，带你了解我们的文本转发音技术栈：负责记音的 scriptconv，作为跨语言字素转 IPA 引擎的 orthography2ipa，构建在其上、面向葡萄牙语、巴斯克语、米兰达语、巴兰克诺语和阿拉伯语的语言专属前端，以及用于按发音检索的 phonematcher。展示这些层级为何存在、什么是候选词格，以及真实的方言输出。"
 date: 2026-08-10
+updated: 2026-12-22
 lang: zh
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
@@ -69,10 +70,10 @@ draft: false
 
 ### 引擎：orthography2ipa
 
-[orthography2ipa](https://github.com/TigreGotico/orthography2ipa) 是跨语言引擎。它接收一份语言规格——对该语言字素转音素规则的声明式描述——和一段文本，产出 IPA。它包含 1,108 份带有转写规则的规格，覆盖 **900 种语言**。其中 554 种语言的规格有出处明确的描述。`available_codes()` 还会返回占位（stub）代码，这些代码只有名称、语系和文字，没有规则，因此只需统计那些不是占位的规格：
+[orthography2ipa](https://github.com/TigreGotico/orthography2ipa) 是跨语言引擎。它接收一份语言规格——对该语言字素转音素规则的声明式描述——和一段文本，产出 IPA。它包含 1,108 份带有转写规则的规格，覆盖 **900 种语言**。其中 554 种语言的规格有出处明确的描述。`available_codes()` 会排除占位（stub）代码，这些代码只有名称、语系和文字，没有规则。稳定版 7.123.9 仍会返回它们，因此下面的过滤器能让两种版本的统计都保持正确：
 
 ```python
-# orthography2ipa 7.144.1a2
+# orthography2ipa 10.3.3a2
 >>> from orthography2ipa.registry import available_codes, get
 >>> specs = [c for c in available_codes() if get(c).quality.value != "stub"]
 >>> len(specs), len({c.split("-")[0] for c in specs})

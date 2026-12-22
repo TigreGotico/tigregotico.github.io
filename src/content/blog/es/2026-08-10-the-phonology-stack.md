@@ -2,6 +2,7 @@
 title: "Cómo Encaja la Pila de Fonología"
 description: "Un recorrido arquitectónico por nuestra pila de texto a pronunciación: scriptconv para la notación, orthography2ipa como motor translingüe de grafema a IPA, frontends específicos por lengua construidos sobre él para portugués, euskera, mirandés, barranqueño y árabe, y phonematcher para la búsqueda basada en sonido. Explica por qué existen las capas, qué es un enrejado de candidatos, y salida real por dialecto."
 date: 2026-08-10
+updated: 2026-12-22
 lang: es
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
@@ -69,10 +70,10 @@ Todas las capas por encima de esta pueden asumir que la conversión de notación
 
 ### El motor: orthography2ipa
 
-[orthography2ipa](https://github.com/TigreGotico/orthography2ipa) es el motor translingüe. Toma una especificación de lengua, una descripción declarativa de las reglas de grafema a fonema de esa lengua, y un fragmento de texto, y produce IPA. Incluye 1.108 especificaciones con reglas de transcripción, para **900 lenguas**. De esas lenguas, 554 tienen especificaciones con una descripción citada. `available_codes()` también devuelve códigos stub, que tienen nombre, familia y escritura pero no reglas, así que cuenta solo las especificaciones que no son stubs:
+[orthography2ipa](https://github.com/TigreGotico/orthography2ipa) es el motor translingüe. Toma una especificación de lengua, una descripción declarativa de las reglas de grafema a fonema de esa lengua, y un fragmento de texto, y produce IPA. Incluye 1.108 especificaciones con reglas de transcripción, para **900 lenguas**. De esas lenguas, 554 tienen especificaciones con una descripción citada. `available_codes()` omite los códigos stub, que tienen nombre, familia y escritura pero no reglas. La versión estable 7.123.9 todavía los devuelve, así que el filtro de abajo mantiene el recuento correcto en ambas:
 
 ```python
-# orthography2ipa 7.144.1a2
+# orthography2ipa 10.3.3a2
 >>> from orthography2ipa.registry import available_codes, get
 >>> specs = [c for c in available_codes() if get(c).quality.value != "stub"]
 >>> len(specs), len({c.split("-")[0] for c in specs})

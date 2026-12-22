@@ -2,6 +2,7 @@
 title: "음운론 스택이 어떻게 맞물리는가"
 description: "우리의 텍스트-발음 스택 아키텍처 안내: 표기법을 위한 scriptconv, 언어 간 자소-IPA 엔진인 orthography2ipa, 포르투갈어·바스크어·미란다어·바랑케뉴어·아랍어를 위해 그 위에 구축된 언어별 프론트엔드, 그리고 소리 기반 검색을 위한 phonematcher. 각 계층이 왜 존재하는지, 후보 격자란 무엇인지, 그리고 실제 방언 출력을 보여줍니다."
 date: 2026-08-10
+updated: 2026-12-22
 lang: ko
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
@@ -69,10 +70,10 @@ draft: false
 
 ### 엔진: orthography2ipa
 
-[orthography2ipa](https://github.com/TigreGotico/orthography2ipa)는 언어 간 엔진입니다. 언어 사양 — 그 언어의 자소-음소 규칙에 대한 선언적 기술 — 과 텍스트 조각을 받아 IPA를 만들어냅니다. 전사 규칙이 있는 사양 1,108개를 제공하며, **900개 언어**를 아우릅니다. 그중 554개 언어는 출처가 있는 기술을 갖춘 사양을 보유하고 있습니다. `available_codes()`는 이름, 어족, 문자 체계는 있지만 규칙이 없는 스텁 코드도 함께 반환하므로, 스텁이 아닌 사양만 세어야 합니다:
+[orthography2ipa](https://github.com/TigreGotico/orthography2ipa)는 언어 간 엔진입니다. 언어 사양 — 그 언어의 자소-음소 규칙에 대한 선언적 기술 — 과 텍스트 조각을 받아 IPA를 만들어냅니다. 전사 규칙이 있는 사양 1,108개를 제공하며, **900개 언어**를 아우릅니다. 그중 554개 언어는 출처가 있는 기술을 갖춘 사양을 보유하고 있습니다. `available_codes()`는 이름, 어족, 문자 체계는 있지만 규칙이 없는 스텁 코드를 제외합니다. 안정 버전 7.123.9는 여전히 그것들을 반환하므로, 아래 필터가 두 버전 모두에서 집계를 올바르게 유지합니다:
 
 ```python
-# orthography2ipa 7.144.1a2
+# orthography2ipa 10.3.3a2
 >>> from orthography2ipa.registry import available_codes, get
 >>> specs = [c for c in available_codes() if get(c).quality.value != "stub"]
 >>> len(specs), len({c.split("-")[0] for c in specs})

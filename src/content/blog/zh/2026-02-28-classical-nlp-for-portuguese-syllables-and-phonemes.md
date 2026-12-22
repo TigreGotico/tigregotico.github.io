@@ -3,7 +3,7 @@ title: "面向葡萄牙语的经典 NLP：音节切分与字素到音素转换"
 description: "介绍我们基于规则、完全离线的葡萄牙语 NLP 技术栈 —— 用于音节切分的 silabificador 和支持方言的字素到音素转换工具 TugaPhone —— 以及它们如何与面向葡语各变体的更广泛的 orthography2ipa 工作相衔接。没有深度学习黑箱：确定性、快速、依赖极少。"
 date: 2026-02-28
 lang: zh
-updated: 2026-08-01
+updated: 2026-12-22
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
   - "NLP"
@@ -67,6 +67,18 @@ TugaPhone 对自己的短板毫不掩饰：对于非洲和东帝汶方言，词�
 ### 更宏观的图景：orthography2ipa
 
 葡萄牙语只是众多语言变体之一，而同样的工程模式可以推广。[orthography2ipa](https://github.com/TigreGotico/orthography2ipa) 是一个纯数据的 Python 包，包含有语言学依据的字素→IPA 及音位变体映射，为 20 多个语系中的 900 种语言提供规则。它划出了任何严肃的 G2P 系统都需要的一个清晰界限：**字素映射**说明某种拼写*能够*代表哪些音素，而**音位变体映射**则说明某个音素在给定上下文中实际是如何*呈现*出来的。区域变体被建模为各自独立的规范，通过带权重的多祖先谱系相互关联，因此方言树是从其父级继承数据，而不是重复地复制数据。
+
+它包含为 900 种语言提供转写规则的 1,108 份规格，其中 554 种语言的规格有出处明确的描述。
+
+安装后的包会输出这些数字：
+
+```python
+# orthography2ipa 10.3.3a2
+from orthography2ipa.registry import available_codes, get
+specs = [c for c in available_codes() if get(c).quality.value != "stub"]
+print((len(specs), len({c.split("-")[0] for c in specs})))  # (1108, 900)
+print(len({c.split("-")[0] for c in available_codes() if get(c).quality.value in ("research", "production")}))  # 554
+```
 
 这与 TugaPhone 中 `pt-PT`、`pt-BR`、`pt-AO`、`pt-MZ` 和 `pt-TL` 背后的直觉如出一辙：将每一种葡语变体都视为拥有自身规则的一等公民，而不是对某个唯一标准口音的偏离。数据是声明式的，逻辑则轻薄而可插拔 —— 你可以阅读这些规则、引用其来源，并信任其输出。
 

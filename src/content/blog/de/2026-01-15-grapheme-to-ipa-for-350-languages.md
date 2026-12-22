@@ -3,7 +3,7 @@ title: "Graphem-zu-IPA für 900 Sprachen"
 description: "orthography2ipa ist eine rein datenbasierte, linguistisch fundierte Ressource, die Schreibweise auf IPA abbildet und modelliert, wie Phoneme als Allophone auftreten, mit Regeln für 900 Sprachen, 554 davon mit belegter Beschreibung, über mehr als 20 Sprachfamilien hinweg. Ein Kandidatengitter, dialektale Abstammung und ein schemavalidierter, mit der dialektologischen Literatur belegter Spezifikationssatz — keine trainierten Gewichte, vollständig selbst hostbar."
 date: 2026-01-15
 lang: de
-updated: 2026-08-01
+updated: 2026-12-22
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
   - "G2P"
@@ -18,6 +18,16 @@ draft: false
 ---
 
 **[orthography2ipa](https://github.com/TigreGotico/orthography2ipa)** ist ein rein datenbasiertes Python-Paket: deklaratives JSON, dünne einsteckbare Logik, keine trainierten Gewichte. Es bildet Schreibweise auf IPA ab und modelliert, wie diese Phoneme im Kontext auftreten. Es liefert **1.108 Spezifikationen mit Transkriptionsregeln für 900 Sprachen**, und **554 dieser Sprachen haben eine belegte Beschreibung**, über **mehr als 20 Sprachfamilien** hinweg. Installieren Sie es, lesen Sie die Daten, forken Sie die Daten. Nichts ist in einem Checkpoint verborgen.
+
+Das installierte Paket gibt diese Zahlen aus:
+
+```python
+# orthography2ipa 10.3.3a2
+from orthography2ipa.registry import available_codes, get
+specs = [c for c in available_codes() if get(c).quality.value != "stub"]
+print((len(specs), len({c.split("-")[0] for c in specs})))  # (1108, 900)
+print(len({c.split("-")[0] for c in available_codes() if get(c).quality.value in ("research", "production")}))  # 554
+```
 
 Es ist die Phonologie-Schicht unter allem Nachgelagerten. Das Kandidatengitter, das es erzeugt, speist mehrere Projekte: das arabische TTS-Frontend [arbtok](https://github.com/TigreGotico/arbtok), den portugiesischen Stacks [TugaPhone](https://github.com/TigreGotico/tugaphone) und [silabificador](https://github.com/TigreGotico/silabificador) (siehe **[klassisches NLP für portugiesische Silben und Phoneme](/de/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)**), dem [Barranquenho-Phonemizer](/de/blog/2025-12-12-barranquenho), dem Mirandesischen Phonemizer und der Phonem-Grundlage für **[TTS, das auf einer Kartoffel läuft](/de/blog/2026-05-10-tts-that-runs-on-a-potato)**.
 

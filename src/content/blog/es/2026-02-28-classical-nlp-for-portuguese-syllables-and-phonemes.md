@@ -3,7 +3,7 @@ title: "NLP clásico para el portugués: silabificación y grafema a fonema"
 description: "Un vistazo a nuestra pila de NLP para el portugués, basada en reglas y totalmente sin conexión: silabificador para la silabificación y TugaPhone para el grafema a fonema con conciencia dialectal, y cómo se conectan con el trabajo más amplio de orthography2ipa para las variedades lusófonas. Sin cajas negras de aprendizaje profundo: determinista, rápido y con pocas dependencias."
 date: 2026-02-28
 lang: es
-updated: 2026-08-01
+updated: 2026-12-22
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
   - "NLP"
@@ -69,6 +69,18 @@ TugaPhone es honesto sobre sus límites: la cobertura del léxico es más escasa
 ### El panorama más amplio: orthography2ipa
 
 El portugués es una variedad entre muchas, y el mismo patrón de ingeniería generaliza. [orthography2ipa](https://github.com/TigreGotico/orthography2ipa) es un paquete de Python de datos puros con mapeos de grafema→IPA y alófonos con motivación lingüística, con reglas para 900 lenguas en más de 20 familias lingüísticas. Traza una distinción clara que cualquier sistema serio de G2P necesita: un **mapa de grafemas** dice qué fonemas *puede* representar una grafía, mientras que un **mapa de alófonos** dice cómo un fonema realmente *se realiza* en un contexto dado. Las variedades regionales se modelan como sus propias especificaciones vinculadas mediante un linaje ponderado de múltiples antepasados, de modo que los árboles dialectales heredan de sus padres en vez de duplicar datos.
+
+El paquete incluye 1108 especificaciones con reglas de transcripción para 900 lenguas, y 554 de esas lenguas tienen especificaciones basadas en una descripción citada.
+
+El paquete instalado imprime estos recuentos:
+
+```python
+# orthography2ipa 10.3.3a2
+from orthography2ipa.registry import available_codes, get
+specs = [c for c in available_codes() if get(c).quality.value != "stub"]
+print((len(specs), len({c.split("-")[0] for c in specs})))  # (1108, 900)
+print(len({c.split("-")[0] for c in available_codes() if get(c).quality.value in ("research", "production")}))  # 554
+```
 
 Ese es el mismo instinto tras `pt-PT`, `pt-BR`, `pt-AO`, `pt-MZ` y `pt-TL` en TugaPhone: tratar cada variedad lusófona en sus propios términos, con sus propias reglas, no como una desviación de un único acento canónico. Los datos son declarativos y la lógica es fina y conectable, así que puedes leer las reglas, citar sus fuentes y confiar en la salida.
 

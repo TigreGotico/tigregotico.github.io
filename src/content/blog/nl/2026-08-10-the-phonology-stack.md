@@ -2,6 +2,7 @@
 title: "Hoe de fonologiestack in elkaar zit"
 description: "Een architectuurrondleiding langs onze tekst-naar-uitspraak-stack: scriptconv voor notatie, orthography2ipa als de taaloverschrijdende grafeem-naar-IPA-engine, taalspecifieke frontends daarbovenop voor Portugees, Baskisch, Mirandees, Barranquenho en Arabisch, en phonematcher voor klankgebaseerd zoeken. Laat zien waarom de lagen bestaan, wat een kandidaat-lattice is, en echte dialectuitvoer."
 date: 2026-08-10
+updated: 2026-12-22
 lang: nl
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
@@ -69,10 +70,10 @@ Elke laag hierboven kan ervan uitgaan dat notatieconversie al is opgelost.
 
 ### De engine: orthography2ipa
 
-[orthography2ipa](https://github.com/TigreGotico/orthography2ipa) is de taaloverschrijdende engine. Het neemt een taalspecificatie, een declaratieve beschrijving van de grafeem-naar-foneem-regels van die taal, en een stuk tekst, en produceert IPA. Het levert 1.108 specificaties met transcriptieregels, voor **900 talen**. Van die talen hebben er 554 specificaties met een geciteerde beschrijving. `available_codes()` geeft ook stubcodes terug, die wel een naam, familie en schrift hebben maar geen regels, dus tel alleen de specificaties die geen stub zijn:
+[orthography2ipa](https://github.com/TigreGotico/orthography2ipa) is de taaloverschrijdende engine. Het neemt een taalspecificatie, een declaratieve beschrijving van de grafeem-naar-foneem-regels van die taal, en een stuk tekst, en produceert IPA. Het levert 1.108 specificaties met transcriptieregels, voor **900 talen**. Van die talen hebben er 554 specificaties met een geciteerde beschrijving. `available_codes()` laat stubcodes weg, die wel een naam, familie en schrift hebben maar geen regels. De stabiele release 7.123.9 geeft ze nog steeds terug, dus het filter hieronder houdt de telling in beide gevallen correct:
 
 ```python
-# orthography2ipa 7.144.1a2
+# orthography2ipa 10.3.3a2
 >>> from orthography2ipa.registry import available_codes, get
 >>> specs = [c for c in available_codes() if get(c).quality.value != "stub"]
 >>> len(specs), len({c.split("-")[0] for c in specs})

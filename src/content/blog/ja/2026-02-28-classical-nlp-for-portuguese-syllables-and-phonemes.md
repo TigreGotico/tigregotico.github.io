@@ -2,7 +2,7 @@
 title: "ポルトガル語のための古典的NLP: 音節分割と書記素から音素への変換"
 description: "ルールベースで完全にオフラインで動作する当社のポルトガル語NLPスタック — 音節分割を行う silabificador と、方言を考慮した書記素から音素への変換を行う TugaPhone — を紹介し、それらがルソフォン諸変種を対象とするより広範な orthography2ipa の取り組みとどのように結びつくかを解説します。ディープラーニングのブラックボックスはありません。決定論的で、高速、依存関係も最小限です。"
 date: 2026-02-28
-updated: 2026-08-01
+updated: 2026-12-22
 lang: ja
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
@@ -67,6 +67,18 @@ TugaPhone はその限界について正直です。辞書のカバレッジは�
 ### より広い視野: orthography2ipa
 
 ポルトガル語は多くの変種のひとつにすぎず、同じエンジニアリングパターンが一般化します。[orthography2ipa](https://github.com/TigreGotico/orthography2ipa) は、言語学的に動機づけられた書記素→IPAおよび異音のマッピングからなる純粋データのPythonパッケージで、20以上の語族にわたる900の言語に対するルールを備えています。これは、まともなG2Pシステムが必要とする明確な区別を描き出します。**書記素マップ**はある綴りがどの音素を表し*得る*かを示し、**異音マップ**はある音素が特定の文脈で実際にどう*実現される*かを示します。地域変種はそれ自身の仕様としてモデル化され、重み付けされた複数祖先の系統を通じてリンクされているため、方言の木はデータを複製する代わりに親から継承します。
+
+900 の言語に対する転写規則を持つ 1,108 の仕様を同梱しており、そのうち 554 の言語には出典付きの記述に基づく仕様があります。
+
+インストールされたパッケージはこれらの数を出力します：
+
+```python
+# orthography2ipa 10.3.3a2
+from orthography2ipa.registry import available_codes, get
+specs = [c for c in available_codes() if get(c).quality.value != "stub"]
+print((len(specs), len({c.split("-")[0] for c in specs})))  # (1108, 900)
+print(len({c.split("-")[0] for c in available_codes() if get(c).quality.value in ("research", "production")}))  # 554
+```
 
 これは TugaPhone における `pt-PT`、`pt-BR`、`pt-AO`、`pt-MZ`、`pt-TL` の背後にあるのと同じ発想です。各ルソフォン変種を、単一の正典的なアクセントからの逸脱としてではなく、それ自身のルールを持つ一級の存在として扱うのです。データは宣言的であり、ロジックは薄くプラグ可能です — ルールを読み、その出典を引用し、出力を信頼できます。
 
