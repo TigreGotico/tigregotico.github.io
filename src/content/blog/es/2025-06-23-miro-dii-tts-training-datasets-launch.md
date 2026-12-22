@@ -18,7 +18,7 @@ draft: false
 
 Estamos publicando los 40 datasets de entrenamiento sintéticos utilizados para construir Miro y Dii, las identidades de voz que desarrollamos en colaboración con OpenVoiceOS. La colección abarca portugués europeo, portugués de Brasil, neerlandés, alemán, francés, italiano, japonés, español, rumano, polaco, sueco, hindi, danés, farsi, inglés, euskera y más. Cada dataset sigue una convención de nombres consistente: `tts-train-synthetic-miro_pt-PT`, `tts-train-synthetic-dii_pt-BR`, `tts-train-synthetic-miro_nl-NL`, y así sucesivamente para cada par de idiomas.
 
-Cada dataset es totalmente sintético: texto generado emparejado con audio sintetizado, dispuesto en el formato LJSpeech habitual para datos de entrenamiento de TTS, sin sesiones de estudio. Cada uno se publica bajo una licencia abierta para que cualquiera pueda reentrenar o ampliar la voz. La fonemización ocurre en tiempo de entrenamiento en phoonnx, apoyándose en nuestra [investigación de G2P para más de 350 idiomas](/es/blog/2026-01-15-grapheme-to-ipa-for-350-languages).
+Cada dataset es totalmente sintético: texto generado emparejado con audio sintetizado, dispuesto en el formato LJSpeech habitual para datos de entrenamiento de TTS, sin sesiones de estudio. Cada uno se publica bajo una licencia abierta para que cualquiera pueda reentrenar o ampliar la voz. La fonemización ocurre en tiempo de entrenamiento en phoonnx, apoyándose en nuestra [investigación de G2P para 900 idiomas](/es/blog/2026-01-15-grapheme-to-ipa-for-350-languages).
 
 ## Cómo la identidad de la voz se mantiene consistente entre idiomas
 

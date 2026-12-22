@@ -28,7 +28,7 @@ Cada dataset é totalmente sintético: texto gerado emparelhado com áudio sinte
 organizado no formato LJSpeech habitual para dados de treino de TTS, sem sessões de
 estúdio. Cada um é lançado sob uma licença aberta para que qualquer pessoa possa
 retreinar ou estender a voz. A fonemização acontece em tempo de treino no phoonnx,
-apoiando-se na nossa [investigação de G2P para mais de 350
+apoiando-se na nossa [investigação de G2P para 900
 línguas](/pt/blog/2026-01-15-grapheme-to-ipa-for-350-languages).
 
 ## Como a identidade da voz se mantém consistente entre línguas
