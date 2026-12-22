@@ -1,17 +1,21 @@
 ---
 title: "Services"
-description: "Missions d'ingénierie : extraction de données, APIs propres et construction de jeux de données ; interfaces vocales ; entraînement de voix TTS hors ligne sur mesure et affinage de modèles de reconnaissance vocale (ASR) ; et sites web vocaux et accessibles."
+description: "Entraînement de modèles, recherche et solutions vocales et de données sur mesure : entraînement de voix TTS hors ligne sur mesure, affinage de modèles de reconnaissance vocale (ASR), extraction de données, APIs propres, construction de jeux de données et sites web vocaux et accessibles."
 order: 2
 ---
 
-Nous sommes des spécialistes de la voix, de l'IA et des données en logiciel libre.
-En tant que créateurs de la stack
-[HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/) et
-contributeurs centraux d'[OpenVoiceOS](https://openvoiceos.org), nous construisons
-une technologie vocale d'abord respectueuse de la vie privée et conforme au RGPD,
-qui garde vos données sur votre propre matériel — et nous sommes tout aussi à
-l'aise pour transformer des données publiques difficiles d'accès en APIs propres
-et en jeux de données organisés.
+Nous sommes des spécialistes de la voix, de l'IA et des données en logiciel
+libre. Notre travail porte sur l'entraînement de modèles, la recherche et les
+solutions vocales et de données sur mesure. Notre recherche est un travail
+financé par des subventions, aligné sur notre feuille de route. Nous
+construisons une technologie vocale respectueuse de la vie privée et conforme
+au RGPD, qui garde vos données sur votre propre matériel, et nous transformons
+des données publiques difficiles d'accès en APIs propres et en jeux de données
+organisés. TigreGotico s'appuie sur la stack
+[HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/) et y contribue. HiveMind est un projet
+indépendant, qui ne fait pas partie de TigreGotico.
+[OpenVoiceOS](https://openvoiceos.org) est une fondation séparée à but non
+lucratif aux Pays-Bas ; TigreGotico s'appuie dessus et y contribue.
 
 ## Comment nous travaillons
 
@@ -29,10 +33,10 @@ bien défini dès le départ.
 
 Nous créons des interfaces vocales pour n'importe quoi. Quel que soit ce à quoi
 vous voulez parler — un appareil, une application, un service ou toute une gamme de
-produits — nous en construisons la couche vocale, en réutilisant l'expertise et la
-stack éprouvée que nous avons bâtie autour de l'**[Open Voice Operating
-System](https://openvoiceos.org)** et de
-**[HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/)**. Mots
+produits — nous en construisons la couche vocale, en réutilisant la
+stack **[HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/)**,
+éprouvée en production, et l'expertise que nous avons bâtie sur
+l'**[Open Voice Operating System](https://openvoiceos.org)**. Mots
 d'activation personnalisés, câblage de la synthèse vocale (TTS) et de la
 reconnaissance vocale (ASR), traitement des intentions et composants sur mesure —
 assemblés à partir d'une base open source éprouvée plutôt que de zéro, et
@@ -47,9 +51,10 @@ résultat est un modèle TTS rapide et privé, qui s'exécute localement sur vot
 appareil et s'intègre directement dans OpenVoiceOS ou Home Assistant. Vous gardez
 le contrôle total de vos données.
 
-Curieux de savoir à quoi ressemblent nos voix ? **[Essayez la démo de
-voix](/demo)** — nos voix Miro et Dii se synthétisent en direct dans votre
-navigateur, dans plus de 20 langues.
+Curieux de savoir à quoi ressemblent nos voix ? **[Essayez la démo de voix](/demo)**
+— nos voix Miro et Dii, créées avec
+[phoonnx.js](https://github.com/TigreGotico/phoonnx.js), se synthétisent en
+direct dans votre navigateur dans 20 variantes linguistiques.
 
 ## Reconnaissance vocale affinée pour votre langue et votre domaine
 

@@ -1,13 +1,18 @@
 ---
 title: "Services"
-description: "Engineering engagements: data extraction, clean APIs & dataset construction; voice interfaces; custom offline TTS voice training and speech-recognition (ASR) model fine-tuning; and voice-enabled, accessible websites."
+description: "Model training, research, and custom voice and data solutions: custom offline TTS voice training, speech-recognition (ASR) model fine-tuning, data extraction, clean APIs, dataset construction, and voice-enabled, accessible websites."
 order: 2
 ---
 
-We are FOSS voice, AI, and data specialists. As creators of the [HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/) stack
-and core contributors to [OpenVoiceOS](https://openvoiceos.org), we build privacy-first, GDPR-compliant
-voice technology that keeps your data on your own hardware — and we are equally
-at home turning hard-to-reach public data into clean APIs and curated datasets.
+We are FOSS voice, AI, and data specialists. Our work is model training,
+research, and custom voice and data solutions. Our research is grant-funded
+work aligned with our roadmap. We build privacy-first, GDPR-compliant voice
+technology that keeps your data on your own hardware, and we turn
+hard-to-reach public data into clean APIs and curated datasets. TigreGotico
+builds on the [HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/) stack and contributes to it. HiveMind is its
+own project, not part of TigreGotico.
+[OpenVoiceOS](https://openvoiceos.org) is a separate non-profit foundation in
+the Netherlands; TigreGotico builds on it and contributes to it.
 
 ## How We Work
 
@@ -19,7 +24,8 @@ We also take on standalone project work where the scope is well-defined from the
 
 We create voice interfaces for anything. Whatever you want to talk to — a device,
 an app, a service, or a whole product line — we build the voice layer for it,
-reusing the expertise and battle-tested stack we've built around the **[Open Voice Operating System](https://openvoiceos.org)** and **[HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/)**. Custom wake words, Text-to-Speech (TTS) and
+reusing the battle-tested **[HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/)** stack and the expertise we have built on the
+**[Open Voice Operating System](https://openvoiceos.org)**. Custom wake words, Text-to-Speech (TTS) and
 Speech-to-Text (ASR) wiring, intent handling, and bespoke components — assembled
 from a proven open-source foundation instead of from scratch, and running on your
 own hardware.
@@ -32,8 +38,9 @@ clone a reference voice — the result is a fast, private TTS model that runs
 locally on your device and slots straight into OpenVoiceOS or Home Assistant. You
 keep full control of your data.
 
-Curious what our voices sound like? **[Try the Voices Demo](/demo)** — our
-Miro & Dii voices synthesize live in your browser, in 20+ languages.
+Curious what our voices sound like? **[Try the Voices Demo](/demo)** — our Miro
+& Dii voices, built with [phoonnx.js](https://github.com/TigreGotico/phoonnx.js),
+synthesize live in your browser in 20 locales.
 
 ## Fine-Tuned Speech Recognition for Your Language & Domain
 

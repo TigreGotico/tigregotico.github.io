@@ -1,13 +1,17 @@
 ---
 title: "服务"
-description: "工程合作项目：数据提取、干净的 API 与数据集构建；语音界面；定制离线 TTS 语音训练与语音识别（ASR）模型微调；以及支持语音、无障碍的网站。"
+description: "模型训练、研究以及定制的语音与数据解决方案：定制离线 TTS 语音训练、语音识别（ASR）模型微调、数据提取、干净的 API、数据集构建，以及支持语音、无障碍的网站。"
 order: 2
 ---
 
-我们是 FOSS 语音、AI 与数据专家。作为
-[HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/) 技术栈的创造者以及
-[OpenVoiceOS](https://openvoiceos.org) 的核心贡献者，我们构建隐私优先、符合 GDPR
-的语音技术，让您的数据留在您自己的硬件上——同时，我们同样擅长把难以获取的公开数据转化为干净的 API 和精心整理的数据集。
+我们是 FOSS 语音、AI 与数据专家。我们的工作包括模型训练、研究以及定制的语音与数据
+解决方案。我们的研究由资助资金支持，并与我们的路线图保持一致。我们构建隐私优先、符合
+GDPR 的语音技术，让您的数据留在您自己的硬件上，同时把难以获取的公开数据转化为干净的
+API 和精心整理的数据集。TigreGotico 在
+[HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/) 技术栈的基础上构建并向其贡献。
+HiveMind 是独立项目，不属于 TigreGotico。
+[OpenVoiceOS](https://openvoiceos.org) 是位于荷兰的独立非营利基金会；TigreGotico
+在其基础上构建并向其贡献。
 
 ## 我们的合作方式
 
@@ -17,16 +21,16 @@ order: 2
 
 ## 我们能为任何东西赋予语音
 
-我们为任何事物打造语音界面。无论您想与什么对话——一台设备、一个应用、一项服务，还是一整条产品线——我们都能为它构建语音层，复用我们围绕
-**[开放语音操作系统（Open Voice Operating System）](https://openvoiceos.org)** 和
-**[HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/)** 所积累的专业能力和经受住实战考验的技术栈。定制唤醒词、文本转语音（TTS）与语音转文本（ASR）的接线、意图处理，以及量身定制的组件——都基于经过验证的开源基础组装而成，而非从零开始，并运行在您自己的硬件上。
+我们为任何事物打造语音界面。无论您想与什么对话——一台设备、一个应用、一项服务，还是一整条产品线——我们都能为它构建语音层，复用经受住实战考验的
+**[HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/)** 技术栈，以及我们在
+**[开放语音操作系统（Open Voice Operating System）](https://openvoiceos.org)** 上积累的专业能力。定制唤醒词、文本转语音（TTS）与语音转文本（ASR）的接线、意图处理，以及量身定制的组件——都基于经过验证的开源基础组装而成，而非从零开始，并运行在您自己的硬件上。
 
 ## 定制离线 TTS 语音训练
 
 想为您的项目打造一个独一无二的声音吗？我们训练定制的、高质量、完全离线的文本转语音（TTS）语音。您可以为某种特定语言提供数据集，或者克隆一个参考声音——最终得到的是一个快速、私密、在您设备上本地运行、并能直接嵌入 OpenVoiceOS 或 Home Assistant 的 TTS 模型。您对自己的数据保有完全的掌控权。
 
-想听听我们的语音是什么效果？**[试试语音演示](/demo)**——我们的
-Miro 和 Dii 语音会在您的浏览器中实时合成，支持 20 多种语言。
+想听听我们的语音是什么效果？**[试试语音演示](/demo)**——我们的 Miro 和 Dii
+语音基于 [phoonnx.js](https://github.com/TigreGotico/phoonnx.js) 构建，会在您的浏览器中实时合成，支持 20 种语言环境。
 
 ## 面向您的语言与领域的微调语音识别
 
