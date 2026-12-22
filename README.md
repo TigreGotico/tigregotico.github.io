@@ -26,7 +26,7 @@ npm run build    # static build into dist/
 ## Content
 
 All copy and data live in `src/content/`: markdown for blog posts and prose
-pages, JSON for projects, datasets, models, and testimonials. **See
+pages, JSON for projects, collaborations, and testimonials. **See
 [CONTENT.md](CONTENT.md)** for schemas and how to add each kind of entry.
 Internal links in markdown are written root-relative (`/blog/...`) and get the
 deployment base path prefixed at build time.

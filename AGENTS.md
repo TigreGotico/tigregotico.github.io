@@ -26,7 +26,7 @@ npm run preview   # preview the built site
 ├── CONTENT.md                # authoring guide for content editors (agents + humans)
 ├── src/
 │   ├── content.config.ts     # ★ Zod schemas for every collection
-│   ├── content/              # markdown (blog, pages) + JSON (projects, datasets…)
+│   ├── content/              # markdown (blog, pages) + JSON (projects, collaborations, testimonials)
 │   ├── components/           # .astro components (Hero, Seo, ThemeToggle…)
 │   ├── layouts/Base.astro    # single layout: head, nav, footer, theme
 │   ├── pages/                # route pages (index, about, blog/*, projects…)
