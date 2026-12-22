@@ -72,7 +72,7 @@ Portugiesisch ist eine Varietät unter vielen, und dasselbe Engineering-Muster l
 
 Das Paket liefert 1.108 Spezifikationen mit Transkriptionsregeln für 900 Sprachen, und 554 dieser Sprachen haben Spezifikationen mit einer belegten Beschreibung.
 
-Das installierte Paket gibt diese Zahlen aus:
+Version 10.3.3a2 gibt diese Zahlen aus:
 
 ```python
 # orthography2ipa 10.3.3a2

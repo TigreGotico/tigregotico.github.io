@@ -19,7 +19,7 @@ draft: false
 
 **[orthography2ipa](https://github.com/TigreGotico/orthography2ipa)** 是一个纯数据的 Python 包——声明式 JSON、轻薄可插拔的逻辑、没有训练权重——它将拼写映射到 IPA，并建模这些音素如何在语境中显现。它包含 **1,108 个规范，为 900 种语言提供转写规则**，其中 **554 种语言有出处明确的描述**，横跨 **20+ 个语系**。安装它、读取数据、fork 数据。没有任何东西藏在检查点里。
 
-安装后的包会输出这些数字：
+版本 10.3.3a2 会输出这些数字：
 
 ```python
 # orthography2ipa 10.3.3a2

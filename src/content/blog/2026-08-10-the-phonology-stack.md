@@ -70,7 +70,7 @@ Every layer above this one can assume notation conversion is already solved.
 
 ### The engine: orthography2ipa
 
-[orthography2ipa](https://github.com/TigreGotico/orthography2ipa) is the cross-language engine. It takes a language spec, a declarative description of that language's grapheme-to-phoneme rules, and a piece of text, and produces IPA. It ships 1,108 specs with transcription rules, for **900 languages**. 554 of those languages have specs built from a cited description. `available_codes()` leaves out stub codes, which have a name, family and script but no rules. The stable release 7.123.9 still returns them, so the filter below keeps the count correct on both:
+[orthography2ipa](https://github.com/TigreGotico/orthography2ipa) is the cross-language engine. It takes a language spec, a declarative description of that language's grapheme-to-phoneme rules, and a piece of text, and produces IPA. It ships 1,108 specs with transcription rules, for **900 languages**. 554 of those languages have specs built from a cited description. `available_codes()` leaves out stub codes, which have a name, family and script but no rules. The stable release 7.123.9 still returns them, and the filter below removes them. The output is from version 10.3.3a2. Version 7.123.9 prints `(1106, 903)` and `556`:
 
 ```python
 # orthography2ipa 10.3.3a2

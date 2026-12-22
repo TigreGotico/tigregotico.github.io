@@ -70,7 +70,7 @@ Chaque couche au-dessus de celle-ci peut supposer que la conversion de notation 
 
 ### Le moteur : orthography2ipa
 
-[orthography2ipa](https://github.com/TigreGotico/orthography2ipa) est le moteur multilingue. Il prend une spécification de langue, une description déclarative des règles graphème-vers-phonème de cette langue, et un morceau de texte, et produit de l'IPA. Il fournit 1 108 spécifications avec règles de transcription, pour **900 langues**. 554 de ces langues disposent de spécifications fondées sur une description citée. `available_codes()` laisse de côté les codes « stub », qui ont un nom, une famille et une écriture mais aucune règle. La version stable 7.123.9 les renvoie encore, donc le filtre ci-dessous garde le compte correct dans les deux cas :
+[orthography2ipa](https://github.com/TigreGotico/orthography2ipa) est le moteur multilingue. Il prend une spécification de langue, une description déclarative des règles graphème-vers-phonème de cette langue, et un morceau de texte, et produit de l'IPA. Il fournit 1 108 spécifications avec règles de transcription, pour **900 langues**. 554 de ces langues disposent de spécifications fondées sur une description citée. `available_codes()` laisse de côté les codes « stub », qui ont un nom, une famille et une écriture mais aucune règle. La version stable 7.123.9 les renvoie encore, et le filtre ci-dessous les retire. La sortie provient de la version 10.3.3a2. La version 7.123.9 affiche `(1106, 903)` et `556` :
 
 ```python
 # orthography2ipa 10.3.3a2

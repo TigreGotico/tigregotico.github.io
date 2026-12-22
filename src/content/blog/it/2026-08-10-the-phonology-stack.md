@@ -70,7 +70,7 @@ Ogni livello sopra questo può presupporre che la conversione di notazione sia g
 
 ### Il motore: orthography2ipa
 
-[orthography2ipa](https://github.com/TigreGotico/orthography2ipa) è il motore multilingue. Prende una specifica di lingua — una descrizione dichiarativa delle regole grafema-in-fonema di quella lingua — e un pezzo di testo, e produce IPA. Include 1.108 specifiche con regole di trascrizione, per **900 lingue**. 554 di queste lingue hanno specifiche basate su una descrizione citata. `available_codes()` esclude i codici stub, che hanno un nome, una famiglia e una scrittura ma nessuna regola. La versione stabile 7.123.9 li restituisce ancora, quindi il filtro qui sotto mantiene il conteggio corretto in entrambi i casi:
+[orthography2ipa](https://github.com/TigreGotico/orthography2ipa) è il motore multilingue. Prende una specifica di lingua — una descrizione dichiarativa delle regole grafema-in-fonema di quella lingua — e un pezzo di testo, e produce IPA. Include 1.108 specifiche con regole di trascrizione, per **900 lingue**. 554 di queste lingue hanno specifiche basate su una descrizione citata. `available_codes()` esclude i codici stub, che hanno un nome, una famiglia e una scrittura ma nessuna regola. La versione stabile 7.123.9 li restituisce ancora, e il filtro qui sotto li rimuove. L'output è della versione 10.3.3a2. La versione 7.123.9 stampa `(1106, 903)` e `556`:
 
 ```python
 # orthography2ipa 10.3.3a2

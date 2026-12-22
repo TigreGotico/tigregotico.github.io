@@ -19,7 +19,7 @@ draft: false
 
 **[orthography2ipa](https://github.com/TigreGotico/orthography2ipa)** is een Python-pakket van pure data: declaratieve JSON, dunne en pluggbare logica, zonder getrainde gewichten. Het beeldt spelling op IPA af en modelleert hoe die fonemen in context tot uiting komen. Het levert **1.108 specificaties met transcriptieregels voor 900 talen**, en **554 van die talen hebben een geciteerde beschrijving**, over **meer dan 20 taalfamilies**. Installeer het, lees de data, fork de data. Niets zit verborgen in een checkpoint.
 
-Het geïnstalleerde pakket print deze aantallen:
+Versie 10.3.3a2 print deze aantallen:
 
 ```python
 # orthography2ipa 10.3.3a2

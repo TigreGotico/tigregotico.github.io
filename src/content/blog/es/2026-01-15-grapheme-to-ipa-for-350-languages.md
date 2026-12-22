@@ -19,7 +19,7 @@ draft: false
 
 **[orthography2ipa](https://github.com/TigreGotico/orthography2ipa)** es un paquete de Python de datos puros: JSON declarativo, lógica fina y conectable, sin pesos entrenados. Mapea la ortografía a IPA y modela cómo esos fonemas se realizan en contexto. Incluye **1108 especificaciones con reglas de transcripción para 900 lenguas**, y **554 de esas lenguas tienen una descripción citada**, a lo largo de **más de 20 familias lingüísticas**. Instálelo, lea los datos, bifurque los datos. Nada está oculto en un checkpoint.
 
-El paquete instalado imprime estos recuentos:
+La versión 10.3.3a2 imprime estos recuentos:
 
 ```python
 # orthography2ipa 10.3.3a2

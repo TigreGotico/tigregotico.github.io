@@ -72,7 +72,7 @@ El portugués es una variedad entre muchas, y el mismo patrón de ingeniería ge
 
 El paquete incluye 1108 especificaciones con reglas de transcripción para 900 lenguas, y 554 de esas lenguas tienen especificaciones basadas en una descripción citada.
 
-El paquete instalado imprime estos recuentos:
+La versión 10.3.3a2 imprime estos recuentos:
 
 ```python
 # orthography2ipa 10.3.3a2

@@ -72,7 +72,7 @@ Le portugais n'est qu'une variété parmi bien d'autres, et le même patron d'in
 
 Le paquet fournit 1 108 spécifications avec règles de transcription pour 900 langues, et 554 de ces langues ont des spécifications fondées sur une description citée.
 
-Le paquet installé affiche ces comptes :
+La version 10.3.3a2 affiche ces comptes :
 
 ```python
 # orthography2ipa 10.3.3a2

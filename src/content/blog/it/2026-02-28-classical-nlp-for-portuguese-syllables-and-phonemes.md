@@ -70,7 +70,7 @@ Il portoghese è una varietà tra molte, e lo stesso schema ingegneristico si ge
 
 Il pacchetto include 1.108 specifiche con regole di trascrizione per 900 lingue, e 554 di queste lingue hanno specifiche basate su una descrizione citata.
 
-Il pacchetto installato stampa questi conteggi:
+La versione 10.3.3a2 stampa questi conteggi:
 
 ```python
 # orthography2ipa 10.3.3a2

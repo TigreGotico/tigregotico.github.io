@@ -70,7 +70,7 @@ Elke laag hierboven kan ervan uitgaan dat notatieconversie al is opgelost.
 
 ### De engine: orthography2ipa
 
-[orthography2ipa](https://github.com/TigreGotico/orthography2ipa) is de taaloverschrijdende engine. Het neemt een taalspecificatie, een declaratieve beschrijving van de grafeem-naar-foneem-regels van die taal, en een stuk tekst, en produceert IPA. Het levert 1.108 specificaties met transcriptieregels, voor **900 talen**. Van die talen hebben er 554 specificaties met een geciteerde beschrijving. `available_codes()` laat stubcodes weg, die wel een naam, familie en schrift hebben maar geen regels. De stabiele release 7.123.9 geeft ze nog steeds terug, dus het filter hieronder houdt de telling in beide gevallen correct:
+[orthography2ipa](https://github.com/TigreGotico/orthography2ipa) is de taaloverschrijdende engine. Het neemt een taalspecificatie, een declaratieve beschrijving van de grafeem-naar-foneem-regels van die taal, en een stuk tekst, en produceert IPA. Het levert 1.108 specificaties met transcriptieregels, voor **900 talen**. Van die talen hebben er 554 specificaties met een geciteerde beschrijving. `available_codes()` laat stubcodes weg, die wel een naam, familie en schrift hebben maar geen regels. De stabiele release 7.123.9 geeft ze nog steeds terug, en het filter hieronder verwijdert ze. De uitvoer komt van versie 10.3.3a2. Versie 7.123.9 print `(1106, 903)` en `556`:
 
 ```python
 # orthography2ipa 10.3.3a2

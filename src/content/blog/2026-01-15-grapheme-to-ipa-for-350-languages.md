@@ -18,7 +18,7 @@ draft: false
 
 **[orthography2ipa](https://github.com/TigreGotico/orthography2ipa)** is a pure-data Python package: declarative JSON, thin pluggable logic, no trained weights. It maps spelling to IPA and models how those phonemes surface in context. It ships **1,108 specs with transcription rules for 900 languages**, and **554 of those languages have a cited description**, across **20+ language families**. Install it, read the data, fork the data. Nothing is hidden in a checkpoint.
 
-The installed package prints these counts:
+Version 10.3.3a2 prints these counts:
 
 ```python
 # orthography2ipa 10.3.3a2

@@ -131,8 +131,8 @@ Transkriptionsregeln aus, für **900 Sprachen**. Für 554 dieser Sprachen gibt
 es Spezifikationen mit einer belegten Beschreibung.
 `available_codes()` lässt Stub-Codes weg, die einen Namen, eine
 Familie und eine Schrift haben, aber keine Regeln. Die stabile Version 7.123.9
-gibt sie noch zurück, deshalb hält der Filter unten die Zählung in beiden
-Versionen korrekt:
+gibt sie noch zurück, und der Filter unten entfernt sie. Die Ausgabe stammt von
+Version 10.3.3a2. Version 7.123.9 gibt `(1106, 903)` und `556` aus:
 
 ```python
 # orthography2ipa 10.3.3a2

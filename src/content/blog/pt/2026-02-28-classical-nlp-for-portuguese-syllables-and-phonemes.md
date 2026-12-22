@@ -72,7 +72,7 @@ O português é uma variedade entre muitas, e o mesmo padrão de engenharia gene
 
 O pacote traz 1.108 specs com regras de transcrição para 900 línguas, e 554 dessas línguas têm specs baseadas numa descrição citada.
 
-O pacote instalado imprime estas contagens:
+A versão 10.3.3a2 imprime estas contagens:
 
 ```python
 # orthography2ipa 10.3.3a2

@@ -19,7 +19,7 @@ draft: false
 
 **[orthography2ipa](https://github.com/TigreGotico/orthography2ipa)** ist ein rein datenbasiertes Python-Paket: deklaratives JSON, dünne einsteckbare Logik, keine trainierten Gewichte. Es bildet Schreibweise auf IPA ab und modelliert, wie diese Phoneme im Kontext auftreten. Es liefert **1.108 Spezifikationen mit Transkriptionsregeln für 900 Sprachen**, und **554 dieser Sprachen haben eine belegte Beschreibung**, über **mehr als 20 Sprachfamilien** hinweg. Installieren Sie es, lesen Sie die Daten, forken Sie die Daten. Nichts ist in einem Checkpoint verborgen.
 
-Das installierte Paket gibt diese Zahlen aus:
+Version 10.3.3a2 gibt diese Zahlen aus:
 
 ```python
 # orthography2ipa 10.3.3a2

@@ -72,7 +72,7 @@ Het Portugees is één variëteit onder vele, en hetzelfde engineeringpatroon ge
 
 Het pakket levert 1.108 specificaties met transcriptieregels voor 900 talen, en 554 van die talen hebben specificaties met een geciteerde beschrijving.
 
-Het geïnstalleerde pakket print deze aantallen:
+Versie 10.3.3a2 print deze aantallen:
 
 ```python
 # orthography2ipa 10.3.3a2

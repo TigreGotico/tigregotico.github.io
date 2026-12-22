@@ -71,7 +71,7 @@ Portuguese is one variety among many, and the same engineering pattern generaliz
 
 The package ships 1,108 specs with transcription rules for 900 languages, and 554 of those languages have specs built from a cited description.
 
-The installed package prints these counts:
+Version 10.3.3a2 prints these counts:
 
 ```python
 # orthography2ipa 10.3.3a2
