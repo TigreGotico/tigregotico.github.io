@@ -109,7 +109,7 @@ angry, afraid = affect_from_texts([
 ])
 
 angry.valence,  angry.potency    # -0.43, +0.16   -> 'disgust'
-afraid.valence, afraid.potency   # -0.47, -0.43   -> 'apprehension'
+afraid.valence, afraid.potency   # -0.47, -0.42   -> 'apprehension'
 ```
 
 看看那些数字。**效价几乎一模一样**——两条消息的不愉快程度差不多，这就是为什么传统情绪模型会把它们看成一回事。*效能感*是相反的。一个人觉得自己能行动；另一个觉得不能。
