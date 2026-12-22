@@ -3855,6 +3855,7 @@
       "TTS"
     ],
     "featured": false,
+    "pypi": "aportuguesador",
     "descriptions": {
       "pt": "O aportuguesador dá a grafia portuguesa atestada de um estrangeirismo (uísque, futebol) e uma regrafia de pronúncia para motores de fala, com cada valor retirado de uma fonte de dicionário citada.",
       "es": "aportuguesador proporciona la grafía portuguesa atestiguada de un préstamo (uísque, futebol) y una regrafía de pronunciación para motores de voz, con cada valor tomado de una fuente de diccionario citada.",
