@@ -1,0 +1,145 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+
+const link = 'text-primary hover:underline';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const systems = [
+  { id: 'pt', name: 'Portuguese model', wer: ['68.8', '69.0', '71.7', '74.6'] },
+  { id: 'rules', name: 'Portuguese model, then rules', wer: ['41.9', '30.2', '43.2', '54.3'], note: 'Method 1: hear it as Portuguese, then translate the text. This needs no Mirandese audio.' },
+  { id: 'neural', name: 'Portuguese model, then neural translation', wer: ['39.1', '29.6', '40.6', '52.6'] },
+  { id: 'mwl', name: 'Mirandese model', wer: ['18.2', '17.3', '19.8', '23.0'], note: 'Method 2: train the Portuguese model on synthetic Mirandese speech. No real Mirandese recording is in its training audio.' },
+];
+---
+
+<Base
+  title="Mirandese speech recognition"
+  description="Speak Mirandese or play an example clip, and compare what four speech recognition systems write. Everything runs in your browser."
+>
+  <PageHeader
+    title="Mirandese speech recognition"
+    lead="Mirandese has almost no transcribed speech to train on. Compare two ways around that, with your own voice or with real recordings."
+  />
+
+  <div class="asr mx-auto max-w-5xl">
+    <div class="flex flex-wrap gap-2" role="tablist" aria-label="Audio">
+      <button id="tab-ex" type="button" role="tab" aria-selected="true" aria-controls="pane-ex">Example clips</button>
+      <button id="tab-own" type="button" role="tab" aria-selected="false" aria-controls="pane-own">Your voice</button>
+    </div>
+
+    <div class="card mt-3">
+      <div id="pane-ex" role="tabpanel" aria-labelledby="tab-ex">
+        <label for="ex" class="block text-sm font-semibold">Real Mirandese speech that the models did not train on</label>
+        <select id="ex" class="mt-1 w-full rounded-lg border border-border bg-elevated px-3 py-2 text-fg"></select>
+      </div>
+      <div id="pane-own" role="tabpanel" aria-labelledby="tab-own" hidden>
+        <div class="flex flex-wrap items-center gap-3">
+          <button id="rec" type="button" class="btn-primary" disabled>Record</button>
+          <span id="meter" hidden><meter id="level" min="0" max="1" value="0"></meter> <span id="clock" class="tabular-nums"></span></span>
+          <label class="text-sm">or upload a clip of up to 30 seconds: <input id="file" type="file" accept="audio/*" disabled /></label>
+        </div>
+        <p id="own-note" class="mt-2 text-sm text-muted">Load a model first.</p>
+      </div>
+      <audio id="player" controls hidden preload="none" class="mt-3 w-full"></audio>
+    </div>
+
+    <div class="mt-4 flex flex-wrap gap-3">
+      <button id="load-mwl" type="button" class="btn-primary">Load the Mirandese model (915 MB)</button>
+      <button id="load-pt" type="button" class="btn-ghost">Load the Portuguese model and translators (1 GB)</button>
+      <button id="again" type="button" class="btn-ghost" disabled>Transcribe again</button>
+    </div>
+    <p id="status" class="mt-3 text-sm text-muted" role="status">The examples show saved output. Load a model to use your own voice.</p>
+    <progress id="bar" value="0" max="1"></progress>
+
+    <div class="mt-5 overflow-x-auto">
+      <table id="results" class="w-full text-left">
+        <thead>
+          <tr class="text-sm text-muted">
+            <th scope="col" class="w-[22%] font-normal">System</th>
+            <th scope="col" class="font-normal">Output</th>
+            <th scope="col" class="font-normal">With the language model</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">What the speaker says</th>
+            <td colspan="2" id="gold" lang="mwl" class="text-lg"></td>
+          </tr>
+          {
+            systems.map((s) => (
+              <>
+                {s.note && <tr><td colspan="3" class="text-sm text-muted">{s.note}</td></tr>}
+                <tr>
+                  <th scope="row">{s.name}</th>
+                  <td id={`${s.id}0`} />
+                  <td id={`${s.id}1`} />
+                </tr>
+              </>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p id="legend" class="mt-3 text-sm text-muted">
+      <mark class="wrong">wrong word</mark> <mark class="extra">extra word</mark> <del class="missing">missing word</del>.
+      Capitals and punctuation do not count. Point at a wrong word to see the correct one.
+    </p>
+    <p id="timing" class="mt-1 text-sm text-muted"></p>
+
+    <h2 class="display-3 mt-12">How many words are wrong</h2>
+    <p class="mt-2 max-w-3xl text-muted">
+      Word error rate on 1,180 clips of real speech, in %, without the language model. Lower is better. The files on
+      this page are smaller versions of the models, with slightly more errors.
+    </p>
+    <div class="mt-4 overflow-x-auto">
+      <table class="scores w-full text-left text-sm">
+        <thead>
+          <tr class="text-muted">
+            <th scope="col" class="font-normal">System</th>
+            {['Stories', 'Lessons', 'Read speech', 'Poetry'].map((h) => <th scope="col" class="font-normal">{h}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {
+            systems.map((s) => (
+              <tr class:list={[s.id === 'mwl' && 'font-semibold']}>
+                <th scope="row">{s.name}</th>
+                {s.wer.map((w) => <td class="tabular-nums">{w}</td>)}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <p class="mt-8 max-w-3xl text-sm text-muted">
+      To our knowledge, these are the first speech recognition systems for Mirandese. Get the
+      {' '}<a class={link} href="https://huggingface.co/TigreGotico/parakeet-tdt-0.6b-mwl-synthetic" rel="noopener">Mirandese model</a>,
+      the <a class={link} href="https://huggingface.co/OpenVoiceOS/yuriyvnv-parakeet-tdt-0.6b-pt-onnx" rel="noopener">Portuguese model</a>
+      {' '}or the <a class={link} href="https://huggingface.co/datasets/TigreGotico/mwl-asr-benchmark" rel="noopener">test clips and their sources</a>.
+      See also <a class={link} href={`${base}/demo/synthetic-speech/`}>how we make the training speech</a>.
+    </p>
+  </div>
+</Base>
+
+<script>
+  import '../../lib/demo/recognition-page.js';
+</script>
+
+<style is:global>
+  .asr [role='tab'] { border: 1px solid var(--color-border); border-radius: 0.5rem; padding: 0.4rem 0.9rem; }
+  .asr [role='tab'][aria-selected='true'] { background: rgb(var(--grad-from) / 0.18); font-weight: 600; }
+  .asr th, .asr td { border-bottom: 1px solid var(--color-border); padding: 0.55rem 0.75rem 0.55rem 0; vertical-align: top; }
+  .asr tbody th { font-weight: inherit; }
+  .asr .scores td, .asr .scores thead th + th { text-align: right; padding-left: 0.75rem; }
+  .asr mark { border-radius: 3px; padding: 0 2px; color: inherit; }
+  .asr mark.wrong { background: rgb(239 68 68 / 0.28); }
+  .asr mark.extra { background: rgb(234 179 8 / 0.35); }
+  .asr del.missing { border: 1px dashed rgb(239 68 68 / 0.8); border-radius: 3px; padding: 0 2px; }
+  .asr .score { font-size: 0.8rem; white-space: nowrap; opacity: 0.7; }
+  .asr .empty { opacity: 0.6; }
+  .asr progress { display: none; width: 100%; height: 6px; margin-top: 0.5rem; accent-color: rgb(var(--grad-from)); }
+  .asr progress.on { display: block; }
+  .asr [hidden] { display: none; }
+  .asr button:disabled { opacity: 0.45; cursor: default; }
+</style>

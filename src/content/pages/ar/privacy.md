@@ -29,14 +29,18 @@ order: 7
 [بيان خصوصية GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
 للتفاصيل. ليس لدينا وصول إلى تلك السجلات ولا نحتفظ بنسخة منها.
 
-## عرض الأصوات
+## العروض التجريبية
 
-يعمل [عرض تحويل النص إلى كلام](/demo) التفاعلي **بالكامل في متصفحك**.
-لا يُرسَل إلينا أي شيء تكتبه. عند اختيارك صوتاً، يُنزّل متصفحك
-ملفات النموذج المفتوحة من [Hugging Face](https://huggingface.co)، الذي يخضع
-لـ[سياسة خصوصية Hugging Face](https://huggingface.co/privacy).
-أما التركيب نفسه فيحدث على جهازك.
-يحمّل العرض أيضًا محرك ONNX Runtime من شبكة jsDelivr لتوزيع المحتوى، وتخضع لـ[سياسة خصوصية jsDelivr](https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net).
+تعمل [عروض الكلام والترجمة](/demo) **بالكامل في متصفحك**.
+لا يُرسَل إلينا ولا إلى أي جهة أخرى ما تكتبه أو تقوله أو ترفعه. ولا تطلب صفحة العرض
+شيئاً من مواقع أخرى قبل أن تبدأ العرض أو تشغّل مقطعاً من الأمثلة.
+
+عندها يُنزّل متصفحك الملفات التي يحتاجها العرض. وتتلقى هذه الخدمات عنوان IP الخاص بك،
+كأي خادم ويب:
+
+- [Hugging Face](https://huggingface.co): النماذج وبعض مقاطع الأمثلة. اطّلع على [سياسة الخصوصية](https://huggingface.co/privacy).
+- jsDelivr: البرمجيات التي تشغّل النماذج. اطّلع على [سياسة الخصوصية](https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net).
+- فهرس حزم بايثون (pypi.org وfiles.pythonhosted.org): الحزم اللغوية لبعض العروض. اطّلع على [إشعار الخصوصية](https://policies.python.org/pypi.org/Privacy-Notice/).
 
 ## البريد الإلكتروني
 

@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import demos from '../../content/demos.json';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<Base
+  title="Demos"
+  description="Try our speech and translation models in your browser: voices for the languages of Iberia, Mirandese translation and Mirandese speech recognition."
+>
+  <PageHeader
+    title="Try our models"
+    lead="Every demo runs in your browser. What you type or say stays on your computer."
+  />
+  <ul class="mx-auto max-w-5xl">
+    {
+      demos.map((d) => (
+        <li class="border-t border-border first:border-t-0">
+          <a class="group block py-6" href={`${base}/demo/${d.page}/`}>
+            <span class="display-3 block group-hover:text-primary">{d.title}</span>
+            <span class="mt-1 block max-w-2xl text-muted">{d.text}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</Base>

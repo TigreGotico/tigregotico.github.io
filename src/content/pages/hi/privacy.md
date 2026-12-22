@@ -32,14 +32,18 @@ order: 7
 [GitHub गोपनीयता विवरण](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
 देखें। हमारे पास उन लॉग तक कोई पहुँच नहीं है, और हम उनकी कोई प्रति नहीं रखते।
 
-## वॉइस डेमो
+## डेमो
 
-इंटरैक्टिव [टेक्स्ट-टू-स्पीच डेमो](/demo) **पूरी तरह आपके ब्राउज़र में** चलता
-है। आप जो कुछ भी टाइप करते हैं वह हमें नहीं भेजा जाता। जब आप कोई आवाज़ चुनते हैं,
-तो आपका ब्राउज़र [Hugging Face](https://huggingface.co) से ओपन मॉडल फ़ाइलें
-डाउनलोड करता है, जो [Hugging Face गोपनीयता नीति](https://huggingface.co/privacy)
-के अधीन है। संश्लेषण स्वयं आपके डिवाइस पर होता है।
-डेमो ONNX Runtime इंजन को jsDelivr CDN से भी लोड करता है, जिस पर [jsDelivr की गोपनीयता नीति](https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net) लागू होती है।
+[वाक् और अनुवाद डेमो](/demo) **पूरी तरह आपके ब्राउज़र में** चलते हैं। आप जो कुछ भी टाइप करते,
+बोलते या अपलोड करते हैं, वह हमें या किसी और को नहीं भेजा जाता। जब तक आप डेमो शुरू नहीं करते या
+कोई उदाहरण क्लिप नहीं चलाते, तब तक डेमो पेज दूसरी साइटों से कुछ नहीं माँगता।
+
+उसके बाद आपका ब्राउज़र डेमो के लिए ज़रूरी फ़ाइलें डाउनलोड करता है। किसी भी वेब सर्वर की तरह,
+इन सेवाओं को आपका IP पता मिलता है:
+
+- [Hugging Face](https://huggingface.co): मॉडल और कुछ उदाहरण क्लिप। इसकी [गोपनीयता नीति](https://huggingface.co/privacy) देखें।
+- jsDelivr: मॉडल चलाने वाला सॉफ़्टवेयर। इसकी [गोपनीयता नीति](https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net) देखें।
+- Python Package Index (pypi.org और files.pythonhosted.org): कुछ डेमो के भाषा पैकेज। इसकी [गोपनीयता सूचना](https://policies.python.org/pypi.org/Privacy-Notice/) देखें।
 
 ## ईमेल
 

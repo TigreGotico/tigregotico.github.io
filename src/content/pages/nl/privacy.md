@@ -33,14 +33,20 @@ te exploiteren en te beveiligen; zie de
 voor meer informatie. Wij hebben geen toegang tot die logs en bewaren er geen
 kopie van.
 
-## De stemmendemo
+## De demo's
 
-De interactieve [text-to-speech-demo](/demo) draait **volledig in uw browser**.
-Niets van wat u typt wordt naar ons verzonden. Wanneer u een stem kiest, downloadt
-uw browser de open modelbestanden van [Hugging Face](https://huggingface.co), wat
-onderworpen is aan het [privacybeleid van Hugging Face](https://huggingface.co/privacy).
-De synthese zelf gebeurt op uw apparaat.
-De demo laadt ook de ONNX Runtime-engine van het jsDelivr-CDN; daarvoor geldt het [privacybeleid van jsDelivr](https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net).
+De [spraak- en vertaaldemo's](/demo) draaien **volledig in uw browser**. Niets van
+wat u typt, zegt of uploadt wordt naar ons of naar iemand anders verzonden. Een
+demopagina vraagt niets op bij andere sites totdat u de demo start of een
+voorbeeldclip afspeelt.
+
+Daarna downloadt uw browser de bestanden die de demo nodig heeft. Deze diensten
+ontvangen uw IP-adres, net als elke webserver:
+
+- [Hugging Face](https://huggingface.co): de modellen en enkele voorbeeldclips. Zie het [privacybeleid](https://huggingface.co/privacy).
+- jsDelivr: de software die de modellen uitvoert. Zie het [privacybeleid](https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net).
+- De Python Package Index (pypi.org en files.pythonhosted.org): de taalpakketten
+  van enkele demo's. Zie de [privacyverklaring](https://policies.python.org/pypi.org/Privacy-Notice/).
 
 ## E-mail
 

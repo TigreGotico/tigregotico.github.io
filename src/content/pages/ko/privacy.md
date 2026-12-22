@@ -29,14 +29,19 @@ order: 7
 [GitHub 개인정보 처리방침](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)을
 참조하십시오. 저희는 그러한 로그에 접근할 수 없으며 사본을 보관하지 않습니다.
 
-## 음성 데모
+## 데모
 
-인터랙티브 [텍스트 음성 변환 데모](/demo)는 **전적으로 여러분의 브라우저에서**
-실행됩니다. 여러분이 입력하는 그 무엇도 저희에게 전송되지 않습니다. 음성을 선택하면,
-여러분의 브라우저가 [Hugging Face](https://huggingface.co)에서 오픈 모델 파일을
-다운로드하며, 이는 [Hugging Face 개인정보 처리방침](https://huggingface.co/privacy)의
-적용을 받습니다. 합성 자체는 여러분의 기기에서 이루어집니다.
-데모는 jsDelivr CDN에서 ONNX Runtime 엔진도 불러오며, 여기에는 [jsDelivr 개인정보 처리방침](https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net)이 적용됩니다.
+[음성 및 번역 데모](/demo)는 **전적으로 여러분의 브라우저에서** 실행됩니다.
+여러분이 입력하거나 말하거나 업로드하는 내용은 저희에게도, 다른 누구에게도 전송되지
+않습니다. 데모를 시작하거나 예시 음성을 재생하기 전까지 데모 페이지는 다른 사이트에
+아무것도 요청하지 않습니다.
+
+그다음 여러분의 브라우저가 데모에 필요한 파일을 다운로드합니다. 모든 웹 서버와
+마찬가지로 다음 서비스는 여러분의 IP 주소를 받습니다.
+
+- [Hugging Face](https://huggingface.co): 모델과 일부 예시 음성. [개인정보 처리방침](https://huggingface.co/privacy)을 참고하세요.
+- jsDelivr: 모델을 실행하는 소프트웨어. [개인정보 처리방침](https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net)을 참고하세요.
+- Python Package Index(pypi.org 및 files.pythonhosted.org): 일부 데모의 언어 패키지. [개인정보 고지](https://policies.python.org/pypi.org/Privacy-Notice/)를 참고하세요.
 
 ## 이메일
 

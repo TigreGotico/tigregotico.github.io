@@ -32,15 +32,20 @@ user agent) para operar e proteger o serviço; consulte a
 [Declaração de Privacidade do GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
 para mais detalhes. Não temos acesso a esses registos nem guardamos cópia deles.
 
-## A demo de vozes
+## As demos
 
-A [demo interativa de síntese de fala](/demo) corre **inteiramente no seu
-navegador**. Nada do que escreve nos é enviado. Ao escolher uma voz, o seu
-navegador descarrega os ficheiros abertos do modelo a partir do
-[Hugging Face](https://huggingface.co), que está sujeito à
-[política de privacidade do Hugging Face](https://huggingface.co/privacy).
-A síntese em si acontece no seu dispositivo.
-A demonstração também carrega o motor ONNX Runtime a partir da CDN jsDelivr, sujeita à [política de privacidade da jsDelivr](https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net).
+As [demos de fala e tradução](/demo) correm **inteiramente no seu navegador**.
+Nada do que escreve, diz ou carrega é enviado para nós ou para terceiros. Uma página
+de demo não pede nada a outros sítios até iniciar a demo ou reproduzir um clipe de
+exemplo.
+
+Nessa altura, o seu navegador descarrega os ficheiros de que a demo precisa. Estes
+serviços recebem o seu endereço IP, como qualquer servidor web:
+
+- [Hugging Face](https://huggingface.co): os modelos e alguns clipes de exemplo. Consulte a sua [política de privacidade](https://huggingface.co/privacy).
+- jsDelivr: o software que executa os modelos. Consulte a sua [política de privacidade](https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net).
+- O Python Package Index (pypi.org e files.pythonhosted.org): os pacotes
+  linguísticos de algumas demos. Consulte o seu [aviso de privacidade](https://policies.python.org/pypi.org/Privacy-Notice/).
 
 ## Email
 

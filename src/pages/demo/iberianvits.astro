@@ -1,0 +1,73 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { languages } from '../../lib/demo/iberianvits';
+
+const link = 'text-primary hover:underline';
+---
+
+<Base
+  title="IberianVITS, one voice for the languages of Iberia"
+  description="Type a sentence and hear it in Portuguese, Galician, Spanish, Catalan, Aragonese, Asturian, Mirandese or Basque. The voice runs in your browser."
+>
+  <PageHeader
+    title="IberianVITS"
+    lead="One small model speaks 13 languages and varieties of Iberia. Type a sentence and listen. The voice runs in your browser."
+  />
+
+  <div class="mx-auto max-w-3xl">
+    <form id="form" class="card">
+      <div class="grid gap-4 sm:grid-cols-[2fr_1fr]">
+        <label class="block text-sm font-semibold">
+          Language
+          <select id="lang" class="mt-1 w-full rounded-lg border border-border bg-elevated px-3 py-2 text-base font-normal text-fg">
+            {languages.map((l) => <option value={l.code}>{l.name}</option>)}
+          </select>
+        </label>
+        <label class="block text-sm font-semibold">
+          Speed
+          <select id="speed" class="mt-1 w-full rounded-lg border border-border bg-elevated px-3 py-2 text-base font-normal text-fg">
+            <option value="1.25">Slow</option>
+            <option value="1" selected>Normal</option>
+            <option value="0.85">Fast</option>
+          </select>
+        </label>
+      </div>
+      <label class="mt-4 block text-sm font-semibold">
+        Text
+        <textarea id="text" rows="3" spellcheck="false" class="mt-1 w-full rounded-lg border border-border bg-elevated px-3 py-2 text-lg font-normal text-fg"></textarea>
+      </label>
+      <div class="mt-4 flex flex-wrap items-center gap-3">
+        <button id="speak" type="submit" class="btn-primary">Speak</button>
+        <button id="example" type="button" class="btn-ghost">Another example</button>
+        <span id="status" class="text-sm text-muted" role="status">The first sentence downloads about 100 MB.</span>
+      </div>
+      <div id="result" class="mt-5" hidden>
+        <audio id="player" controls class="w-full"></audio>
+        <p class="mt-3 text-sm text-muted">Pronunciation: <span id="ipa" class="text-fg"></span></p>
+      </div>
+    </form>
+
+    <div class="mt-8 space-y-3">
+      <h2 class="display-3">The first Mirandese voice to download</h2>
+      <p>
+        To our knowledge, no other Mirandese voice can be downloaded. A research project described
+        {' '}<a class={link} href="https://aclanthology.org/L14-1122/" rel="noopener">an earlier system in 2014</a>.
+        The portal that its paper names is offline, and we found no model, code or recordings.
+      </p>
+      <p>
+        The Mirandese voice is <strong>unverified</strong>: no native speaker has checked how it sounds.
+      </p>
+      <p>
+        The model is on <a class={link} href="https://huggingface.co/TigreGotico/IberianVITS_dii_o2i" rel="noopener">Hugging Face</a>
+        {' '}with the licence CC BY-NC-ND 4.0. It reads sounds, not letters, and
+        {' '}<a class={link} href="https://github.com/TigreGotico/orthography2ipa" rel="noopener">orthography2ipa</a>
+        {' '}and <a class={link} href="https://github.com/TigreGotico/tugaphone" rel="noopener">tugaphone</a> turn the text into sounds.
+      </p>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import '../../lib/demo/iberianvits-page';
+</script>
