@@ -2,6 +2,7 @@
 title: "Übersetzen ins Barranquenho und Mirandesische"
 description: "Für zwei kleine Sprachen Portugals gibt es kaum Text, mit dem sich ein Übersetzungsmodell trainieren ließe. pt2barranquenho und pt2mirandese übersetzen aus dem Portugiesischen mit Regeln, die ihre Quellen nennen, und laufen ohne Server im Browser."
 date: 2026-11-06
+updated: 2026-12-21
 lang: de
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
@@ -39,7 +40,7 @@ nächste Schritt: Sie schreiben den Text.
 ## Was sie leisten
 
 ```bash
-uv pip install pt2barranquenho pt2mirandese
+uv pip install --prerelease=allow pt2barranquenho pt2mirandese
 ```
 
 ```python
@@ -53,8 +54,8 @@ to_mirandese("Ela foi com o irmão para a escola e começou a escrever um poema.
 # 'Eilha fui cul armano pa la scola i ampeçou a screbir un poema.'
 ```
 
-Dieselben portugiesischen Sätze in beiden Sprachen (pt2barranquenho 0.1.1a4,
-pt2mirandese 0.0.1a2):
+Dieselben portugiesischen Sätze in beiden Sprachen (pt2barranquenho 1.0.4a1,
+pt2mirandese 0.5.2a1):
 
 | Portugiesisch | Barranquenho | Mirandesisch |
 | :--- | :--- | :--- |
@@ -116,7 +117,7 @@ Ein Wort geht an die erste Schicht, die es kennt.
    denn mirandesisch *brincar* bedeutet „springen“. Portugiesisch *bolo* („Kuchen“) ist
    *bolho*, denn mirandesisch *bolo* bedeutet „Flug“.
 2. **Wortlisten.** 1.699 Wörter, die die Orthografiekonvention von 1999 aufführt, dann
-   10.098 Wörter, die aus 113.253 Parallelzeilen gelernt wurden, überwiegend aus
+   10.106 Wörter, die aus 113.593 Parallelzeilen gelernt wurden, überwiegend aus
    Wikipedia. Wo die Schreibenden uneins sind (*lhéngua* und *léngua*), gewinnt die
    häufigste Form, aber die Form der Konvention schlägt die des Korpus.
 3. **Schreibregeln** für den Rest: *v* → *b*, *-ção* → *-çon*, *es-* → *s-* und die
@@ -135,7 +136,7 @@ Für Barranquenho:
 | Testmenge | Zeilen | Portugiesisch kopieren | pt2barranquenho |
 | :--- | ---: | ---: | ---: |
 | Der Beispieltext der Convenção selbst | 8 | 59,1 | 94,8 |
-| Die Beispiele in den beiden Büchern (die Regeln stammen daraus) | 321 | 40,3 | 85,1 |
+| Die Beispiele in den beiden Büchern (die Regeln stammen daraus) | 321 | 40,3 | 85,2 |
 | Sätze aus anderen Quellen, auf die Norm von 2025 umgeschrieben | 34 | 34,2 | 61,7 |
 
 Die erste Menge ist der beste Test für fortlaufenden Text: Die Regeln wurden nicht aus
@@ -147,14 +148,14 @@ Für Mirandesisch, im Vergleich mit MADLAD-400:
 
 | Testmenge | Zeilen | Portugiesisch kopieren | MADLAD-400 3B | Nur Regeln | pt2mirandese |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| Wikimedia-Übersetzungen (Test-Split) | 1.489 | 62,4 | 89,0 | 87,2 | 94,8 |
-| Tatoeba, Alltagssätze | 35 | 35,1 | 48,0 | 49,9 | 63,5 |
+| Wikimedia-Übersetzungen (Test-Split) | 1.489 | 62,4 | 89,0 | 87,2 | 94,7 |
+| Tatoeba, Alltagssätze | 35 | 35,1 | 48,0 | 50,1 | 64,3 |
 
 „Nur Regeln“ schaltet die Wortlisten aus. Das ist der ehrliche Wert für ungesehenen
 Text, denn die Wortlisten lernen aus dem gesamten Paralleltext, Testmengen
 eingeschlossen. Bei enzyklopädischem Text kommen die Regeln allein einem Modell mit
 3 Milliarden Parametern nahe. Bei Alltagssätzen sind sie besser. Mit den Listen ist
-pt2mirandese ein 368 KB großes Python-Wheel, das auf jeder CPU läuft, während MADLAD
+pt2mirandese ein 408 KB großes Python-Wheel, das auf jeder CPU läuft, während MADLAD
 etwa 5 GB braucht.
 
 ## Was man damit machen kann

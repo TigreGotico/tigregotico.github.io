@@ -2,6 +2,7 @@
 title: "Vertalen naar Barranquenho en Mirandees"
 description: "Twee kleine talen van Portugal hebben bijna geen tekst om een vertaalmodel op te trainen. pt2barranquenho en pt2mirandese vertalen vanuit het Portugees met regels die hun bronnen vermelden, en ze draaien in een browser zonder server."
 date: 2026-11-06
+updated: 2026-12-21
 lang: nl
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
@@ -39,7 +40,7 @@ de tekst.
 ## Wat ze doen
 
 ```bash
-uv pip install pt2barranquenho pt2mirandese
+uv pip install --prerelease=allow pt2barranquenho pt2mirandese
 ```
 
 ```python
@@ -53,8 +54,8 @@ to_mirandese("Ela foi com o irmão para a escola e começou a escrever um poema.
 # 'Eilha fui cul armano pa la scola i ampeçou a screbir un poema.'
 ```
 
-Dezelfde Portugese zinnen in beide talen (pt2barranquenho 0.1.1a4,
-pt2mirandese 0.0.1a2):
+Dezelfde Portugese zinnen in beide talen (pt2barranquenho 1.0.4a1,
+pt2mirandese 0.5.2a1):
 
 | Portugees | Barranquenho | Mirandees |
 | :--- | :--- | :--- |
@@ -115,7 +116,7 @@ woord gaat naar de eerste laag die het kent.
    Mirandees *brincar* "springen" betekent. Het Portugese *bolo* ("taart") is *bolho*,
    omdat Mirandees *bolo* "vlucht" betekent.
 2. **Woordenlijsten.** 1.699 woorden die de spellingconventie van 1999 vermeldt, daarna
-   10.098 woorden geleerd uit 113.253 parallelle rijen, vooral uit Wikipedia. Waar de
+   10.106 woorden geleerd uit 113.593 parallelle rijen, vooral uit Wikipedia. Waar de
    schrijvers het oneens zijn (*lhéngua* en *léngua*), wint de meest frequente vorm, maar
    de vorm van de conventie gaat boven die van het corpus.
 3. **Spellingregels** voor de rest: *v* → *b*, *-ção* → *-çon*, *es-* → *s-* en de
@@ -134,7 +135,7 @@ Voor Barranquenho:
 | Testset | Rijen | Portugees kopiëren | pt2barranquenho |
 | :--- | ---: | ---: | ---: |
 | De eigen voorbeeldtekst van de Convenção | 8 | 59,1 | 94,8 |
-| De voorbeelden in de twee boeken (de regels komen eruit voort) | 321 | 40,3 | 85,1 |
+| De voorbeelden in de twee boeken (de regels komen eruit voort) | 321 | 40,3 | 85,2 |
 | Zinnen uit andere bronnen, herschreven naar de norm van 2025 | 34 | 34,2 | 61,7 |
 
 De eerste set is de beste test voor doorlopende tekst: de regels zijn er niet op
@@ -145,14 +146,14 @@ Voor Mirandees, tegenover MADLAD-400:
 
 | Testset | Rijen | Portugees kopiëren | MADLAD-400 3B | Alleen regels | pt2mirandese |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| Wikimedia-vertalingen (testsplit) | 1.489 | 62,4 | 89,0 | 87,2 | 94,8 |
-| Tatoeba, alledaagse zinnen | 35 | 35,1 | 48,0 | 49,9 | 63,5 |
+| Wikimedia-vertalingen (testsplit) | 1.489 | 62,4 | 89,0 | 87,2 | 94,7 |
+| Tatoeba, alledaagse zinnen | 35 | 35,1 | 48,0 | 50,1 | 64,3 |
 
 "Alleen regels" zet de woordenlijsten uit. Dat is de eerlijke score op ongeziene tekst,
 omdat de woordenlijsten leren van alle parallelle tekst, testsets inbegrepen. Op
 encyclopedische tekst komen de regels alleen dicht bij een model met 3 miljard
 parameters. Op alledaagse zinnen zijn ze beter. Met de lijsten is pt2mirandese een
-Python-wheel van 368 KB dat op elke CPU draait, terwijl MADLAD ongeveer 5 GB nodig heeft.
+Python-wheel van 408 KB dat op elke CPU draait, terwijl MADLAD ongeveer 5 GB nodig heeft.
 
 ## Wat je ermee kunt doen
 
