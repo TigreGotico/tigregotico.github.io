@@ -12,7 +12,7 @@ tags:
   - "Robots.txt"
   - "Data Collection"
   - "FOSS"
-draft: false
+draft: true
 ---
 
 ## 力任せではなく、偵察から始める
@@ -129,8 +129,8 @@ Machine へのフォールバックは、環境変数（`SITEMAPPER_FLARESOLVERR
 ## ツール
 
 ```bash
-pip install sitemapper
-pip install sitemapper[stealth]   # adds curl_cffi TLS impersonation
+pip install "sitemapper @ git+https://github.com/LeMetadatarr/sitemapper"
+pip install "sitemapper[stealth] @ git+https://github.com/LeMetadatarr/sitemapper"  # adds curl_cffi TLS impersonation
 ```
 
 ライブラリとして、あるいはコマンドラインから使えます。`--json FILE` は発見結果の

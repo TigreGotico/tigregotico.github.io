@@ -116,4 +116,4 @@ bifonia è piccola, veloce e aperta. Non richiede GPU, né il download di un mod
 
 ### Provala
 
-Installa la libreria con `pip install bifonia`, oppure usa la [demo di bifonia](https://huggingface.co/spaces/TigreGotico/bifonia) nel browser. Il codice sorgente è su [GitHub](https://github.com/TigreGotico/bifonia). bifonia è una parte del lavoro sulla fonetica portoghese di **[NLP classico per il portoghese](/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)** e dello **[stack da grafema a IPA per oltre 350 lingue](/blog/2026-01-15-grapheme-to-ipa-for-350-languages)**.
+Installa la libreria con `pip install --pre bifonia`, oppure usa la [demo di bifonia](https://huggingface.co/spaces/TigreGotico/bifonia) nel browser. Il codice sorgente è su [GitHub](https://github.com/TigreGotico/bifonia). bifonia è una parte del lavoro sulla fonetica portoghese di **[NLP classico per il portoghese](/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)** e dello **[stack da grafema a IPA per oltre 350 lingue](/blog/2026-01-15-grapheme-to-ipa-for-350-languages)**.

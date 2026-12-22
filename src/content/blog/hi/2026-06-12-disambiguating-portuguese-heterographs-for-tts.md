@@ -116,4 +116,4 @@ bifonia छोटी, तेज़ और खुली है। उसे न G
 
 ### आज़माएँ
 
-library को `pip install bifonia` से install करें, या अपने browser में [bifonia demo](https://huggingface.co/spaces/TigreGotico/bifonia) का उपयोग करें। source [GitHub](https://github.com/TigreGotico/bifonia) पर है। bifonia **[Classical NLP for Portuguese](/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)** और **[grapheme-to-IPA stack for 350+ languages](/blog/2026-01-15-grapheme-to-ipa-for-350-languages)** में पुर्तगाली ध्वनि-विज्ञान के काम का एक भाग है।
+library को `pip install --pre bifonia` से install करें, या अपने browser में [bifonia demo](https://huggingface.co/spaces/TigreGotico/bifonia) का उपयोग करें। source [GitHub](https://github.com/TigreGotico/bifonia) पर है। bifonia **[Classical NLP for Portuguese](/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)** और **[grapheme-to-IPA stack for 350+ languages](/blog/2026-01-15-grapheme-to-ipa-for-350-languages)** में पुर्तगाली ध्वनि-विज्ञान के काम का एक भाग है।

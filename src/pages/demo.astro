@@ -200,21 +200,25 @@ const groups = order.map((name) => ({
         <a class="text-primary hover:underline" href="https://github.com/TigreGotico/phoonnx.js" rel="noopener"
           ><code>phoonnx.js</code></a
         >, our open-source library for in-browser VITS TTS with onnxruntime-web —
-        Unicode and espeak phonemizer paths, no server. Install it straight from GitHub
-        and drop it into your own site or app:
+        Unicode and espeak phonemizer paths, no server. The package is not on the npm
+        registry; each build is a prerelease on the
+        <a class="text-primary hover:underline" href="https://github.com/TigreGotico/phoonnx.js/releases" rel="noopener"
+          >releases page</a
+        >. Download the tarball into the <code>vendor</code> folder of your project,
+        then install it with <code>onnxruntime-web</code>:
       </p>
-      <pre class="mt-3 overflow-x-auto rounded-lg border border-border bg-elevated p-3"><code>npm i github:TigreGotico/phoonnx.js onnxruntime-web</code></pre>
+      <pre class="mt-3 overflow-x-auto rounded-lg border border-border bg-elevated p-3"><code>npm install ./vendor/phoonnx-&lt;version&gt;.tgz onnxruntime-web</code></pre>
       <p class="mt-2 text-muted">
-        Source &amp; docs:
-        <a class="text-primary hover:underline" href="https://github.com/TigreGotico/phoonnx.js" rel="noopener"
-          >github.com/TigreGotico/phoonnx.js</a
+        Source &amp; docs, with the full install steps:
+        <a class="text-primary hover:underline" href="https://github.com/TigreGotico/phoonnx.js/blob/dev/README.md#install" rel="noopener"
+          >README</a
         >.
       </p>
     </div>
   </div>
 
   <script>
-    import { loadVoice, synthesize, encodeWav, type LoadedVoice } from 'phoonnx';
+    import { loadVoice, synthesize, encodeWav, type LoadedVoice, type Tokenizer } from 'phoonnx';
     import { voices } from 'phoonnx/voices';
     import { makeEspeakTokenizer } from 'phoonnx/espeak';
     // @ts-expect-error — emscripten module ships no types
@@ -287,9 +291,9 @@ const groups = order.map((name) => ({
           status.textContent = `ready (${loaded.provider})`;
         }
         status.textContent = 'synthesizing…';
-        const tokenize =
+        const tokenize: Tokenizer | undefined =
           entry.phonemeType === 'espeak'
-            ? (t: string, idMap: Record<string, number>) =>
+            ? (t, idMap) =>
                 espeakTokenize(t, idMap, entry.espeakVoice ?? undefined)
             : undefined;
         const { samples, sampleRate } = await synthesize(loaded, text, {

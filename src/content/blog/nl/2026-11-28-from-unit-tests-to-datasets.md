@@ -10,7 +10,7 @@ tags:
   - "numtag"
   - "chronologia"
   - "orthography2ipa"
-draft: false
+draft: true
 ---
 
 Een test voor een taalbibliotheek bestaat uit een zin en het antwoord dat de bibliotheek moet geven. [numtag](/blog/2026-11-16-numtag-find-every-number-in-a-text) moet "duas dúzias" lezen als 24. [chronologia](/blog/2026-11-19-chronologia-dates-in-many-languages-and-calendars) moet "next Tuesday" lezen als één exacte datum. orthography2ipa moet "O peixe está fresco" omzetten naar `u ˈpɐjʃɨ ʃˈta ˈfɾɛʃku`.

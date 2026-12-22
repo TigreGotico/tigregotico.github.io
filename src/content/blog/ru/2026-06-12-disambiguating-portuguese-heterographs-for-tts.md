@@ -116,4 +116,4 @@ bifonia маленькая, быстрая и открытая. Ей не нуж
 
 ### Попробуйте
 
-Установите библиотеку командой `pip install bifonia` или откройте [демо bifonia](https://huggingface.co/spaces/TigreGotico/bifonia) в браузере. Исходный код — на [GitHub](https://github.com/TigreGotico/bifonia). bifonia — одна из частей работы по португальской фонетике в **[Classical NLP for Portuguese](/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)** и в **[стеке grapheme-to-IPA для 350+ языков](/blog/2026-01-15-grapheme-to-ipa-for-350-languages)**.
+Установите библиотеку командой `pip install --pre bifonia` или откройте [демо bifonia](https://huggingface.co/spaces/TigreGotico/bifonia) в браузере. Исходный код — на [GitHub](https://github.com/TigreGotico/bifonia). bifonia — одна из частей работы по португальской фонетике в **[Classical NLP for Portuguese](/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)** и в **[стеке grapheme-to-IPA для 350+ языков](/blog/2026-01-15-grapheme-to-ipa-for-350-languages)**.

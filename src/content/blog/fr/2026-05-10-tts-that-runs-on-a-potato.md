@@ -75,7 +75,7 @@ fait le dur travail linguistique *en amont*, dans le phonémiseur. Un phonémise
 sonores que le modèle prononce réellement, de sorte que le réseau VITS n'ait jamais à
 apprendre l'orthographe, seulement le son.
 
-Notre travail sur les phonèmes s'appuie sur **[le graphème vers IPA pour plus de 350 langues](/fr/blog/2026-01-15-grapheme-to-ipa-for-350-languages)** et sur **[la phonétique classique du portugais](/fr/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)**, ce qui permet d'entraîner des voix pour des langues à faibles ressources sans des semaines d'annotation experte.
+Notre travail sur les phonèmes s'appuie sur **[le graphème vers IPA pour 900 langues](/fr/blog/2026-01-15-grapheme-to-ipa-for-350-languages)** et sur **[la phonétique classique du portugais](/fr/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)**, ce qui permet d'entraîner des voix pour des langues à faibles ressources sans des semaines d'annotation experte.
 
 phoonnx est délibérément agnostique quant au phonémiseur et en embarque une petite
 armée : `espeak-ng`, [gruut](https://github.com/rhasspy/gruut),

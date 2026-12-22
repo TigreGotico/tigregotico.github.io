@@ -73,7 +73,7 @@ schwere linguistische Arbeit *vorab* erledigt, im Phonemizer. Ein Phonemizer
 um, die das Modell tatsächlich spricht, sodass das VITS-Netz nie Rechtschreibung lernen
 muss, nur Klang.
 
-Unsere Arbeit an Phonemen fußt auf **[Graphem-zu-IPA für über 350 Sprachen](/de/blog/2026-01-15-grapheme-to-ipa-for-350-languages)** und **[klassischer portugiesischer Phonetik](/de/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)**, die es ermöglichen, Stimmen für ressourcenarme Sprachen zu trainieren, ohne wochenlange Expertenannotation.
+Unsere Arbeit an Phonemen fußt auf **[Graphem-zu-IPA für 900 Sprachen](/de/blog/2026-01-15-grapheme-to-ipa-for-350-languages)** und **[klassischer portugiesischer Phonetik](/de/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)**, die es ermöglichen, Stimmen für ressourcenarme Sprachen zu trainieren, ohne wochenlange Expertenannotation.
 
 phoonnx ist bewusst phonemizer-agnostisch und bringt eine kleine Armee davon mit:
 `espeak-ng`, [gruut](https://github.com/rhasspy/gruut),

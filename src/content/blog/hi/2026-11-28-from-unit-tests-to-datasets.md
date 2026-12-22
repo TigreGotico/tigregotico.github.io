@@ -10,7 +10,7 @@ tags:
   - "numtag"
   - "chronologia"
   - "orthography2ipa"
-draft: false
+draft: true
 ---
 
 किसी भाषा लाइब्रेरी का एक टेस्ट एक वाक्य होता है और वह उत्तर, जो लाइब्रेरी को देना चाहिए। [numtag](/blog/2026-11-16-numtag-find-every-number-in-a-text) को "duas dúzias" को 24 पढ़ना चाहिए। [chronologia](/blog/2026-11-19-chronologia-dates-in-many-languages-and-calendars) को "next Tuesday" को एक सटीक तारीख़ के रूप में पढ़ना चाहिए। orthography2ipa को "O peixe está fresco" को `u ˈpɐjʃɨ ʃˈta ˈfɾɛʃku` में बदलना चाहिए।

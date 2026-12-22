@@ -116,4 +116,4 @@ bifonia ist klein, schnell und offen. Es braucht keine GPU, keinen Modell-Downlo
 
 ### Ausprobieren
 
-Installieren Sie die Bibliothek mit `pip install bifonia`, oder nutzen Sie die [bifonia-Demo](https://huggingface.co/spaces/TigreGotico/bifonia) im Browser. Der Quellcode liegt auf [GitHub](https://github.com/TigreGotico/bifonia). bifonia ist ein Teil der Arbeit zur portugiesischen Phonetik in **[Klassisches NLP für Portugiesisch](/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)** und im **[Graphem-zu-IPA-Stack für über 350 Sprachen](/blog/2026-01-15-grapheme-to-ipa-for-350-languages)**.
+Installieren Sie die Bibliothek mit `pip install --pre bifonia`, oder nutzen Sie die [bifonia-Demo](https://huggingface.co/spaces/TigreGotico/bifonia) im Browser. Der Quellcode liegt auf [GitHub](https://github.com/TigreGotico/bifonia). bifonia ist ein Teil der Arbeit zur portugiesischen Phonetik in **[Klassisches NLP für Portugiesisch](/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)** und im **[Graphem-zu-IPA-Stack für über 350 Sprachen](/blog/2026-01-15-grapheme-to-ipa-for-350-languages)**.
