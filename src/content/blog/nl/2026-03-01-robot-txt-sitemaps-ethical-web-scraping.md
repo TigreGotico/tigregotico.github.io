@@ -12,7 +12,7 @@ tags:
   - "Robots.txt"
   - "Data Collection"
   - "FOSS"
-draft: false
+draft: true
 ---
 
 ## Begin met verkenning, niet met bruut geweld
@@ -128,8 +128,8 @@ parser investeert.
 ## Het gereedschap
 
 ```bash
-pip install sitemapper
-pip install sitemapper[stealth]   # adds curl_cffi TLS impersonation
+pip install "sitemapper @ git+https://github.com/LeMetadatarr/sitemapper"
+pip install "sitemapper[stealth] @ git+https://github.com/LeMetadatarr/sitemapper"  # adds curl_cffi TLS impersonation
 ```
 
 Gebruik het als bibliotheek, of vanaf de commandoregel: `--json FILE` schrijft de

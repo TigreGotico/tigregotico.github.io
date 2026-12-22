@@ -10,7 +10,7 @@ tags:
   - "numtag"
   - "chronologia"
   - "orthography2ipa"
-draft: false
+draft: true
 ---
 
 Una prueba de una biblioteca de idiomas es una frase y la respuesta que la biblioteca debe dar. [numtag](/blog/2026-11-16-numtag-find-every-number-in-a-text) debe leer "duas dúzias" como 24. [chronologia](/blog/2026-11-19-chronologia-dates-in-many-languages-and-calendars) debe leer "el próximo martes" como una fecha exacta. orthography2ipa debe convertir "O peixe está fresco" en `u ˈpɐjʃɨ ʃˈta ˈfɾɛʃku`.

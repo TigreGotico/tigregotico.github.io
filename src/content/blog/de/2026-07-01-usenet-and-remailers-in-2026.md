@@ -8,7 +8,7 @@ tags:
   - "Usenet"
   - "Datasets"
   - "NLP"
-draft: false
+draft: true
 ---
 
 Die meisten Textkorpora des offenen Webs sind kontaminiert: von LLM erzeugter Text hat sich in Reddit, Stack Overflow, GitHub und Blogs eingeschlichen, sodass ein darauf trainiertes Modell teilweise von anderen Modellen lernt. Usenet ist anders. Es sind Jahrzehnte an Flame Wars, technischen Fragen und Antworten und Newsgroup-Diskussionen, alles von Menschen geschrieben, vollständig aus der Zeit vor den heutigen Sprachmodellen. Für alle, die Sprach- und Sprachmodelle trainieren oder evaluieren, ist ein großes Archiv von Menschen verfasster Texte mit sauberer Herkunft genau die Art von Daten, die immer schwerer zu finden ist.

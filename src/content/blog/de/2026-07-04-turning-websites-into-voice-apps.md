@@ -11,7 +11,7 @@ tags:
   - "Web Automation"
   - "CLI"
   - "FOSS"
-draft: false
+draft: true
 ---
 
 Irgendwann in den letzten fünfzehn Jahren hat das Web still und leise
