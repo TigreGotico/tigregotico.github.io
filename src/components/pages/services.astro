@@ -113,7 +113,6 @@ const S = {
 }[locale];
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const link = (href: string) => `${base}${localePath(locale, href)}`;
 const page = await getEntry('pages', pageEntryId(locale, 'services'));
 const { Content } = await render(page!);
 ---
@@ -127,7 +126,7 @@ const { Content } = await render(page!);
 
   <div class="mt-12 flex flex-wrap items-center gap-3 rounded-2xl border border-border bg-surface p-6" style="box-shadow: var(--shadow-elevate);">
     <p class="w-full display-3 text-lg">{S.cta}</p>
-    <a class="btn-primary" href={`${link('/contact')}/`}>{S.contact}</a>
+    <a class="btn-primary" href={`${base}${localePath(locale, '/contact')}/`}>{S.contact}</a>
     <a class="btn-ghost" href={`mailto:${site.email}`}>{site.email}</a>
   </div>
 
