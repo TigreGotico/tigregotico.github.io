@@ -18,7 +18,7 @@ draft: false
 
 We brengen alle 40 synthetische trainingsdatasets uit die gebruikt zijn om Miro en Dii te bouwen, de stemidentiteiten die we in samenwerking met OpenVoiceOS ontwikkelden. De collectie omvat Europees Portugees, Braziliaans Portugees, Nederlands, Duits, Frans, Italiaans, Japans, Spaans, Roemeens, Pools, Zweeds, Hindi, Deens, Farsi, Engels, Baskisch en meer. Elke dataset volgt een consistente naamgevingsconventie: `tts-train-synthetic-miro_pt-PT`, `tts-train-synthetic-dii_pt-BR`, `tts-train-synthetic-miro_nl-NL`, enzovoort voor elk taalpaar.
 
-Elke dataset is volledig synthetisch: gegenereerde tekst gekoppeld aan gesynthetiseerde audio, in de LJSpeech-indeling die gangbaar is voor TTS-trainingsdata, zonder studiosessies. Elke dataset wordt uitgebracht onder een open licentie, zodat iedereen de stem opnieuw kan trainen of uitbreiden. De fonemisatie gebeurt tijdens de training in phoonnx, voortbouwend op ons [G2P-onderzoek voor meer dan 350 talen](/nl/blog/2026-01-15-grapheme-to-ipa-for-350-languages).
+Elke dataset is volledig synthetisch: gegenereerde tekst gekoppeld aan gesynthetiseerde audio, in de LJSpeech-indeling die gangbaar is voor TTS-trainingsdata, zonder studiosessies. Elke dataset wordt uitgebracht onder een open licentie, zodat iedereen de stem opnieuw kan trainen of uitbreiden. De fonemisatie gebeurt tijdens de training in phoonnx, voortbouwend op ons [G2P-onderzoek voor 900 talen](/nl/blog/2026-01-15-grapheme-to-ipa-for-350-languages).
 
 ## Hoe de stemidentiteit consistent blijft tussen talen
 
