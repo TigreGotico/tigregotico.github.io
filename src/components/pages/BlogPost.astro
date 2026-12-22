@@ -9,9 +9,9 @@ interface Props {
   post: any;
   prev: any;
   next: any;
-  locale: Locale;
 }
-const { post, prev, next, locale } = Astro.props;
+const { post, prev, next } = Astro.props;
+const locale = post.data.lang as Locale;
 const t = blogUI[locale];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const blogHref = locale === 'en' ? `${base}/blog/` : `${base}/${locale}/blog/`;

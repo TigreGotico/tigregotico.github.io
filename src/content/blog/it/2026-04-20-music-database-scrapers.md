@@ -11,7 +11,7 @@ tags:
   - "Music"
   - "Python"
   - "FOSS"
-draft: false
+draft: true
 ---
 
 ## Un'unica interfaccia per tutto il web musicale

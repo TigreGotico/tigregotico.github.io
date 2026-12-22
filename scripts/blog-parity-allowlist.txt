@@ -1,0 +1,1 @@
+# Known translation mismatches, one 'lang/slug: reason' per line. Remove a line when the translation is fixed.

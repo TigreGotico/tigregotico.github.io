@@ -38,7 +38,7 @@ Wyoming 协议是 HA 用于对接外部 ASR、TTS 和唤醒词服务的标准接
 * **面向加泰罗尼亚语的 Matxa TTS：** [`ovos-tts-plugin-matxa-multispeaker-cat`](https://github.com/OpenVoiceOS/ovos-tts-plugin-matxa-multispeaker-cat) 为加泰罗尼亚语提供多说话人文本转语音能力。
 * **面向加利西亚语的 NosTTS：** [`ovos-tts-plugin-nos`](https://github.com/OpenVoiceOS/ovos-tts-plugin-nos) 提供强健的加利西亚语文本转语音。
 
-![ILENIA logo](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/ilenia.png)
+![ILENIA logo](/blog/ovos-ha-dream-team/ilenia.png)
 
 -----
 
@@ -46,12 +46,12 @@ Wyoming 协议是 HA 用于对接外部 ASR、TTS 和唤醒词服务的标准接
 
 想要更进一步？你可以使用 **Ollama 集成**将 OVOS 设置为 Home Assistant 的一个功能完备的对话代理。
 
-![ollama setup in Home Assistant](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/ollama_setup.png)
+![ollama setup in Home Assistant](/blog/ovos-ha-dream-team/ollama_setup.png)
 
 
 在这种配置下，Home Assistant 将用户的文本传递给 [ovos-persona-server](https://openvoiceos.github.io/ovos-technical-manual/150-personas/)；OVOS 理清意图并返回答案，交由 Home Assistant 朗读。而由于 [ovos-persona-server](https://github.com/OpenVoiceOS/ovos-persona-server) 暴露了兼容 Ollama 的端点，同一个服务器可以接入任何支持 Ollama 或 OpenAI API 的应用——而不仅仅是 Home Assistant。
 
-![chat with OVOS in Home Assistant](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/agent_chat.png)
+![chat with OVOS in Home Assistant](/blog/ovos-ha-dream-team/agent_chat.png)
 
 -----
 
@@ -60,7 +60,7 @@ Wyoming 协议是 HA 用于对接外部 ASR、TTS 和唤醒词服务的标准接
 
 [Home Assistant Voice Preview Edition](https://www.home-assistant.io/voice-pe) 是一款面向 HA 语音流水线的专用硬件卫星设备。它可与上文所述的所有 Wyoming 服务配合使用——将其指向任何正在运行的 wyoming-ovos-stt、wyoming-ovos-tts 或 wyoming-ovos-wakeword 实例即可。
 
-![Configuring Home Assistant Voice Preview Edition](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/voice_pe_config.png)
+![Configuring Home Assistant Voice Preview Edition](/blog/ovos-ha-dream-team/voice_pe_config.png)
 
 -----
 
@@ -73,7 +73,7 @@ Wyoming 协议是 HA 用于对接外部 ASR、TTS 和唤醒词服务的标准接
 
 要通过 HiveMind 集成你的 OVOS 设备，你通常需要在 Home Assistant 中添加 HiveMind 集成。这涉及提供连接详情，例如集成的 `name`、`access_key`、`password`、`site_id`、`host`（你的 HiveMind 服务器的 IP 地址或主机名）以及 `port`（默认为 5678）。根据你的配置，你可能还有 `allow_self_signed`（允许自签名证书）或启用 `legacy_audio` 等选项。
 
-![HiveMind setup in Home Assistant](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/hivemind_setup.png)
+![HiveMind setup in Home Assistant](/blog/ovos-ha-dream-team/hivemind_setup.png)
 
 ### **为 OVOS 设备暴露的控制项：**
 
@@ -87,22 +87,22 @@ Wyoming 协议是 HA 用于对接外部 ASR、TTS 和唤醒词服务的标准接
   * 手动 `Start Listening` 或 `Stop`（停止）监听
   * 控制音量大小
 
-![HiveMind entities in Home Assistant](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/hivemind_entities.png)
+![HiveMind entities in Home Assistant](/blog/ovos-ha-dream-team/hivemind_entities.png)
 
 ### **通知集成：**
 
 HiveMind 还能让你的 OVOS 设备在 Home Assistant 中充当通知目标。这意味着你可以配置 Home Assistant 自动化，将口头通知直接发送到你的 OVOS 设备，让它们"朗读"警报、提醒或你配置的任何其他信息。这在 Home Assistant 中以一个 "Speak" 通知实体的形式暴露出来。
 
-![HiveMind notify service in Home Assistant](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/hivemind_notify.png)
+![HiveMind notify service in Home Assistant](/blog/ovos-ha-dream-team/hivemind_notify.png)
 
 ### **媒体播放器与 Music Assistant 集成：**
 
 OVOS 设备在 Home Assistant 中也会显示为标准媒体播放器，因此你可以从常规的媒体播放器界面控制播放。同样的集成也延伸到 Music Assistant：通过你的 OVOS 设备流式播放音乐，它们就成为你全屋音频系统的一部分。
 
 
-![HiveMind player in Home Assistant](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/ha_player.png)
+![HiveMind player in Home Assistant](/blog/ovos-ha-dream-team/ha_player.png)
 
-![HiveMind player in Music Assistant](https://blog.openvoiceos.org/assets/blog/OpenVoiceOS-and-Home-Assistant-a-voice-automation-dream-team/ma_player.png)
+![HiveMind player in Music Assistant](/blog/ovos-ha-dream-team/ma_player.png)
 
 -----
 

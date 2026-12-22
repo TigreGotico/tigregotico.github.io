@@ -11,7 +11,7 @@ tags:
   - "Anti-Bot"
   - "Python"
   - "Open Source"
-draft: false
+draft: true
 ---
 
 私たちの仕事の多く — メディアメタデータのクライアント、カタログのエンリッチ、
