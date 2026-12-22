@@ -32,7 +32,7 @@ tre domande prima di scrivere una singola riga di codice di scraping:
 2. **Dove sono i dati?** Cosa espongono le sitemap?
 3. **Come è strutturato il sito?** Qual è la topologia dei collegamenti?
 
-È questo che fa **[sitemapper](https://github.com/TigreGotico/sitemapper)**.
+È questo che fa **[sitemapper](https://github.com/LeMetadatarr/sitemapper)**.
 
 ## Scoperta passiva: robots.txt + sitemap
 

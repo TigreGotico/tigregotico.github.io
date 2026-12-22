@@ -32,7 +32,7 @@ draft: true
 3. **サイトはどう構造化されているか？** リンクのトポロジーはどのような形をして
    いるのか？
 
-それを行うのが **[sitemapper](https://github.com/TigreGotico/sitemapper)** です。
+それを行うのが **[sitemapper](https://github.com/LeMetadatarr/sitemapper)** です。
 
 ## 受動的な発見: robots.txt + サイトマップ
 

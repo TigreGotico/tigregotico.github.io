@@ -29,7 +29,7 @@ draft: true
 2. **数据在哪里？** sitemap 揭示了什么？
 3. **站点是如何组织的？** 链接拓扑是什么样子？
 
-这正是 **[sitemapper](https://github.com/TigreGotico/sitemapper)** 所做的事。
+这正是 **[sitemapper](https://github.com/LeMetadatarr/sitemapper)** 所做的事。
 
 ## 被动发现：robots.txt + sitemap
 

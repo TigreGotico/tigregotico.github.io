@@ -25,7 +25,7 @@ draft: true
 2. **Где данные?** Что раскрывают карты сайта?
 3. **Как устроен сайт?** Как выглядит топология ссылок?
 
-Именно это и делает **[sitemapper](https://github.com/TigreGotico/sitemapper)**.
+Именно это и делает **[sitemapper](https://github.com/LeMetadatarr/sitemapper)**.
 
 ## Пассивное обнаружение: robots.txt + карты сайта
 

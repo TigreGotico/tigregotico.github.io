@@ -30,7 +30,7 @@ draft: true
 2. **डेटा कहाँ है?** साइटमैप्स क्या सामने लाते हैं?
 3. **साइट कैसे संरचित है?** लिंक टोपोलॉजी कैसी दिखती है?
 
-यही वह है जो **[sitemapper](https://github.com/TigreGotico/sitemapper)** करता है।
+यही वह है जो **[sitemapper](https://github.com/LeMetadatarr/sitemapper)** करता है।
 
 ## निष्क्रिय खोज: robots.txt + साइटमैप्स
 

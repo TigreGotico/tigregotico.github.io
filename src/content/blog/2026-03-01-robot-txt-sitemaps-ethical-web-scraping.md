@@ -29,7 +29,7 @@ answers three questions before you write a single line of scraping code:
 2. **Where is the data?** What do the sitemaps surface?
 3. **How is the site structured?** What does the link topology look like?
 
-That is what **[sitemapper](https://github.com/TigreGotico/sitemapper)** does.
+That is what **[sitemapper](https://github.com/LeMetadatarr/sitemapper)** does.
 
 ## Passive discovery: robots.txt + sitemaps
 

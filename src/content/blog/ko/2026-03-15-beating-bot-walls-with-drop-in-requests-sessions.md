@@ -103,4 +103,4 @@ session.get(url)   # spreads load across IPs *and* uses a browser-compatible han
 [`unblock_requests`](https://github.com/TigreGotico/unblock_requests)와
 [`anon_requests`](https://github.com/TigreGotico/anon_requests).
 
-이 전송 계층들은 저희의 모든 **[음악 데이터베이스 스크래퍼](/ko/blog/2026-04-20-music-database-scrapers)**를 구동합니다. 스크래퍼를 만들기 전의 사이트 정찰에 대해서는 **[sitemapper](https://github.com/TigreGotico/sitemapper)**와 **[robots.txt 및 sitemap 글](/ko/blog/2026-03-01-robot-txt-sitemaps-ethical-web-scraping)**을 참고하세요.
+이 전송 계층들은 저희의 모든 **[음악 데이터베이스 스크래퍼](/ko/blog/2026-04-20-music-database-scrapers)**를 구동합니다. 스크래퍼를 만들기 전의 사이트 정찰에 대해서는 **[sitemapper](https://github.com/LeMetadatarr/sitemapper)**와 **[robots.txt 및 sitemap 글](/ko/blog/2026-03-01-robot-txt-sitemaps-ethical-web-scraping)**을 참고하세요.

@@ -183,4 +183,4 @@ HTTP خود. ابزار گران و سنگین‌وزن (یک مرورگر وا�
 [`unblock_requests`](https://github.com/TigreGotico/unblock_requests) و
 [`anon_requests`](https://github.com/TigreGotico/anon_requests).
 
-این لایه‌های انتقال، همه‌ی **[اسکرپرهای پایگاه‌داده‌ی موسیقی ما](/fa/blog/2026-04-20-music-database-scrapers)** را نیرو می‌دهند. برای شناسایی سایت پیش از ساختِ هر اسکرپر، **[sitemapper](https://github.com/TigreGotico/sitemapper)** و **[نوشته‌ی robots.txt و نقشه‌های سایت](/fa/blog/2026-03-01-robot-txt-sitemaps-ethical-web-scraping)** را ببینید.
+این لایه‌های انتقال، همه‌ی **[اسکرپرهای پایگاه‌داده‌ی موسیقی ما](/fa/blog/2026-04-20-music-database-scrapers)** را نیرو می‌دهند. برای شناسایی سایت پیش از ساختِ هر اسکرپر، **[sitemapper](https://github.com/LeMetadatarr/sitemapper)** و **[نوشته‌ی robots.txt و نقشه‌های سایت](/fa/blog/2026-03-01-robot-txt-sitemaps-ethical-web-scraping)** را ببینید.

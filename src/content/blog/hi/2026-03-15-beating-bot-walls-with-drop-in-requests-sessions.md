@@ -179,4 +179,4 @@ JS चैलेंज सचमुच उसकी माँग करे; आ�
 [`unblock_requests`](https://github.com/TigreGotico/unblock_requests) और
 [`anon_requests`](https://github.com/TigreGotico/anon_requests)।
 
-ये ट्रांसपोर्ट हमारे सभी **[म्यूज़िक डेटाबेस स्क्रेपर्स](/hi/blog/2026-04-20-music-database-scrapers)** को शक्ति देते हैं। कोई भी स्क्रेपर बनाने से पहले साइट रेकी के लिए, देखें **[sitemapper](https://github.com/TigreGotico/sitemapper)** और **[robots.txt और sitemaps वाली पोस्ट](/hi/blog/2026-03-01-robot-txt-sitemaps-ethical-web-scraping)**।
+ये ट्रांसपोर्ट हमारे सभी **[म्यूज़िक डेटाबेस स्क्रेपर्स](/hi/blog/2026-04-20-music-database-scrapers)** को शक्ति देते हैं। कोई भी स्क्रेपर बनाने से पहले साइट रेकी के लिए, देखें **[sitemapper](https://github.com/LeMetadatarr/sitemapper)** और **[robots.txt और sitemaps वाली पोस्ट](/hi/blog/2026-03-01-robot-txt-sitemaps-ethical-web-scraping)**।

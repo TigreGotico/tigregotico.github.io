@@ -32,7 +32,7 @@ entre si). Ler isto primeiro responde a três perguntas antes de escrever uma
 2. **Onde estão os dados?** O que revelam os sitemaps?
 3. **Como está estruturado o site?** Qual é a topologia das ligações?
 
-É isso que o **[sitemapper](https://github.com/TigreGotico/sitemapper)** faz.
+É isso que o **[sitemapper](https://github.com/LeMetadatarr/sitemapper)** faz.
 
 ## Descoberta passiva: robots.txt + sitemaps
 

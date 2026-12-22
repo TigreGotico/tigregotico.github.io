@@ -30,7 +30,7 @@ crawl-delay، وتخبط في كل مسار بحثًا عن البيانات، �
 2. **أين توجد البيانات؟** ماذا تكشف خرائط الموقع؟
 3. **كيف يُبنى الموقع؟** كيف تبدو طوبولوجيا الروابط؟
 
-هذا ما تفعله **[sitemapper](https://github.com/TigreGotico/sitemapper)**.
+هذا ما تفعله **[sitemapper](https://github.com/LeMetadatarr/sitemapper)**.
 
 ## الاكتشاف السلبي: robots.txt + خرائط الموقع
 
