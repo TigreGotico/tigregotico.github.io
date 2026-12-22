@@ -690,35 +690,6 @@
     "pypi": "ovos-flashrank-reranker-plugin"
   },
   {
-    "id": "ovos-gguf-solver-plugin",
-    "name": "OVOS GGUF Solver Plugin",
-    "description": "Local LLM solver using GGUF models in OpenVoiceOS.",
-    "url": "https://github.com/OpenVoiceOS/ovos-gguf-plugin",
-    "category": "NLnet",
-    "tags": [
-      "GGUF",
-      "local LLM",
-      "solver"
-    ],
-    "featured": false,
-    "descriptions": {
-      "pt": "Solver de LLM local usando modelos GGUF no OpenVoiceOS.",
-      "es": "Solver de LLM local mediante modelos GGUF en OpenVoiceOS.",
-      "de": "Lokaler LLM-Solver mit GGUF-Modellen in OpenVoiceOS.",
-      "nl": "Lokale LLM-solver met GGUF-modellen in OpenVoiceOS.",
-      "fr": "Solveur LLM local utilisant des modèles GGUF dans OpenVoiceOS.",
-      "it": "Solver LLM locale che usa modelli GGUF in OpenVoiceOS.",
-      "ru": "Локальный решатель на базе LLM с моделями GGUF в OpenVoiceOS.",
-      "ar": "حلّال LLM محلي باستخدام نماذج GGUF في OpenVoiceOS.",
-      "fa": "حل‌گر LLM محلی با استفاده از مدل‌های GGUF در OpenVoiceOS.",
-      "hi": "OpenVoiceOS में GGUF मॉडल का उपयोग करने वाला स्थानीय LLM सॉल्वर।",
-      "zh": "在 OpenVoiceOS 中使用 GGUF 模型的本地 LLM 求解器。",
-      "ko": "OpenVoiceOS에서 GGUF 모델을 사용하는 로컬 LLM 솔버.",
-      "ja": "OpenVoiceOSでGGUFモデルを用いるローカルLLMソルバー。"
-    },
-    "pypi": "ovos-solver-gguf-plugin"
-  },
-  {
     "id": "ovos-chromadb-embeddings-plugin",
     "name": "OVOS ChromaDB Embeddings Plugin",
     "description": "ChromaDB vector embeddings plugin for OpenVoiceOS.",
@@ -1946,7 +1917,10 @@
     "name": "ovos-gguf-plugin",
     "description": "Local LLM (GGUF) plugin for OpenVoiceOS.",
     "url": "https://github.com/OpenVoiceOS/ovos-gguf-plugin",
-    "category": "Visio",
+    "category": [
+      "Visio",
+      "NLnet"
+    ],
     "tags": [
       "GGUF",
       "LLM",
@@ -2888,35 +2862,6 @@
       "zh": "面向 MusicBrainz 的 Python 元数据客户端——开放的音乐百科全书。",
       "ko": "MusicBrainz를 위한 Python 메타데이터 클라이언트 — 오픈 음악 백과사전.",
       "ja": "オープンな音楽百科事典MusicBrainz向けのPythonメタデータクライアント。"
-    }
-  },
-  {
-    "id": "pyshazam",
-    "name": "pyshazam",
-    "description": "A modular, async Python client for the Shazam API, built on top of shazamio_core for robust audio fingerprinting.",
-    "url": "https://github.com/LeMetadatarr/xazam",
-    "category": "Media & Music",
-    "tags": [
-      "Shazam",
-      "Audio fingerprinting",
-      "Music recognition",
-      "API client"
-    ],
-    "featured": false,
-    "descriptions": {
-      "pt": "Um cliente Python modular e assíncrono para a API do Shazam, construído sobre o shazamio_core para uma identificação de áudio robusta.",
-      "es": "Un cliente de Python modular y asíncrono para la API de Shazam, construido sobre shazamio_core para una identificación de audio robusta.",
-      "de": "Ein modularer, asynchroner Python-Client für die Shazam-API, aufbauend auf shazamio_core für robustes Audio-Fingerprinting.",
-      "nl": "Een modulaire, asynchrone Python-client voor de Shazam-API, gebouwd op shazamio_core voor robuuste audiovingerafdrukken.",
-      "fr": "Un client Python modulaire et asynchrone pour l'API Shazam, construit sur shazamio_core pour une empreinte audio robuste.",
-      "it": "Un client Python modulare e asincrono per l'API di Shazam, costruito su shazamio_core per un robusto fingerprinting audio.",
-      "ru": "Модульный асинхронный клиент Python для API Shazam, построенный поверх shazamio_core для надёжного аудиоотпечатка.",
-      "ar": "عميل Python وحداتي غير متزامن لواجهة Shazam API، مبني على shazamio_core لبصمة صوتية متينة.",
-      "fa": "یک کلاینت پایتون ماژولار و ناهمگام برای API Shazam، ساخته‌شده بر پایه shazamio_core برای انگشت‌نگاری صوتی تاب‌آور.",
-      "hi": "Shazam API के लिए एक मॉड्यूलर, async Python क्लाइंट, मज़बूत ऑडियो फ़िंगरप्रिंटिंग के लिए shazamio_core के ऊपर निर्मित।",
-      "zh": "一个模块化的异步 Python Shazam API 客户端，基于 shazamio_core 构建，实现稳健的音频指纹识别。",
-      "ko": "견고한 오디오 지문 인식을 위해 shazamio_core 위에 구축된 모듈식 비동기 Python Shazam API 클라이언트.",
-      "ja": "堅牢な音声フィンガープリンティングのためshazamio_coreの上に構築された、モジュール型で非同期のShazam API Pythonクライアント。"
     }
   },
   {
