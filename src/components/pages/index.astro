@@ -583,8 +583,7 @@ const link = (href: string) => `${base}${localePath(locale, href)}/`.replace(/\/
 const home = await getEntry('pages', pageEntryId(locale, 'home'));
 const { Content } = await render(home!);
 
-// Only render posts whose date has arrived — future-dated posts stay hidden
-// until a (re)build after their date (see the weekly cron in deploy.yml).
+// Future-dated posts stay hidden until a rebuild after their date (weekly cron in deploy.yml).
 const posts = (await getCollection('blog', ({ data }) => data.lang === locale && !data.draft && data.date.valueOf() <= Date.now()))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 3);
@@ -593,9 +592,6 @@ const testimonials = (await getCollection('testimonials'))
   .map((t) => t.data)
   .filter((t) => !t.placeholder);
 
-const whatWeDo = S.whatWeDo;
-
-// "The stack we steward" word-marks.
 const stack = ['OpenVoiceOS', 'HiveMind'];
 ---
 
@@ -608,7 +604,7 @@ const stack = ['OpenVoiceOS', 'HiveMind'];
   <Section eyebrow={S.whatWeDoEyebrow} title={S.whatWeDoTitle} lead={S.whatWeDoLead}>
     <div class="grid gap-5 sm:grid-cols-2">
       {
-        whatWeDo.map((item, i) => (
+        S.whatWeDo.map((item, i) => (
           <div
             class:list={['card-hover reveal', item.wide && 'sm:col-span-2']}
             data-reveal
@@ -737,11 +733,10 @@ const stack = ['OpenVoiceOS', 'HiveMind'];
       {
         testimonials.map((t, i) => (
           <figure
-            class:list={['card reveal', t.placeholder && 'border-dashed']}
+            class="card reveal"
             data-reveal
             data-reveal-delay={i * 70}
           >
-            {t.placeholder && <span class="badge mb-3">Placeholder — quote pending</span>}
             <blockquote class="text-sm italic leading-relaxed text-muted">
               &ldquo;{t.quotes?.[locale] ?? t.quote}&rdquo;
             </blockquote>
