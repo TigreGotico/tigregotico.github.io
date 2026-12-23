@@ -2,6 +2,7 @@
 title: "OpenVoiceOS und Home Assistant: Ein Traumteam der Sprachautomatisierung"
 description: "Home Assistant übernimmt die Automatisierung. OVOS übernimmt die Sprache. Drei Integrationsebenen lassen die Kombination funktionieren: Wyoming-Brücken für die Sprachpipeline von HA, ovos-persona-server als Konversationsagent und HiveMind, um OVOS-Geräte als native HA-Entitäten sichtbar zu machen."
 date: 2025-09-17
+updated: 2026-12-22
 lang: de
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
@@ -14,7 +15,7 @@ draft: false
 
 > Dieser Blogbeitrag wurde ursprünglich im [OpenVoiceOS-Blog](https://blog.openvoiceos.org/posts/2025-09-17-ovos_ha_dream_team) veröffentlicht
 
-Home Assistant übernimmt die Automatisierung. OVOS übernimmt die Sprache. Keines versucht, das andere zu sein. Genau diese Aufteilung der Zuständigkeiten lässt die Kombination funktionieren: die Geräteintegrationen und die Automatisierungs-Engine von HA zusammen mit dem flexiblen, vollständig lokalen Sprach-Stack von OVOS.
+Home Assistant übernimmt die Automatisierung. OVOS übernimmt die Sprache. Keines versucht, das andere zu sein. Genau diese Aufteilung der Zuständigkeiten lässt die Kombination funktionieren: die Geräteintegrationen und die Automatisierungs-Engine von HA zusammen mit dem flexiblen Sprach-Stack von OVOS, der vollständig lokal laufen kann.
 
 Dieser Beitrag behandelt die drei Integrationsebenen: Wyoming-Brücken für die Sprachpipeline von HA, ovos-persona-server als Konversationsagent und HiveMind, um OVOS-Geräte als native HA-Entitäten sichtbar zu machen.
 
@@ -25,18 +26,18 @@ Dieser Beitrag behandelt die drei Integrationsebenen: Wyoming-Brücken für die 
 Das Wyoming-Protokoll ist die Standardschnittstelle von HA für externe ASR-, TTS- und Wakeword-Dienste. Wir haben Wyoming-Brücken gebaut, die jedes OVOS-Plugin über dieses Protokoll bereitstellen, sodass HA Zugriff auf jedes Plugin im OVOS-Ökosystem erhält statt nur auf eine kuratierte Auswahl.
 
 
-* [Wyoming OVOS ASR](https://github.com/TigreGotico/wyoming-ovos-stt): Wandelt gesprochene Befehle in Text um, den Home Assistant verstehen kann.
-* [Wyoming OVOS TTS](https://github.com/TigreGotico/wyoming-ovos-tts): Ermöglicht es Home Assistant, Antworten mit den vielfältigen Stimmoptionen von OVOS zu sprechen.
-* [Wyoming OVOS Wakeword](https://github.com/TigreGotico/wyoming-ovos-wakeword): Integriert benutzerdefinierte Wakewords, sodass Ihre Home-Assistant-Installation nur reagiert, wenn sie die von Ihnen gewählte Auslösephrase hört.
+* [Wyoming OVOS ASR](https://github.com/OpenVoiceOS/wyoming-ovos-stt): Wandelt gesprochene Befehle in Text um, den Home Assistant verstehen kann.
+* [Wyoming OVOS TTS](https://github.com/OpenVoiceOS/wyoming-ovos-tts): Ermöglicht es Home Assistant, Antworten mit den vielfältigen Stimmoptionen von OVOS zu sprechen.
+* [Wyoming OVOS Wakeword](https://github.com/OpenVoiceOS/wyoming-ovos-wakeword): Integriert benutzerdefinierte Wakewords, sodass Ihre Home-Assistant-Installation nur reagiert, wenn sie die von Ihnen gewählte Auslösephrase hört.
 
-Das Projekt [OVOS Wyoming Docker](https://github.com/TigreGotico/ovos-wyoming-docker) paketiert diese Dienste, sodass sie nur ein `docker compose up` entfernt sind.
+Das Projekt [OVOS Wyoming Docker](https://github.com/OpenVoiceOS/ovos-wyoming-docker/tree/dev) enthält die Dockerfiles und eine Compose-Datei für diese Dienste. Die README-Datei führt die Dienste und die Befehle auf, mit denen Sie sie starten.
 
 ### Mehrsprachige TTS aus öffentlich finanzierten Sprachprojekten
 
 Zugänglichkeit schließt sprachliche Zugänglichkeit ein. Diese Integration bringt hochwertige, öffentlich finanzierte Stimmen aus Projekten wie **[ILENIA](https://proyectoilenia.es/demostradores-2025/prototipo-ovos/)** einem breiteren Publikum. Home-Assistant-Nutzer erhalten natürlich klingende Stimmen für Sprachen wie Katalanisch und Galicisch, direkt von den Projekten, die sie erstellt haben.
 
-* **Matxa TTS für Katalanisch:** Das [`ovos-tts-plugin-matxa-multispeaker-cat`](https://github.com/OpenVoiceOS/ovos-tts-plugin-matxa-multispeaker-cat) bietet Multi-Speaker-Sprachsynthese für die katalanische Sprache.
-* **NosTTS für Galicisch:** Das [`ovos-tts-plugin-nos`](https://github.com/OpenVoiceOS/ovos-tts-plugin-nos) bietet Sprachsynthese auf Galicisch.
+* **Matxa TTS für Katalanisch:** katalanische Multi-Speaker-Stimmen, die über das Plugin [phoonnx](https://github.com/TigreGotico/phoonnx) laufen, das das archivierte [`ovos-tts-plugin-matxa-multispeaker-cat`](https://github.com/OpenVoiceOS/ovos-tts-plugin-matxa-multispeaker-cat) ersetzt.
+* **NosTTS für Galicisch:** galicische Stimmen, die ebenfalls über phoonnx laufen, das das archivierte [`ovos-tts-plugin-nos`](https://github.com/OpenVoiceOS/ovos-tts-plugin-nos) ersetzt.
 
 ![ILENIA-Logo](/blog/ovos-ha-dream-team/ilenia.png)
 
@@ -58,7 +59,7 @@ In dieser Konfiguration übergibt Home Assistant den Text des Nutzers an den [ov
 
 ## OVOS mit der Voice PE
 
-Die [Home Assistant Voice Preview Edition](https://www.home-assistant.io/voice-pe) ist ein dedizierter Hardware-Satellit für die Sprachpipeline von HA. Sie funktioniert mit allen oben beschriebenen Wyoming-Diensten: Richten Sie sie einfach auf eine beliebige laufende Instanz von wyoming-ovos-stt, wyoming-ovos-tts oder wyoming-ovos-wakeword.
+Die [Home Assistant Voice Preview Edition](https://www.home-assistant.io/voice-pe) ist ein dedizierter Hardware-Satellit für die Sprachpipeline von HA. Sie funktioniert mit den oben beschriebenen Diensten für Spracherkennung und Sprachsynthese: Richten Sie sie auf eine beliebige laufende Instanz von wyoming-ovos-stt oder wyoming-ovos-tts. Ihre Standard-Firmware erkennt das Wakeword auf dem Gerät, deshalb verwendet sie wyoming-ovos-wakeword nicht.
 
 ![Konfiguration der Home Assistant Voice Preview Edition](/blog/ovos-ha-dream-team/voice_pe_config.png)
 
@@ -71,7 +72,7 @@ Wenn Sie dedizierte OVOS-Geräte haben, sorgt die Integration [HiveMind HomeAssi
 
 ### **Die HiveMind-Integration einrichten:**
 
-Um Ihre OVOS-Geräte über HiveMind zu integrieren, fügen Sie normalerweise die HiveMind-Integration in Home Assistant hinzu. Dazu geben Sie Verbindungsdetails an wie einen `name` für die Integration, einen `access_key`, ein `password`, eine `site_id`, einen `host` (IP-Adresse oder Hostname Ihres HiveMind-Servers) und den `port` (standardmäßig 5678). Je nach Konfiguration haben Sie möglicherweise auch Optionen, um `allow_self_signed`-Zertifikate zuzulassen oder `legacy_audio` zu aktivieren.
+Um Ihre OVOS-Geräte über HiveMind zu integrieren, fügen Sie normalerweise die HiveMind-Integration in Home Assistant hinzu. Dazu geben Sie Verbindungsdetails an wie einen `name` für die Integration, einen `access_key`, ein `password`, eine `site_id`, einen `host` (IP-Adresse oder Hostname Ihres HiveMind-Servers) und den `port` (standardmäßig 5678). Außerdem wählen Sie einen `device_type` (`agent`, `media_player` oder `voice_assistant`) und können `allow_self_signed` aktivieren, um selbstsignierte Zertifikate zu akzeptieren.
 
 ![HiveMind-Einrichtung in Home Assistant](/blog/ovos-ha-dream-team/hivemind_setup.png)
 
@@ -108,13 +109,13 @@ OVOS-Geräte erscheinen auch als normale Media Player in Home Assistant, sodass 
 
 ## Home-Assistant-Entitäten von OVOS aus steuern
 
-Der von der Gemeinschaft gepflegte [skill-homeassistant](https://github.com/OscillateLabsLLC/skill-homeassistant) gibt OVOS über die HA-REST-API direkte Kontrolle über Home-Assistant-Entitäten. Installieren Sie ihn auf Ihrem OVOS-Gerät, und Sie können sagen "schalte das Wohnzimmerlicht ein" oder "stelle das Thermostat auf 21 Grad", vollständig lokal und ohne Cloud.
+Der von der Gemeinschaft gepflegte [skill-homeassistant](https://github.com/OscillateLabsLLC/skill-homeassistant) gibt OVOS über die HA-REST-API direkte Kontrolle über Home-Assistant-Entitäten. Installieren Sie ihn auf Ihrem OVOS-Gerät, und Sie können sagen "turn on the living room lights" oder "tell Home Assistant to set the thermostat to 21 degrees". Das läuft vollständig lokal, wenn OVOS lokale Sprach-Plugins verwendet.
 
 -----
 
 ## Was noch nicht rund läuft
 
-Die Wyoming-Brücken und die HiveMind-Integration sind hier die ausgereiftesten Bausteine. Der Weg über den persona-server als Konversationsagent ist neuer. Probieren Sie ihn zuerst aus, wenn Sie sehen wollen, was OVOS und HA zusammen an der Obergrenze leisten können. Fehlerberichte und PRs sind in allen oben verlinkten Repositorys willkommen.
+Die Wyoming-Brücken und die HiveMind-Integration sind hier die ausgereiftesten Bausteine. Der Weg über den persona-server als Konversationsagent ist weniger ausgereift. Probieren Sie ihn zuerst aus, wenn Sie sehen wollen, was OVOS und HA zusammen an der Obergrenze leisten können. Fehlerberichte und PRs sind in allen oben verlinkten Repositorys willkommen.
 
 ---
 

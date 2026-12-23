@@ -2,6 +2,7 @@
 title: "OpenVoiceOS و Home Assistant: فريق الأحلام لأتمتة الصوت"
 description: "يتولى Home Assistant الأتمتة، ويتولى OVOS الصوت. ثلاث طبقات للتكامل تجعل هذا الاقتران ناجحًا: جسور Wyoming لخط أنابيب الصوت في HA، و ovos-persona-server كوكيل محادثة، و HiveMind لإظهار أجهزة OVOS ككيانات أصلية في HA."
 date: 2025-09-17
+updated: 2026-12-22
 lang: ar
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
@@ -14,7 +15,7 @@ draft: false
 
 > نُشرت هذه التدوينة في الأصل على [مدونة OpenVoiceOS](https://blog.openvoiceos.org/posts/2025-09-17-ovos_ha_dream_team)
 
-يتولى Home Assistant الأتمتة، ويتولى OVOS الصوت. ولا يحاول أيٌّ منهما أن يكون الآخر. هذا التقسيم في المسؤوليات هو سبب نجاح هذا الاقتران: تكاملات الأجهزة ومحرك الأتمتة في HA مقترنَين بحزمة OVOS الصوتية المرنة والمحلية بالكامل.
+يتولى Home Assistant الأتمتة، ويتولى OVOS الصوت. ولا يحاول أيٌّ منهما أن يكون الآخر. هذا التقسيم في المسؤوليات هو سبب نجاح هذا الاقتران: تكاملات الأجهزة ومحرك الأتمتة في HA مقترنَين بحزمة OVOS الصوتية المرنة التي يمكن أن تعمل محليًا بالكامل.
 
 تتناول هذه التدوينة طبقات التكامل الثلاث: جسور Wyoming لخط أنابيب الصوت في HA، و ovos-persona-server كوكيل محادثة، و HiveMind لإظهار أجهزة OVOS ككيانات أصلية في HA.
 
@@ -25,18 +26,18 @@ draft: false
 بروتوكول Wyoming هو الواجهة القياسية في HA لخدمات ASR و TTS وكلمة التنبيه الخارجية. لقد بنينا جسور Wyoming التي تكشف أي إضافة OVOS عبر هذا البروتوكول — ما يعني أن HA يكتسب الوصول إلى كل إضافة في منظومة OVOS، وليس مجرد قائمة مختارة محدودة.
 
 
-* [Wyoming OVOS ASR](https://github.com/TigreGotico/wyoming-ovos-stt): تحويل الأوامر المنطوقة إلى نص ليفهمه Home Assistant.
-* [Wyoming OVOS TTS](https://github.com/TigreGotico/wyoming-ovos-tts): تمكين Home Assistant من نطق الردود باستخدام خيارات الصوت المتنوعة في OVOS.
-* [Wyoming OVOS Wakeword](https://github.com/TigreGotico/wyoming-ovos-wakeword): دمج كلمات تنبيه مخصصة، ما يتيح لإعداد Home Assistant الخاص بك الاستجابة فقط عندما يسمع عبارة التنبيه التي اخترتها.
+* [Wyoming OVOS ASR](https://github.com/OpenVoiceOS/wyoming-ovos-stt): تحويل الأوامر المنطوقة إلى نص ليفهمه Home Assistant.
+* [Wyoming OVOS TTS](https://github.com/OpenVoiceOS/wyoming-ovos-tts): تمكين Home Assistant من نطق الردود باستخدام خيارات الصوت المتنوعة في OVOS.
+* [Wyoming OVOS Wakeword](https://github.com/OpenVoiceOS/wyoming-ovos-wakeword): دمج كلمات تنبيه مخصصة، ما يتيح لإعداد Home Assistant الخاص بك الاستجابة فقط عندما يسمع عبارة التنبيه التي اخترتها.
 
-يقوم مشروع [OVOS Wyoming Docker](https://github.com/TigreGotico/ovos-wyoming-docker) بتحزيم هذه الخدمات بحيث تصبح على بُعد أمر `docker compose up` واحد.
+يوفر مشروع [OVOS Wyoming Docker](https://github.com/OpenVoiceOS/ovos-wyoming-docker/tree/dev) ملفات Dockerfile وملف compose لهذه الخدمات. ويسرد ملف README فيه الخدمات والأوامر التي تشغّلها.
 
 ### TTS متعدد اللغات من مشاريع لغوية مموَّلة عامًا
 
 إمكانية الوصول تشمل إمكانية الوصول اللغوي. يتيح هذا التكامل تقديم أصوات عالية الجودة ومموَّلة من الجهات العامة من مشاريع مثل **[ILENIA](https://proyectoilenia.es/demostradores-2025/prototipo-ovos/)** إلى جمهور أوسع. يحصل مستخدمو Home Assistant على أصوات طبيعية للغات مثل الكتالانية والغاليسية، مباشرةً من المشاريع التي أنشأتها.
 
-* **Matxa TTS للكتالانية:** توفر [`ovos-tts-plugin-matxa-multispeaker-cat`](https://github.com/OpenVoiceOS/ovos-tts-plugin-matxa-multispeaker-cat) إمكانات تحويل النص إلى كلام متعددة المتحدثين للغة الكتالانية.
-* **NosTTS للغاليسية:** تقدم [`ovos-tts-plugin-nos`](https://github.com/OpenVoiceOS/ovos-tts-plugin-nos) تحويلًا قويًا للنص إلى كلام بالغاليسية.
+* **Matxa TTS للكتالانية:** أصوات كتالانية متعددة المتحدثين تعمل عبر إضافة [phoonnx](https://github.com/TigreGotico/phoonnx)، التي تحل محل [`ovos-tts-plugin-matxa-multispeaker-cat`](https://github.com/OpenVoiceOS/ovos-tts-plugin-matxa-multispeaker-cat) المؤرشفة.
+* **NosTTS للغاليسية:** أصوات غاليسية تعمل أيضًا عبر phoonnx، التي تحل محل [`ovos-tts-plugin-nos`](https://github.com/OpenVoiceOS/ovos-tts-plugin-nos) المؤرشفة.
 
 ![شعار ILENIA](/blog/ovos-ha-dream-team/ilenia.png)
 
@@ -58,7 +59,7 @@ draft: false
 
 ## OVOS مع Voice PE
 
-إن [Home Assistant Voice Preview Edition](https://www.home-assistant.io/voice-pe) هو قمر صناعي عتادي مخصص لخط أنابيب الصوت في HA. وهو يعمل مع جميع خدمات Wyoming الموصوفة أعلاه — وجّهه إلى أي مثيل قيد التشغيل من wyoming-ovos-stt أو wyoming-ovos-tts أو wyoming-ovos-wakeword.
+إن [Home Assistant Voice Preview Edition](https://www.home-assistant.io/voice-pe) هو جهاز طرفي (satellite) مخصص لخط أنابيب الصوت في HA. وهو يعمل مع خدمتَي تحويل الكلام إلى نص وتحويل النص إلى كلام الموصوفتين أعلاه — وجّهه إلى أي مثيل قيد التشغيل من wyoming-ovos-stt أو wyoming-ovos-tts. تكتشف برمجيته الثابتة الأصلية كلمة الإيقاظ على الجهاز نفسه، لذا فهو لا يستخدم wyoming-ovos-wakeword.
 
 ![تكوين Home Assistant Voice Preview Edition](/blog/ovos-ha-dream-team/voice_pe_config.png)
 
@@ -71,7 +72,7 @@ draft: false
 
 ### **إعداد تكامل HiveMind:**
 
-لدمج أجهزة OVOS الخاصة بك عبر HiveMind، ستضيف عادةً تكامل HiveMind في Home Assistant. يتضمن ذلك تقديم تفاصيل الاتصال مثل `name` للتكامل، و `access_key`، و `password`، و `site_id`، و `host` (عنوان IP أو اسم مضيف خادم HiveMind الخاص بك)، و `port` (القيمة الافتراضية 5678). قد تكون لديك أيضًا خيارات لـ `allow_self_signed` للشهادات أو تمكين `legacy_audio` بحسب إعدادك.
+لدمج أجهزة OVOS الخاصة بك عبر HiveMind، ستضيف عادةً تكامل HiveMind في Home Assistant. يتضمن ذلك تقديم تفاصيل الاتصال مثل `name` للتكامل، و `access_key`، و `password`، و `site_id`، و `host` (عنوان IP أو اسم مضيف خادم HiveMind الخاص بك)، و `port` (القيمة الافتراضية 5678). كما تختار `device_type` (`agent` أو `media_player` أو `voice_assistant`)، ويمكنك تفعيل `allow_self_signed` لقبول الشهادات الموقّعة ذاتيًا.
 
 ![إعداد HiveMind في Home Assistant](/blog/ovos-ha-dream-team/hivemind_setup.png)
 
@@ -108,13 +109,13 @@ draft: false
 
 ## التحكم في كيانات Home Assistant من OVOS
 
-تمنح [skill-homeassistant](https://github.com/OscillateLabsLLC/skill-homeassistant) التي تصونها المجتمع OVOS تحكمًا مباشرًا في كيانات Home Assistant عبر واجهة HA REST البرمجية. ثبّتها على جهاز OVOS الخاص بك ويمكنك أن تقول "أشعل أضواء غرفة المعيشة" أو "اضبط منظّم الحرارة على 21 درجة" — محليًا بالكامل، دون سحابة.
+تمنح [skill-homeassistant](https://github.com/OscillateLabsLLC/skill-homeassistant) التي يصونها المجتمع OVOS تحكمًا مباشرًا في كيانات Home Assistant عبر واجهة HA REST البرمجية. ثبّتها على جهاز OVOS الخاص بك ويمكنك أن تقول "turn on the living room lights" أو "tell Home Assistant to set the thermostat to 21 degrees" — ويكون ذلك محليًا بالكامل عندما يستخدم OVOS إضافات كلام محلية.
 
 -----
 
 ## ما هو غير ناضج بعد
 
-جسور Wyoming وتكامل HiveMind هما أنضج الأجزاء هنا؛ أما مسار ovos-persona-server كوكيل محادثة فهو أحدث عهدًا، ويستحق أن تجرّبه أولًا إن أردت رؤية سقف ما يمكن أن يفعله OVOS و Home Assistant معًا. تقارير الأخطاء وطلبات السحب مرحّب بها عبر المستودعات المرتبطة أعلاه.
+جسور Wyoming وتكامل HiveMind هما أنضج الأجزاء هنا؛ أما مسار ovos-persona-server كوكيل محادثة فهو أقل نضجًا، ويستحق أن تجرّبه أولًا إن أردت رؤية سقف ما يمكن أن يفعله OVOS و Home Assistant معًا. تقارير الأخطاء وطلبات السحب مرحّب بها عبر المستودعات المرتبطة أعلاه.
 
 ---
 

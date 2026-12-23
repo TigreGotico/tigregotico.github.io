@@ -2,6 +2,7 @@
 title: "OpenVoiceOS и Home Assistant: идеальная команда голосовой автоматизации"
 description: "Home Assistant отвечает за автоматизацию; OVOS отвечает за голос. Три слоя интеграции заставляют эту связку работать: мосты Wyoming для голосового конвейера HA, ovos-persona-server в роли разговорного агента и HiveMind для отображения устройств OVOS как нативных сущностей HA."
 date: 2025-09-17
+updated: 2026-12-22
 lang: ru
 authors: ["Casimiro Ferreira", "Claude"]
 tags:
@@ -14,7 +15,7 @@ draft: false
 
 > Эта статья была первоначально опубликована в [блоге OpenVoiceOS](https://blog.openvoiceos.org/posts/2025-09-17-ovos_ha_dream_team)
 
-Home Assistant отвечает за автоматизацию; OVOS отвечает за голос. Ни один из них не пытается быть другим. Именно это разделение обязанностей и делает связку работоспособной: интеграции устройств и движок автоматизации HA в паре с гибким, полностью локальным голосовым стеком OVOS.
+Home Assistant отвечает за автоматизацию; OVOS отвечает за голос. Ни один из них не пытается быть другим. Именно это разделение обязанностей и делает связку работоспособной: интеграции устройств и движок автоматизации HA в паре с гибким голосовым стеком OVOS, который может работать полностью локально.
 
 В этой статье рассматриваются три слоя интеграции: мосты Wyoming для голосового конвейера HA, ovos-persona-server в роли разговорного агента и HiveMind для отображения устройств OVOS как нативных сущностей HA.
 
@@ -25,18 +26,18 @@ Home Assistant отвечает за автоматизацию; OVOS отвеч
 Протокол Wyoming — это стандартный интерфейс HA для внешних сервисов ASR, TTS и распознавания слова активации. Мы построили мосты Wyoming, которые предоставляют любой плагин OVOS по этому протоколу, — а значит, HA получает доступ к каждому плагину в экосистеме OVOS, а не только к отобранному короткому списку.
 
 
-* [Wyoming OVOS ASR](https://github.com/TigreGotico/wyoming-ovos-stt): преобразует голосовые команды в текст, понятный Home Assistant.
-* [Wyoming OVOS TTS](https://github.com/TigreGotico/wyoming-ovos-tts): позволяет Home Assistant озвучивать ответы, используя разнообразные голосовые варианты OVOS.
-* [Wyoming OVOS Wakeword](https://github.com/TigreGotico/wyoming-ovos-wakeword): интегрирует пользовательские слова активации, позволяя вашей установке Home Assistant реагировать только когда она слышит выбранную вами триггерную фразу.
+* [Wyoming OVOS ASR](https://github.com/OpenVoiceOS/wyoming-ovos-stt): преобразует голосовые команды в текст, понятный Home Assistant.
+* [Wyoming OVOS TTS](https://github.com/OpenVoiceOS/wyoming-ovos-tts): позволяет Home Assistant озвучивать ответы, используя разнообразные голосовые варианты OVOS.
+* [Wyoming OVOS Wakeword](https://github.com/OpenVoiceOS/wyoming-ovos-wakeword): интегрирует пользовательские слова активации, позволяя вашей установке Home Assistant реагировать только когда она слышит выбранную вами триггерную фразу.
 
-Проект [OVOS Wyoming Docker](https://github.com/TigreGotico/ovos-wyoming-docker) упаковывает эти сервисы так, что до них — один `docker compose up`.
+В проекте [OVOS Wyoming Docker](https://github.com/OpenVoiceOS/ovos-wyoming-docker/tree/dev) есть файлы Dockerfile и compose-файл для этих сервисов. В его README перечислены сервисы и команды для их запуска.
 
 ### Многоязычный TTS из публично финансируемых языковых проектов
 
 Доступность включает языковую доступность. Эта интеграция доносит высококачественные, публично финансируемые голоса из таких проектов, как **[ILENIA](https://proyectoilenia.es/demostradores-2025/prototipo-ovos/)**, до более широкой аудитории. Пользователи Home Assistant получают естественно звучащие голоса для таких языков, как каталанский и галисийский, прямо от проектов, которые их создали.
 
-* **Matxa TTS для каталанского:** [`ovos-tts-plugin-matxa-multispeaker-cat`](https://github.com/OpenVoiceOS/ovos-tts-plugin-matxa-multispeaker-cat) предоставляет возможности многодикторного синтеза речи для каталанского языка.
-* **NosTTS для галисийского:** [`ovos-tts-plugin-nos`](https://github.com/OpenVoiceOS/ovos-tts-plugin-nos) предлагает надёжный синтез речи на галисийском.
+* **Matxa TTS для каталанского:** многодикторные каталанские голоса, которые работают через плагин [phoonnx](https://github.com/TigreGotico/phoonnx); он заменяет архивированный [`ovos-tts-plugin-matxa-multispeaker-cat`](https://github.com/OpenVoiceOS/ovos-tts-plugin-matxa-multispeaker-cat).
+* **NosTTS для галисийского:** галисийские голоса, которые тоже работают через phoonnx; он заменяет архивированный [`ovos-tts-plugin-nos`](https://github.com/OpenVoiceOS/ovos-tts-plugin-nos).
 
 ![Логотип ILENIA](/blog/ovos-ha-dream-team/ilenia.png)
 
@@ -58,7 +59,7 @@ Home Assistant отвечает за автоматизацию; OVOS отвеч
 
 ## OVOS с Voice PE
 
-[Home Assistant Voice Preview Edition](https://www.home-assistant.io/voice-pe) — это выделенный аппаратный сателлит для голосового конвейера HA. Он работает со всеми описанными выше сервисами Wyoming — направьте его на любой запущенный экземпляр wyoming-ovos-stt, wyoming-ovos-tts или wyoming-ovos-wakeword.
+[Home Assistant Voice Preview Edition](https://www.home-assistant.io/voice-pe) — это выделенный аппаратный сателлит для голосового конвейера HA. Он работает с описанными выше сервисами распознавания и синтеза речи — направьте его на любой запущенный экземпляр wyoming-ovos-stt или wyoming-ovos-tts. Его штатная прошивка распознаёт слово активации на самом устройстве, поэтому wyoming-ovos-wakeword он не использует.
 
 ![Настройка Home Assistant Voice Preview Edition](/blog/ovos-ha-dream-team/voice_pe_config.png)
 
@@ -71,7 +72,7 @@ Home Assistant отвечает за автоматизацию; OVOS отвеч
 
 ### **Настройка интеграции HiveMind:**
 
-Чтобы интегрировать ваши устройства OVOS через HiveMind, вы обычно добавляете интеграцию HiveMind в Home Assistant. Это предполагает указание параметров подключения, таких как `name` для интеграции, `access_key`, `password`, `site_id`, `host` (IP-адрес или имя хоста вашего сервера HiveMind) и `port` (по умолчанию 5678). В зависимости от вашей конфигурации у вас также могут быть опции `allow_self_signed` (самоподписанные сертификаты) или включение `legacy_audio`.
+Чтобы интегрировать ваши устройства OVOS через HiveMind, вы обычно добавляете интеграцию HiveMind в Home Assistant. Это предполагает указание параметров подключения, таких как `name` для интеграции, `access_key`, `password`, `site_id`, `host` (IP-адрес или имя хоста вашего сервера HiveMind) и `port` (по умолчанию 5678). Вы также выбираете `device_type` (`agent`, `media_player` или `voice_assistant`) и можете включить `allow_self_signed`, чтобы принимать самоподписанные сертификаты.
 
 ![настройка HiveMind в Home Assistant](/blog/ovos-ha-dream-team/hivemind_setup.png)
 
@@ -108,13 +109,13 @@ HiveMind также позволяет вашим устройствам OVOS в
 
 ## Управление сущностями Home Assistant из OVOS
 
-Поддерживаемый сообществом [skill-homeassistant](https://github.com/OscillateLabsLLC/skill-homeassistant) даёт OVOS прямое управление сущностями Home Assistant через REST API HA. Установите его на ваше устройство OVOS, и вы сможете сказать «включи свет в гостиной» или «установи термостат на 21 градус» — полностью локально, без облака.
+Поддерживаемый сообществом [skill-homeassistant](https://github.com/OscillateLabsLLC/skill-homeassistant) даёт OVOS прямое управление сущностями Home Assistant через REST API HA. Установите его на ваше устройство OVOS, и вы сможете сказать «turn on the living room lights» или «tell Home Assistant to set the thermostat to 21 degrees» — полностью локально, если OVOS использует локальные речевые плагины.
 
 -----
 
 ## Что пока сыровато
 
-Мосты Wyoming и интеграция HiveMind — самые зрелые части этой связки; путь с persona-server в роли разговорного агента новее, и его стоит опробовать в первую очередь, если хотите увидеть потолок возможностей связки OVOS + HA. Сообщения об ошибках и PR приветствуются во всех репозиториях, указанных выше.
+Мосты Wyoming и интеграция HiveMind — самые зрелые части этой связки; путь с persona-server в роли разговорного агента менее зрелый, и его стоит опробовать в первую очередь, если хотите увидеть потолок возможностей связки OVOS + HA. Сообщения об ошибках и PR приветствуются во всех репозиториях, указанных выше.
 
 ---
 
