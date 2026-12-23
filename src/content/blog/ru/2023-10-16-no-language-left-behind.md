@@ -41,14 +41,14 @@ OVOS определяет язык, на котором говорят в ауд
 Размер модели классификатора языка FasterWhisper можно настроить:
 
 ```json
-"listener": {
-    "audio_transformers": {
-        "ovos-audio-transformer-plugin-fasterwhisper": {
-            "model": "small"
-        }
+"audio_transformers": {
+    "ovos-audio-transformer-plugin-fasterwhisper": {
+        "model": "small"
     }
 }
 ```
+
+Эта форма работает начиная с ovos-dinkum-listener 0.10.1a1. Более старые версии, например 0.5.0, читают блок `audio_transformers` внутри `"listener"`.
 
 ## Перевод текста между языками
 

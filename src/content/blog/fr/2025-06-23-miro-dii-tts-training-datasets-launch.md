@@ -22,13 +22,13 @@ L'audio de chaque dataset est entièrement synthétique : du texte associé à d
 
 ## Comment l'identité vocale reste cohérente d'une langue à l'autre
 
-Nous n'entraînons pas un unique bloc multilingue en espérant que l'accent se règle de lui-même. Presque chaque modèle est monolingue, entraîné pour sonner comme un locuteur natif de sa langue. L'identité partagée entre les modèles provient du clonage vocal : chaque modèle Miro et chaque modèle Dii est cloné à partir de la même voix source avant d'être adapté à une nouvelle langue. Le timbre et le caractère de la voix se transfèrent. L'accent, non, délibérément.
+Nous n'entraînons pas un unique modèle multilingue en espérant que l'accent se règle de lui-même. Presque chaque modèle est monolingue, entraîné pour sonner comme un locuteur natif de sa langue. L'identité partagée entre les modèles provient du clonage vocal : pour chaque langue, nous synthétisons de la parole, nous la convertissons vers la voix de Miro ou de Dii, puis nous entraînons un modèle avec elle. Le timbre et le caractère de la voix se transfèrent. L'accent, non, délibérément.
 
 Le résultat pratique est qu'un locuteur portugais, un locuteur néerlandais et un locuteur basque sonnent tous incontestablement comme la même personne, chacun parlant nativement.
 
 ## Pourquoi publier les données d'entraînement
 
-Un checkpoint sans ses données d'entraînement est une boîte noire. Publier les données permet à quiconque de voir exactement ce dont le modèle a appris. Les conditions des datasets n'autorisent pas les datasets ou voix dérivés : il faut donc notre autorisation pour étendre les données, faire un fine-tuning pour un dialecte ou construire un nouveau locuteur par-dessus.
+Un checkpoint sans ses données d'entraînement est une boîte noire. Publier les données permet à quiconque de voir exactement à partir de quoi le modèle a appris. Les conditions des datasets n'autorisent pas les datasets ou voix dérivés : il faut donc notre autorisation pour étendre les données, faire un fine-tuning pour un dialecte ou construire un nouveau locuteur par-dessus.
 
 Cela importe surtout pour les langues à faibles ressources de cette liste. Lorsque les données d'entraînement sont publiques, la communauté qui parle une langue peut examiner à partir de quoi sa voix a été construite.
 

@@ -30,7 +30,7 @@ Het Wyoming-protocol is de standaardinterface van HA voor externe ASR-, TTS- en 
 * [Wyoming OVOS TTS](https://github.com/OpenVoiceOS/wyoming-ovos-tts): Stelt Home Assistant in staat antwoorden uit te spreken met de uiteenlopende stemopties van OVOS.
 * [Wyoming OVOS Wakeword](https://github.com/OpenVoiceOS/wyoming-ovos-wakeword): Integreert aangepaste wakewords, zodat uw Home Assistant-opstelling alleen reageert wanneer ze de door u gekozen triggerzin hoort.
 
-Het project [OVOS Wyoming Docker](https://github.com/OpenVoiceOS/ovos-wyoming-docker) bevat de Dockerfiles en een compose-bestand voor deze diensten: bouw de images met `./build.sh`, houd in `docker-compose.yml` de diensten die u nodig hebt en voer dan `docker compose up` uit.
+Het project [OVOS Wyoming Docker](https://github.com/OpenVoiceOS/ovos-wyoming-docker/tree/dev) bevat de Dockerfiles en een compose-bestand voor deze diensten. De README geeft een overzicht van de diensten en de opdrachten om ze te starten.
 
 ### Meertalige TTS van publiek gefinancierde taalprojecten
 
@@ -109,13 +109,13 @@ OVOS-apparaten verschijnen ook als standaard mediaspelers in Home Assistant, zod
 
 ## Home Assistant-entiteiten aansturen vanuit OVOS
 
-De door de gemeenschap onderhouden [skill-homeassistant](https://github.com/OscillateLabsLLC/skill-homeassistant) geeft OVOS directe controle over Home Assistant-entiteiten via de HA REST-API. Installeer ze op uw OVOS-apparaat en u kunt zeggen "doe de lichten in de woonkamer aan" of "zeg tegen Home Assistant dat de thermostaat op 21 graden moet". Dit is volledig lokaal wanneer OVOS lokale spraakplugins gebruikt.
+De door de gemeenschap onderhouden [skill-homeassistant](https://github.com/OscillateLabsLLC/skill-homeassistant) geeft OVOS directe controle over Home Assistant-entiteiten via de HA REST-API. Installeer ze op uw OVOS-apparaat en u kunt zeggen "turn on the living room lights" of "tell Home Assistant to set the thermostat to 21 degrees". Dit is volledig lokaal wanneer OVOS lokale spraakplugins gebruikt.
 
 -----
 
 ## Wat nog ruw is
 
-De Wyoming-bruggen en de HiveMind-integratie zijn hier het meest volwassen. Het pad van de persona-server als conversationele agent is nieuwer; probeer dat eerst als u wilt zien wat het plafond is van wat OVOS + HA samen kunnen. Bugrapporten en PR's zijn welkom in alle hierboven gelinkte repositories.
+De Wyoming-bruggen en de HiveMind-integratie zijn hier het meest volwassen. Het pad van de persona-server als conversationele agent is minder volwassen; probeer dat eerst als u wilt zien wat het plafond is van wat OVOS + HA samen kunnen. Bugrapporten en PR's zijn welkom in alle hierboven gelinkte repositories.
 
 ---
 

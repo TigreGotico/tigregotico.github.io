@@ -23,7 +23,7 @@ Una buona voce TTS offline per il portoghese europeo non esisteva. La registrazi
 
 **2. Applicare la conversione vocale.** Un passaggio di conversione vocale trasforma il timbro della donatrice in una nuova identità — genere, età o personaggio diversi. L'audio risultante suona come la voce target, non come la donatrice. È qui che nasce una nuova personalità.
 
-**3. Addestrare un modello VITS compatto.** L'audio convertito diventa il set di addestramento per un piccolo modello ad architettura VITS. Abbiamo addestrato queste quattro voci con Piper e ora usiamo [phoonnx_train](https://github.com/TigreGotico/phoonnx). Il modello finito viene esportato in ONNX e funziona interamente offline — su un Raspberry Pi se necessario.
+**3. Addestrare un modello VITS compatto.** VITS è un'architettura neurale di sintesi vocale. L'audio convertito diventa il set di addestramento per un piccolo modello VITS. Abbiamo addestrato queste quattro voci con Piper e ora usiamo [phoonnx_train](https://github.com/TigreGotico/phoonnx). Il modello finito viene esportato in ONNX (un formato portabile per eseguire modelli addestrati) e funziona interamente offline — su un Raspberry Pi se necessario.
 
 ### Salvaguardie etiche
 

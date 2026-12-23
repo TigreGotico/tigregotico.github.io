@@ -1,6 +1,6 @@
 ---
 title: "Keine Sprache zurücklassen"
-description: "Beseitigung von Sprachbarrieren in OpenVoiceOS durch Spracherkennung, Übersetzungs-Plugins und bidirektionale Übersetzungsfunktionen."
+description: "Beseitigung von Sprachbarrieren in OpenVoiceOS durch Sprachidentifikation, Übersetzungs-Plugins und bidirektionale Übersetzungsfunktionen."
 date: 2023-10-16
 lang: de
 updated: 2026-12-22
@@ -16,10 +16,10 @@ draft: false
 
 > Dieser Beitrag wurde ursprünglich in meinem (mittlerweile eingestellten) persönlichen Blog veröffentlicht
 
-OpenVoiceOS (OVOS) ist eine gemeinschaftsgetriebene, quelloffene Sprachassistenten-Plattform. Dieser Beitrag behandelt die Plugins für Spracherkennung, Übersetzung und bidirektionale Übersetzung, die ich entwickelt habe, damit OVOS in Sprachen funktioniert, die weit über das hinausgehen, was die installierten Skills nativ unterstützen.
+OpenVoiceOS (OVOS) ist eine gemeinschaftsgetriebene, quelloffene Sprachassistenten-Plattform. Dieser Beitrag behandelt die Plugins für Sprachidentifikation, Übersetzung und bidirektionale Übersetzung, die ich entwickelt habe, damit OVOS in Sprachen funktioniert, die weit über das hinausgehen, was die installierten Skills nativ unterstützen.
 
 
-## Spracherkennung aus Audio
+## Sprachidentifikation aus Audio
 
 OVOS erkennt die im Audio gesprochene Sprache, bevor diese den ASR-Schritt (automatische Spracherkennung) erreicht, sodass das ASR-Plugin präzise transkribieren kann, statt zu raten. Ich habe dafür mehrere Plugins entwickelt:
 
@@ -27,7 +27,7 @@ OVOS erkennt die im Audio gesprochene Sprache, bevor diese den ASR-Schritt (auto
 - [ovos-audio-transformer-plugin-speechflow-langdetect](https://github.com/OVOSHatchery/ovos-audio-transformer-plugin-speechflow-langdetect)
 - [ovos-stt-plugin-fasterwhisper](https://github.com/OpenVoiceOS/ovos-stt-plugin-fasterwhisper)
 
-Die Spracherkennung ist auf die in Ihrer OVOS-Konfiguration aufgeführten Sprachen beschränkt. Klassifizierungen außerhalb dieser Menge werden abgelehnt, damit Sie nicht versehentlich in eine Sprache wechseln, die niemand in Ihrem Haushalt spricht.
+Die Sprachidentifikation ist auf die in Ihrer OVOS-Konfiguration aufgeführten Sprachen beschränkt. Klassifizierungen außerhalb dieser Menge werden abgelehnt, damit Sie nicht versehentlich in eine Sprache wechseln, die niemand in Ihrem Haushalt spricht.
 
 ```json
 {
@@ -41,14 +41,14 @@ Die Spracherkennung ist auf die in Ihrer OVOS-Konfiguration aufgeführten Sprach
 Die Modellgröße des Sprachklassifikators von FasterWhisper ist konfigurierbar:
 
 ```json
-"listener": {
-    "audio_transformers": {
-        "ovos-audio-transformer-plugin-fasterwhisper": {
-            "model": "small"
-        }
+"audio_transformers": {
+    "ovos-audio-transformer-plugin-fasterwhisper": {
+        "model": "small"
     }
 }
 ```
+
+Diese Form funktioniert ab ovos-dinkum-listener 0.10.1a1. Ältere Versionen wie 0.5.0 lesen den Block `audio_transformers` innerhalb von `"listener"`.
 
 ## Textübersetzung
 
@@ -78,7 +78,7 @@ Bemerkenswerte Übersetzungs-Plugins:
 
 Das [bidirektionale Übersetzungs-Plugin von OVOS](https://github.com/OpenVoiceOS/ovos-bidirectional-translation-plugin/tree/dev) verbindet Erkennung und Übersetzung mit zwei Pipeline-Stufen: einem **Utterance Transformer** (übersetzt eingehenden Text in die konfigurierte Sprache von OVOS) und einem **Dialog Transformer** (übersetzt die Antwort zurück in die ursprüngliche Sprache des Nutzers).
 
-Der optionale Modus `verify_lang` gleicht die erkannte Textsprache mit der Sitzungssprache ab. Das ist nützlich auf Chat-Plattformen, auf denen eine einzige OVOS-Instanz mehrsprachige Nutzer bedient. Es erfordert ein in `language.detection_module` konfiguriertes [Spracherkennungsmodul](https://openvoiceos.github.io/ovos-technical-manual/350-translation_plugins/) und ein Übersetzungs-Plugin (`ovos-translate-plugin-nllb` für lokal oder `ovos-translate-plugin-server` für entfernt).
+Der optionale Modus `verify_lang` gleicht die erkannte Textsprache mit der Sitzungssprache ab. Das ist nützlich auf Chat-Plattformen, auf denen eine einzige OVOS-Instanz mehrsprachige Nutzer bedient. Er erfordert ein in `language.detection_module` konfiguriertes [Modul zur Sprachidentifikation](https://openvoiceos.github.io/ovos-technical-manual/350-translation_plugins/) und ein Übersetzungs-Plugin (`ovos-translate-plugin-nllb` für lokal oder `ovos-translate-plugin-server` für entfernt).
 
 ### Konfiguration
 
@@ -100,7 +100,7 @@ Der optionale Modus `verify_lang` gleicht die erkannte Textsprache mit der Sitzu
 
 Jede Komponente ist für sich nützlich, aber sie lassen sich sauber kombinieren:
 
-1. Die Audio-Spracherkennung teilt dem ASR-Plugin mit, welche Sprache es transkribieren soll.
+1. Die Sprachidentifikation aus Audio teilt dem ASR-Plugin mit, welche Sprache es transkribieren soll.
 2. Die Äußerungsübersetzung wandelt nicht-native Äußerungen vor dem Skill-Abgleich in die konfigurierte Sprache des Assistenten um.
 3. Die Dialogübersetzung übersetzt die Antwort des Assistenten vor der TTS zurück in die Sprache des Nutzers.
 

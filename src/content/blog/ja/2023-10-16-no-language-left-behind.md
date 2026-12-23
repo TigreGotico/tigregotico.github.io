@@ -41,14 +41,14 @@ OVOS は、音声が ASR による文字起こしの段階に到達する前に�
 FasterWhisper の言語分類モデルのサイズは設定可能です。
 
 ```json
-"listener": {
-    "audio_transformers": {
-        "ovos-audio-transformer-plugin-fasterwhisper": {
-            "model": "small"
-        }
+"audio_transformers": {
+    "ovos-audio-transformer-plugin-fasterwhisper": {
+        "model": "small"
     }
 }
 ```
+
+この形式は ovos-dinkum-listener 0.10.1a1 以降で機能します。0.5.0 などの古いバージョンは、`"listener"` の中にある `audio_transformers` ブロックを読み込みます。
 
 ## テキストの言語翻訳
 

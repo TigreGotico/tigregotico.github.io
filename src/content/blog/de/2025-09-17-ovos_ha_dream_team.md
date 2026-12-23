@@ -30,7 +30,7 @@ Das Wyoming-Protokoll ist die Standardschnittstelle von HA für externe ASR-, TT
 * [Wyoming OVOS TTS](https://github.com/OpenVoiceOS/wyoming-ovos-tts): Ermöglicht es Home Assistant, Antworten mit den vielfältigen Stimmoptionen von OVOS zu sprechen.
 * [Wyoming OVOS Wakeword](https://github.com/OpenVoiceOS/wyoming-ovos-wakeword): Integriert benutzerdefinierte Wakewords, sodass Ihre Home-Assistant-Installation nur reagiert, wenn sie die von Ihnen gewählte Auslösephrase hört.
 
-Das Projekt [OVOS Wyoming Docker](https://github.com/OpenVoiceOS/ovos-wyoming-docker) enthält die Dockerfiles und eine Compose-Datei für diese Dienste: Bauen Sie die Images mit `./build.sh`, behalten Sie in `docker-compose.yml` die Dienste, die Sie brauchen, und führen Sie dann `docker compose up` aus.
+Das Projekt [OVOS Wyoming Docker](https://github.com/OpenVoiceOS/ovos-wyoming-docker/tree/dev) enthält die Dockerfiles und eine Compose-Datei für diese Dienste. Die README-Datei führt die Dienste und die Befehle auf, mit denen Sie sie starten.
 
 ### Mehrsprachige TTS aus öffentlich finanzierten Sprachprojekten
 
@@ -109,13 +109,13 @@ OVOS-Geräte erscheinen auch als normale Media Player in Home Assistant, sodass 
 
 ## Home-Assistant-Entitäten von OVOS aus steuern
 
-Der von der Gemeinschaft gepflegte [skill-homeassistant](https://github.com/OscillateLabsLLC/skill-homeassistant) gibt OVOS über die HA-REST-API direkte Kontrolle über Home-Assistant-Entitäten. Installieren Sie ihn auf Ihrem OVOS-Gerät, und Sie können sagen "schalte das Wohnzimmerlicht ein" oder "sag Home Assistant, es soll das Thermostat auf 21 Grad stellen". Das läuft vollständig lokal, wenn OVOS lokale Sprach-Plugins verwendet.
+Der von der Gemeinschaft gepflegte [skill-homeassistant](https://github.com/OscillateLabsLLC/skill-homeassistant) gibt OVOS über die HA-REST-API direkte Kontrolle über Home-Assistant-Entitäten. Installieren Sie ihn auf Ihrem OVOS-Gerät, und Sie können sagen "turn on the living room lights" oder "tell Home Assistant to set the thermostat to 21 degrees". Das läuft vollständig lokal, wenn OVOS lokale Sprach-Plugins verwendet.
 
 -----
 
 ## Was noch nicht rund läuft
 
-Die Wyoming-Brücken und die HiveMind-Integration sind hier die ausgereiftesten Bausteine. Der Weg über den persona-server als Konversationsagent ist neuer. Probieren Sie ihn zuerst aus, wenn Sie sehen wollen, was OVOS und HA zusammen an der Obergrenze leisten können. Fehlerberichte und PRs sind in allen oben verlinkten Repositorys willkommen.
+Die Wyoming-Brücken und die HiveMind-Integration sind hier die ausgereiftesten Bausteine. Der Weg über den persona-server als Konversationsagent ist weniger ausgereift. Probieren Sie ihn zuerst aus, wenn Sie sehen wollen, was OVOS und HA zusammen an der Obergrenze leisten können. Fehlerberichte und PRs sind in allen oben verlinkten Repositorys willkommen.
 
 ---
 

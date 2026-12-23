@@ -15,7 +15,7 @@ draft: false
 
 > این وبلاگ در ابتدا در [وبلاگ OpenVoiceOS](https://blog.openvoiceos.org/posts/2025-09-17-ovos_ha_dream_team) منتشر شد
 
-‏Home Assistant خودکارسازی را به عهده می‌گیرد؛ OVOS صدا را. هیچ‌کدام نمی‌کوشند دیگری باشد. همین تقسیم مسئولیت است که این ترکیب را کارآمد می‌کند: یکپارچه‌سازی دستگاه‌ها و موتور خودکارسازی HA در کنار پشتهٔ صوتی انعطاف‌پذیر OVOS که می‌تواند کاملاً محلی اجرا شود.
+‏Home Assistant خودکارسازی را به عهده می‌گیرد؛ OVOS صدا را. هیچ‌کدام نمی‌کوشد دیگری باشد. همین تقسیم مسئولیت است که این ترکیب را کارآمد می‌کند: یکپارچه‌سازی دستگاه‌ها و موتور خودکارسازی HA در کنار پشتهٔ صوتی انعطاف‌پذیر OVOS که می‌تواند کاملاً محلی اجرا شود.
 
 این نوشته به سه لایهٔ یکپارچه‌سازی می‌پردازد: پل‌های Wyoming برای خط‌لولهٔ صوتی HA، ovos-persona-server به‌عنوان یک عامل گفت‌وگویی، و HiveMind برای نمایش دستگاه‌های OVOS به‌عنوان موجودیت‌های بومی HA.
 
@@ -30,7 +30,7 @@ draft: false
 * [Wyoming OVOS TTS](https://github.com/OpenVoiceOS/wyoming-ovos-tts): به Home Assistant امکان می‌دهد پاسخ‌ها را با گزینه‌های صوتی متنوع OVOS بیان کند.
 * [Wyoming OVOS Wakeword](https://github.com/OpenVoiceOS/wyoming-ovos-wakeword): wakeword های سفارشی را یکپارچه می‌کند و به راه‌اندازی Home Assistant شما اجازه می‌دهد فقط زمانی پاسخ دهد که عبارت راه‌اندازِ انتخابی شما را بشنود.
 
-پروژهٔ [OVOS Wyoming Docker](https://github.com/OpenVoiceOS/ovos-wyoming-docker) فایل‌های Dockerfile و یک فایل compose برای این سرویس‌ها دارد: ایمیج‌ها را با `./build.sh` بسازید، سرویس‌های مورد نیاز را در `docker-compose.yml` نگه دارید و سپس `docker compose up` را اجرا کنید.
+پروژهٔ [OVOS Wyoming Docker](https://github.com/OpenVoiceOS/ovos-wyoming-docker/tree/dev) فایل‌های Dockerfile و یک فایل compose برای این سرویس‌ها دارد. فایل README این پروژه، سرویس‌ها و دستورهای راه‌اندازی آن‌ها را فهرست می‌کند.
 
 ### TTS چندزبانه از پروژه‌های زبانیِ با بودجهٔ عمومی
 
@@ -59,7 +59,7 @@ draft: false
 
 ## OVOS همراه با Voice PE
 
-‏[Home Assistant Voice Preview Edition](https://www.home-assistant.io/voice-pe) یک دستگاه سخت‌افزاری اختصاصی (satellite) برای خط‌لولهٔ صوتی HA است. این دستگاه با سرویس‌های گفتار به متن و متن به گفتار که در بالا توضیح داده شد کار می‌کند — آن را به هر نمونهٔ در حال اجرای wyoming-ovos-stt یا wyoming-ovos-tts متصل کنید. میان‌افزار اصلی آن کلمهٔ بیدارباش را روی خود دستگاه تشخیص می‌دهد، بنابراین از wyoming-ovos-wakeword استفاده نمی‌کند.
+‏[Home Assistant Voice Preview Edition](https://www.home-assistant.io/voice-pe) یک دستگاه سخت‌افزاری اختصاصی (satellite) برای خط‌لولهٔ صوتی HA است. این دستگاه با سرویس‌های گفتار به متن و متن به گفتار که در بالا توضیح داده شد کار می‌کند — آن را به هر نمونهٔ در حال اجرای wyoming-ovos-stt یا wyoming-ovos-tts متصل کنید. ثابت‌افزار اصلی آن کلمهٔ بیدارباش را روی خود دستگاه تشخیص می‌دهد، بنابراین از wyoming-ovos-wakeword استفاده نمی‌کند.
 
 ![پیکربندی Home Assistant Voice Preview Edition](/blog/ovos-ha-dream-team/voice_pe_config.png)
 
@@ -109,13 +109,13 @@ draft: false
 
 ## کنترل موجودیت‌های Home Assistant از OVOS
 
-‏[skill-homeassistant](https://github.com/OscillateLabsLLC/skill-homeassistant) که توسط جامعه نگهداری می‌شود، به OVOS کنترل مستقیم بر موجودیت‌های Home Assistant از طریق HA REST API می‌دهد. آن را روی دستگاه OVOS خود نصب کنید و می‌توانید بگویید «چراغ‌های اتاق نشیمن را روشن کن» یا «به Home Assistant بگو ترموستات را روی ۲۱ درجه تنظیم کند» — این کار وقتی کاملاً محلی است که OVOS از افزونه‌های گفتار محلی استفاده کند.
+‏[skill-homeassistant](https://github.com/OscillateLabsLLC/skill-homeassistant) که توسط جامعه نگهداری می‌شود، به OVOS کنترل مستقیم بر موجودیت‌های Home Assistant از طریق HA REST API می‌دهد. آن را روی دستگاه OVOS خود نصب کنید و می‌توانید بگویید «turn on the living room lights» یا «tell Home Assistant to set the thermostat to 21 degrees» — این کار وقتی کاملاً محلی است که OVOS از افزونه‌های گفتار محلی استفاده کند.
 
 -----
 
 ## نقاط ضعف کنونی
 
-پل‌های Wyoming و یکپارچه‌سازی HiveMind پخته‌ترین بخش‌های این مجموعه‌اند؛ مسیر استفاده از سرور پرسونا به‌عنوان عامل گفت‌وگویی تازه‌تر است و اگر می‌خواهید سقف توانایی ترکیب OVOS و HA را ببینید، ارزش امتحان کردن اول را دارد. گزارش اشکال‌ها و PR ها در تمام مخزن‌های پیوندشده در بالا خوش‌آمد است.
+پل‌های Wyoming و یکپارچه‌سازی HiveMind پخته‌ترین بخش‌های این مجموعه‌اند؛ مسیر استفاده از سرور پرسونا به‌عنوان عامل گفت‌وگویی کمتر پخته است و اگر می‌خواهید سقف توانایی ترکیب OVOS و HA را ببینید، ارزش امتحان کردن اول را دارد. گزارش اشکال‌ها و PR ها در تمام مخزن‌های پیوندشده در بالا خوش‌آمد است.
 
 ---
 

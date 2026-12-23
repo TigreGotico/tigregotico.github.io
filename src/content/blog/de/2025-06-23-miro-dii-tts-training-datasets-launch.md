@@ -22,7 +22,7 @@ Das Audio jedes Datensatzes ist vollständig synthetisch: Text gepaart mit synth
 
 ## Wie die Stimmidentität sprachübergreifend konsistent bleibt
 
-Wir trainieren nicht ein einziges mehrsprachiges Modell und hoffen, dass sich der Akzent von selbst regelt. Fast jedes Modell ist monolingual und darauf trainiert, wie ein Muttersprachler seiner Sprache zu klingen. Die geteilte Identität über die Modelle hinweg entsteht durch Voice Cloning: Jedes Miro- und jedes Dii-Modell wird aus derselben Ausgangsstimme geklont, bevor es an eine neue Sprache angepasst wird. Das Timbre und der Charakter der Stimme übertragen sich. Der Akzent nicht, und zwar absichtlich.
+Wir trainieren nicht ein einziges mehrsprachiges Modell und hoffen, dass sich der Akzent von selbst regelt. Fast jedes Modell ist monolingual und darauf trainiert, wie ein Muttersprachler seiner Sprache zu klingen. Die geteilte Identität über die Modelle hinweg entsteht durch Voice Cloning: Für jede Sprache erzeugen wir synthetische Sprachaufnahmen, konvertieren sie in die Stimme von Miro oder Dii und trainieren damit ein Modell. Das Timbre und der Charakter der Stimme übertragen sich. Der Akzent nicht, und zwar absichtlich.
 
 Das praktische Ergebnis: Ein Portugiesischsprecher, ein Niederländischsprecher und ein Baskischsprecher klingen alle unverkennbar wie dieselbe Person, jeder muttersprachlich.
 

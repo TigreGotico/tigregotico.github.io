@@ -41,14 +41,14 @@ Taaldetectie is beperkt tot de talen die in uw OVOS-configuratie zijn opgenomen.
 De modelgrootte van de taalclassificator van FasterWhisper is configureerbaar:
 
 ```json
-"listener": {
-    "audio_transformers": {
-        "ovos-audio-transformer-plugin-fasterwhisper": {
-            "model": "small"
-        }
+"audio_transformers": {
+    "ovos-audio-transformer-plugin-fasterwhisper": {
+        "model": "small"
     }
 }
 ```
+
+Deze vorm werkt vanaf ovos-dinkum-listener 0.10.1a1. Oudere versies, zoals 0.5.0, lezen het blok `audio_transformers` binnen `"listener"`.
 
 ## Tekstvertaling van talen
 

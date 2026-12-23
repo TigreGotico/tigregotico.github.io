@@ -41,14 +41,14 @@ draft: false
 حجم نموذج مصنِّف اللغة في FasterWhisper قابل للإعداد:
 
 ```json
-"listener": {
-    "audio_transformers": {
-        "ovos-audio-transformer-plugin-fasterwhisper": {
-            "model": "small"
-        }
+"audio_transformers": {
+    "ovos-audio-transformer-plugin-fasterwhisper": {
+        "model": "small"
     }
 }
 ```
+
+تعمل هذه الصيغة بدءًا من ovos-dinkum-listener 0.10.1a1. أما الإصدارات الأقدم، مثل 0.5.0، فتقرأ كتلة `audio_transformers` من داخل `"listener"`.
 
 ## ترجمة لغة النص
 

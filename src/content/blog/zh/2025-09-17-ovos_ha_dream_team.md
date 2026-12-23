@@ -30,7 +30,7 @@ Wyoming 协议是 HA 用于对接外部 ASR、TTS 和唤醒词服务的标准接
 * [Wyoming OVOS TTS](https://github.com/OpenVoiceOS/wyoming-ovos-tts)：让 Home Assistant 使用 OVOS 丰富多样的语音选项来朗读响应。
 * [Wyoming OVOS Wakeword](https://github.com/OpenVoiceOS/wyoming-ovos-wakeword)：集成自定义唤醒词，让你的 Home Assistant 配置仅在听到你所选择的触发短语时才响应。
 
-[OVOS Wyoming Docker](https://github.com/OpenVoiceOS/ovos-wyoming-docker) 项目提供了这些服务的 Dockerfile 和一个 compose 文件：用 `./build.sh` 构建镜像，在 `docker-compose.yml` 中保留你需要的服务，然后运行 `docker compose up`。
+[OVOS Wyoming Docker](https://github.com/OpenVoiceOS/ovos-wyoming-docker/tree/dev) 项目提供了这些服务的 Dockerfile 和一个 compose 文件。其 README 列出了各项服务及其启动命令。
 
 ### 来自公共资助语言项目的多语言 TTS
 
@@ -109,13 +109,13 @@ OVOS 设备在 Home Assistant 中也会显示为标准媒体播放器，因此�
 
 ## 从 OVOS 控制 Home Assistant 实体
 
-由社区维护的 [skill-homeassistant](https://github.com/OscillateLabsLLC/skill-homeassistant) 让 OVOS 能够通过 HA REST API 直接控制 Home Assistant 实体。将它安装到你的 OVOS 设备上，你就可以说"打开客厅的灯"或"告诉 Home Assistant 把恒温器设为 21 度"——当 OVOS 使用本地语音插件时，这一切完全在本地进行。
+由社区维护的 [skill-homeassistant](https://github.com/OscillateLabsLLC/skill-homeassistant) 让 OVOS 能够通过 HA REST API 直接控制 Home Assistant 实体。将它安装到你的 OVOS 设备上，你就可以说"turn on the living room lights"或"tell Home Assistant to set the thermostat to 21 degrees"——当 OVOS 使用本地语音插件时，这一切完全在本地进行。
 
 -----
 
 ## 尚不成熟的部分
 
-Wyoming 桥接和 HiveMind 集成是这里最成熟的部分；将 persona-server 用作对话代理的路径较新，如果你想看看 OVOS + HA 组合能达到的上限，值得优先尝试。欢迎在上文链接的各个仓库中提交 bug 报告和 PR。
+Wyoming 桥接和 HiveMind 集成是这里最成熟的部分；将 persona-server 用作对话代理的路径成熟度较低，如果你想看看 OVOS + HA 组合能达到的上限，值得优先尝试。欢迎在上文链接的各个仓库中提交 bug 报告和 PR。
 
 ---
 

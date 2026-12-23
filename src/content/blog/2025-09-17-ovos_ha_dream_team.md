@@ -29,7 +29,7 @@ The Wyoming protocol is HA's standard interface for external ASR, TTS, and wakew
 * [Wyoming OVOS TTS](https://github.com/OpenVoiceOS/wyoming-ovos-tts): Enable Home Assistant to speak responses using OVOS's diverse voice options.
 * [Wyoming OVOS Wakeword](https://github.com/OpenVoiceOS/wyoming-ovos-wakeword): Integrate custom wakewords, allowing your Home Assistant setup to respond only when it hears your chosen trigger phrase.
 
-The [OVOS Wyoming Docker](https://github.com/OpenVoiceOS/ovos-wyoming-docker) project has the Dockerfiles and a compose file for these services: build the images with `./build.sh`, keep the services you need in `docker-compose.yml`, then run `docker compose up`.
+The [OVOS Wyoming Docker](https://github.com/OpenVoiceOS/ovos-wyoming-docker/tree/dev) project has the Dockerfiles and a compose file for these services. Its README lists the services and the commands that start them.
 
 ### Multi-language TTS from publicly funded language projects
 
@@ -114,7 +114,7 @@ The community-maintained [skill-homeassistant](https://github.com/OscillateLabsL
 
 ## What's Rough
 
-The Wyoming bridges and HiveMind integration are the most mature pieces here. The persona-server-as-conversational-agent path is newer; try it first if you want to see the ceiling of what OVOS + HA can do together. Bug reports and PRs are welcome across the repos linked above.
+The Wyoming bridges and HiveMind integration are the most mature pieces here. The persona-server-as-conversational-agent path is less mature; try it first if you want to see the ceiling of what OVOS + HA can do together. Bug reports and PRs are welcome across the repos linked above.
 
 ---
 

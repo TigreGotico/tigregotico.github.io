@@ -40,14 +40,14 @@ Language detection is constrained to the languages listed in your OVOS config. C
 FasterWhisper's language classifier model size is configurable:
 
 ```json
-"listener": {
-    "audio_transformers": {
-        "ovos-audio-transformer-plugin-fasterwhisper": {
-            "model": "small"
-        }
+"audio_transformers": {
+    "ovos-audio-transformer-plugin-fasterwhisper": {
+        "model": "small"
     }
 }
 ```
+
+This form works from ovos-dinkum-listener 0.10.1a1. Older versions, such as 0.5.0, read the `audio_transformers` block from inside `"listener"`.
 
 ## Text Language Translation
 

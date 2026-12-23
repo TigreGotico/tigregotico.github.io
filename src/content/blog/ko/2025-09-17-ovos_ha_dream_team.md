@@ -30,7 +30,7 @@ Wyoming 프로토콜은 외부 ASR, TTS, 웨이크워드 서비스를 위한 HA�
 * [Wyoming OVOS TTS](https://github.com/OpenVoiceOS/wyoming-ovos-tts): Home Assistant가 OVOS의 다양한 음성 옵션을 사용하여 응답을 말할 수 있게 합니다.
 * [Wyoming OVOS Wakeword](https://github.com/OpenVoiceOS/wyoming-ovos-wakeword): 사용자 지정 웨이크워드를 통합하여, Home Assistant 설정이 선택한 트리거 문구를 들었을 때만 응답하도록 합니다.
 
-[OVOS Wyoming Docker](https://github.com/OpenVoiceOS/ovos-wyoming-docker) 프로젝트에는 이러한 서비스를 위한 Dockerfile과 compose 파일이 있습니다. `./build.sh`로 이미지를 빌드하고, `docker-compose.yml`에 필요한 서비스만 남긴 다음 `docker compose up`을 실행하세요.
+[OVOS Wyoming Docker](https://github.com/OpenVoiceOS/ovos-wyoming-docker/tree/dev) 프로젝트에는 이러한 서비스를 위한 Dockerfile과 compose 파일이 있습니다. README에 서비스 목록과 서비스를 시작하는 명령이 있습니다.
 
 ### 공적 자금 지원 언어 프로젝트의 다국어 TTS
 
@@ -109,13 +109,13 @@ OVOS 기기는 또한 Home Assistant에서 표준 미디어 플레이어로 표�
 
 ## OVOS에서 Home Assistant 엔티티 제어하기
 
-커뮤니티가 유지 관리하는 [skill-homeassistant](https://github.com/OscillateLabsLLC/skill-homeassistant)는 HA REST API를 통해 OVOS에 Home Assistant 엔티티에 대한 직접 제어 권한을 부여합니다. OVOS 기기에 설치하면 "거실 조명 켜줘" 또는 "Home Assistant에게 온도 조절기를 21도로 설정하라고 해"라고 말할 수 있습니다 — OVOS가 로컬 음성 플러그인을 사용하면 완전히 로컬로 작동합니다.
+커뮤니티가 유지 관리하는 [skill-homeassistant](https://github.com/OscillateLabsLLC/skill-homeassistant)는 HA REST API를 통해 OVOS에 Home Assistant 엔티티에 대한 직접 제어 권한을 부여합니다. OVOS 기기에 설치하면 "turn on the living room lights" 또는 "tell Home Assistant to set the thermostat to 21 degrees"라고 말할 수 있습니다 — OVOS가 로컬 음성 플러그인을 사용하면 완전히 로컬로 작동합니다.
 
 -----
 
 ## 아직 거친 부분
 
-여기서 Wyoming 브리지와 HiveMind 통합이 가장 성숙한 부분입니다. 대화형 에이전트로서의 persona-server 경로는 더 새로우며, OVOS와 HA가 함께 무엇까지 할 수 있는지 그 한계를 보고 싶다면 가장 먼저 시도해 볼 만합니다. 버그 리포트와 PR은 위에 링크된 저장소 전반에서 환영합니다.
+여기서 Wyoming 브리지와 HiveMind 통합이 가장 성숙한 부분입니다. 대화형 에이전트로서의 persona-server 경로는 덜 성숙했지만, OVOS와 HA가 함께 무엇까지 할 수 있는지 그 한계를 보고 싶다면 가장 먼저 시도해 볼 만합니다. 버그 리포트와 PR은 위에 링크된 저장소 전반에서 환영합니다.
 
 ---
 

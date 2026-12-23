@@ -41,14 +41,14 @@ OVOS 会在音频进入 ASR 转写步骤之前先识别出所说的语言，从�
 FasterWhisper 的语言分类器模型大小是可配置的：
 
 ```json
-"listener": {
-    "audio_transformers": {
-        "ovos-audio-transformer-plugin-fasterwhisper": {
-            "model": "small"
-        }
+"audio_transformers": {
+    "ovos-audio-transformer-plugin-fasterwhisper": {
+        "model": "small"
     }
 }
 ```
+
+这种写法从 ovos-dinkum-listener 0.10.1a1 起有效。更早的版本（例如 0.5.0）从 `"listener"` 内部读取 `audio_transformers` 块。
 
 ## 文本语言翻译
 

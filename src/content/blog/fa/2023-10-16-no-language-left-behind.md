@@ -41,14 +41,14 @@ draft: false
 اندازهٔ مدلِ طبقه‌بندی‌کنندهٔ زبانِ FasterWhisper قابل پیکربندی است:
 
 ```json
-"listener": {
-    "audio_transformers": {
-        "ovos-audio-transformer-plugin-fasterwhisper": {
-            "model": "small"
-        }
+"audio_transformers": {
+    "ovos-audio-transformer-plugin-fasterwhisper": {
+        "model": "small"
     }
 }
 ```
+
+این قالب در ovos-dinkum-listener از نسخهٔ 0.10.1a1 به بعد کار می‌کند. نسخه‌های قدیمی‌تر، مانند 0.5.0، بلوک `audio_transformers` را از درون `"listener"` می‌خوانند.
 
 ## ترجمهٔ زبانِ متن
 

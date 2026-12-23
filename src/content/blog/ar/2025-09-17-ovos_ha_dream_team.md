@@ -30,7 +30,7 @@ draft: false
 * [Wyoming OVOS TTS](https://github.com/OpenVoiceOS/wyoming-ovos-tts): تمكين Home Assistant من نطق الردود باستخدام خيارات الصوت المتنوعة في OVOS.
 * [Wyoming OVOS Wakeword](https://github.com/OpenVoiceOS/wyoming-ovos-wakeword): دمج كلمات تنبيه مخصصة، ما يتيح لإعداد Home Assistant الخاص بك الاستجابة فقط عندما يسمع عبارة التنبيه التي اخترتها.
 
-يوفر مشروع [OVOS Wyoming Docker](https://github.com/OpenVoiceOS/ovos-wyoming-docker) ملفات Dockerfile وملف compose لهذه الخدمات: ابنِ الصور باستخدام `./build.sh`، واحتفظ بالخدمات التي تحتاجها في `docker-compose.yml`، ثم شغّل `docker compose up`.
+يوفر مشروع [OVOS Wyoming Docker](https://github.com/OpenVoiceOS/ovos-wyoming-docker/tree/dev) ملفات Dockerfile وملف compose لهذه الخدمات. ويسرد ملف README فيه الخدمات والأوامر التي تشغّلها.
 
 ### TTS متعدد اللغات من مشاريع لغوية مموَّلة عامًا
 
@@ -109,13 +109,13 @@ draft: false
 
 ## التحكم في كيانات Home Assistant من OVOS
 
-تمنح [skill-homeassistant](https://github.com/OscillateLabsLLC/skill-homeassistant) التي يصونها المجتمع OVOS تحكمًا مباشرًا في كيانات Home Assistant عبر واجهة HA REST البرمجية. ثبّتها على جهاز OVOS الخاص بك ويمكنك أن تقول "أشعل أضواء غرفة المعيشة" أو "اطلب من Home Assistant ضبط منظّم الحرارة على 21 درجة" — ويكون ذلك محليًا بالكامل عندما يستخدم OVOS إضافات كلام محلية.
+تمنح [skill-homeassistant](https://github.com/OscillateLabsLLC/skill-homeassistant) التي يصونها المجتمع OVOS تحكمًا مباشرًا في كيانات Home Assistant عبر واجهة HA REST البرمجية. ثبّتها على جهاز OVOS الخاص بك ويمكنك أن تقول "turn on the living room lights" أو "tell Home Assistant to set the thermostat to 21 degrees" — ويكون ذلك محليًا بالكامل عندما يستخدم OVOS إضافات كلام محلية.
 
 -----
 
 ## ما هو غير ناضج بعد
 
-جسور Wyoming وتكامل HiveMind هما أنضج الأجزاء هنا؛ أما مسار ovos-persona-server كوكيل محادثة فهو أحدث عهدًا، ويستحق أن تجرّبه أولًا إن أردت رؤية سقف ما يمكن أن يفعله OVOS و Home Assistant معًا. تقارير الأخطاء وطلبات السحب مرحّب بها عبر المستودعات المرتبطة أعلاه.
+جسور Wyoming وتكامل HiveMind هما أنضج الأجزاء هنا؛ أما مسار ovos-persona-server كوكيل محادثة فهو أقل نضجًا، ويستحق أن تجرّبه أولًا إن أردت رؤية سقف ما يمكن أن يفعله OVOS و Home Assistant معًا. تقارير الأخطاء وطلبات السحب مرحّب بها عبر المستودعات المرتبطة أعلاه.
 
 ---
 

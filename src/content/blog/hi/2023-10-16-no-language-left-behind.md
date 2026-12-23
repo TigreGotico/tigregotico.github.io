@@ -41,14 +41,14 @@ OVOS ऑडियो में बोली जाने वाली भाष�
 FasterWhisper के भाषा वर्गीकरणकर्ता मॉडल का आकार कॉन्फ़िगर करने योग्य है:
 
 ```json
-"listener": {
-    "audio_transformers": {
-        "ovos-audio-transformer-plugin-fasterwhisper": {
-            "model": "small"
-        }
+"audio_transformers": {
+    "ovos-audio-transformer-plugin-fasterwhisper": {
+        "model": "small"
     }
 }
 ```
+
+यह रूप ovos-dinkum-listener 0.10.1a1 और उसके बाद के संस्करणों में काम करता है। पुराने संस्करण, जैसे 0.5.0, `audio_transformers` ब्लॉक को `"listener"` के अंदर से पढ़ते हैं।
 
 ## टेक्स्ट भाषा अनुवाद
 

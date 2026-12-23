@@ -39,8 +39,8 @@ recentes.
 Não treinamos um único modelo multilingue na esperança de que o sotaque se resolva
 sozinho. Quase todos os modelos são monolingues, treinados para soar como um falante
 nativo da sua língua. A identidade partilhada entre modelos vem da clonagem de voz:
-cada modelo Miro e cada modelo Dii é clonado a partir da mesma voz de origem antes
-de ser adaptado a uma nova língua. O timbre e o carácter da voz transferem-se. O
+para cada língua, sintetizamos fala, convertemo-la para a voz do Miro ou da Dii e
+treinamos um modelo com ela. O timbre e o carácter da voz transferem-se. O
 sotaque não, deliberadamente.
 
 O resultado prático é que um falante de português, um falante de neerlandês e um

@@ -22,7 +22,7 @@ El audio de cada dataset es totalmente sintético: texto emparejado con voz sint
 
 ## Cómo la identidad de la voz se mantiene consistente entre idiomas
 
-No entrenamos un único modelo multilingüe con la esperanza de que el acento se resuelva solo. Casi todos los modelos son monolingües, entrenados para sonar como un hablante nativo de su idioma. La identidad compartida entre modelos proviene de la clonación de voz: cada modelo Miro y cada modelo Dii se clona a partir de la misma voz de origen antes de ser adaptado a un nuevo idioma. El timbre y el carácter de la voz se transfieren. El acento no, deliberadamente.
+No entrenamos un único modelo multilingüe con la esperanza de que el acento se resuelva solo. Casi todos los modelos son monolingües, entrenados para sonar como un hablante nativo de su idioma. La identidad compartida entre modelos proviene de la clonación de voz: para cada idioma, sintetizamos habla, la convertimos a la voz de Miro o de Dii y entrenamos un modelo con ella. El timbre y el carácter de la voz se transfieren. El acento no, deliberadamente.
 
 El resultado práctico es que un hablante de portugués, un hablante de neerlandés y un hablante de euskera suenan de forma inequívoca a la misma persona, cada uno hablando de forma nativa.
 

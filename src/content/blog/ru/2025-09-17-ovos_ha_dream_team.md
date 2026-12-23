@@ -30,7 +30,7 @@ Home Assistant отвечает за автоматизацию; OVOS отвеч
 * [Wyoming OVOS TTS](https://github.com/OpenVoiceOS/wyoming-ovos-tts): позволяет Home Assistant озвучивать ответы, используя разнообразные голосовые варианты OVOS.
 * [Wyoming OVOS Wakeword](https://github.com/OpenVoiceOS/wyoming-ovos-wakeword): интегрирует пользовательские слова активации, позволяя вашей установке Home Assistant реагировать только когда она слышит выбранную вами триггерную фразу.
 
-В проекте [OVOS Wyoming Docker](https://github.com/OpenVoiceOS/ovos-wyoming-docker) есть файлы Dockerfile и compose-файл для этих сервисов: соберите образы командой `./build.sh`, оставьте в `docker-compose.yml` нужные сервисы и выполните `docker compose up`.
+В проекте [OVOS Wyoming Docker](https://github.com/OpenVoiceOS/ovos-wyoming-docker/tree/dev) есть файлы Dockerfile и compose-файл для этих сервисов. В его README перечислены сервисы и команды для их запуска.
 
 ### Многоязычный TTS из публично финансируемых языковых проектов
 
@@ -109,13 +109,13 @@ HiveMind также позволяет вашим устройствам OVOS в
 
 ## Управление сущностями Home Assistant из OVOS
 
-Поддерживаемый сообществом [skill-homeassistant](https://github.com/OscillateLabsLLC/skill-homeassistant) даёт OVOS прямое управление сущностями Home Assistant через REST API HA. Установите его на ваше устройство OVOS, и вы сможете сказать «включи свет в гостиной» или «скажи Home Assistant установить термостат на 21 градус» — полностью локально, если OVOS использует локальные речевые плагины.
+Поддерживаемый сообществом [skill-homeassistant](https://github.com/OscillateLabsLLC/skill-homeassistant) даёт OVOS прямое управление сущностями Home Assistant через REST API HA. Установите его на ваше устройство OVOS, и вы сможете сказать «turn on the living room lights» или «tell Home Assistant to set the thermostat to 21 degrees» — полностью локально, если OVOS использует локальные речевые плагины.
 
 -----
 
 ## Что пока сыровато
 
-Мосты Wyoming и интеграция HiveMind — самые зрелые части этой связки; путь с persona-server в роли разговорного агента новее, и его стоит опробовать в первую очередь, если хотите увидеть потолок возможностей связки OVOS + HA. Сообщения об ошибках и PR приветствуются во всех репозиториях, указанных выше.
+Мосты Wyoming и интеграция HiveMind — самые зрелые части этой связки; путь с persona-server в роли разговорного агента менее зрелый, и его стоит опробовать в первую очередь, если хотите увидеть потолок возможностей связки OVOS + HA. Сообщения об ошибках и PR приветствуются во всех репозиториях, указанных выше.
 
 ---
 

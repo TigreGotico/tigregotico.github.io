@@ -21,7 +21,7 @@ The audio of every dataset is fully synthetic: text paired with synthesised spee
 
 ## How the voice identity stays consistent across languages
 
-We do not train one multilingual model and hope the accent sorts itself out. Almost every model is monolingual, trained to sound like a native speaker of its language. The shared identity across models comes from voice cloning: each Miro and each Dii model is cloned from the same source voice before being adapted to a new language. The timbre and character of the voice transfer. The accent does not, deliberately.
+We do not train one multilingual model and hope the accent sorts itself out. Almost every model is monolingual, trained to sound like a native speaker of its language. The shared identity across models comes from voice cloning: for each language, we synthesise speech, convert it to the Miro or Dii voice, and train a model on it. The timbre and character of the voice transfer. The accent does not, deliberately.
 
 The practical result is that a Portuguese speaker, a Dutch speaker, and a Basque speaker all sound unmistakably like the same person, each speaking natively.
 

@@ -41,14 +41,14 @@ A deteção de língua está limitada às línguas listadas na sua configuraçã
 O tamanho do modelo classificador de língua do FasterWhisper é configurável:
 
 ```json
-"listener": {
-    "audio_transformers": {
-        "ovos-audio-transformer-plugin-fasterwhisper": {
-            "model": "small"
-        }
+"audio_transformers": {
+    "ovos-audio-transformer-plugin-fasterwhisper": {
+        "model": "small"
     }
 }
 ```
+
+Esta forma funciona a partir do ovos-dinkum-listener 0.10.1a1. As versões mais antigas, como a 0.5.0, leem o bloco `audio_transformers` dentro de `"listener"`.
 
 ## Tradução de Língua de Texto
 

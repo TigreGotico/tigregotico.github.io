@@ -30,7 +30,7 @@ O protocolo Wyoming é a interface padrão do HA para serviços externos de ASR,
 * [Wyoming OVOS TTS](https://github.com/OpenVoiceOS/wyoming-ovos-tts): Permite ao Home Assistant falar as respostas usando as diversas opções de voz do OVOS.
 * [Wyoming OVOS Wakeword](https://github.com/OpenVoiceOS/wyoming-ovos-wakeword): Integra palavras de ativação personalizadas, permitindo que o seu Home Assistant responda apenas quando ouve a frase de ativação que escolheu.
 
-O projeto [OVOS Wyoming Docker](https://github.com/OpenVoiceOS/ovos-wyoming-docker) tem os Dockerfiles e um ficheiro compose para estes serviços: construa as imagens com `./build.sh`, mantenha em `docker-compose.yml` os serviços de que precisa e depois execute `docker compose up`.
+O projeto [OVOS Wyoming Docker](https://github.com/OpenVoiceOS/ovos-wyoming-docker/tree/dev) tem os Dockerfiles e um ficheiro compose para estes serviços. O README do projeto lista os serviços e os comandos que os iniciam.
 
 ### TTS multilingue de projetos linguísticos financiados publicamente
 
@@ -109,13 +109,13 @@ Os dispositivos OVOS aparecem também como leitores de multimédia normais no Ho
 
 ## Controlar Entidades do Home Assistant a partir do OVOS
 
-A skill [skill-homeassistant](https://github.com/OscillateLabsLLC/skill-homeassistant), mantida pela comunidade, dá ao OVOS controlo direto sobre as entidades do Home Assistant através da API REST do HA. Instale-a no seu dispositivo OVOS e poderá dizer "acende as luzes da sala" ou "diz ao Home Assistant para colocar o termóstato a 21 graus". É totalmente local quando o OVOS usa plugins de fala locais.
+A skill [skill-homeassistant](https://github.com/OscillateLabsLLC/skill-homeassistant), mantida pela comunidade, dá ao OVOS controlo direto sobre as entidades do Home Assistant através da API REST do HA. Instale-a no seu dispositivo OVOS e poderá dizer "turn on the living room lights" ou "tell Home Assistant to set the thermostat to 21 degrees". É totalmente local quando o OVOS usa plugins de fala locais.
 
 -----
 
 ## O Que Ainda Está Pouco Polido
 
-As pontes Wyoming e a integração HiveMind são as peças mais maduras aqui. O percurso do persona-server como agente conversacional é mais recente; vale a pena experimentá-lo primeiro se quiser ver o teto do que o OVOS e o HA conseguem fazer juntos. Relatórios de bugs e PRs são bem-vindos em todos os repositórios ligados acima.
+As pontes Wyoming e a integração HiveMind são as peças mais maduras aqui. O percurso do persona-server como agente conversacional é menos maduro; vale a pena experimentá-lo primeiro se quiser ver o teto do que o OVOS e o HA conseguem fazer juntos. Relatórios de bugs e PRs são bem-vindos em todos os repositórios ligados acima.
 
 ---
 

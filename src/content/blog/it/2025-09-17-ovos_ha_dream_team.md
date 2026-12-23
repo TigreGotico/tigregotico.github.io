@@ -30,7 +30,7 @@ Il protocollo Wyoming è l'interfaccia standard di HA per i servizi esterni di A
 * [Wyoming OVOS TTS](https://github.com/OpenVoiceOS/wyoming-ovos-tts): Consente a Home Assistant di pronunciare le risposte utilizzando le diverse opzioni vocali di OVOS.
 * [Wyoming OVOS Wakeword](https://github.com/OpenVoiceOS/wyoming-ovos-wakeword): Integra parole di attivazione personalizzate, permettendo al tuo Home Assistant di rispondere solo quando sente la frase di attivazione che hai scelto.
 
-Il progetto [OVOS Wyoming Docker](https://github.com/OpenVoiceOS/ovos-wyoming-docker) contiene i Dockerfile e un file compose per questi servizi: crea le immagini con `./build.sh`, lascia in `docker-compose.yml` i servizi che ti servono, poi esegui `docker compose up`.
+Il progetto [OVOS Wyoming Docker](https://github.com/OpenVoiceOS/ovos-wyoming-docker/tree/dev) contiene i Dockerfile e un file compose per questi servizi. Il suo README elenca i servizi e i comandi che li avviano.
 
 ### TTS multilingue da progetti linguistici a finanziamento pubblico
 
@@ -109,13 +109,13 @@ I dispositivi OVOS compaiono anche come normali lettori multimediali in Home Ass
 
 ## Controllare le entità di Home Assistant da OVOS
 
-La skill [skill-homeassistant](https://github.com/OscillateLabsLLC/skill-homeassistant), mantenuta dalla comunità, dà a OVOS il controllo diretto sulle entità di Home Assistant tramite l'API REST di HA. Installala sul tuo dispositivo OVOS e potrai dire "accendi le luci del soggiorno" o "di' a Home Assistant di impostare il termostato a 21 gradi". Tutto resta in locale quando OVOS usa plugin vocali locali.
+La skill [skill-homeassistant](https://github.com/OscillateLabsLLC/skill-homeassistant), mantenuta dalla comunità, dà a OVOS il controllo diretto sulle entità di Home Assistant tramite l'API REST di HA. Installala sul tuo dispositivo OVOS e potrai dire "chiedi a Home Assistant di accendere le luci del soggiorno" o "di' a Home Assistant di impostare il termostato a 21 gradi". Tutto resta in locale quando OVOS usa plugin vocali locali.
 
 -----
 
 ## Cosa è ancora acerbo
 
-I ponti Wyoming e l'integrazione HiveMind sono i pezzi più maturi qui; il percorso persona-server-come-agente-conversazionale è più recente e vale la pena provarlo per primo se vuoi vedere il limite di ciò che OVOS + HA possono fare insieme. Segnalazioni di bug e PR sono benvenute in tutti i repository collegati sopra.
+I ponti Wyoming e l'integrazione HiveMind sono i pezzi più maturi qui; il percorso persona-server-come-agente-conversazionale è meno maturo e vale la pena provarlo per primo se vuoi vedere il limite di ciò che OVOS + HA possono fare insieme. Segnalazioni di bug e PR sono benvenute in tutti i repository collegati sopra.
 
 ---
 

@@ -22,7 +22,7 @@ De audio van elke dataset is volledig synthetisch: tekst gekoppeld aan gesynthet
 
 ## Hoe de stemidentiteit consistent blijft tussen talen
 
-We trainen geen enkel meertalig model in de hoop dat het accent zichzelf oplost. Bijna elk model is monolingueel en getraind om te klinken als een moedertaalspreker van zijn taal. De gedeelde identiteit tussen modellen komt van voice cloning: elk Miro- en elk Dii-model wordt gekloond van dezelfde bronstem voordat het aan een nieuwe taal wordt aangepast. Het timbre en het karakter van de stem dragen over. Het accent niet, met opzet.
+We trainen niet één meertalig model in de hoop dat het accent vanzelf goed komt. Bijna elk model is monolingueel en getraind om te klinken als een moedertaalspreker van zijn taal. De gedeelde identiteit tussen modellen komt van voice cloning: voor elke taal synthetiseren we spraak, zetten we die om naar de stem van Miro of Dii en trainen we er een model op. Het timbre en het karakter van de stem worden overgedragen. Het accent niet, met opzet.
 
 Het praktische resultaat is dat een Portugeessprekende, een Nederlandssprekende en een Basksprekende allemaal onmiskenbaar naar dezelfde persoon klinken, elk native sprekend.
 
