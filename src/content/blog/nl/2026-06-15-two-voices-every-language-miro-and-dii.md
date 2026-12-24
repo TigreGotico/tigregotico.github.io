@@ -42,7 +42,7 @@ Het aanbod dat het hart van de samenwerking vormt: voor elke taal die iemand aan
 
 We bedoelen elke taal, niet alleen die met de meeste sprekers. Bedreigde en minderheidstalen, de talen die reguliere TTS negeert omdat de markt klein is, zijn precies wat we willen bereiken: gemeenschappen die nog nooit een synthetische stem van zichzelf hebben gehad.
 
-Op het moment van schrijven telt de [phoonnx TTS models collection](https://huggingface.co/collections/TigreGotico/phoonnx-tts-models) op Hugging Face 13 talen met minstens één uitgebrachte stem. Acht daarvan, Baskisch, Arabisch, Europees Portugees, Asturisch, Aragonees, Fries, Occitaans en Colombiaans Spaans, hebben al zowel Miro als Dii beschikbaar.
+De [collectie met Miro- en Dii-stemmen](https://huggingface.co/collections/OpenVoiceOS/openvoiceos-voices-miro-and-dii-6ad8add7662347de035cda5f) op Hugging Face bevat de stemmen die al zijn uitgebracht. Baskisch, Arabisch, Europees Portugees, Asturisch, Aragonees, Fries, Occitaans en Colombiaans Spaans horen bij de talen die zowel Miro als Dii hebben.
 
 ## Open en zelf-gehost
 
