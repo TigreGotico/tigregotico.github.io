@@ -1,6 +1,6 @@
 ---
 title: "The Phoonnx Voice Catalogue: 1,744 ONNX Speech Models in One Place"
-description: "The OpenVoiceOS-Model-Exports organisation on Hugging Face holds 1,744 text-to-speech models in ONNX format. 1,156 of them are Meta MMS voices, with 1,108 different language codes. The other 588 come from 32 name prefixes, and 422 of those are VITS. This post explains how the catalogue is organised and what you can do with it."
+description: "The OpenVoiceOS-Model-Exports organisation on Hugging Face holds 1,744 text-to-speech models in ONNX format. 1,156 of them have the mms tag, and nearly all of these are MMS voices of Meta, with 1,108 different language codes. The other 588 have 32 name prefixes, and 422 of them start with vits. This post explains how the catalogue is organised and what you can do with it."
 date: 2026-12-03
 updated: 2026-12-24
 authors: ["Casimiro Ferreira", "Claude"]
@@ -17,7 +17,7 @@ draft: true
 
 A text-to-speech engine is only useful if it has a voice for your language. Most open voices come as separate downloads in separate formats, and each one needs its own runtime. A person who wants to add speech to a device must find the model, find the right code for it, and check that the code runs offline.
 
-The [OpenVoiceOS-Model-Exports](https://huggingface.co/OpenVoiceOS-Model-Exports) organisation on Hugging Face solves the first part of this problem. It holds models that other people trained, converted to formats that run on small devices. Its text-to-speech models are in ONNX, and almost all of them are packaged for the [phoonnx](https://github.com/TigreGotico/phoonnx) library, which loads them through one interface. This post counts these models and explains how they are organised.
+The [OpenVoiceOS-Model-Exports](https://huggingface.co/OpenVoiceOS-Model-Exports) organisation on Hugging Face solves the first part of this problem. It holds models that other people trained, converted to other formats. Almost all of its text-to-speech models are in ONNX, and most of these are packaged for the [phoonnx](https://github.com/TigreGotico/phoonnx) library, which loads them through one interface. This post counts these models and explains how they are organised.
 
 ### Why one catalogue
 
@@ -37,9 +37,9 @@ The organisation also holds speech recognition, translation and other models. We
 | ONNX models with the `mms` tag | 1,156 | Models whose tag list contains `mms` |
 | ONNX models without the `mms` tag | 588 | 1,744 minus 1,156 |
 
-The five text-to-speech models without the `onnx` tag are GGUF files, and this post does not count them. Of the 1,744 models, 1,735 name phoonnx as their library. The other nine are eight Galician voices of Proxecto Nós and one Catalan model.
+The five text-to-speech models without the `onnx` tag are GGUF files, and the rest of this post does not count them. Of the 1,744 models, 1,735 name phoonnx as their library. The other nine are eight Galician voices of Proxecto Nós and one Catalan model.
 
-This Python script repeats the count. It needs no extra package:
+This Python script repeats the main counts and the prefix table. It needs no extra package:
 
 ```python
 import json
@@ -64,13 +64,13 @@ print(Counter(m["id"].split("/")[1].split("-")[0] for m in others).most_common(8
 
 ### The MMS voices
 
-The `mms` tag marks voices that come from the Massively Multilingual Speech project of Meta. These are 1,156 repositories, which is 66% of the ONNX voices. Their licence tags show that 1,151 of them are `cc-by-nc-4.0`, which forbids commercial use. Check the licence of a voice before you ship it in a product. The licence tag is on each model page.
+The `mms` tag marks voices of the Massively Multilingual Speech project of Meta, and voices that other people made from them. These are 1,156 repositories, which is 66% of the ONNX models. The model cards name Meta as the author of 1,143 of them, and three other authors for the other 13. Their licence tags show that 1,151 are `cc-by-nc-4.0`, which forbids commercial use.
 
-The MMS voices matter because of their reach. Their language tags hold 1,108 different codes, and 1,007 of these codes are on no other ONNX voice in the catalogue. A device that must say something in a small language can often do it with one of these voices, offline.
+The MMS voices matter because of their reach. Their language tags hold 1,108 different codes, and 1,007 of these codes are on no other ONNX voice in the catalogue. A device that must say something in a small language can often do it with one of these voices. It downloads the voice once, and then it runs offline.
 
 ### The other 588 models
 
-The remaining models come from many model families. We grouped them by the prefix of the repository name, for example `vits-` or `glowtts-`. This is a count of names, so it shows how the repositories are labelled and not how good the voices are. Ten of them are vocoders, which turn the output of another model into sound and do not speak alone.
+The remaining models come from many model families. We grouped them by the prefix of the repository name, for example `vits-` or `glowtts-`. This is a count of names, so it shows how the repositories are labelled and not how good the voices are. Twelve of them do not speak alone. They are ten vocoders and two audio codecs, which turn the output of another model into sound.
 
 <picture>
   <source srcset="/blog/phoonnx-catalogue/architectures-dark.svg" media="(prefers-color-scheme: dark)">
@@ -88,13 +88,13 @@ The remaining models come from many model families. We grouped them by the prefi
 | pockettts | 8 |
 | 25 further prefixes | 50 |
 
-VITS is the largest group. The `proxectonos-` repositories are the Galician voices of Proxecto Nós, which are VITS models too. The long tail holds a few repositories for each prefix.
+VITS is the largest group. The eight `proxectonos-` repositories are Galician voices of Proxecto Nós. The same eight model files are also in the `vits-` group, so the table counts these voices twice. The long tail holds a few repositories for each prefix.
 
-The Miro and Dii voices described in [Two Voices, Every Language](/blog/2026-06-15-two-voices-every-language-miro-and-dii) are not in these counts. They have [a collection of their own](https://huggingface.co/collections/OpenVoiceOS/openvoiceos-voices-miro-and-dii-6ad8add7662347de035cda5f).
+The Miro and Dii voices described in [Two Voices, Every Language](/blog/2026-06-15-two-voices-every-language-miro-and-dii) are not in the ONNX counts. They have [a collection of their own](https://huggingface.co/collections/OpenVoiceOS/openvoiceos-voices-miro-and-dii-6ad8add7662347de035cda5f).
 
 ### Languages
 
-Each model carries its language as a tag. For the 588 models without the `mms` tag, the languages with the most tagged repositories are:
+Most models carry their language as a tag. For the 588 models without the `mms` tag, the languages with the most tagged repositories are:
 
 | Language tag | Repositories |
 | :--- | ---: |
@@ -111,14 +111,24 @@ A repository can carry more than one language tag, and some tags are dialect or 
 
 ### What it is for
 
-- **A voice assistant that runs without a network.** OpenVoiceOS and Home Assistant users can pick a voice from the catalogue and keep all speech on the device.
+- **A voice assistant that runs without a network.** OpenVoiceOS can use these voices through the phoonnx plugin. Home Assistant can use them through a [Wyoming bridge](https://openvoiceos.github.io/beta-technical-manual/wyoming-bridges/) that runs in your own network.
 - **A fallback for small languages.** The MMS voices give a first voice where none exists. A community can later train a better one and add it next to it.
 - **A test bed.** One loader covers many model families, so one test suite can try voices from many of them.
 
+### Licences
+
+Each model keeps the licence of its source. Of the 1,744 models, 1,177 have a licence tag that forbids commercial use, and 26 of these are not `mms` voices. Another 73 have the tag `other`, and nine have no licence tag.
+
+The tag alone is not enough for a product. For example, three exports of the English voice Ryan have the tag `mit`, but their Piper model cards give CC BY-NC-SA 4.0 as the licence of the training data. Read the card of the source model and the licence of its data before you ship a voice.
+
 ### Limits
 
-This post counts repositories. It makes no claim about the audio quality of any voice or about how well a voice reads text. A repository can exist and still sound poor, and the licence differs from voice to voice. Test a voice with your own text before you rely on it.
+This post counts repositories. It makes no claim about the audio quality of any voice or about how well a voice reads text. A repository can exist and still sound poor, and some models are too large for a small device: the Orpheus repository holds 13.3 GB. Test a voice with your own text before you rely on it.
 
 ### Try it
 
-Browse the catalogue at [huggingface.co/OpenVoiceOS-Model-Exports](https://huggingface.co/OpenVoiceOS-Model-Exports) and install the library from [github.com/TigreGotico/phoonnx](https://github.com/TigreGotico/phoonnx). The count above changes as voices are added, so run the script again to get the current number.
+Browse the catalogue at [huggingface.co/OpenVoiceOS-Model-Exports](https://huggingface.co/OpenVoiceOS-Model-Exports). To see the voices of one language, add its code to the filter, for example [`language=fo`](https://huggingface.co/models?author=OpenVoiceOS-Model-Exports&pipeline_tag=text-to-speech&language=fo) for Faroese.
+
+Install the library with `pip install --pre phoonnx`. The voice index of the stable release 1.3.3 does not list this organisation, and the index of the pre-release 15.0.1a2 does. The [phoonnx repository](https://github.com/TigreGotico/phoonnx) has the documentation.
+
+The counts change as voices are added, so run the script again to get the current numbers.
