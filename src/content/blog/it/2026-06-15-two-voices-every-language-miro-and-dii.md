@@ -42,7 +42,7 @@ Ecco l'offerta concreta, ed è il cuore della collaborazione: **per ogni lingua 
 
 E intendiamo *ogni* lingua, non solo quelle comode e commercialmente ovvie. Le voci che mancano al mondo raramente sono quelle con cento milioni di parlanti — sono le **lingue in via di estinzione e minoritarie** che il TTS mainstream ignora silenziosamente perché il mercato è troppo piccolo per valerne la pena. Sono esattamente quelle le lingue che vogliamo raggiungere: comunità che non hanno mai avuto una voce sintetica di alta qualità da poter chiamare propria, e che non hanno alcun motivo di aspettarsi che un fornitore della Silicon Valley la fornisca mai.
 
-Questa non è una promessa per dopo. Al momento in cui scriviamo, la [**collezione di modelli TTS phoonnx**](https://huggingface.co/collections/TigreGotico/phoonnx-tts-models) su Hugging Face elenca 13 lingue con almeno una voce pubblicata, e 8 di queste — basco, arabo, portoghese europeo, **asturiano**, **aragonese**, **frisone**, occitano e spagnolo colombiano — hanno già sia Miro sia Dii disponibili.
+Questa non è una promessa per dopo. La [**collezione delle voci Miro e Dii**](https://huggingface.co/collections/OpenVoiceOS/openvoiceos-voices-miro-and-dii-6ad8add7662347de035cda5f) su Hugging Face elenca le voci già pubblicate. Basco, arabo, portoghese europeo, **asturiano**, **aragonese**, **frisone**, occitano e spagnolo colombiano sono tra le lingue che hanno sia Miro sia Dii.
 
 ## Aperto e auto-ospitato
 

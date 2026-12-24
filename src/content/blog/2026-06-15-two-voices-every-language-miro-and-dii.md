@@ -40,7 +40,7 @@ The offer at the heart of the partnership: for every language someone requests, 
 
 We mean every language, not only the ones with the largest speaker counts. Endangered and minority languages, the ones mainstream TTS ignores because the market is small, are exactly what we want to reach: communities who have never had a synthetic voice of their own.
 
-As of this writing, the [phoonnx TTS models collection](https://huggingface.co/collections/TigreGotico/phoonnx-tts-models) on Hugging Face lists 13 languages with at least one shipped voice. Eight of those, Basque, Arabic, European Portuguese, Asturian, Aragonese, Frisian, Occitan, and Colombian Spanish, already have both Miro and Dii available.
+The [Miro and Dii voice collection](https://huggingface.co/collections/OpenVoiceOS/openvoiceos-voices-miro-and-dii-6ad8add7662347de035cda5f) on Hugging Face lists the voices that are already out. Basque, Arabic, European Portuguese, Asturian, Aragonese, Frisian, Occitan, and Colombian Spanish are among the languages that have both Miro and Dii.
 
 ## Open and self-hosted
 

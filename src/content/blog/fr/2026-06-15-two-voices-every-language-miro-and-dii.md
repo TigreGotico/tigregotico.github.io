@@ -42,7 +42,7 @@ L'offre au cœur du partenariat : pour chaque langue que quelqu'un demande, nous
 
 Nous voulons dire toutes les langues, pas seulement celles qui comptent le plus grand nombre de locuteurs. Les langues menacées et minoritaires, celles que le TTS grand public ignore parce que le marché est petit, sont exactement ce que nous voulons atteindre : des communautés qui n'ont jamais eu de voix synthétique à elles.
 
-Au moment d'écrire ces lignes, la [collection de modèles TTS phoonnx](https://huggingface.co/collections/TigreGotico/phoonnx-tts-models) sur Hugging Face recense 13 langues avec au moins une voix publiée. Huit d'entre elles, le basque, l'arabe, le portugais européen, l'asturien, l'aragonais, le frison, l'occitan et l'espagnol colombien, disposent déjà à la fois de Miro et de Dii.
+La [collection des voix Miro et Dii](https://huggingface.co/collections/OpenVoiceOS/openvoiceos-voices-miro-and-dii-6ad8add7662347de035cda5f) sur Hugging Face recense les voix déjà publiées. Le basque, l'arabe, le portugais européen, l'asturien, l'aragonais, le frison, l'occitan et l'espagnol colombien font partie des langues qui disposent à la fois de Miro et de Dii.
 
 ## Ouvert et auto-hébergé
 
