@@ -85,8 +85,8 @@ meest invloedrijke zijn **Plutchiks Wiel van Emoties** (1980) en, daarop gebouwd
 **Cambria's Zandloper van Emoties** (2012), het model achter SenticNet.
 
 Plutchiks wiel is een prachtig voorwerp. Het is gevormd als een kleurenwiel, en het
-draagt de centrale gedachte van het kleurenwiel over: emoties komen in ** tegenovergestelde
-paren**. Vreugde staat tegenover verdriet. Vertrouwen staat tegenover afkeer. En woede
+draagt de centrale gedachte van het kleurenwiel over: emoties komen in <strong> tegenovergestelde
+paren</strong>. Vreugde staat tegenover verdriet. Vertrouwen staat tegenover afkeer. En woede
 staat tegenover angst.
 
 Dat laatste is het probleem, en als je het eenmaal ziet, kun je het niet meer

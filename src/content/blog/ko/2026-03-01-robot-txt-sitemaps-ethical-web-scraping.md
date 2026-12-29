@@ -25,7 +25,7 @@ draft: true
 2. **데이터는 어디에 있는가?** sitemap은 무엇을 드러내는가?
 3. **사이트는 어떻게 구성되어 있는가?** 링크 토폴로지는 어떤 모습인가?
 
-바로 이것이 **[sitemapper](https://github.com/TigreGotico/sitemapper)**가 하는 일입니다.
+바로 이것이 <strong>[sitemapper](https://github.com/TigreGotico/sitemapper)</strong>가 하는 일입니다.
 
 ## 수동적 발견: robots.txt + sitemap
 
@@ -78,7 +78,7 @@ print(graph.summary())
 
 ## 동일한 회복력 있는 전송 계층 위에 구축
 
-정찰 자체가 봇 차단 벽에 막힌다면 사이트 정찰은 무의미합니다. sitemapper의 모든 HTTP는 [`unblock_requests`](https://github.com/TigreGotico/unblock_requests), 즉 저희 **[안티봇 전송 계층 글](/ko/blog/2026-03-15-beating-bot-walls-with-drop-in-requests-sessions)**에서 다룬 TLS 위장 전송 계층을 거칩니다. 따라서 Cloudflare로 보호되는 사이트에서도 robots.txt와 sitemap이 되돌아옵니다. FlareSolverr 인스턴스나 Wayback Machine 대체 수단은 환경 변수(`SITEMAPPER_FLARESOLVERR_URL`, `SITEMAPPER_WAYBACK_FALLBACK=1`)나 `Sitemapper` 클래스를 통해 활성화할 수 있습니다.
+정찰 자체가 봇 차단 벽에 막힌다면 사이트 정찰은 무의미합니다. sitemapper의 모든 HTTP는 [`unblock_requests`](https://github.com/TigreGotico/unblock_requests), 즉 저희 <strong>[안티봇 전송 계층 글](/ko/blog/2026-03-15-beating-bot-walls-with-drop-in-requests-sessions)</strong>에서 다룬 TLS 위장 전송 계층을 거칩니다. 따라서 Cloudflare로 보호되는 사이트에서도 robots.txt와 sitemap이 되돌아옵니다. FlareSolverr 인스턴스나 Wayback Machine 대체 수단은 환경 변수(`SITEMAPPER_FLARESOLVERR_URL`, `SITEMAPPER_WAYBACK_FALLBACK=1`)나 `Sitemapper` 클래스를 통해 활성화할 수 있습니다.
 
 ## 이것이 중요한 이유
 

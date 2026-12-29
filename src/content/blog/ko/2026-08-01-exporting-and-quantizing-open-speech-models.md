@@ -28,7 +28,7 @@ PyTorch나 NeMo 체크포인트는 특정한 Python 환경을 필요로 합니�
 
 - **[ONNX](https://onnxruntime.ai/)**(Open Neural Network Exchange)는 다양한 런타임이 CPU나 GPU에서, Linux·Windows·macOS 또는 임베디드 보드에서 실행할 수 있는 이식 가능한 그래프 형식입니다. `onnxruntime`이 돌아가는 곳이라면 거의 어디서든 — 즉 거의 모든 곳에서 — 돌아가므로, 우리의 기본 대상입니다.
 - **CoreML**은 애플의 온디바이스 추론 형식입니다. CoreML 패키지는 CPU 대신 Mac이나 iPhone의 신경 엔진 또는 GPU에서 실행되며, 이는 애플 하드웨어에서의 실시간 음성 인식에 중요합니다.
-- **[GGUF](https://github.com/ggml-org/llama.cpp)**는 `llama.cpp`와 그 생태계가 사용하는 형식으로, 적은 메모리로 실행되어야 하는 양자화된 LLM 스타일 모델을 위해 만들어졌습니다. 우리는 고전적인 음향 모델보다 언어 모델에 아키텍처상 더 가까운, 더 새로운 트랜스포머 기반 음성 모델에 이를 사용합니다.
+- <strong>[GGUF](https://github.com/ggml-org/llama.cpp)</strong>는 `llama.cpp`와 그 생태계가 사용하는 형식으로, 적은 메모리로 실행되어야 하는 양자화된 LLM 스타일 모델을 위해 만들어졌습니다. 우리는 고전적인 음향 모델보다 언어 모델에 아키텍처상 더 가까운, 더 새로운 트랜스포머 기반 음성 모델에 이를 사용합니다.
 
 올바른 대상을 고르는 것은 겉치레가 아닙니다. 컨포머 기반 ASR 모델(대부분의 현대 음성 인식기 뒤에 있는, 합성곱과 셀프 어텐션을 결합한 아키텍처)은 ONNX나 CoreML로 깔끔하게 변환됩니다. Qwen3 기반 음성 모델은 내부적으로 언어 모델이므로, 대신 GGUF/`llama.cpp` 파이프라인에 자연스럽게 들어맞습니다.
 

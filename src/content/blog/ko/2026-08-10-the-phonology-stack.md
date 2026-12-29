@@ -136,7 +136,7 @@ draft: false
   'ˈfalu lɐ ˈʎɛŋɡwa miɾɐˈndez̺ɐ.'
   ```
 
-- **[g2p_barranquenho](https://github.com/TigreGotico/g2p_barranquenho)** — 포르투갈-스페인 국경의 바랑코스 지역의 이베로-로망스 접촉 언어인 바랑케뉴어를 위한 최초의 오픈 G2P입니다. 그 규칙이 지자체 자체의 정서법 규약에서 어떻게 도출되었는지는 **[바랑케뉴어를 위한 최초의 음소화기 소개](/ko/blog/2025-12-12-barranquenho)**를 참고하세요.
+- **[g2p_barranquenho](https://github.com/TigreGotico/g2p_barranquenho)** — 포르투갈-스페인 국경의 바랑코스 지역의 이베로-로망스 접촉 언어인 바랑케뉴어를 위한 최초의 오픈 G2P입니다. 그 규칙이 지자체 자체의 정서법 규약에서 어떻게 도출되었는지는 <strong>[바랑케뉴어를 위한 최초의 음소화기 소개](/ko/blog/2025-12-12-barranquenho)</strong>를 참고하세요.
 - **[arbtok](https://github.com/TigreGotico/arbtok)** — 아랍어, orthography2ipa의 격자 위에 구축되어 방언을 인식하는 분음 부호 복원을 더하고, 현대 표준 아랍어, 고전 아랍어, 여러 지역 변이형을 다룹니다. 아랍어 문자는 대개 음소화기가 필요로 하는 단모음 표시를 생략하므로, arbtok의 주된 역할은 공유 엔진에 결과를 넘기기 전에 이를 복원하는 것입니다. 이는 아랍어를 모국어로 하지 않는 사람이 유지 관리하므로, 완성되어 원어민 검토를 마친 참조물이 아니라 활발히 개발 중인 것으로 취급하십시오 — 유용하지만, 사용자에게 노출되는 어떤 것에 배포하기 전에 원어민에 대해 출력을 다시 확인해야 할 지점입니다.
 
 이 프론트엔드들 하나하나는 그 아래의 동일한 공유 격자 엔진과 동일한 공유 표기법 계층 위에 놓인 언어별 로직의 얇은 층입니다. 어느 것도 IPA 변환이나 격자 탐색을 다시 구현하지 않습니다.
@@ -145,7 +145,7 @@ draft: false
 
 포르투갈어는 가장 깊은 스택을 갖고 있습니다. 포르투갈어 발음은 철자 규칙 이상의 것 — 음절 구조, 품사, 때로는 단순한 의미 — 에 의존하기 때문입니다.
 
-- **[silabificador](https://github.com/TigreGotico/silabificador)**는 손으로 만든 규칙을 사용해 단어를 음절로 나눕니다:
+- <strong>[silabificador](https://github.com/TigreGotico/silabificador)</strong>는 손으로 만든 규칙을 사용해 단어를 음절로 나눕니다:
 
   ```python
   >>> from silabificador import syllabify
@@ -153,12 +153,12 @@ draft: false
   ['ex', 'tra', 'or', 'di', 'ná', 'ri', 'o']
   ```
 
-- **[tugalex](https://github.com/TigreGotico/tugalex)**는 tugaphone 뒤에 있는 사전입니다: 실제 단어에 대한 IPA 전사, 음절 데이터, 정서법 규칙으로, 흔한 어휘와 불규칙 어휘를 매번 철자에서 다시 도출하지 않아도 되게 합니다.
-- **[tugatagger](https://github.com/TigreGotico/tugatagger)**는 여러 품사 태깅 백엔드(spaCy, Stanza, Brill 스타일 태거, 의존성 없는 휴리스틱 대체)를 하나의 인터페이스 뒤에 감싸서, 다른 도구들이 특정 백엔드에 얽매이지 않고 "이 단어의 품사가 무엇인가"를 물을 수 있게 합니다.
-- **[tugamorph](https://github.com/TigreGotico/tugamorph)**는 규칙 기반 형태 분석기입니다: Python 표준 라이브러리만 사용해 단어를 접두사, 어근, 접미사, 활용, 접어로 분절하며, 선택적으로 silabificador와 tugatagger로 정밀도를 높입니다.
-- **[bifonia](https://github.com/TigreGotico/bifonia)**는 유럽 포르투갈어의 이철동음이의어 — "sede"(갈증, `ˈsedɨ` 대 본부, `ˈsɛdɨ`)처럼 올바른 발음이 문법이 아니라 의미에 좌우되는 단어들 — 를 해소합니다. 그것이 어떻게 만들어지고 평가되었는지는 **[제대로 말하기: TTS를 위한 포르투갈어 이철동음이의어 해소](/ko/blog/2026-06-12-disambiguating-portuguese-heterographs-for-tts)**를 참고하세요. 이는 위의 격자 발상 뒤에 있는 구체적인 사례입니다: orthography2ipa는 "sede"의 두 후보 발음을 모두 제공할 수 있지만, bifonia 같은 의미를 아는 계층만이 그중에서 선택할 수 있습니다.
+- <strong>[tugalex](https://github.com/TigreGotico/tugalex)</strong>는 tugaphone 뒤에 있는 사전입니다: 실제 단어에 대한 IPA 전사, 음절 데이터, 정서법 규칙으로, 흔한 어휘와 불규칙 어휘를 매번 철자에서 다시 도출하지 않아도 되게 합니다.
+- <strong>[tugatagger](https://github.com/TigreGotico/tugatagger)</strong>는 여러 품사 태깅 백엔드(spaCy, Stanza, Brill 스타일 태거, 의존성 없는 휴리스틱 대체)를 하나의 인터페이스 뒤에 감싸서, 다른 도구들이 특정 백엔드에 얽매이지 않고 "이 단어의 품사가 무엇인가"를 물을 수 있게 합니다.
+- <strong>[tugamorph](https://github.com/TigreGotico/tugamorph)</strong>는 규칙 기반 형태 분석기입니다: Python 표준 라이브러리만 사용해 단어를 접두사, 어근, 접미사, 활용, 접어로 분절하며, 선택적으로 silabificador와 tugatagger로 정밀도를 높입니다.
+- <strong>[bifonia](https://github.com/TigreGotico/bifonia)</strong>는 유럽 포르투갈어의 이철동음이의어 — "sede"(갈증, `ˈsedɨ` 대 본부, `ˈsɛdɨ`)처럼 올바른 발음이 문법이 아니라 의미에 좌우되는 단어들 — 를 해소합니다. 그것이 어떻게 만들어지고 평가되었는지는 <strong>[제대로 말하기: TTS를 위한 포르투갈어 이철동음이의어 해소](/ko/blog/2026-06-12-disambiguating-portuguese-heterographs-for-tts)</strong>를 참고하세요. 이는 위의 격자 발상 뒤에 있는 구체적인 사례입니다: orthography2ipa는 "sede"의 두 후보 발음을 모두 제공할 수 있지만, bifonia 같은 의미를 아는 계층만이 그중에서 선택할 수 있습니다.
 
-silabificador와 tugaphone이 매일 어떻게 함께 작동하는지에 대해서는 **[포르투갈어를 위한 고전 NLP: 음절 분석과 자소-음소 변환](/ko/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)**을, 그리고 이 모든 것 아래에 있는 더 넓은 엔진에 대해서는 **[900개 언어를 위한 자소-IPA 변환](/ko/blog/2026-01-15-grapheme-to-ipa-for-350-languages)**을 참고하세요.
+silabificador와 tugaphone이 매일 어떻게 함께 작동하는지에 대해서는 <strong>[포르투갈어를 위한 고전 NLP: 음절 분석과 자소-음소 변환](/ko/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)</strong>을, 그리고 이 모든 것 아래에 있는 더 넓은 엔진에 대해서는 <strong>[900개 언어를 위한 자소-IPA 변환](/ko/blog/2026-01-15-grapheme-to-ipa-for-350-languages)</strong>을 참고하세요.
 
 ## 소리 기반 검색: phonematcher
 
@@ -184,6 +184,6 @@ silabificador와 tugaphone이 매일 어떻게 함께 작동하는지에 대해�
 
 ## 여러분의 언어에 음성 도구가 없다면 이것이 중요한 이유
 
-세계 대부분의 언어에는 상업적 TTS 음성도, 상업적 STT 모델도, 전문적으로 유지 관리되는 발음 사전도 없습니다. 위의 계층화된 설계는 그 공백을 메우기 위해 음운론 엔진을 처음부터 만들 필요가 없다는 것을 의미합니다: 대상 언어의 소리 체계에 대한 사양과, 가능하다면 그 불규칙 단어들의 사전을 작성하기만 하면 됩니다. 격자 엔진, 표기법 변환, 검색 도구는 이미 거기에 있습니다. 여러분의 언어, 방언, 또는 제품에 아직 존재하지 않는 발음 지원이 필요하다면, 그것이 바로 저희가 맡는 종류의 작업입니다 — **[저희 서비스](/ko/services)**를 확인하시거나 **[문의해 주세요](/ko/contact)**.
+세계 대부분의 언어에는 상업적 TTS 음성도, 상업적 STT 모델도, 전문적으로 유지 관리되는 발음 사전도 없습니다. 위의 계층화된 설계는 그 공백을 메우기 위해 음운론 엔진을 처음부터 만들 필요가 없다는 것을 의미합니다: 대상 언어의 소리 체계에 대한 사양과, 가능하다면 그 불규칙 단어들의 사전을 작성하기만 하면 됩니다. 격자 엔진, 표기법 변환, 검색 도구는 이미 거기에 있습니다. 여러분의 언어, 방언, 또는 제품에 아직 존재하지 않는 발음 지원이 필요하다면, 그것이 바로 저희가 맡는 종류의 작업입니다 — <strong>[저희 서비스](/ko/services)</strong>를 확인하시거나 **[문의해 주세요](/ko/contact)**.
 
 브라우저에서 사용해 보세요: [orthography2ipa](https://huggingface.co/spaces/TigreGotico/orthography2ipa), [tugaphone](https://huggingface.co/spaces/TigreGotico/tugaphone), [silabificador](https://huggingface.co/spaces/TigreGotico/silabificador), [bifonia](https://huggingface.co/spaces/TigreGotico/bifonia), [arbtok](https://huggingface.co/spaces/TigreGotico/arbtok).
