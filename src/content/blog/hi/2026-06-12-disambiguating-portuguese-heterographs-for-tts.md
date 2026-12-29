@@ -64,7 +64,7 @@ add_extra_diacritics("Dá-me uma colher.", "pt-PT")
 
 चिह्न ही output है। *sêde* और *séde* दोनों का केवल एक उच्चारण है, इसलिए जो phonemizer मानक पुर्तगाली accents पढ़ता है, वह अब सही स्वर पढ़ता है। bifonia phonemizer की जगह नहीं लेती। वह किसी भी phonemizer के आगे लगती है।
 
-bifonia ब्राज़ीली पुर्तगाली के लिए भी काम करती है। उसके 132 शब्दों में से अधिकांश के लिए ब्राज़ील उसी स्वर पर वही अंतर रखता है। जहाँ ब्राज़ील अलग है, वहाँ `lang="pt-BR"` ब्राज़ीली चिह्न लगाता है। उदाहरण के लिए, ब्राज़ीली पुर्तगाली में *soma* के दोनों अर्थों में बंद स्वर है:
+bifonia ब्राज़ीली पुर्तगाली के लिए भी काम करती है। उसके 162 शब्दों में से अधिकांश के लिए ब्राज़ील उसी स्वर पर वही अंतर रखता है। जहाँ ब्राज़ील अलग है, वहाँ `lang="pt-BR"` ब्राज़ीली चिह्न लगाता है। उदाहरण के लिए, ब्राज़ीली पुर्तगाली में *soma* के दोनों अर्थों में बंद स्वर है:
 
 ```python
 add_extra_diacritics("Ele soma os números.", "pt-PT")
@@ -78,9 +78,9 @@ add_extra_diacritics("Ele soma os números.", "pt-BR")
 Hugging Face पर दो datasets bifonia की जाँच करते हैं। हर पंक्ति शब्द, उसका अर्थ और उस अर्थ का उच्चारण label करती है। labels language-model agents ने लिखे, और किसी व्यक्ति ने उन्हें हाथ से label नहीं किया:
 
 - [`bifonia-pt-homographs-gold`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-gold): 40 शब्दों के लिए 2,233 वाक्य। किसी शब्द के हर अर्थ के लिए वाक्यों की संख्या लगभग बराबर है।
-- [`bifonia-pt-homographs-wild`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-wild): 110 शब्दों के लिए 6,640 वास्तविक वाक्य।
+- [`bifonia-pt-homographs-wild`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-wild): 135 शब्दों के लिए 7,628 वास्तविक वाक्य। नीचे दिए गए *चिह्न क्या बदलते हैं* खंड के स्कोर इस सेट के पहले के संस्करण से आते हैं, जिसमें 6,640 वाक्य थे।
 
-एक तीसरा set, [`bifonia-pt-homographs`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs), 132 शब्दों के लिए 155,427 labelled वाक्य रखता है, उनके लिए जो अपना model train करना चाहते हैं।
+एक तीसरा set, [`bifonia-pt-homographs`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs), 159 शब्दों के लिए 193,481 labelled वाक्य रखता है, उनके लिए जो अपना model train करना चाहते हैं।
 
 ये **regression sets** हैं। bifonia नियमों का उपयोग करती है, और कोई trained model उसके चुनाव नहीं करता। पर हमने sets बनाते समय नियमों को इन्हीं वाक्यों पर tune किया। इसलिए sets अधिकतर circular हैं: ऊँचा score दिखाता है कि नियम इन वाक्यों पर ठीक बैठते हैं। sets दिखाते हैं कि नियमों में बदलाव परिणामों को कैसे प्रभावित करता है। वे यह नहीं मापते कि bifonia दूसरा text कितना अच्छा पढ़ती है।
 

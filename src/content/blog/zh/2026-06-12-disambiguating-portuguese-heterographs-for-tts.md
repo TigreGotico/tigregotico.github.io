@@ -64,7 +64,7 @@ add_extra_diacritics("Dá-me uma colher.", "pt-PT")
 
 符号就是输出。*sêde* 和 *séde* 各自只有一种读音，所以能读标准葡萄牙语重音符号的音素转换器就会读对元音。bifonia 不取代音素转换器，而是放在任何音素转换器之前。
 
-bifonia 也适用于巴西葡萄牙语。在它的 132 个词中，大多数词在巴西的同一个元音上保持同样的对立。巴西不同的地方，`lang="pt-BR"` 会使用巴西的符号。例如，巴西葡萄牙语中 *soma* 的两个意思都是闭元音：
+bifonia 也适用于巴西葡萄牙语。在它的 162 个词中，大多数词在巴西的同一个元音上保持同样的对立。巴西不同的地方，`lang="pt-BR"` 会使用巴西的符号。例如，巴西葡萄牙语中 *soma* 的两个意思都是闭元音：
 
 ```python
 add_extra_diacritics("Ele soma os números.", "pt-PT")
@@ -78,9 +78,9 @@ add_extra_diacritics("Ele soma os números.", "pt-BR")
 Hugging Face 上有两个数据集用于测试 bifonia。每一行标注了词、词义以及该词义的读音。标注由语言模型代理写成，没有人工逐条标注：
 
 - [`bifonia-pt-homographs-gold`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-gold)：40 个词，2,233 个句子。每个词的各个意思句子数量相近。
-- [`bifonia-pt-homographs-wild`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-wild)：110 个词，6,640 个真实句子。
+- [`bifonia-pt-homographs-wild`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-wild)：135 个词，7,628 个真实句子。下面*符号带来的变化*一节的分数来自这个数据集的较早版本，共 6,640 句。
 
-第三个数据集 [`bifonia-pt-homographs`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs) 包含 132 个词的 155,427 个已标注句子，供想训练自己模型的人使用。
+第三个数据集 [`bifonia-pt-homographs`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs) 包含 159 个词的 193,481 个已标注句子，供想训练自己模型的人使用。
 
 这些是**回归测试集**。bifonia 使用规则，没有训练好的模型替它做选择。但我们在构建这些数据集时，用这些句子调整了规则。所以这些数据集大体上是循环的：高分只说明规则适合这些句子。数据集能显示规则的改动如何影响结果，但不能衡量 bifonia 读其他文本的效果。
 
