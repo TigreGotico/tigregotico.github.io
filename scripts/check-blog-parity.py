@@ -4,9 +4,10 @@
 Compared per post: heading count, fenced code block count, image count and
 the set of external http(s) link targets. Known mismatches are listed in
 scripts/blog-parity-allowlist.txt, one `lang/slug: reason` per line.
-The check also rejects exact `</content>` and `</invoke>` lines in posts, and
-`**` runs that no partner pairs inside their paragraph; CommonMark shows those
-marks literally in the built page.
+
+The check also rejects an exact `</content>` or `</invoke>` line in a post.
+It rejects a `**` run that no partner pairs with inside its paragraph.
+CommonMark leaves those marks literal in the built page.
 """
 import re
 import sys
