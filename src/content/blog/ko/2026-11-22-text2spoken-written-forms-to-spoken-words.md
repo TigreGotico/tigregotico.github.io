@@ -19,7 +19,7 @@ draft: false
 
 사람이라면 "Doctor Smith paid three pounds and fifty pence on the twenty-first of
 May"라고 읽습니다. 하지만 음성은 다르게 읽습니다. 신경망 음성이 소리를 내기 전에
-**음소 변환기(phonemizer)**가 텍스트를 음소로 바꿉니다. espeak-ng 같은 음소 변환기는
+<strong>음소 변환기(phonemizer)</strong>가 텍스트를 음소로 바꿉니다. espeak-ng 같은 음소 변환기는
 입력된 문자를 들어온 순서대로 읽습니다. espeak-ng가 원문을 어떻게 읽는지 영어로
 옮겨 보면 다음과 같습니다.
 
@@ -35,7 +35,7 @@ May"라고 읽습니다. 하지만 음성은 다르게 읽습니다. 신경망 �
 | `3,50 € 12/03/2024` (포르투갈어) | "três vírgula cinquenta euro doze zero três dois mil e vinte e quatro" |
 
 음성 모델이 완벽해도 엉뚱한 단어를 말할 수 있습니다. 결함은 음성이 시작되기 전,
-텍스트에 있습니다. 해법은 **텍스트 정규화(text normalisation)**입니다. 적힌 형태를
+텍스트에 있습니다. 해법은 <strong>텍스트 정규화(text normalisation)</strong>입니다. 적힌 형태를
 화자가 실제로 말하는 단어로 다시 쓰는 것입니다. 이 일을 하는 것이
 [**text2spoken**](https://github.com/TigreGotico/text2spoken)입니다. 앞선 두 글을
 바탕으로 만들었습니다. [numtag](/blog/2026-11-16-numtag-find-every-number-in-a-text)는 숫자를 단어로 풀어 쓰고,
@@ -171,7 +171,7 @@ NeMo 정규화기 자체는 차트에 없습니다. 우리 테스트 환경에�
 같은 오디오를 재생합니다. 그런데 numtag의 새 버전이 "3,50 €"를 말하는 방식을 바꿨다면
 오래된 오디오는 틀린 것입니다.
 
-text2spoken은 각 언어에 **리비전(revision)**을 부여합니다. 그 언어를 뒷받침하는
+text2spoken은 각 언어에 <strong>리비전(revision)</strong>을 부여합니다. 그 언어를 뒷받침하는
 라이브러리들의 정확한 버전입니다. phoonnx와 scriptconv는 이 리비전을 캐시 키에 넣습니다.
 변환기가 바뀌면 키가 바뀌고, 오래된 오디오는 사용되지 않습니다.
 

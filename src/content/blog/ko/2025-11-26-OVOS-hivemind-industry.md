@@ -12,7 +12,7 @@ tags:
 draft: false
 ---
 
-EU 프로젝트 **[COALA](https://cordis.europa.eu/project/id/957296)**와 **[WASABI](https://wasabiproject.eu)**는 **[OpenVoiceOS](https://openvoiceos.org)**(비영리 오픈소스 음성 플랫폼)와 **[HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/)**를 기반으로 산업용 음성 비서 프레임워크 전체를 구축하고, 이를 자체 Android UI, NLP 엔진, Docker 스택과 통합했습니다.
+EU 프로젝트 <strong>[COALA](https://cordis.europa.eu/project/id/957296)</strong>와 <strong>[WASABI](https://wasabiproject.eu)</strong>는 **[OpenVoiceOS](https://openvoiceos.org)**(비영리 오픈소스 음성 플랫폼)와 <strong>[HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/)</strong>를 기반으로 산업용 음성 비서 프레임워크 전체를 구축하고, 이를 자체 Android UI, NLP 엔진, Docker 스택과 통합했습니다.
 
 저는 이러한 배포에 관여하지 않았습니다. 바로 그 점이 중요합니다. 이 스택은 실제 산업 요구사항을 가진 팀들에 의해 그 자체의 장점만으로 채택되고 있습니다.
 
@@ -41,11 +41,11 @@ OVOS/HiveMind의 활용 방식은 WASABI 프로젝트의 다음 두 문서에 �
 
 ### **1. 작업자 안내 및 조립 지원**
 
-**[TICONAI](https://wasabiproject.eu/ticonai-2)**와 **[SKITE](https://wasabiproject.eu/skite-main-2)** 같은 실험은 OVOS skill을 사용하여 부품 조립, 절차 검증, 단계별 지침 제공 등 복잡한 작업 중에 작업자를 손을 쓰지 않고 안내합니다.
+<strong>[TICONAI](https://wasabiproject.eu/ticonai-2)</strong>와 **[SKITE](https://wasabiproject.eu/skite-main-2)** 같은 실험은 OVOS skill을 사용하여 부품 조립, 절차 검증, 단계별 지침 제공 등 복잡한 작업 중에 작업자를 손을 쓰지 않고 안내합니다.
 
 ### **2. 품질 관리 및 오류 감소**
 
-**[WALLABI](https://wasabiproject.eu/wallabi)**와 **[HUMANENERDIA](https://wasabiproject.eu/humanenerdia)** 같은 프로젝트는 실수를 예방하기 위해 작업자에게 실시간 지침과 체크리스트를 제공하는 데 중점을 둡니다. 음성 비서는 작업자가 설정을 확인하고, 안전 점검을 기억하거나, 매개변수를 교차 확인하는 것을 돕습니다.
+<strong>[WALLABI](https://wasabiproject.eu/wallabi)</strong>와 **[HUMANENERDIA](https://wasabiproject.eu/humanenerdia)** 같은 프로젝트는 실수를 예방하기 위해 작업자에게 실시간 지침과 체크리스트를 제공하는 데 중점을 둡니다. 음성 비서는 작업자가 설정을 확인하고, 안전 점검을 기억하거나, 매개변수를 교차 확인하는 것을 돕습니다.
 
 ### **3. 예측 정비 지원**
 
@@ -53,15 +53,15 @@ OVOS/HiveMind의 활용 방식은 WASABI 프로젝트의 다음 두 문서에 �
 
 ### **4. 물류, 자재 취급 및 창고 지원**
 
-**[VELO](https://wasabiproject.eu/velo-2)**와 **[AIVEA](https://wasabiproject.eu/aivea)**는 음성을 사용하여 작업자가 작업 현장을 돌아다니는 동안 품목을 찾고, 재고를 확인하거나, 배송 작업을 점검하도록 돕습니다.
+<strong>[VELO](https://wasabiproject.eu/velo-2)</strong>와 <strong>[AIVEA](https://wasabiproject.eu/aivea)</strong>는 음성을 사용하여 작업자가 작업 현장을 돌아다니는 동안 품목을 찾고, 재고를 확인하거나, 배송 작업을 점검하도록 돕습니다.
 
 ### **5. 온보딩 및 교육**
 
-**[ONBOARD](https://wasabiproject.eu/onboard)**와 **[AI-MODE](https://wasabiproject.eu/ai-mode)**는 음성 안내를 사용하여 신입 직원이 작업을 어떻게 안내받을 수 있는지 시험하며, 이를 통해 관리자의 부담을 줄입니다.
+<strong>[ONBOARD](https://wasabiproject.eu/onboard)</strong>와 <strong>[AI-MODE](https://wasabiproject.eu/ai-mode)</strong>는 음성 안내를 사용하여 신입 직원이 작업을 어떻게 안내받을 수 있는지 시험하며, 이를 통해 관리자의 부담을 줄입니다.
 
 ### **6. 지속가능성, 폐기물 추적 및 자원 효율성**
 
-**[VAFER](https://wasabiproject.eu/vafer)**는 재활용, 자재 재사용, 자원 흐름을 모니터링하는 시스템과 음성 인터페이스를 통합하여 공장 환경에서 손을 쓰지 않는 보고를 가능하게 합니다.
+<strong>[VAFER](https://wasabiproject.eu/vafer)</strong>는 재활용, 자재 재사용, 자원 흐름을 모니터링하는 시스템과 음성 인터페이스를 통합하여 공장 환경에서 손을 쓰지 않는 보고를 가능하게 합니다.
 
 이 모든 것은 장치, Android UI, 백엔드 시스템 간의 통신 라우팅을 위해 OVOS와 HiveMind에 의존합니다.
 

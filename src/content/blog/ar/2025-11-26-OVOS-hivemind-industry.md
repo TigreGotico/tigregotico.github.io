@@ -12,7 +12,7 @@ tags:
 draft: false
 ---
 
-بنى المشروعان الأوروبيان **[COALA](https://cordis.europa.eu/project/id/957296)** و**[WASABI](https://wasabiproject.eu)** إطار عمل كاملًا لمساعد صوتي صناعي فوق **[OpenVoiceOS](https://openvoiceos.org)** (منصة صوتية مفتوحة المصدر غير ربحية) و**[HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/)**، مُدمِجَين إياهما مع واجهة Android ومحرك NLP وحزمة Docker الخاصة بهما.
+بنى المشروعان الأوروبيان **[COALA](https://cordis.europa.eu/project/id/957296)** و<strong>[WASABI](https://wasabiproject.eu)</strong> إطار عمل كاملًا لمساعد صوتي صناعي فوق **[OpenVoiceOS](https://openvoiceos.org)** (منصة صوتية مفتوحة المصدر غير ربحية) و<strong>[HiveMind](https://jarbashivemind.github.io/HiveMind-community-docs/)</strong>، مُدمِجَين إياهما مع واجهة Android ومحرك NLP وحزمة Docker الخاصة بهما.
 
 لم أشارك في عمليات النشر هذه. وهذا هو بيت القصيد: تُعتمَد الحزمة بناءً على جدارتها الذاتية، من قِبل فرق ذات متطلبات صناعية حقيقية.
 
@@ -41,11 +41,11 @@ draft: false
 
 ### **1. توجيه العمال ودعم التجميع**
 
-تستخدم تجارب مثل **[TICONAI](https://wasabiproject.eu/ticonai-2)** و**[SKITE](https://wasabiproject.eu/skite-main-2)** مهارات OVOS لتوجيه العمال أثناء المهام المعقدة مثل تجميع المكونات، أو التحقق من الإجراءات، أو تقديم تعليمات خطوة بخطوة دون استخدام اليدين.
+تستخدم تجارب مثل **[TICONAI](https://wasabiproject.eu/ticonai-2)** و<strong>[SKITE](https://wasabiproject.eu/skite-main-2)</strong> مهارات OVOS لتوجيه العمال أثناء المهام المعقدة مثل تجميع المكونات، أو التحقق من الإجراءات، أو تقديم تعليمات خطوة بخطوة دون استخدام اليدين.
 
 ### **2. مراقبة الجودة وتقليل الأخطاء**
 
-تركّز مشاريع مثل **[WALLABI](https://wasabiproject.eu/wallabi)** و**[HUMANENERDIA](https://wasabiproject.eu/humanenerdia)** على تزويد العمال بتعليمات وقوائم تحقق في الوقت الفعلي لمنع الأخطاء. يساعد المساعدون الصوتيون المشغّلين على التحقق من الإعدادات، أو تذكّر فحوصات السلامة، أو التحقق من المعاملات.
+تركّز مشاريع مثل **[WALLABI](https://wasabiproject.eu/wallabi)** و<strong>[HUMANENERDIA](https://wasabiproject.eu/humanenerdia)</strong> على تزويد العمال بتعليمات وقوائم تحقق في الوقت الفعلي لمنع الأخطاء. يساعد المساعدون الصوتيون المشغّلين على التحقق من الإعدادات، أو تذكّر فحوصات السلامة، أو التحقق من المعاملات.
 
 ### **3. المساعدة في الصيانة التنبؤية**
 
@@ -53,11 +53,11 @@ draft: false
 
 ### **4. اللوجستيات ومناولة المواد ودعم المستودعات**
 
-تستخدم **[VELO](https://wasabiproject.eu/velo-2)** و**[AIVEA](https://wasabiproject.eu/aivea)** الصوت لمساعدة العمال على تحديد مواقع الأصناف، أو تأكيد المخزون، أو التحقق من مهام التسليم أثناء تنقلهم في أرضية المصنع.
+تستخدم **[VELO](https://wasabiproject.eu/velo-2)** و<strong>[AIVEA](https://wasabiproject.eu/aivea)</strong> الصوت لمساعدة العمال على تحديد مواقع الأصناف، أو تأكيد المخزون، أو التحقق من مهام التسليم أثناء تنقلهم في أرضية المصنع.
 
 ### **5. الإدماج والتدريب**
 
-تختبر **[ONBOARD](https://wasabiproject.eu/onboard)** و**[AI-MODE](https://wasabiproject.eu/ai-mode)** كيف يمكن توجيه الموظفين الجدد عبر المهام باستخدام التوجيه الصوتي، ما يقلل العبء على المشرفين.
+تختبر **[ONBOARD](https://wasabiproject.eu/onboard)** و<strong>[AI-MODE](https://wasabiproject.eu/ai-mode)</strong> كيف يمكن توجيه الموظفين الجدد عبر المهام باستخدام التوجيه الصوتي، ما يقلل العبء على المشرفين.
 
 ### **6. الاستدامة وتتبع النفايات وكفاءة الموارد**
 

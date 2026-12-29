@@ -60,7 +60,7 @@ normalize_numbers("vou adotar 2 cães")     # dois cães
 
 심지어 자릿수 규약도 존중합니다 — `pt-PT`에는 긴 자릿수 체계의 `biliões`, `pt-BR`에는 짧은 자릿수 체계의 `trilhões`. **동철이의어 중의성 해소**는 [bifonia](https://github.com/TigreGotico/bifonia) 라이브러리에 위임됩니다. 이 라이브러리는 어떤 이철동음이의어가 존재하며 어떤 발음을 지니는지에 대한 의미 기반 지식을 소유합니다 — 그래서 전치사로서의 `para`는 동사로서의 `para`와 다르게 처리됩니다 — 그리고 격자가 문장을 보기 전에 선택된 발음을 추가 분음 부호로 표시합니다.
 
-TugaPhone은 공유된 `orthography2ipa` 후보 격자를 구동하여 음소화합니다: 방언 선택은 곧 `orthography2ipa` 방언 사양의 선택*이므로*, 베타시즘, 포르투의 상승 이중모음, 마데이라의 /l/ 구개음화, 아조레스의 /u/ 전설화, 어말 마찰음 연성(sandhi) 등 방언 현상은 사후 문자열 편집이 아니라 격자 자체에서 나옵니다. TugaPhone은 `orthography2ipa`가 의도적으로 호출자에게 남겨둔 부분만을, 그 자체의 확장 지점을 통해 연결하여 추가합니다: 성별을 인식하는 숫자/서수 확장과 bifonia의 이철동음이의어 표시는 격자가 텍스트를 보기 전 엔진의 정규화 단계로 실행됩니다. **[Tugalex](https://github.com/TigreGotico/tugalex)**의 선별된 발음 사전은 `orthography2ipa.register_lexicon`을 통해 각 방언별로 등록되므로, 커버되는 단어는 사양 자체의 예외와 동일한 재정의 경로로 접혀 들어가며, 격자는 사전이 다루지 않는 단어에 대해서만 후보를 생성합니다. 음절 분석은 `orthography2ipa` 자체의 `silabificador` 기반 플러그인에서 나오므로, 강세는 TugaPhone이 그렇지 않았다면 선택했을 것과 동일한 음절에 놓입니다. 작고 조합 가능한 조각들이 공유 엔진에 공급되며, 각각 그 자체로 유용합니다.
+TugaPhone은 공유된 `orthography2ipa` 후보 격자를 구동하여 음소화합니다: 방언 선택은 곧 `orthography2ipa` 방언 사양의 선택*이므로*, 베타시즘, 포르투의 상승 이중모음, 마데이라의 /l/ 구개음화, 아조레스의 /u/ 전설화, 어말 마찰음 연성(sandhi) 등 방언 현상은 사후 문자열 편집이 아니라 격자 자체에서 나옵니다. TugaPhone은 `orthography2ipa`가 의도적으로 호출자에게 남겨둔 부분만을, 그 자체의 확장 지점을 통해 연결하여 추가합니다: 성별을 인식하는 숫자/서수 확장과 bifonia의 이철동음이의어 표시는 격자가 텍스트를 보기 전 엔진의 정규화 단계로 실행됩니다. <strong>[Tugalex](https://github.com/TigreGotico/tugalex)</strong>의 선별된 발음 사전은 `orthography2ipa.register_lexicon`을 통해 각 방언별로 등록되므로, 커버되는 단어는 사양 자체의 예외와 동일한 재정의 경로로 접혀 들어가며, 격자는 사전이 다루지 않는 단어에 대해서만 후보를 생성합니다. 음절 분석은 `orthography2ipa` 자체의 `silabificador` 기반 플러그인에서 나오므로, 강세는 TugaPhone이 그렇지 않았다면 선택했을 것과 동일한 음절에 놓입니다. 작고 조합 가능한 조각들이 공유 엔진에 공급되며, 각각 그 자체로 유용합니다.
 
 TugaPhone은 자신의 한계에 대해 정직합니다. 아프리카와 동티모르 방언에 대해서는 사전 커버리지가 더 희박하고, 하위 지역 억양(포르투, 미뉴, 브라가 등)은 문서화된 특징의 실험적 근사이며, 문장 수준 운율은 단순화되어 있습니다. 이는 숨겨진 실패 유형이 아니라 공개적으로 문서화된 한계입니다.
 
@@ -81,6 +81,6 @@ pip install git+https://github.com/TigreGotico/silabificador
 
 더 넓은 다국어 매핑에 대해서는 [orthography2ipa](https://github.com/TigreGotico/orthography2ipa)를 참조하십시오. 결정론적이고 빠르며 오프라인이고, 포르투갈어권 세계 전체의 폭을 위해 구축되었습니다.
 
-이 포르투갈어 음성학 스택은 우리의 **[900개 언어를 위한 자소-IPA 작업](/ko/blog/2026-01-15-grapheme-to-ipa-for-350-languages)** 위에 세워졌으며, **[감자에서도 돌아가는 TTS](/ko/blog/2026-05-10-tts-that-runs-on-a-potato)**와 **[Miro & Dii 다국어 음성](/ko/blog/2026-06-15-two-voices-every-language-miro-and-dii)**의 음성적 근간을 이룹니다.
+이 포르투갈어 음성학 스택은 우리의 **[900개 언어를 위한 자소-IPA 작업](/ko/blog/2026-01-15-grapheme-to-ipa-for-350-languages)** 위에 세워졌으며, <strong>[감자에서도 돌아가는 TTS](/ko/blog/2026-05-10-tts-that-runs-on-a-potato)</strong>와 <strong>[Miro & Dii 다국어 음성](/ko/blog/2026-06-15-two-voices-every-language-miro-and-dii)</strong>의 음성적 근간을 이룹니다.
 
 브라우저에서 사용해 보세요: [tugaphone](https://huggingface.co/spaces/TigreGotico/tugaphone), [silabificador](https://huggingface.co/spaces/TigreGotico/silabificador), [bifonia](https://huggingface.co/spaces/TigreGotico/bifonia), [orthography2ipa](https://huggingface.co/spaces/TigreGotico/orthography2ipa).

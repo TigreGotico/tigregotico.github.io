@@ -17,13 +17,13 @@ tags:
 draft: false
 ---
 
-**[orthography2ipa](https://github.com/TigreGotico/orthography2ipa)**는 순수 데이터 기반의 Python 패키지입니다 — 선언적 JSON, 얇고 플러그 가능한 로직, 학습된 가중치 없음 — 철자를 IPA에 매핑하고 그 음소들이 문맥 속에서 어떻게 실현되는지를 모델링합니다. 이 패키지는 **900개 언어에 대한 전사 규칙을 담은 1,108개의 사양**을 제공하며, **그중 554개 언어는 출처가 있는 기술을 갖추었고**, **20개 이상의 어족**에 걸쳐 있습니다. 설치하고, 데이터를 읽고, 데이터를 포크하십시오. 체크포인트에 숨겨진 것은 아무것도 없습니다.
+<strong>[orthography2ipa](https://github.com/TigreGotico/orthography2ipa)</strong>는 순수 데이터 기반의 Python 패키지입니다 — 선언적 JSON, 얇고 플러그 가능한 로직, 학습된 가중치 없음 — 철자를 IPA에 매핑하고 그 음소들이 문맥 속에서 어떻게 실현되는지를 모델링합니다. 이 패키지는 **900개 언어에 대한 전사 규칙을 담은 1,108개의 사양**을 제공하며, **그중 554개 언어는 출처가 있는 기술을 갖추었고**, **20개 이상의 어족**에 걸쳐 있습니다. 설치하고, 데이터를 읽고, 데이터를 포크하십시오. 체크포인트에 숨겨진 것은 아무것도 없습니다.
 
-이 패키지는 하위의 모든 것 아래에 놓인 음운론 계층입니다. 이것이 만들어내는 후보 격자는 아랍어 TTS 프론트엔드 [arbtok](https://github.com/TigreGotico/arbtok), 포르투갈어 [TugaPhone](https://github.com/TigreGotico/tugaphone)과 [silabificador](https://github.com/TigreGotico/silabificador) 스택(**[포르투갈어 음절과 음소를 위한 고전 NLP](/ko/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)** 참조), [바랑케뉴어 음소화기](/ko/blog/2025-12-12-barranquenho), 미란다어 음소화기, 그리고 **[감자에서도 돌아가는 TTS](/ko/blog/2026-05-10-tts-that-runs-on-a-potato)**의 음소 근거가 소비합니다.
+이 패키지는 하위의 모든 것 아래에 놓인 음운론 계층입니다. 이것이 만들어내는 후보 격자는 아랍어 TTS 프론트엔드 [arbtok](https://github.com/TigreGotico/arbtok), 포르투갈어 [TugaPhone](https://github.com/TigreGotico/tugaphone)과 [silabificador](https://github.com/TigreGotico/silabificador) 스택(**[포르투갈어 음절과 음소를 위한 고전 NLP](/ko/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)** 참조), [바랑케뉴어 음소화기](/ko/blog/2025-12-12-barranquenho), 미란다어 음소화기, 그리고 <strong>[감자에서도 돌아가는 TTS](/ko/blog/2026-05-10-tts-that-runs-on-a-potato)</strong>의 음소 근거가 소비합니다.
 
 ## 하나가 아닌 두 개의 맵
 
-핵심적인 구분은 이렇습니다. **자소 맵(grapheme map)**은 어떤 철자가 *표현할 수 있는* 음소가 무엇인지 알려줍니다. **이음 맵(allophone map)**은 음소가 문맥 속에서 어떻게 *실현되는지* 알려줍니다. 이 둘을 뒤섞는 것이 G2P 시스템에서 가장 흔한 실패 유형입니다.
+핵심적인 구분은 이렇습니다. <strong>자소 맵(grapheme map)</strong>은 어떤 철자가 *표현할 수 있는* 음소가 무엇인지 알려줍니다. <strong>이음 맵(allophone map)</strong>은 음소가 문맥 속에서 어떻게 *실현되는지* 알려줍니다. 이 둘을 뒤섞는 것이 G2P 시스템에서 가장 흔한 실패 유형입니다.
 
 ```python
 import orthography2ipa
@@ -60,7 +60,7 @@ JSON 파일이 `graphemes_base` / `allophones_base` 상속을 지원하기 때�
 
 ## 단일 추측이 아닌 후보 격자
 
-철자는 깔끔한 분절 문제가 아니므로, 대표 아키텍처는 **후보 격자(candidate lattice)**입니다. `PhonetokTokenizer`는 **최대 일치(maximal-munch)** 자소 토큰화를 수행하여 — 가장 긴 일치 정서법 단위를 탐욕적으로 선호합니다 — 사양의 자소 표를 바탕으로, 하나의 취약한 출력 대신 위치별로 순위가 매겨진 IPA 후보들의 격자를 만들어냅니다.
+철자는 깔끔한 분절 문제가 아니므로, 대표 아키텍처는 <strong>후보 격자(candidate lattice)</strong>입니다. `PhonetokTokenizer`는 **최대 일치(maximal-munch)** 자소 토큰화를 수행하여 — 가장 긴 일치 정서법 단위를 탐욕적으로 선호합니다 — 사양의 자소 표를 바탕으로, 하나의 취약한 출력 대신 위치별로 순위가 매겨진 IPA 후보들의 격자를 만들어냅니다.
 
 ```python
 from orthography2ipa.phonetok import PhonetokTokenizer
@@ -73,7 +73,7 @@ for path in tok.ipa_beam("through", beam_width=8):
 
 이 격자는 하위 계열 전체가 그 위에 구축되는 계약입니다. 언어별 엔진은 공유 격자를 소비하고 정적 테이블이 표현할 수 없는 음운론만을 추가하여, 모든 소비자를 동일한 근거 있는 코어 위에 유지합니다.
 
-- **[arbtok](https://github.com/TigreGotico/arbtok)**는 이 격자 위에 아랍어 TTS 음운론을 구축하며, 태양 문자 동화, 하므자트 알와슬 탈락, 중복자음화, 합자 처리를 추가합니다 — 그리고 자유 생성기를 신뢰하는 대신 앙상블의 문자별 분포를 *요청된 방언형의 허용 규칙 아래에서* 채점하여 비분음 방언 텍스트의 사라진 단모음을 복원하는 새로운 **rawi-lattice fusion**을 추가합니다.
+- <strong>[arbtok](https://github.com/TigreGotico/arbtok)</strong>는 이 격자 위에 아랍어 TTS 음운론을 구축하며, 태양 문자 동화, 하므자트 알와슬 탈락, 중복자음화, 합자 처리를 추가합니다 — 그리고 자유 생성기를 신뢰하는 대신 앙상블의 문자별 분포를 *요청된 방언형의 허용 규칙 아래에서* 채점하여 비분음 방언 텍스트의 사라진 단모음을 복원하는 새로운 **rawi-lattice fusion**을 추가합니다.
 - **[TugaPhone](https://github.com/TigreGotico/tugaphone)**, **mwl_phonemizer**(미란다어), **g2p_barranquenho**는 모두 자신들의 루소폰 변이형을 위해 동일한 lattice-core를 소비합니다.
 
 ## 언어 간 거리 측정
@@ -96,7 +96,7 @@ d.allophone_sim               # allophone-overlap similarity
 
 신뢰할 수 있는 G2P "골드"는 거의 존재하지 않습니다 — 대부분의 공개 데이터셋은 어떤 음소화기 자신의 출력을 참조로 재활용한 것이라, 그에 대한 낮은 오류율은 "정확함"이 아니라 "그 도구에 동의함"을 의미합니다. 우리는 이 점에 대해 명확하며, 단 하나의 그럴듯한 숫자를 보고하는 대신 그것을 중심으로 검증 방법론을 구축했습니다.
 
-우리가 가장 중시하는 변이형들에 대해, 골드는 **긁어온 것이 아니라 저작된 것**입니다. 방언형별 엔진 고정 문장 집합을, **맹검 쌍(blind pairs)**으로 심사하고, **페이지 고정 문헌**에 대조해 중재하며, **교정 클래스(correction classes)**를 거쳐 엔진 피드백 루프로 되먹입니다 — 엔진의 출력과 교정된 형태 사이의 불일치는 실제 사양 버그로 이어지는 단서입니다. 엔진 고정 TTS 골드와 1차 출처 실증 자료 전반에 걸쳐 **수천 개의 검증된 행**이 있습니다. 이 틀은 출처에 관해 의도적으로 정직합니다. 그것이 존재하는 전부일 때는 합성이자 문헌 중재이고, 존재할 때는 진정한 인간 골드입니다 — 원어민 미란다어 `mirandese_g2p` 집합, 페이지 고정 1차 출처 실증 자료, 그리고 원어민 기여가 그것입니다. 정확도 주장은 **오직** 인간 골드에 대해서만 이루어집니다. 엔진 자신의 초안에 대한 완벽한 점수는 아무 의미도 없을 것입니다.
+우리가 가장 중시하는 변이형들에 대해, 골드는 **긁어온 것이 아니라 저작된 것**입니다. 방언형별 엔진 고정 문장 집합을, <strong>맹검 쌍(blind pairs)</strong>으로 심사하고, **페이지 고정 문헌**에 대조해 중재하며, <strong>교정 클래스(correction classes)</strong>를 거쳐 엔진 피드백 루프로 되먹입니다 — 엔진의 출력과 교정된 형태 사이의 불일치는 실제 사양 버그로 이어지는 단서입니다. 엔진 고정 TTS 골드와 1차 출처 실증 자료 전반에 걸쳐 **수천 개의 검증된 행**이 있습니다. 이 틀은 출처에 관해 의도적으로 정직합니다. 그것이 존재하는 전부일 때는 합성이자 문헌 중재이고, 존재할 때는 진정한 인간 골드입니다 — 원어민 미란다어 `mirandese_g2p` 집합, 페이지 고정 1차 출처 실증 자료, 그리고 원어민 기여가 그것입니다. 정확도 주장은 **오직** 인간 골드에 대해서만 이루어집니다. 엔진 자신의 초안에 대한 완벽한 점수는 아무 의미도 없을 것입니다.
 
 이 숫자들은 방향성 있는 것으로 읽어야 하며 항상 출처에 인용됩니다([`docs/scoreboard.md`](https://github.com/TigreGotico/orthography2ipa/blob/dev/docs/scoreboard.md), [`docs/benchmarks.md`](https://github.com/TigreGotico/orthography2ipa/blob/dev/docs/benchmarks.md), 그리고 하위 저장소들의 벤치마크 문서).
 

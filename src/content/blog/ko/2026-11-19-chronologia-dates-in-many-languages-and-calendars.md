@@ -59,7 +59,7 @@ r = extract_timespan("tenho uma reunião às três e meia", "pt-PT", anchor)
 
 chronologia는 **반개구간(half-open span)** `[start, end)`을 돌려줍니다. 구간의 너비가 곧 불확실성입니다. "Às três e meia"는 너비가 1분입니다. "Von Juni bis August"는 6월 1일에 시작해 9월 1일에 끝나므로 8월 전체를 포함합니다. 구간은 자신의 너비로 해상도를 알기 때문에, 값과 어긋날 수 있는 별도의 태그가 필요 없습니다.
 
-날짜가 아닌 나머지 텍스트는 **remainder(나머지)**로 돌아옵니다. "The meeting is on the second of may"는 구간과 나머지 "the meeting is"를 줍니다. 스킬은 이 나머지를 알림의 제목으로 쓸 수 있습니다.
+날짜가 아닌 나머지 텍스트는 <strong>remainder(나머지)</strong>로 돌아옵니다. "The meeting is on the second of may"는 구간과 나머지 "the meeting is"를 줍니다. 스킬은 이 나머지를 알림의 제목으로 쓸 수 있습니다.
 
 ## 연도 제한 없는 날짜
 
@@ -87,7 +87,7 @@ extract_timespan("the 15th of Ramadan 1446", "en", anchor)
 # 2025-03-15
 ```
 
-각 구간에는 **basis(근거)**도 붙습니다. exact(정확), tabulated(표 기반), reconstructed(재구성), predicted(예측) 중 하나입니다. 사람들이 초승달을 보면 시작되는 이슬람력의 달은 미래에 대해 정확한 날짜가 없습니다. chronologia는 이를 근거 `predicted`가 붙은 이틀짜리 구간으로 돌려줍니다. 기원전 44년 3월의 이데스(Ides)는 역산 율리우스력으로 표기한 날짜이며, 그레고리력으로는 3월 13일입니다.
+각 구간에는 <strong>basis(근거)</strong>도 붙습니다. exact(정확), tabulated(표 기반), reconstructed(재구성), predicted(예측) 중 하나입니다. 사람들이 초승달을 보면 시작되는 이슬람력의 달은 미래에 대해 정확한 날짜가 없습니다. chronologia는 이를 근거 `predicted`가 붙은 이틀짜리 구간으로 돌려줍니다. 기원전 44년 3월의 이데스(Ides)는 역산 율리우스력으로 표기한 날짜이며, 그레고리력으로는 3월 13일입니다.
 
 ## 단어만이 아니라 문법
 

@@ -65,7 +65,7 @@ print(sum(int(np.prod(i.dims)) for i in m.graph.initializer))
 تسلسل الوحدات الصوتية التي ينطقها النموذج فعلًا — بحيث لا تحتاج شبكة VITS أبدًا إلى
 تعلّم الإملاء، بل الصوت فقط.
 
-يستند عملنا في الفونيمات إلى **[تحويل الحرف إلى IPA لـ 900 لغة](/ar/blog/2026-01-15-grapheme-to-ipa-for-350-languages)** و**[الصوتيات البرتغالية الكلاسيكية](/ar/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)**، اللذين يجعلان من الممكن تدريب أصوات للغات شحيحة الموارد دون أسابيع من التوصيف الخبير.
+يستند عملنا في الفونيمات إلى **[تحويل الحرف إلى IPA لـ 900 لغة](/ar/blog/2026-01-15-grapheme-to-ipa-for-350-languages)** و<strong>[الصوتيات البرتغالية الكلاسيكية](/ar/blog/2026-02-28-classical-nlp-for-portuguese-syllables-and-phonemes)</strong>، اللذين يجعلان من الممكن تدريب أصوات للغات شحيحة الموارد دون أسابيع من التوصيف الخبير.
 
 صُمِّم phoonnx عمدًا ليكون محايدًا تجاه المُفوْنِم، ويحزم جيشًا صغيرًا منها:
 `espeak-ng`، و[gruut](https://github.com/rhasspy/gruut)،
@@ -74,7 +74,7 @@ print(sum(int(np.prod(i.dims)) for i in m.graph.initializer))
 و[transphone](https://github.com/xinjli/transphone) (الذي يمتد إلى الآلاف من
 اللغات المفهرسة في Glottolog)، إضافةً إلى متخصصين مثل
 [mantoq](https://github.com/mush42/mantoq) للعربية،
-و**[cotovia](https://github.com/TigreGotico/pycotovia)** للغاليسية، و OpenJTalk
+و<strong>[cotovia](https://github.com/TigreGotico/pycotovia)</strong> للغاليسية، و OpenJTalk
 لليابانية، و KoG2P للكورية. وهي تُخرج IPA و ARPA و Pinyin و Hangul و Buckwalter —
 أيًا كان ما تحتاجه اللغة. بل هناك أيضًا G2P متعدد اللغات قائم على نموذج ومبني على
 ByT5، ومُصدَّر إلى ONNX مثل كل شيء آخر.

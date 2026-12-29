@@ -38,7 +38,7 @@ draft: false
 | un billion | fr-FR | 1,000,000,000,000 |
 | eine Billion | de-DE | 1,000,000,000,000 |
 
-영어와 브라질 포르투갈어는 **단기 척도(short scale)**를 씁니다. 새 단어(billion, trillion)마다 앞 단어의 1,000배입니다. 유럽 포르투갈어, 프랑스어, 독일어는 **장기 척도(long scale)**를 씁니다. 새 단어마다 앞 단어의 *100만* 배이고, 그 사이 단계에는 고유한 이름(milliard, Milliarde)이나 구("mil milhões")가 있습니다. "bilião"를 "billion"으로 옮기는 번역가는 1,000배의 오류를 냅니다.
+영어와 브라질 포르투갈어는 <strong>단기 척도(short scale)</strong>를 씁니다. 새 단어(billion, trillion)마다 앞 단어의 1,000배입니다. 유럽 포르투갈어, 프랑스어, 독일어는 <strong>장기 척도(long scale)</strong>를 씁니다. 새 단어마다 앞 단어의 *100만* 배이고, 그 사이 단계에는 고유한 이름(milliard, Milliarde)이나 구("mil milhões")가 있습니다. "bilião"를 "billion"으로 옮기는 번역가는 1,000배의 오류를 냅니다.
 
 numtag는 사용자가 지정한 언어 태그의 척도에 따라 단어를 읽고, 값도 같은 방식으로 씁니다.
 

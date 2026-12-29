@@ -38,7 +38,7 @@ draft: false
 | un billion | fr-FR | 1,000,000,000,000 |
 | eine Billion | de-DE | 1,000,000,000,000 |
 
-英語とブラジルのポルトガル語は**短い尺度(short scale)**を使います。新しい語(billion、trillion)は、その前の語の1000倍です。ヨーロッパのポルトガル語、フランス語、ドイツ語は**長い尺度(long scale)**を使います。新しい語は前の語の*100万*倍で、その間の段階には独自の名前(milliard、Milliarde)や句(「mil milhões」)があります。「bilião」を「billion」に対応させる翻訳者は、1,000倍の誤りを犯すことになります。
+英語とブラジルのポルトガル語は<strong>短い尺度(short scale)</strong>を使います。新しい語(billion、trillion)は、その前の語の1000倍です。ヨーロッパのポルトガル語、フランス語、ドイツ語は<strong>長い尺度(long scale)</strong>を使います。新しい語は前の語の*100万*倍で、その間の段階には独自の名前(milliard、Milliarde)や句(「mil milhões」)があります。「bilião」を「billion」に対応させる翻訳者は、1,000倍の誤りを犯すことになります。
 
 numtag は、与えられた言語タグの尺度に従って単語を読み、値も同じ方法で書き出します。
 
