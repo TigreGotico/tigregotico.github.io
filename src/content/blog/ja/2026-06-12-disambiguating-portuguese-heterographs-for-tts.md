@@ -64,7 +64,7 @@ add_extra_diacritics("Dá-me uma colher.", "pt-PT")
 
 記号が出力です。*sêde* と *séde* はそれぞれ発音が一つしかないので、標準ポルトガル語のアクセントを読む音素変換器は正しい母音を読みます。bifonia は音素変換器を置き換えません。どの音素変換器の前にも置けます。
 
-bifonia はブラジルポルトガル語にも使えます。132 語の大部分で、ブラジルは同じ母音で同じ対立を保ちます。ブラジルが異なる場合は、`lang="pt-BR"` がブラジルの記号を適用します。たとえば、ブラジルポルトガル語の *soma* は二つの意味とも閉じた母音です：
+bifonia はブラジルポルトガル語にも使えます。162 語の大部分で、ブラジルは同じ母音で同じ対立を保ちます。ブラジルが異なる場合は、`lang="pt-BR"` がブラジルの記号を適用します。たとえば、ブラジルポルトガル語の *soma* は二つの意味とも閉じた母音です：
 
 ```python
 add_extra_diacritics("Ele soma os números.", "pt-PT")
@@ -78,9 +78,9 @@ add_extra_diacritics("Ele soma os números.", "pt-BR")
 Hugging Face 上の二つのデータセットで bifonia をテストします。各行は語、その意味、その意味の発音をラベルとして持ちます。ラベルは言語モデルのエージェントが書き、人が手でラベルを付けたものではありません：
 
 - [`bifonia-pt-homographs-gold`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-gold)：40 語、2,233 文。各語の意味ごとの文の数はほぼ同じです。
-- [`bifonia-pt-homographs-wild`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-wild)：110 語、6,640 の実際の文。
+- [`bifonia-pt-homographs-wild`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-wild)：135 語、7,628 の実際の文。下の*記号で変わること*のセクションのスコアは、このセットの以前のバージョン（6,640 文）に基づきます。
 
-三つ目のセット [`bifonia-pt-homographs`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs) は、132 語について 155,427 のラベル付き文を持ち、自分のモデルを訓練したい人のためのものです。
+三つ目のセット [`bifonia-pt-homographs`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs) は、159 語について 193,481 のラベル付き文を持ち、自分のモデルを訓練したい人のためのものです。
 
 これらは**回帰テストセット**です。bifonia は規則を使い、訓練済みモデルが選択をするわけではありません。しかし私たちはセットを作る間に、これらの文で規則を調整しました。そのためセットはほぼ循環的です。高いスコアは、規則がこれらの文に合うことを示します。セットは規則の変更が結果にどう影響するかを示します。bifonia が他のテキストをどれだけうまく読むかは測りません。
 

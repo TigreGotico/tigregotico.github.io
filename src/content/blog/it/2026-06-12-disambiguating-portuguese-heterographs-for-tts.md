@@ -64,7 +64,7 @@ add_extra_diacritics("Dá-me uma colher.", "pt-PT")
 
 L'accento è l'output. *sêde* e *séde* hanno ciascuna una sola pronuncia, quindi un fonemizzatore che legge gli accenti standard del portoghese legge ora la vocale corretta. bifonia non sostituisce il fonemizzatore. Si mette davanti a qualsiasi fonemizzatore.
 
-bifonia funziona anche per il portoghese brasiliano. Per la maggior parte delle sue 132 parole, il Brasile mantiene lo stesso contrasto sulla stessa vocale. Dove il Brasile è diverso, `lang="pt-BR"` applica gli accenti brasiliani. Per esempio, il portoghese brasiliano ha una vocale chiusa in *soma* per entrambi i significati:
+bifonia funziona anche per il portoghese brasiliano. Per la maggior parte delle sue 162 parole, il Brasile mantiene lo stesso contrasto sulla stessa vocale. Dove il Brasile è diverso, `lang="pt-BR"` applica gli accenti brasiliani. Per esempio, il portoghese brasiliano ha una vocale chiusa in *soma* per entrambi i significati:
 
 ```python
 add_extra_diacritics("Ele soma os números.", "pt-PT")
@@ -78,9 +78,9 @@ add_extra_diacritics("Ele soma os números.", "pt-BR")
 Due dataset su Hugging Face mettono alla prova bifonia. Ogni riga indica la parola, il suo significato e la pronuncia di quel significato. Le etichette sono state scritte da agenti basati su modelli linguistici, e nessuna persona le ha etichettate a mano:
 
 - [`bifonia-pt-homographs-gold`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-gold): 2.233 frasi per 40 parole. Ogni significato di una parola ha un numero simile di frasi.
-- [`bifonia-pt-homographs-wild`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-wild): 6.640 frasi reali per 110 parole.
+- [`bifonia-pt-homographs-wild`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-wild): 7.628 frasi reali per 135 parole. I punteggi della sezione *Che cosa cambiano gli accenti* più sotto provengono da una versione precedente di questo set, con 6.640 frasi.
 
-Un terzo dataset, [`bifonia-pt-homographs`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs), contiene 155.427 frasi etichettate per 132 parole, per chi vuole addestrare un proprio modello.
+Un terzo dataset, [`bifonia-pt-homographs`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs), contiene 193.481 frasi etichettate per 159 parole, per chi vuole addestrare un proprio modello.
 
 Sono **set di regressione**. bifonia usa regole, e nessun modello addestrato fa le sue scelte. Ma abbiamo regolato le regole su queste frasi mentre costruivamo i set. Quindi i set sono in gran parte circolari: un punteggio alto mostra che le regole si adattano a queste frasi. I set mostrano come una modifica alle regole cambia i risultati. Non misurano come bifonia legge altri testi.
 

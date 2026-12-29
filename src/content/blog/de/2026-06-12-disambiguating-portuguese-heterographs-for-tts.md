@@ -64,7 +64,7 @@ add_extra_diacritics("Dá-me uma colher.", "pt-PT")
 
 Das Zeichen ist die Ausgabe. *sêde* und *séde* haben jeweils nur eine Aussprache, also liest ein Phonemisierer, der die üblichen portugiesischen Akzente liest, dann den richtigen Vokal. bifonia ersetzt den Phonemisierer nicht. Es steht vor jedem beliebigen Phonemisierer.
 
-bifonia funktioniert auch für brasilianisches Portugiesisch. Bei den meisten seiner 132 Wörter behält Brasilien denselben Kontrast auf demselben Vokal. Wo Brasilien abweicht, setzt `lang="pt-BR"` die brasilianischen Zeichen. Zum Beispiel hat brasilianisches Portugiesisch in *soma* für beide Bedeutungen einen geschlossenen Vokal:
+bifonia funktioniert auch für brasilianisches Portugiesisch. Bei den meisten seiner 162 Wörter behält Brasilien denselben Kontrast auf demselben Vokal. Wo Brasilien abweicht, setzt `lang="pt-BR"` die brasilianischen Zeichen. Zum Beispiel hat brasilianisches Portugiesisch in *soma* für beide Bedeutungen einen geschlossenen Vokal:
 
 ```python
 add_extra_diacritics("Ele soma os números.", "pt-PT")
@@ -78,9 +78,9 @@ add_extra_diacritics("Ele soma os números.", "pt-BR")
 Zwei Datensätze auf Hugging Face testen bifonia. Jede Zeile gibt das Wort, seine Bedeutung und die Aussprache dieser Bedeutung an. Agenten auf Basis von Sprachmodellen haben die Labels geschrieben, und kein Mensch hat sie von Hand vergeben:
 
 - [`bifonia-pt-homographs-gold`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-gold): 2.233 Sätze für 40 Wörter. Jede Bedeutung eines Worts hat eine ähnliche Anzahl von Sätzen.
-- [`bifonia-pt-homographs-wild`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-wild): 6.640 echte Sätze für 110 Wörter.
+- [`bifonia-pt-homographs-wild`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-wild): 7.628 echte Sätze für 135 Wörter. Die Werte in *Was die Zeichen ändern* unten stammen von einer älteren Version dieses Sets mit 6.640 Sätzen.
 
-Ein dritter Datensatz, [`bifonia-pt-homographs`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs), enthält 155.427 gelabelte Sätze für 132 Wörter, für alle, die ein eigenes Modell trainieren wollen.
+Ein dritter Datensatz, [`bifonia-pt-homographs`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs), enthält 193.481 gelabelte Sätze für 159 Wörter, für alle, die ein eigenes Modell trainieren wollen.
 
 Das sind **Regressionssätze**. bifonia nutzt Regeln, und kein trainiertes Modell trifft seine Entscheidungen. Aber wir haben die Regeln an diesen Sätzen abgestimmt, während wir die Datensätze erstellt haben. Die Datensätze sind also größtenteils zirkulär: Ein hoher Wert zeigt, dass die Regeln zu diesen Sätzen passen. Die Datensätze zeigen, wie eine Änderung der Regeln die Ergebnisse beeinflusst. Sie messen nicht, wie gut bifonia andere Texte liest.
 

@@ -64,7 +64,7 @@ add_extra_diacritics("Dá-me uma colher.", "pt-PT")
 
 Het teken is de uitvoer. *sêde* en *séde* hebben elk maar één uitspraak, dus een fonemizer die standaard Portugese accenten leest, leest nu de juiste klinker. bifonia vervangt de fonemizer niet. Het staat vóór elke fonemizer.
 
-bifonia werkt ook voor Braziliaans Portugees. Voor de meeste van zijn 132 woorden houdt Brazilië hetzelfde contrast op dezelfde klinker. Waar Brazilië verschilt, past `lang="pt-BR"` de Braziliaanse tekens toe. Zo heeft Braziliaans Portugees een gesloten klinker in *soma* voor beide betekenissen:
+bifonia werkt ook voor Braziliaans Portugees. Voor de meeste van zijn 162 woorden houdt Brazilië hetzelfde contrast op dezelfde klinker. Waar Brazilië verschilt, past `lang="pt-BR"` de Braziliaanse tekens toe. Zo heeft Braziliaans Portugees een gesloten klinker in *soma* voor beide betekenissen:
 
 ```python
 add_extra_diacritics("Ele soma os números.", "pt-PT")
@@ -78,9 +78,9 @@ add_extra_diacritics("Ele soma os números.", "pt-BR")
 Twee datasets op Hugging Face testen bifonia. Elke rij labelt het woord, zijn betekenis en de uitspraak van die betekenis. Taalmodelagenten schreven de labels, en geen mens labelde ze met de hand:
 
 - [`bifonia-pt-homographs-gold`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-gold): 2.233 zinnen voor 40 woorden. Elke betekenis van een woord heeft ongeveer evenveel zinnen.
-- [`bifonia-pt-homographs-wild`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-wild): 6.640 echte zinnen voor 110 woorden.
+- [`bifonia-pt-homographs-wild`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-wild): 7.628 echte zinnen voor 135 woorden. De scores in de sectie *Wat de tekens veranderen* hieronder komen uit een oudere versie van deze set, met 6.640 zinnen.
 
-Een derde set, [`bifonia-pt-homographs`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs), bevat 155.427 gelabelde zinnen voor 132 woorden, voor wie een eigen model wil trainen.
+Een derde set, [`bifonia-pt-homographs`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs), bevat 193.481 gelabelde zinnen voor 159 woorden, voor wie een eigen model wil trainen.
 
 Dit zijn **regressiesets**. bifonia gebruikt regels, en geen getraind model maakt zijn keuzes. Maar we stemden de regels af op deze zinnen terwijl we de sets bouwden. De sets zijn dus grotendeels circulair: een hoge score toont dat de regels bij deze zinnen passen. De sets tonen hoe een wijziging aan de regels de resultaten beïnvloedt. Ze meten niet hoe goed bifonia andere tekst leest.
 

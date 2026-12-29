@@ -64,7 +64,7 @@ add_extra_diacritics("Dá-me uma colher.", "pt-PT")
 
 L'accent est la sortie. *sêde* et *séde* n'ont chacun qu'une seule prononciation, donc un phonémiseur qui lit les accents standard du portugais lit alors la bonne voyelle. bifonia ne remplace pas le phonémiseur. Elle se place devant n'importe quel phonémiseur.
 
-bifonia fonctionne aussi pour le portugais du Brésil. Pour la plupart de ses 132 mots, le Brésil garde le même contraste sur la même voyelle. Là où le Brésil diffère, `lang="pt-BR"` applique les accents brésiliens. Par exemple, le portugais du Brésil a une voyelle fermée dans *soma* pour les deux sens :
+bifonia fonctionne aussi pour le portugais du Brésil. Pour la plupart de ses 162 mots, le Brésil garde le même contraste sur la même voyelle. Là où le Brésil diffère, `lang="pt-BR"` applique les accents brésiliens. Par exemple, le portugais du Brésil a une voyelle fermée dans *soma* pour les deux sens :
 
 ```python
 add_extra_diacritics("Ele soma os números.", "pt-PT")
@@ -78,9 +78,9 @@ add_extra_diacritics("Ele soma os números.", "pt-BR")
 Deux jeux de données sur Hugging Face testent bifonia. Chaque ligne indique le mot, son sens et la prononciation de ce sens. Des agents à base de modèles de langage ont écrit les étiquettes, et aucune personne ne les a étiquetées à la main :
 
 - [`bifonia-pt-homographs-gold`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-gold) : 2 233 phrases pour 40 mots. Chaque sens d'un mot a un nombre de phrases similaire.
-- [`bifonia-pt-homographs-wild`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-wild) : 6 640 phrases réelles pour 110 mots.
+- [`bifonia-pt-homographs-wild`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-wild) : 7 628 phrases réelles pour 135 mots. Les scores de la section *Ce que changent les accents* ci-dessous proviennent d'une version antérieure de ce jeu, avec 6 640 phrases.
 
-Un troisième jeu, [`bifonia-pt-homographs`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs), contient 155 427 phrases étiquetées pour 132 mots, pour ceux qui veulent entraîner leur propre modèle.
+Un troisième jeu, [`bifonia-pt-homographs`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs), contient 193 481 phrases étiquetées pour 159 mots, pour ceux qui veulent entraîner leur propre modèle.
 
 Ce sont des **jeux de régression**. bifonia utilise des règles, et aucun modèle entraîné ne fait ses choix. Mais nous avons ajusté les règles sur ces phrases pendant la construction des jeux. Les jeux sont donc en grande partie circulaires : un score élevé montre que les règles conviennent à ces phrases. Les jeux montrent comment un changement des règles modifie les résultats. Ils ne mesurent pas comment bifonia lit d'autres textes.
 

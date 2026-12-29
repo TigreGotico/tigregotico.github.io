@@ -64,7 +64,7 @@ add_extra_diacritics("Dá-me uma colher.", "pt-PT")
 
 El acento es la salida. *sêde* y *séde* tienen cada una una sola pronunciación, así que un fonemizador que lee los acentos estándar del portugués lee ahora la vocal correcta. bifonia no sustituye al fonemizador. Se coloca delante de cualquier fonemizador.
 
-bifonia también funciona para el portugués de Brasil. En la mayoría de sus 132 palabras, Brasil mantiene el mismo contraste en la misma vocal. Donde Brasil difiere, `lang="pt-BR"` aplica los acentos brasileños. Por ejemplo, el portugués de Brasil tiene una vocal cerrada en *soma* para los dos significados:
+bifonia también funciona para el portugués de Brasil. En la mayoría de sus 162 palabras, Brasil mantiene el mismo contraste en la misma vocal. Donde Brasil difiere, `lang="pt-BR"` aplica los acentos brasileños. Por ejemplo, el portugués de Brasil tiene una vocal cerrada en *soma* para los dos significados:
 
 ```python
 add_extra_diacritics("Ele soma os números.", "pt-PT")
@@ -78,9 +78,9 @@ add_extra_diacritics("Ele soma os números.", "pt-BR")
 Dos conjuntos de datos en Hugging Face prueban bifonia. Cada fila etiqueta la palabra, su significado y la pronunciación de ese significado. Agentes de modelos de lenguaje escribieron las etiquetas, y ninguna persona las etiquetó a mano:
 
 - [`bifonia-pt-homographs-gold`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-gold): 2233 frases para 40 palabras. Cada significado de una palabra tiene un número similar de frases.
-- [`bifonia-pt-homographs-wild`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-wild): 6640 frases reales para 110 palabras.
+- [`bifonia-pt-homographs-wild`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-wild): 7628 frases reales para 135 palabras. Las puntuaciones de la sección *Qué cambian los acentos* que aparece más abajo provienen de una versión anterior de este conjunto, con 6640 frases.
 
-Un tercer conjunto, [`bifonia-pt-homographs`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs), contiene 155 427 frases etiquetadas para 132 palabras, para quien quiera entrenar su propio modelo.
+Un tercer conjunto, [`bifonia-pt-homographs`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs), contiene 193 481 frases etiquetadas para 159 palabras, para quien quiera entrenar su propio modelo.
 
 Son **conjuntos de regresión**. bifonia usa reglas, y ningún modelo entrenado toma sus decisiones. Pero ajustamos las reglas con estas frases mientras construíamos los conjuntos. Así que los conjuntos son en su mayor parte circulares: una puntuación alta muestra que las reglas se ajustan a estas frases. Los conjuntos muestran cómo un cambio en las reglas afecta a los resultados. No miden cómo lee bifonia otros textos.
 

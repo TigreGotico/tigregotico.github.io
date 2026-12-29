@@ -64,7 +64,7 @@ add_extra_diacritics("Dá-me uma colher.", "pt-PT")
 
 부호가 곧 출력입니다. *sêde*와 *séde*는 각각 발음이 하나뿐이므로, 표준 포르투갈어 악센트를 읽는 음소 변환기는 이제 올바른 모음을 읽습니다. bifonia는 음소 변환기를 대체하지 않습니다. 어떤 음소 변환기 앞에도 놓입니다.
 
-bifonia는 브라질 포르투갈어에서도 작동합니다. 132개 단어 대부분에서 브라질은 같은 모음에 같은 대립을 유지합니다. 브라질이 다른 경우에는 `lang="pt-BR"`이 브라질 부호를 적용합니다. 예를 들어 브라질 포르투갈어의 *soma*는 두 의미 모두 닫힌 모음입니다:
+bifonia는 브라질 포르투갈어에서도 작동합니다. 162개 단어 대부분에서 브라질은 같은 모음에 같은 대립을 유지합니다. 브라질이 다른 경우에는 `lang="pt-BR"`이 브라질 부호를 적용합니다. 예를 들어 브라질 포르투갈어의 *soma*는 두 의미 모두 닫힌 모음입니다:
 
 ```python
 add_extra_diacritics("Ele soma os números.", "pt-PT")
@@ -78,9 +78,9 @@ add_extra_diacritics("Ele soma os números.", "pt-BR")
 Hugging Face의 두 데이터셋이 bifonia를 테스트합니다. 각 행은 단어, 그 의미, 그 의미의 발음을 레이블로 가집니다. 레이블은 언어 모델 에이전트가 썼으며, 사람이 직접 레이블을 달지 않았습니다:
 
 - [`bifonia-pt-homographs-gold`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-gold): 40개 단어에 대한 2,233개 문장. 각 단어의 의미마다 문장 수가 비슷합니다.
-- [`bifonia-pt-homographs-wild`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-wild): 110개 단어에 대한 6,640개 실제 문장.
+- [`bifonia-pt-homographs-wild`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-wild): 135개 단어에 대한 7,628개 실제 문장. 아래 *부호가 바꾸는 것* 섹션의 점수는 이 세트의 이전 버전(6,640개 문장)에서 나옵니다.
 
-세 번째 세트인 [`bifonia-pt-homographs`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs)에는 132개 단어에 대한 155,427개의 레이블 문장이 있으며, 자신의 모델을 학습하려는 사람을 위한 것입니다.
+세 번째 세트인 [`bifonia-pt-homographs`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs)에는 159개 단어에 대한 193,481개의 레이블 문장이 있으며, 자신의 모델을 학습하려는 사람을 위한 것입니다.
 
 이것들은 **회귀 세트**입니다. bifonia는 규칙을 사용하며, 학습된 모델이 선택을 하지 않습니다. 하지만 우리는 세트를 만들면서 이 문장들로 규칙을 조정했습니다. 그래서 세트는 대체로 순환적입니다. 높은 점수는 규칙이 이 문장들에 맞는다는 것을 보여 줍니다. 세트는 규칙 변경이 결과에 어떤 영향을 주는지 보여 줍니다. bifonia가 다른 텍스트를 얼마나 잘 읽는지는 측정하지 않습니다.
 

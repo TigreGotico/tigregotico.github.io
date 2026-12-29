@@ -63,7 +63,7 @@ add_extra_diacritics("Dá-me uma colher.", "pt-PT")
 
 The mark is the output. *sêde* and *séde* each have only one pronunciation, so a phonemizer that reads standard Portuguese accents now reads the correct vowel. bifonia does not replace the phonemizer. It goes in front of any phonemizer.
 
-bifonia also works for Brazilian Portuguese. For most of its 132 words, Brazil keeps the same contrast on the same vowel. Where Brazil differs, `lang="pt-BR"` applies the Brazilian marks. For example, Brazilian Portuguese has a closed vowel in *soma* for both meanings:
+bifonia also works for Brazilian Portuguese. For most of its 162 words, Brazil keeps the same contrast on the same vowel. Where Brazil differs, `lang="pt-BR"` applies the Brazilian marks. For example, Brazilian Portuguese has a closed vowel in *soma* for both meanings:
 
 ```python
 add_extra_diacritics("Ele soma os números.", "pt-PT")
@@ -77,9 +77,9 @@ add_extra_diacritics("Ele soma os números.", "pt-BR")
 Two datasets on Hugging Face test bifonia. Each row labels the word, its meaning and the pronunciation of that meaning. Language-model agents wrote the labels, and no person labelled them by hand:
 
 - [`bifonia-pt-homographs-gold`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-gold): 2,233 sentences for 40 words. Each meaning of a word has a similar number of sentences.
-- [`bifonia-pt-homographs-wild`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-wild): 6,640 real sentences for 110 words.
+- [`bifonia-pt-homographs-wild`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs-wild): 7,628 real sentences for 135 words. The scores in *What the marks change* below come from an earlier version of this set, with 6,640 sentences.
 
-A third set, [`bifonia-pt-homographs`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs), holds 155,427 labelled sentences for 132 words, for those who want to train their own model.
+A third set, [`bifonia-pt-homographs`](https://huggingface.co/datasets/TigreGotico/bifonia-pt-homographs), holds 193,481 labelled sentences for 159 words, for those who want to train their own model.
 
 These are **regression sets**. bifonia uses rules, and no trained model makes its choices. But we tuned the rules on these sentences while we built the sets. So the sets are mostly circular: a high score shows that the rules fit these sentences. The sets show how a change to the rules affects the results. They do not measure how well bifonia reads other text.
 
