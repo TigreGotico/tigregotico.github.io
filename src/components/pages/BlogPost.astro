@@ -23,16 +23,32 @@ const words: number = remarkPluginFrontmatter?.words ?? 0;
 const readingMinutes = words ? Math.max(1, Math.round(words / 200)) : 0;
 const ogImage = post.data.cover ? post.data.cover.src : post.data.coverExternal;
 
+// Absolute URLs for the structured data, resolved the same way Seo.astro
+// resolves the Open Graph image and the canonical link.
+const siteOrigin = Astro.site ?? site.url;
+const postUrl = new URL(Astro.url.pathname, siteOrigin).href;
+const baseUrl = import.meta.env.BASE_URL;
+const jsonLdImage = ogImage ?? site.defaultOgImage;
+const jsonLdImagePath =
+  jsonLdImage.startsWith('http') || jsonLdImage.startsWith(baseUrl)
+    ? jsonLdImage
+    : baseUrl.replace(/\/$/, '') + jsonLdImage;
+const jsonLdImageUrl = jsonLdImagePath.startsWith('http')
+  ? jsonLdImagePath
+  : new URL(jsonLdImagePath, siteOrigin).href;
+
 const blogPostingLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   inLanguage: ui[locale].lang,
   headline: post.data.title,
   description: post.data.description,
+  image: jsonLdImageUrl,
   datePublished: post.data.date.toISOString(),
   ...(post.data.updated ? { dateModified: post.data.updated.toISOString() } : {}),
   author: post.data.authors.map((name: string) => ({ '@type': 'Person', name })),
   publisher: { '@type': 'Organization', name: site.name },
+  mainEntityOfPage: { '@type': 'WebPage', '@id': postUrl },
   keywords: post.data.tags.join(', '),
 };
 ---
