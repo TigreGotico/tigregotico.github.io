@@ -2,6 +2,7 @@
 title: "Zero-Shot Speech Recognition for Mirandese via Portuguese"
 description: "Zero-shot cross-lingual transfer for a low-resource language: a Portuguese speech recognition model transcribes Mirandese audio, and a rule-based translator converts the text into Mirandese. No training, a measured baseline, and the experiments that did not improve it."
 date: 2026-12-11
+authors: ["Casimiro Ferreira", "Claude"]
 tags:
   - "ASR"
   - "Mirandese"
@@ -60,9 +61,9 @@ We ran three experiments to improve the transcripts. None lowered the error. We 
 
 ## In-browser deployment
 
-We built a static Hugging Face Space, [mirandese-asr-demo](https://huggingface.co/spaces/TigreGotico/mirandese-asr-demo). <!-- TODO(Miro): the Space is private now. Check the link and make the Space public before this post goes live. -->
+We built a static Hugging Face Space, [parakeet-mwl-demo](https://huggingface.co/spaces/TigreGotico/parakeet-mwl-demo). It presents this zero-shot pipeline next to the models trained on synthetic Mirandese speech. The pipeline can use pt2mirandese or a neural translator. The Space runs pt2mirandese 0.5.2a1, and the benchmark above used 0.1.3a1.
 
-Nothing leaves your device. The Parakeet encoder runs in onnxruntime-web, and pt2mirandese runs in Pyodide. The page downloads about 900 MB of model files on the first visit, and your browser caches them.
+No audio leaves your device. The Parakeet encoder runs in onnxruntime-web, and pt2mirandese runs in Pyodide. Nothing large downloads until you select a model. The Space lists 1 GB for the Portuguese model with the two translators. A model stays in memory until you clear its box.
 
 The full fp32 encoder is too large to ship, so we quantised it to int8, and the first attempts lost accuracy. A per-tensor int8 export drifted from the fp32 output by a CER of 0.18 on the MdMv test clips. A per-channel export that quantises only the MatMul operations (882 MB) drifts by 0.08. If you ship a speech encoder in a browser, measure the drift against fp32 on real clips before you pick the quantisation.
 
